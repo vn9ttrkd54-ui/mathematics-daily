@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+<title id="title">Sudoku candidate locations</title>
+<desc id="desc">The 9 is in row 4, column 2. A is at (3, 4), B at (2, 8), C at (6, 5) and D at (8, 4), counting rows and columns from the upper left.</desc>
+<rect width="300" height="300" fill="white"/>
+<g font-family="Arial, sans-serif">
+<line x1="15" y1="15" x2="15" y2="285" stroke="#374655" stroke-width="2.3"/>
+<line x1="15" y1="15" x2="285" y2="15" stroke="#374655" stroke-width="2.3"/>
+<line x1="45" y1="15" x2="45" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="45" x2="285" y2="45" stroke="#374655" stroke-width="0.8"/>
+<line x1="75" y1="15" x2="75" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="75" x2="285" y2="75" stroke="#374655" stroke-width="0.8"/>
+<line x1="105" y1="15" x2="105" y2="285" stroke="#374655" stroke-width="2.3"/>
+<line x1="15" y1="105" x2="285" y2="105" stroke="#374655" stroke-width="2.3"/>
+<line x1="135" y1="15" x2="135" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="135" x2="285" y2="135" stroke="#374655" stroke-width="0.8"/>
+<line x1="165" y1="15" x2="165" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="165" x2="285" y2="165" stroke="#374655" stroke-width="0.8"/>
+<line x1="195" y1="15" x2="195" y2="285" stroke="#374655" stroke-width="2.3"/>
+<line x1="15" y1="195" x2="285" y2="195" stroke="#374655" stroke-width="2.3"/>
+<line x1="225" y1="15" x2="225" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="225" x2="285" y2="225" stroke="#374655" stroke-width="0.8"/>
+<line x1="255" y1="15" x2="255" y2="285" stroke="#374655" stroke-width="0.8"/>
+<line x1="15" y1="255" x2="285" y2="255" stroke="#374655" stroke-width="0.8"/>
+<line x1="285" y1="15" x2="285" y2="285" stroke="#374655" stroke-width="2.3"/>
+<line x1="15" y1="285" x2="285" y2="285" stroke="#374655" stroke-width="2.3"/>
+<text x="60.0" y="126.3" text-anchor="middle" font-size="21" fill="#152536">9</text>
+<text x="120.0" y="96.3" text-anchor="middle" font-size="21" fill="#152536">A</text>
+<text x="240.0" y="66.3" text-anchor="middle" font-size="21" fill="#152536">B</text>
+<text x="150.0" y="186.3" text-anchor="middle" font-size="21" fill="#152536">C</text>
+<text x="120.0" y="246.3" text-anchor="middle" font-size="21" fill="#152536">D</text>
+</g>
+</svg>

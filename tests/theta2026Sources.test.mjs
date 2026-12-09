@@ -9,7 +9,7 @@ import {alphaQuestions} from "../data/questions/alpha.ts";
 
 const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const old=thetaQuestions.filter(q=>q.id>=30031&&q.id<=30179);
-const added=thetaQuestions.filter(q=>q.id>=30420);
+const added=thetaQuestions.filter(q=>q.id>=30420&&q.id<=30449);
 const get=id=>thetaQuestions.find(q=>q.id===id);
 const jan=n=>get(30419+n);
 const sets=[
@@ -22,7 +22,7 @@ const sets=[
 ];
 
 test("six supplied 2026 Theta sets have credits, source numbers, complete keys, and no duplicates",()=>{
-  assert.equal(thetaQuestions.length,447);
+  assert.equal(thetaQuestions.filter(q=>q.id<=30449).length,447);
   assert.equal(old.length,148);
   assert.equal(added.length,30);
   assert.equal(new Set(thetaQuestions.map(q=>q.id)).size,thetaQuestions.length);

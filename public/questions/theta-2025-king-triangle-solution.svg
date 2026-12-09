@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 207" role="img" aria-labelledby="title desc">
+<title id="title">Area before and after the transformation</title>
+<desc id="desc">The original triangle has base 6 and height 3. After translation and a vertical stretch about the translated vertex, the enclosed triangle has base 2 and height 3.</desc>
+<rect width="460" height="207" fill="white"/>
+<g font-family="Arial, sans-serif">
+<text x="120" y="25" text-anchor="middle" font-size="16" fill="#152536">Original</text>
+<text x="362" y="25" text-anchor="middle" font-size="16" fill="#152536">Transformed</text>
+<polygon points="36,81 204,81 120,165" fill="#e2edf3" stroke="#215c80" stroke-width="2.5"/>
+<text x="120" y="71" text-anchor="middle" font-size="15" fill="#152536">Base 6</text>
+<text x="120" y="190" text-anchor="middle" font-size="15" fill="#152536">(−2, 0)</text>
+<text x="120" y="48" text-anchor="middle" font-size="14" fill="#152536">y = 3</text>
+<line x1="120" y1="85" x2="120" y2="160" stroke="#7f95a2" stroke-width="1"/>
+<text x="125" y="114" text-anchor="start" font-size="14" fill="#152536">3</text>
+<polygon points="332,81 388,81 360,165" fill="#e2edf3" stroke="#215c80" stroke-width="2.5"/>
+<text x="360" y="71" text-anchor="middle" font-size="15" fill="#152536">Base 2</text>
+<text x="360" y="190" text-anchor="middle" font-size="15" fill="#152536">(5, 3)</text>
+<text x="360" y="48" text-anchor="middle" font-size="14" fill="#152536">y = 6</text>
+<line x1="360" y1="85" x2="360" y2="160" stroke="#7f95a2" stroke-width="1"/>
+<text x="365" y="114" text-anchor="start" font-size="14" fill="#152536">3</text>
+</g>
+</svg>

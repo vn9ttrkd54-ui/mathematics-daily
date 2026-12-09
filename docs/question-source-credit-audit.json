@@ -1,5 +1,5 @@
 {
-  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha and Mu imports listed in subsequentImports. Earlier question content and SVGs remain unchanged.",
+  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Earlier question content and SVGs remain unchanged.",
   "publicCatalog": {
     "Mu": {
       "questions": 708,
@@ -12,14 +12,77 @@
       "missing": []
     },
     "Theta": {
-      "questions": 447,
-      "credited": 447,
+      "questions": 596,
+      "credited": 596,
       "missing": []
     },
-    "total": 1627,
+    "total": 1776,
     "missingCount": 0
   },
   "subsequentImports": [
+    {
+      "division": "Theta",
+      "competition": "2025 January Regional",
+      "reviewNotes": "11 uses positive palindromes; 12 requires both nonnegativity and the given zero; 15 distinguishes crossing from touching the axis.",
+      "event": "Algebra 2 Individual",
+      "first": 30450,
+      "last": 30479,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 February Regional",
+      "reviewNotes": "15 compares the two populations on January 1 each year. The continuous crossing occurs during 2025 and the first qualifying January 1 is in 2026.",
+      "event": "Algebra 2 Individual",
+      "first": 30480,
+      "last": 30509,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 February King Statewide",
+      "reviewNotes": "12 counts positive divisors (D); 18 asks for forbidden locations (20, E); 23 was thrown out and is excluded. The printed problem numbers are preserved.",
+      "event": "Algebra 2 Individual",
+      "first": 30510,
+      "last": 30538,
+      "retainedOriginals": "1-22,24-30",
+      "excludedOriginals": [
+        23
+      ],
+      "svgs": [
+        "theta-2025-king-speed.svg",
+        "theta-2025-king-sudoku.svg",
+        "theta-2025-king-sudoku-locations.svg",
+        "theta-2025-king-tables.svg",
+        "theta-2025-king-triangle-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 March Regional",
+      "reviewNotes": "14 and 15 include the necessary matrix definitions independently. In 22 the fourth root in the denominator must be nonzero.",
+      "event": "Algebra 2 Individual",
+      "first": 30539,
+      "last": 30568,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 March NSU Statewide",
+      "reviewNotes": "9 corrects the squared distance to 2(x−2)²+2. In 20 the determinant depends on the size of the matrix; E applies to the stated universal question.",
+      "event": "Algebra 2 Individual",
+      "first": 30569,
+      "last": 30598,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
     {
       "division": "Alpha",
       "competition": "2026 January Statewide",

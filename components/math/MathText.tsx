@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2025-(?:feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2025-(?:feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:mu-2023-mar-26]]": {
@@ -39,6 +39,11 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
     src: "/questions/alpha-2025-mar-30-solution.svg",
     alt: "Possible sequence lengths n and corresponding first terms a, including zero and negative first terms ruled out by the question.",
     width: 324, height: 151,
+  },
+  "[[solution-diagram:theta-2025-king-14]]": {
+    src: "/questions/theta-2025-king-triangle-solution.svg",
+    alt: "The original triangle has base 6 and height 3. After translation and a vertical stretch about the translated vertex, the enclosed triangle has base 2 and height 3.",
+    width: 460, height: 207,
   },
   "[[solution-diagram:theta-nsu-2026-14]]": {
     src: "/questions/theta-nsu-2026-14-solution.svg",

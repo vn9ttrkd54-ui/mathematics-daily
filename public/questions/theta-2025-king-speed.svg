@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 278" role="img" aria-labelledby="title desc">
+<title id="title">Speed of a car over time</title>
+<desc id="desc">Speed in kilometers per hour against elapsed seconds. Labeled points are (0, 0), (10, 25), (20, 25), (35, 52.31), (85, 100) and (185, 0).</desc>
+<rect width="393" height="278" fill="white"/>
+<g font-family="Arial, sans-serif">
+<line x1="39.0" y1="223.0" x2="39.0" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="39.0" y="243" text-anchor="middle" font-size="13" fill="#152536">0</text>
+<line x1="79.25" y1="223.0" x2="79.25" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="79.25" y="243" text-anchor="middle" font-size="13" fill="#152536"></text>
+<line x1="119.5" y1="223.0" x2="119.5" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="119.5" y="243" text-anchor="middle" font-size="13" fill="#152536">50</text>
+<line x1="159.75" y1="223.0" x2="159.75" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="159.75" y="243" text-anchor="middle" font-size="13" fill="#152536"></text>
+<line x1="200.0" y1="223.0" x2="200.0" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="200.0" y="243" text-anchor="middle" font-size="13" fill="#152536">100</text>
+<line x1="240.25" y1="223.0" x2="240.25" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="240.25" y="243" text-anchor="middle" font-size="13" fill="#152536"></text>
+<line x1="280.5" y1="223.0" x2="280.5" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="280.5" y="243" text-anchor="middle" font-size="13" fill="#152536">150</text>
+<line x1="320.75" y1="223.0" x2="320.75" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="320.75" y="243" text-anchor="middle" font-size="13" fill="#152536"></text>
+<line x1="361.0" y1="223.0" x2="361.0" y2="37.099999999999994" stroke="#d5dfe6" stroke-width="1"/>
+<text x="361.0" y="243" text-anchor="middle" font-size="13" fill="#152536">200</text>
+<line x1="39.0" y1="189.2" x2="361.0" y2="189.2" stroke="#d5dfe6" stroke-width="1"/>
+<text x="33" y="193.2" text-anchor="end" font-size="12" fill="#152536">20</text>
+<line x1="39.0" y1="155.4" x2="361.0" y2="155.4" stroke="#d5dfe6" stroke-width="1"/>
+<text x="33" y="159.4" text-anchor="end" font-size="12" fill="#152536">40</text>
+<line x1="39.0" y1="121.60000000000001" x2="361.0" y2="121.60000000000001" stroke="#d5dfe6" stroke-width="1"/>
+<text x="33" y="125.60000000000001" text-anchor="end" font-size="12" fill="#152536">60</text>
+<line x1="39.0" y1="87.80000000000001" x2="361.0" y2="87.80000000000001" stroke="#d5dfe6" stroke-width="1"/>
+<text x="33" y="91.80000000000001" text-anchor="end" font-size="12" fill="#152536">80</text>
+<line x1="39.0" y1="54.0" x2="361.0" y2="54.0" stroke="#d5dfe6" stroke-width="1"/>
+<text x="33" y="58.0" text-anchor="end" font-size="12" fill="#152536">100</text>
+<line x1="39" y1="37" x2="39" y2="223" stroke="#334452" stroke-width="1.5"/>
+<line x1="39" y1="223" x2="361" y2="223" stroke="#334452" stroke-width="1.5"/>
+<text x="39" y="20" text-anchor="start" font-size="15" fill="#152536">Speed (km/h)</text>
+<text x="203" y="267" text-anchor="middle" font-size="15" fill="#152536">Time (seconds)</text>
+<path d="M39.00,223.00 L55.10,180.75 H71.2 C87.30,180.75 90.52,168.92 95.35,134.60 S101.79,60.76 122.72,55.69 C137.21,54.00 156.53,54.00 175.85,54.00 Q256.35,54.00 336.85,223.00" fill="none" stroke="#17476c" stroke-width="2.8"/>
+<circle cx="39.0" cy="223.0" r="3.3" fill="#152536"/>
+<text x="43.0" y="218.0" text-anchor="start" font-size="11.8" fill="#152536">(0, 0)</text>
+<circle cx="55.1" cy="180.75" r="3.3" fill="#152536"/>
+<text x="53.1" y="164.75" text-anchor="middle" font-size="11.8" fill="#152536">(10, 25)</text>
+<circle cx="71.2" cy="180.75" r="3.3" fill="#152536"/>
+<text x="80.2" y="198.75" text-anchor="start" font-size="11.8" fill="#152536">(20, 25)</text>
+<circle cx="95.35" cy="134.59609999999998" r="3.3" fill="#152536"/>
+<text x="103.35" y="137.59609999999998" text-anchor="start" font-size="11.8" fill="#152536">(35, 52.31)</text>
+<circle cx="175.85" cy="54.0" r="3.3" fill="#152536"/>
+<text x="175.85" y="45.0" text-anchor="middle" font-size="11.8" fill="#152536">(85, 100)</text>
+<circle cx="336.85" cy="223.0" r="3.3" fill="#152536"/>
+<text x="336.85" y="215.0" text-anchor="start" font-size="11.8" fill="#152536">(185, 0)</text>
+</g>
+</svg>
