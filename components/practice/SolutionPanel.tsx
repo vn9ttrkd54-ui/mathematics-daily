@@ -13,6 +13,24 @@ type SolutionPanelProps = {
   division?: Division;
 };
 
+const resultStyles = {
+  correct: {
+    label: "Correct!",
+    heading: "text-green-800",
+    panel: "border-green-200 bg-green-50",
+  },
+  incorrect: {
+    label: "Incorrect",
+    heading: "text-red-800",
+    panel: "border-red-200 bg-red-50",
+  },
+  gaveUp: {
+    label: "Gave Up",
+    heading: "text-slate-700",
+    panel: "border-slate-200 bg-gray-50",
+  },
+};
+
 export default function SolutionPanel({
   submitted,
   selectedAnswer,
@@ -27,17 +45,15 @@ export default function SolutionPanel({
     return null;
   }
 
+  const result = selectedAnswer === null
+    ? resultStyles.gaveUp
+    : selectedAnswer === correctAnswer ? resultStyles.correct : resultStyles.incorrect;
+
   return (
     <div className="mt-8 border-t pt-6 sm:mt-10 sm:pt-8">
-      <h2 className="text-xl font-bold sm:text-2xl">
-        {selectedAnswer === correctAnswer
-          ? "Correct!"
-          : selectedAnswer === null
-            ? "Gave Up"
-            : "Incorrect"}
-      </h2>
+      <h2 className={`text-xl font-bold sm:text-2xl ${result.heading}`}>{result.label}</h2>
 
-      <div className="mt-4 min-w-0 overflow-hidden rounded-lg border bg-gray-50 p-4 sm:mt-5 sm:rounded-xl sm:p-6">
+      <div className={`mt-4 min-w-0 overflow-hidden rounded-lg border p-4 sm:mt-5 sm:rounded-xl sm:p-6 ${result.panel}`}>
         <h3 className="text-lg font-semibold sm:text-xl">
           Solution
         </h3>
