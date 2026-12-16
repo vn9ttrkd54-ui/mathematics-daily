@@ -119,7 +119,7 @@ function providerApiKey() {
   if (!apiKey?.trim() || /[\r\n]/.test(apiKey)) {
     throw new Error("Tutor provider is not configured.");
   }
-  return apiKey;
+  return apiKey.trim();
 }
 
 function serializedTutorPayload({
@@ -140,7 +140,7 @@ function serializedTutorPayload({
   ];
 
   return JSON.stringify({
-    model: process.env.OPENAI_TUTOR_MODEL || "gpt-5-mini",
+    model: process.env.OPENAI_TUTOR_MODEL?.trim() || "gpt-6-luna",
     instructions: tutorInstructions(revealed, safeHistory.length === 0),
     input,
     text: { format: TUTOR_RESPONSE_FORMAT },
@@ -160,10 +160,39 @@ export function getTutorTokenReservation(params: TutorResponseParams) {
     Buffer.byteLength(serializedTutorPayload(params), "utf8") + TUTOR_MAX_OUTPUT_TOKENS + 1024);
 }
 
-export async function createTutorResponse(params: TutorResponseParams): Promise<{ text: string; totalTokens: number | null }> {
+// Only these fixed labels can reach the server log. Provider messages, codes
+// and headers can contain arbitrary text, including fragments of credentials.
+const accountErrors = [
+  "credit_balance_exhausted", "insufficient_quota", "organization_spend_limit_exceeded",
+  "project_spend_limit_exceeded", "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded",
+] as const;
+
+function rejectionReason(status: number, error: unknown) {
+  const details = isRecord(error) ? error : {};
+  if (status === 401) return "authentication";
+  if (status === 403) return "permission";
+  if (status === 404 && details.code === "model_not_found") return "model_not_found";
+  if (status === 429) {
+    const accountError = accountErrors.find(code => code === details.code);
+    if (accountError) return accountError;
+    if (details.type === "insufficient_quota") return "insufficient_quota";
+    if (details.code === "rate_limit_exceeded" || details.type === "rate_limit_error") return "rate_limit";
+    return "unspecified_429";
+  }
+  if (status >= 500) return "upstream_server";
+  if (status >= 400) return "request_rejected";
+  return "unfinished";
+}
+
+type FailureReason = ReturnType<typeof rejectionReason> | "timeout" | "network" | "invalid_body"
+  | "incomplete" | "missing_output" | "invalid_reply";
+
+export async function createTutorResponse(params: TutorResponseParams, requestId?: string): Promise<{ text: string; totalTokens: number | null }> {
   const apiKey = providerApiKey();
   const body = serializedTutorPayload(params);
   let totalTokens: number | null = null;
+  let status: number | null = null;
+  let phase: FailureReason = "network";
 
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
@@ -171,13 +200,17 @@ export async function createTutorResponse(params: TutorResponseParams): Promise<
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        // Same server-generated UUID as the reservation, never a student identifier.
+        ...(requestId ? { "X-Client-Request-Id": requestId } : {}),
       },
       body,
       signal: AbortSignal.timeout(45_000),
     });
+    status = response.status ?? null;
+    phase = response.ok ? "invalid_body" : rejectionReason(response.status, null);
     const data: unknown = await response.json();
     if (!isRecord(data)) {
-      throw new TutorProviderError("The tutor returned an invalid response.", null, "provider_error");
+      throw new TutorProviderError("The tutor returned an invalid response.", null, "provider_error", phase, status);
     }
     // Save reliable billing data before interpreting any optional output fields.
     const reportedTokens = isRecord(data.usage) ? data.usage.total_tokens : undefined;
@@ -188,14 +221,16 @@ export async function createTutorResponse(params: TutorResponseParams): Promise<
     if (data.status === "incomplete") {
       const reason = isRecord(data.incomplete_details) ? data.incomplete_details.reason : undefined;
       throw new TutorProviderError("The tutor response was incomplete.", totalTokens,
-        reason === "max_output_tokens" ? "response_too_long" : "provider_error");
+        reason === "max_output_tokens" ? "response_too_long" : "provider_error", "incomplete", status);
     }
     if (!response.ok || (data.status !== undefined && data.status !== "completed")) {
-      throw new TutorProviderError("The tutor did not complete its response.", totalTokens, "provider_error");
+      throw new TutorProviderError("The tutor did not complete its response.", totalTokens, "provider_error",
+        rejectionReason(response.status, data.error), status);
     }
+    phase = "invalid_reply";
     const text = outputText(data);
     if (!text) {
-      throw new TutorProviderError("The tutor did not return a response.", totalTokens, "provider_error");
+      throw new TutorProviderError("The tutor did not return a response.", totalTokens, "provider_error", "missing_output", status);
     }
 
     const reply = parsedTutorReply(text);
@@ -212,7 +247,9 @@ export async function createTutorResponse(params: TutorResponseParams): Promise<
   } catch (error) {
     if (error instanceof TutorProviderError) throw error;
     // A timeout, transport failure, or unreadable body does not establish zero cost.
-    throw new TutorProviderError("The tutor response could not be read.", totalTokens, "provider_error");
+    const timedOut = isRecord(error) && (error.name === "TimeoutError" || error.name === "AbortError");
+    throw new TutorProviderError("The tutor response could not be read.", totalTokens, "provider_error",
+      timedOut ? "timeout" : phase, status);
   }
 }
 
@@ -221,7 +258,14 @@ export class TutorProviderError extends Error {
     message: string,
     readonly totalTokens: number | null,
     readonly code: "response_too_long" | "provider_error",
+    readonly reason: FailureReason,
+    readonly httpStatus: number | null,
   ) {
     super(message);
+  }
+
+  get accountBlocked() {
+    return this.reason === "authentication" || this.reason === "model_not_found"
+      || accountErrors.some(code => code === this.reason);
   }
 }

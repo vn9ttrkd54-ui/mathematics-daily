@@ -100,7 +100,7 @@ test("reserves against the exact transmitted UTF-8 payload with room for output 
   assert.equal(options.headers.Authorization, `Bearer ${fixtureKey}`);
   assert.equal(options.signal.aborted, false);
   const payload = JSON.parse(options.body);
-  assert.equal(payload.model, "gpt-5-mini");
+  assert.equal(payload.model, "gpt-6-luna");
   assert.equal(payload.max_output_tokens, 1200);
   assert.deepEqual(payload.reasoning, { effort: "low" });
   assert.equal(payload.store, false);
@@ -126,7 +126,7 @@ test("reservation preflight checks configuration before any provider request", a
 });
 
 test("the shared payload builder retains configured model and history limits", async () => {
-  const provider = loadProvider(async () => response(completed({ total_tokens: 1 })), { model: "fixture-model" });
+  const provider = loadProvider(async () => response(completed({ total_tokens: 1 })), { model: " fixture-model\n" });
   const oversizedHistory = {
     ...params,
     history: Array.from({ length: 9 }, (_, index) => ({ role: "user", content: `${index}${"x".repeat(1000)}` })),
@@ -140,6 +140,50 @@ test("the shared payload builder retains configured model and history limits", a
   assert.equal(payload.input[1].content[0], "3");
   assert.ok(payload.input.slice(1, -1).every((item) => item.content.length === 900));
   assert.ok(reservation >= Buffer.byteLength(body, "utf8") + 1200);
+});
+
+test("HTTP failures carry only fixed labels and preserve unknown usage", async () => {
+  const id = "b2cc2354-cbd6-4b21-8e49-3e34469665ba";
+  for (const [status, code, type, reason, blocked] of [
+    [404, "model_not_found", null, "model_not_found", true],
+    [404, "private provider detail", null, "request_rejected", false],
+    [401, "invalid_api_key", null, "authentication", true],
+    [403, null, null, "permission", false],
+    [429, "credit_balance_exhausted", "insufficient_quota", "credit_balance_exhausted", true],
+    [429, "project_spend_limit_exceeded", null, "project_spend_limit_exceeded", true],
+    [429, null, "insufficient_quota", "insufficient_quota", true],
+    [429, "rate_limit_exceeded", null, "rate_limit", false],
+    [429, null, null, "unspecified_429", false],
+    [500, "private provider detail", null, "upstream_server", false],
+  ]) {
+    const provider = loadProvider(async () => ({
+      ...response({ error: { code, type, message: "private provider detail" } }, false), status,
+    }));
+    await assert.rejects(provider.createTutorResponse(params, id), error => {
+      assert.equal(error.httpStatus, status);
+      assert.equal(error.reason, reason);
+      assert.equal(error.accountBlocked, blocked);
+      assert.equal(error.totalTokens, null);
+      assert.doesNotMatch(JSON.stringify(error), /private provider detail|test-only-provider-key/);
+      return true;
+    });
+    assert.equal(provider.calls.length, 1);
+    assert.equal(provider.calls[0][1].headers["X-Client-Request-Id"], id);
+    assert.deepEqual(provider.logs, []);
+  }
+});
+
+test("timeouts, network errors and bad replies stay distinct from account rejections", async () => {
+  for (const [handler, reason] of [
+    [async () => { throw new DOMException("private provider detail", "TimeoutError"); }, "timeout"],
+    [async () => { throw new Error("private provider detail"); }, "network"],
+    [async () => ({ ok: true, json: async () => { throw new SyntaxError(); } }), "invalid_body"],
+    [async () => response({ status: "completed", output_text: "invalid" }), "invalid_reply"],
+  ]) {
+    const provider = loadProvider(handler);
+    await assert.rejects(provider.createTutorResponse(params), error =>
+      error.reason === reason && !error.accountBlocked && error.totalTokens === null);
+  }
 });
 
 test("public website facts reach the provider as trusted context with the configured daily limit", async () => {

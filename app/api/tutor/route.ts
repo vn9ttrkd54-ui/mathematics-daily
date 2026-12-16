@@ -46,6 +46,22 @@ function validRemaining(value: unknown): value is number {
     && value >= 0 && value <= TUTOR_DAILY_MESSAGE_LIMIT;
 }
 
+function confirmedRemaining(data: unknown, tokens: number | null) {
+  const finish = data as { status?: string; accounting?: string; daily_slot_version?: number; messages_remaining?: number } | null;
+  if (finish?.status === "finished" && finish.daily_slot_version === 1
+    && finish.accounting === (tokens === null ? "held" : "settled")
+    && validRemaining(finish.messages_remaining)) return finish.messages_remaining;
+}
+
+// Best effort per warm instance. Supabase still enforces all shared limits.
+let pausedUntil = 0;
+function pausedResponse(messagesRemaining?: number) {
+  return NextResponse.json({
+    error: "Llama Tutor is temporarily offline. Your question is saved below. Please try again later.",
+    code: "tutor_paused", messagesRemaining,
+  }, { status: 503, headers: { "Cache-Control": "no-store", "Retry-After": "60" } });
+}
+
 export async function GET() {
   try {
     const supabase = await createClient();
@@ -85,6 +101,7 @@ export async function POST(request: Request) {
   let providerStarted = false;
   let knownTokens: number | null = null;
   let countMessage = false;
+  let startedAt = 0;
 
   try {
     if (!isTrustedMutationRequest(request)) {
@@ -126,6 +143,8 @@ export async function POST(request: Request) {
       question.id,
     ));
 
+    if (Date.now() < pausedUntil) return pausedResponse();
+    startedAt = Date.now();
     const tutorParams = { question, message, history, revealed, userId: user.id };
     // Validate configuration and reserve against this exact payload before any
     // provider call. Missing configuration must not consume the shared budget.
@@ -170,13 +189,13 @@ export async function POST(request: Request) {
         code: "pool_exhausted",
       }, { status: 503 });
     }
-    if (reservation.status !== "reserved" || reservation.accounting_version !== 2
+    if (!requestId || reservation.status !== "reserved" || reservation.accounting_version !== 2
       || reservation.daily_slot_version !== 1) {
       throw new Error("Unable to reserve a tutor request.");
     }
 
     providerStarted = true;
-    const result = await createTutorResponse(tutorParams);
+    const result = await createTutorResponse(tutorParams, requestId);
     knownTokens = result.totalTokens;
     countMessage = true;
     const { data: finishData, error: finishError } = await admin.rpc("finish_ai_tutor_request", {
@@ -187,45 +206,64 @@ export async function POST(request: Request) {
     });
     if (finishError) throw finishError;
 
-    const finish = finishData as { status?: string; accounting?: string; daily_slot_version?: number; messages_remaining?: number } | null;
-    if (!finish || finish.status !== "finished" || finish.daily_slot_version !== 1
-      || finish.accounting !== (knownTokens === null ? "held" : "settled")
-      || !validRemaining(finish.messages_remaining)) {
+    const messagesRemaining = confirmedRemaining(finishData, knownTokens);
+    if (messagesRemaining === undefined) {
       throw new Error("Unable to confirm tutor accounting.");
     }
     requestId = null;
     return NextResponse.json({
       message: result.text,
-      messagesRemaining: finish.messages_remaining,
+      messagesRemaining,
     });
   } catch (error) {
+    const failure = error instanceof TutorProviderError ? error : null;
+    if (failure?.accountBlocked) pausedUntil = Date.now() + 60_000;
+    let remaining: number | undefined;
     if (requestId && admin) {
-      if (error instanceof TutorProviderError) knownTokens = error.totalTokens;
+      if (failure) knownTokens = failure.totalTokens;
       // A failed settlement must not erase usage already returned by the provider.
       // An unknown provider outcome keeps its durable debit; only a request that
       // definitely never reached the provider may be settled as known zero.
       const actualTokens = providerStarted ? knownTokens : 0;
       try {
-        await admin.rpc("finish_ai_tutor_request", {
+        const cleanup = await admin.rpc("finish_ai_tutor_request", {
           target_request_id: requestId,
           actual_tokens: actualTokens,
           count_message: countMessage,
           charge_tokens: actualTokens !== null,
         });
+        if (!cleanup.error) remaining = confirmedRemaining(cleanup.data, actualTokens);
       } catch {
         // The database retains the reservation debit if cleanup also fails.
         // Return the normal safe error instead of exposing a transport failure.
       }
     }
+    if (startedAt) {
+      // Log only fixed classifications, the local UUID and numeric metadata.
+      // Never serialize the thrown error, request, provider payload or user.
+      const stage = !requestId ? "configuration" : !providerStarted ? "reservation" : countMessage ? "settlement" : "provider";
+      try {
+        console.warn(JSON.stringify({
+          event: "tutor_failure", stage, requestId,
+          reason: failure?.reason ?? "unavailable", httpStatus: failure?.httpStatus ?? null,
+          elapsedMs: Date.now() - startedAt, cleanupConfirmed: remaining !== undefined,
+        }));
+      } catch { /* Logging cannot affect the result. */ }
+    }
     if (error instanceof RequestBodyError) {
       return NextResponse.json({ error: error.message }, { status: error.status });
     }
-    if (error instanceof TutorProviderError && error.code === "response_too_long") {
+    if (failure?.accountBlocked) return pausedResponse(remaining);
+    if (failure?.code === "response_too_long") {
       return NextResponse.json({
         error: "That answer needs more tokens than I can safely use in one reply. Ask me a smaller question, or use ChatGPT for the full version.",
         code: "response_too_long",
+        messagesRemaining: remaining,
       }, { status: 503 });
     }
-    return NextResponse.json({ error: "I couldn't connect right now. Please wait a moment and try again.", code: "unavailable" }, { status: 503 });
+    return NextResponse.json({
+      error: "I couldn't connect right now. Please wait a moment and try again.",
+      code: "unavailable", messagesRemaining: remaining,
+    }, { status: 503 });
   }
 }

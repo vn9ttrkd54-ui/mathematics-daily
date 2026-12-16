@@ -6,15 +6,15 @@ import ts from "typescript";
 
 // Run the actual route and shared body reader. Supabase and the provider are
 // deliberately mocked: no credentials, network requests or paid completions.
-function compile(source, dependencies) {
+function compile(source, dependencies, logger = console, clock = Date) {
   const exports = {};
   const code = ts.transpileModule(source, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS },
   }).outputText;
-  runInThisContext(`(function(exports, require) { ${code}\n })`)(exports, (name) => {
+  runInThisContext(`(function(exports, require, console, Date) { ${code}\n })`)(exports, (name) => {
     assert.ok(Object.hasOwn(dependencies, name), `unexpected dependency: ${name}`);
     return dependencies[name];
-  });
+  }, logger, clock);
   return exports;
 }
 const security = compile(await readFile(new URL("../lib/security/request.ts", import.meta.url), "utf8"), { "server-only": {} });
@@ -28,6 +28,8 @@ class ProviderFailure extends Error {
 }
 function harness(options = {}) {
   const calls = { reserve: [], finish: [], allowance: [], provider: [], preflight: [], auth: 0, order: [] };
+  const warnings = [];
+  let now = 1_000_000;
   const admin = {
     async rpc(name, params) {
       if (name === "get_ai_tutor_allowance") {
@@ -72,9 +74,10 @@ function harness(options = {}) {
         if (options.preflightError) throw Error("Mock configuration error");
         return 7000;
       },
-      async createTutorResponse(params) {
+      async createTutorResponse(params, requestId) {
+        assert.equal(requestId, calls.reserve.at(-1).target_request_id);
         calls.provider.push(params); calls.order.push("provider");
-        assert.equal(params, calls.preflight[0], "reservation and provider must use the same parameters");
+        assert.equal(params, calls.preflight.at(-1), "reservation and provider must use the same parameters");
         if (options.providerError) throw options.providerError;
         return { text: "A useful hint.", totalTokens: options.tokens === undefined ? 321 : options.tokens };
       },
@@ -86,8 +89,8 @@ function harness(options = {}) {
       return { data: { user: options.signedOut ? null : { id: "fixture-user" } } };
     } } }) },
     "@/lib/tutorRevealToken": { verifyTutorRevealToken: () => false },
-  });
-  return { calls, get: () => route.GET(), post: (body = { questionId: 42, message: "help" }) => route.POST(new Request("https://example.test/api/tutor", {
+  }, { warn: line => warnings.push(line) }, { now: () => now });
+  return { calls, warnings, advance: ms => { now += ms; }, get: () => route.GET(), post: (body = { questionId: 42, message: "help" }) => route.POST(new Request("https://example.test/api/tutor", {
     method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
   })) };
 }
@@ -112,6 +115,50 @@ test("a successful response without usage keeps a conservative uncertain charge"
   assert.equal(calls.finish[0].actual_tokens, null);
   assert.equal(calls.finish[0].charge_tokens, false);
   assert.equal(calls.finish[0].count_message, true);
+});
+
+test("a missing model pauses repeat reservations for one minute and leaves no provider details in the UI", async () => {
+  const options = { providerError: Object.assign(new ProviderFailure(null), {
+    accountBlocked: true, reason: "model_not_found", httpStatus: 404, message: "private provider detail",
+  }) };
+  const h = harness(options);
+  const first = await h.post({ questionId: 42, message: "private student draft" });
+  assert.equal(first.status, 503);
+  assert.equal(first.headers.get("cache-control"), "no-store");
+  const body = await first.json();
+  assert.equal(body.code, "tutor_paused");
+  assert.equal(body.messagesRemaining, 14);
+  assert.doesNotMatch(JSON.stringify(body), /private|model_not_found|404|fixture-user/);
+  assert.equal(h.warnings.length, 1);
+  assert.deepEqual(JSON.parse(h.warnings[0]), {
+    event: "tutor_failure", stage: "provider", requestId: h.calls.reserve[0].target_request_id,
+    reason: "model_not_found", httpStatus: 404, elapsedMs: 0, cleanupConfirmed: true,
+  });
+  assert.equal(h.calls.finish[0].actual_tokens, null);
+  assert.equal(h.calls.finish[0].count_message, false);
+  delete options.providerError;
+  h.advance(59_999);
+  assert.equal((await h.post()).status, 503);
+  assert.equal(h.calls.reserve.length, 1);
+  assert.equal(h.calls.provider.length, 1);
+  assert.equal(h.calls.finish.length, 1);
+  h.advance(1);
+  assert.equal((await h.post()).status, 200);
+  assert.equal(h.calls.provider.length, 2);
+  assert.equal(h.warnings.length, 1);
+});
+
+test("an unknown failure keeps the hold without pausing other requests or inventing an allowance", async () => {
+  const options = { providerError: new ProviderFailure(null), finishThrows: true };
+  const h = harness(options);
+  const body = await (await h.post()).json();
+  assert.equal(body.code, "unavailable");
+  assert.equal(Object.hasOwn(body, "messagesRemaining"), false);
+  assert.equal(JSON.parse(h.warnings[0]).cleanupConfirmed, false);
+  delete options.providerError;
+  options.finishThrows = false;
+  assert.equal((await h.post()).status, 200);
+  assert.equal(h.calls.reserve.length, 2);
 });
 
 test("network and unknown provider failures do not become zero-token refunds", async () => {

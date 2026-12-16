@@ -437,7 +437,9 @@ Open [localhost:3000](http://localhost:3000). For a production build, run `npm r
 
 ### Optional: Llama Tutor
 
-Add `OPENAI_API_KEY` as a server-only environment variable. Optional settings are `OPENAI_TUTOR_MODEL` (default `gpt-5-mini`) and `TUTOR_DAILY_MESSAGE_LIMIT` (default `15`). The tutor also requires its migrations through `046_ai_tutor_daily_slots.sql`; follow the [accounting rollout](docs/tutor-accounting-rollout.md) and [daily-slot rollout](docs/tutor-daily-slots-rollout.md) for existing installations.
+Add `OPENAI_API_KEY` as a server-only environment variable. Optional settings are `OPENAI_TUTOR_MODEL` (default `gpt-6-luna`) and `TUTOR_DAILY_MESSAGE_LIMIT` (default `15`). The tutor also requires its migrations through `046_ai_tutor_daily_slots.sql`. Follow the [accounting rollout](docs/tutor-accounting-rollout.md) and [daily-slot rollout](docs/tutor-daily-slots-rollout.md) for existing installations.
+
+If replies stop, look for `tutor_failure` in the server logs. Each entry identifies the stage, failure category, HTTP status when available, and the reservation UUID sent to OpenAI as `X-Client-Request-Id` when a provider call starts. An authentication failure, missing model, or confirmed quota block pauses new reservations on that server instance for 60 seconds. Other instances can still accept requests. Unknown usage stays reserved until verified.
 
 Initial migrations seed a shared pool of 1,000,000 tokens with a 25,000-token reserve. Accounting includes confirmed usage and conservative holds for uncertain requests. Never reset usage or delete ledger rows to refill it: review outstanding reservations and adjust the limit deliberately. This application budget is not a provider billing cap. Conversations are temporary and clear when the tutor closes, the page changes, or the tab is hidden.
 
