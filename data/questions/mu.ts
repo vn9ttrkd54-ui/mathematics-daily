@@ -1155,14 +1155,18 @@ The odd term integrates to 0 over \([-1,1]\), so
     topic: "Polynomial Equations",
     difficulty: 5,
     methods: [],
-    question: String.raw`\(f(x)\) is a polynomial of unknown degree \(d\) with non-negative integer coefficients. Nick agrees that he will tell Manny the exact value of \(f(n)\) for any real value of \(n\) Manny wants. Find the minimum number of values of \(n\) Manny would need to ask Nick to evaluate to guarantee that he can identify \(f(x)\) uniquely.`,
+    question: String.raw`\(f(x)\) is a polynomial of unknown degree \(d\) with non-negative integer coefficients. Nick agrees that he will tell Manny the exact value of \(f(n)\) for any positive integer \(n\) Manny wants. Manny may use each answer to choose his next input. Find the minimum number of values of \(n\) Manny would need to ask Nick to evaluate to guarantee that he can identify \(f(x)\) uniquely.`,
     choices: ["2", "3", String.raw`\(d\)`, String.raw`\(d+1\)`, "NOTA"],
-    answer: "E",
-    solution: String.raw`Manny can ask for the value at a transcendental number, such as \(n=\pi\), because the query is not restricted to integers and exact values are returned. Suppose two polynomials \(f\) and \(g\), both with non-negative integer coefficients, gave the same value there. Then
-\[f(\pi)-g(\pi)=0.\]
-But \(f-g\) is a polynomial with integer coefficients. If it were nonzero, this equation would make \(\pi\) algebraic, contradicting the fact that \(\pi\) is transcendental. Therefore \(f-g\) must be the zero polynomial and \(f=g\). One requested value uniquely determines the polynomial, and zero values clearly cannot. The minimum is therefore 1, which is not listed, so the answer is NOTA. This is an exact uniqueness argument, not a claim that finite-precision measurements at \(\pi\) recover arbitrary coefficients.
+    answer: "A",
+    solution: String.raw`First ask for \(S=f(1)\), the sum of the coefficients. Since the coefficients are non-negative integers, each is between \(0\) and \(S\). If \(S=0\), the polynomial is zero.
 
-For comparison, if the query inputs were restricted to positive integers, the usual two-request solution would apply. Get the sum of the coefficients with \(f(1)\) and call it \(S\). If \(S=0\), the polynomial is zero. Otherwise all coefficients lie between 0 and \(S\), so \(f(S+1)\) has those coefficients as its digits in base \(S+1\), and the second response identifies the polynomial. One positive-integer query alone does not guarantee uniqueness: at an input \(m\ge1\), the distinct polynomials \(f(x)=m\) and \(g(x)=x\) give the same response. That restricted-input variant would have answer 2, but it is not the version stated here.`,
+Otherwise, set \(B=S+1\) and ask for \(f(B)\). If \(f(x)=a_0+a_1x+\cdots+a_dx^d\), then
+\[f(B)=a_0+a_1B+\cdots+a_dB^d.\]
+Every coefficient is smaller than \(B\), so there are no carries. Reading the base-\(B\) digits from right to left gives the coefficients in order, including any zeros between terms. For example, if \(f(1)=5\) and \(f(6)=110\), then \(110=3\cdot6^2+0\cdot6+2\), so \(f(x)=3x^2+2\).
+
+Why can one request fail? For any positive integer \(m\) Manny picks, the distinct polynomials \(mx\) and \(x^2\) both give \(m^2\) at \(x=m\). Thus the minimum that guarantees success is \(\boxed{2}\), choice A.
+
+The positive integer condition matters. If Nick allowed any real input, one exact value at \(\pi\) would uniquely determine the polynomial. Two distinct integer-coefficient polynomials agreeing at \(\pi\) would make it a root of their nonzero difference, which is impossible because \(\pi\) is transcendental.`,
   },
   {
     id: 10166,
@@ -6569,7 +6573,7 @@ In contrast, using \(e^{x+c}/x^3\) gives \(e^{x+c}/x^3\) on the right, which mat
     source: { ...kingFebruaryStatewide2025, questionNumber: 25 },
     topic: "Differential Equations", difficulty: 3, methods: ["Separation of Variables"],
     question: String.raw`Whew. That was a toughie! Let's try another, easier, differential equation. Find the particular solution to \(x^2\frac{dy}{dx}+y=4\) when \(y(1)=0\).`,
-    choices: [String.raw`\(y=4-4e^{1/x}\)`, String.raw`\(y=4-e^{1/x}\)`, String.raw`\(y=4-4e^{1/x-1}\)`, String.raw`\(y=4-4e^{1/x}\)`, "NOTA"],
+    choices: [String.raw`\(y=4-4e^{1/x}\)`, String.raw`\(y=4-e^{1/x}\)`, String.raw`\(y=4-4e^{1/x-1}\)`, String.raw`\(y=4-4e^{1-1/x}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`First, work to get "like terms" on the same side of the equation. From \(x^2y'=4-y\), separate the variables:
 \[\frac{dy}{4-y}=\frac{dx}{x^2}.\]
@@ -6583,14 +6587,14 @@ The branch through the initial value has \(4-y>0\). Its interval containing the 
 
 To verify the result directly, \(y'=4e^{1/x-1}/x^2\), so
 \[x^2y'+y=4e^{1/x-1}+4-4e^{1/x-1}=4,\qquad y(1)=0.\]
-The equilibrium solution \(y=4\), lost when dividing by \(4-y\), does not satisfy the initial condition. The source prints integrals with reciprocal differentials before its valid logarithmic line; the properly separated integrals are given above. Duplicate wrong choices A and D are preserved. The answer is C.`,
+The equilibrium solution \(y=4\), lost when dividing by \(4-y\), does not satisfy the initial condition. The source prints integrals with reciprocal differentials before its valid logarithmic line; the properly separated integrals are given above. Choice D also gives \(y(1)=0\), but its derivative at \(1\) is \(-4\), whereas the equation requires \(y'(1)=4\). The answer is C.`,
   },
   {
     id: 10441, number: 319, division: "Mu",
     source: { ...kingFebruaryStatewide2025, questionNumber: 26 },
     topic: "Power Series", difficulty: 2, methods: ["Power Series"],
     question: String.raw`If \(e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\), then what is \(\displaystyle\sum_{n=1}^\infty\frac{(-2-x)^n(x-2)^n}{n!}\)?`,
-    choices: [String.raw`\(e^{4-x^2}\)`, String.raw`\(e^{4-4x+x^2}\)`, String.raw`\(2e^{4-x^2}\)`, String.raw`\(e^{4-4x+x^2}\)`, "NOTA"],
+    choices: [String.raw`\(e^{4-x^2}\)`, String.raw`\(e^{4-4x+x^2}\)`, String.raw`\(2e^{4-x^2}\)`, String.raw`\(e^{x^2-4}-1\)`, "NOTA"],
     answer: "E",
     solution: String.raw`Notice that \((-2-x)^n(x-2)^n\) can be written as \((4-x^2)^n\), because
 \[(-2-x)(x-2)=-(x+2)(x-2)=4-x^2.\]
@@ -6599,7 +6603,7 @@ This summation would be equal to \(e^{4-x^2}\), but since this one starts at \(n
 =e^{4-x^2}-1.\]
 This is not any of A-D, so the answer is E. The exponential series converges absolutely at every real argument, including \(4-x^2\), so the substitution is valid for all real \(x\).
 
-At \(x=2\) or \(x=-2\), every displayed term of the requested sum is zero because \(n\ge1\); the result \(e^0-1=0\) checks that the missing constant has been handled correctly. Duplicate wrong choices B and D are preserved.`,
+At \(x=2\) or \(x=-2\), every displayed term of the requested sum is zero because \(n\ge1\); the result \(e^0-1=0\) checks that the missing constant has been handled correctly. To check the sign in the exponent, set \(x=0\). The sum becomes \(e^4-1>0\), while D gives \(e^{-4}-1<0\).`,
   },
   {
     id: 10442, number: 320, division: "Mu",
@@ -10028,10 +10032,10 @@ Thus B. Differentiating a product requires both terms; multiplying just the two 
     source: { ...nsuMarchStatewide2024, questionNumber: 7 },
     topic: "Function Analysis", difficulty: 2, methods: ["First Derivative Test"],
     question: String.raw`Suppose the derivative of the function \(y=f(x)\) is \(y'=(x-1)^2(x-2)\). At what points, if any, does the function have a local maximum?`,
-    choices: ["the function does not have a local maximum", String.raw`\(x=2\)`, String.raw`\(x=1\) and \(x=2\)`, String.raw`\(x=2\)`, "NOTA"], answer: "A",
+    choices: ["the function does not have a local maximum", String.raw`\(x=2\)`, String.raw`\(x=1\) and \(x=2\)`, String.raw`\(x=1\)`, "NOTA"], answer: "A",
     solution: String.raw`Potential local extrema occur at \(x=1\) and \(x=2\), where \(y'=0\). The squared factor \((x-1)^2\) is positive away from \(1\), so the sign is determined by \(x-2\): the derivative is negative on both sides of \(1\), negative just before \(2\), and positive just after \(2\).
 
-Thus \(f(1)\) is neither a local maximum nor a local minimum, while \(f(2)\) is a local minimum. There is no local maximum, giving A. Equivalently, \(f''(2)>0\). The source's sign-change sentence incorrectly refers to \(x=0\); the stationary point being analyzed is \(1\). The two identical incorrect choices B and D are retained as printed; A remains unique.`,
+Thus \(f(1)\) is neither a local maximum nor a local minimum, while \(f(2)\) is a local minimum. There is no local maximum, giving A. Equivalently, \(f''(2)>0\). The source's sign-change sentence incorrectly refers to \(x=0\); the stationary point being analyzed is \(1\).`,
   },
   {
     id: 10659, number: 536, division: "Mu",

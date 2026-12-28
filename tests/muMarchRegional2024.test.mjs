@@ -40,7 +40,7 @@ test("all 30 March Regional 2024 originals retain credit and only original 25 ch
 test("all 498 earlier approved records remain unchanged",()=>{
   const old=muQuestions.filter(q=>q.id<10622);
   assert.equal(old.length,498);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"3feaac209e366fcc2024e0491f423754e6e6c1d5105ff41d1a51734d32675647");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"531059837984324e4d3dc26fa70de8b7cce584d03867de68ff325664b5daa84d");
 });
 
 test("labels reuse canonical vocabulary and calibrate difficulty without topic-position inflation",()=>{

@@ -26,7 +26,7 @@ Only originals **13 and 16** change answer letters. No throw-outs are documented
 | 4 | A | Impact t=2; velocity -64 ft/s but speed 64 ft/s. |
 | 5 | D | Chain rule uses f'(g(2))g'(2)=f'(5)*10=-100. Share exact table. |
 | 6 | B | Product rule (-8)*3+1*15=-9. Share exact table. |
-| 7 | A | Squared root at 1 does not change derivative sign; 2 is a local minimum. Correct source's x=0 typo to x=1. Printed duplicate incorrect choices B and D are retained; the correct choice remains unique. |
+| 7 | A | Squared root at 1 does not change derivative sign; 2 is a local minimum. Correct source's x=0 typo to x=1. The source repeats x=2 in B and D. Use the other stationary point x=1 for D. |
 | 8 | B | Split absolute value at zero; two positive triangle areas sum to 1. Label Absolute Value, not Integral Properties. |
 | 9 | B | Specify maximal increasing intervals, since A and C are smaller increasing subsets. Derivative (x+1/2)^2+3/4 is positive everywhere. |
 | 10 | A | Both points at x=1 matter: (1,0) has slope 1 and (1,1) slope -1. Correct source branch notation y'(0), which incorrectly suggests a different x-input. |

@@ -32,7 +32,7 @@ test("Chiles Statewide 2025 updates existing Theta records without duplicating o
     return content;
   });
   assert.equal(createHash("sha256").update(JSON.stringify(later)).digest("hex"),
-    "1b2e78d0282aaed469a7ddbd4f55693fd87089698181c3d5d797bf07f6e9e981", "unrelated later Theta records are untouched");
+    "a9f278b180bb025e56f3bd8f9d43d878e6cce1ad2a2696e1fb6cd0c79f4f09ed", "unrelated later Theta records are untouched");
 });
 
 test("source-sensitive details and corrections are retained", () => {
@@ -50,7 +50,9 @@ test("source-sensitive details and corrections are retained", () => {
   assert.match(get(14).question, /principal square roots/);
   assert.match(get(16).question, /Two complex numbers/);
   assert.match(get(19).question, /decreased as a fraction of its original population/);
-  assert.equal(get(12).choices[3], String.raw`\(\sqrt{35}\)`, "restore the source's duplicated incorrect distractor, not an invented cube root");
+  assert.equal(get(12).choices[2], String.raw`\(\sqrt{35}\)`);
+  assert.equal(get(12).choices[3], String.raw`\(5\sqrt{2}\)`);
+  assert.equal(new Set(get(12).choices).size, 5);
   assert.match(get(7).solution, /\[\[solution-diagram:theta-7\]\]/);
   assert.doesNotMatch(get(7).question, /solution-diagram/);
 });

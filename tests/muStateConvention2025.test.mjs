@@ -11,7 +11,6 @@ test("2025 States preserves all established IDs and original-number credits acro
   assert.equal(questions.length,29);
   assert.deepEqual(questions.map(question=>question.id),Array.from({length:29},(_,index)=>10148+index));
   const key="A B E B A B D D C C B C D A D D C B A D B E D B B B C A C A".split(" ");
-  key[18]="E"; // Existing unrestricted real-query reading, rather than integer-only queries.
   for(const [index,question] of questions.entries()){
     const number=originalNumbers[index];
     assert.deepEqual(question.source,{competition:"2025 FAMAT State Convention",event:"Calculus Individual",questionNumber:number});
@@ -38,15 +37,34 @@ test("source transcription and domain corrections are explicit",()=>{
   assert.ok(get(11).solution.includes(String.raw`2+2h-h^2/2`));
   assert.match(get(9).question,/arbitrary real constant/);
   assert.match(get(9).solution,/K=0/);
-  assert.match(get(19).question,/exact value/);
-  assert.match(get(19).question,/any real value/);
-  assert.equal(get(19).answer,"E");
-  assert.match(get(19).solution,/restricted to positive integers/);
   assert.match(get(6).solution,/elementary manipulation/);
   assert.match(get(12).solution,/first sum only through/);
   assert.match(get(21).solution,/Rationalizing/);
   assert.match(get(22).solution,/0\/0/);
   assert.match(get(30).solution,/23\^2=529/);
+});
+
+test("Mu 47 allows adaptive positive integer inputs and matches the contest key", () => {
+  const q = get(19);
+  assert.equal(q.id, 10165);
+  assert.equal(q.number, 47);
+  assert.match(q.question, /any positive integer/);
+  assert.match(q.question, /use each answer/);
+  assert.equal(q.answer, "A");
+  assert.equal(q.choices[0], "2");
+  assert.match(q.solution, /transcendental/);
+  // Decode in the base determined by the first evaluation, including missing powers.
+  for (const coefficients of [[0], [1], [2, 0, 3], [0, 0, 0, 7], [4, 1, 0, 2, 1]]) {
+    const value = x => coefficients.reduceRight((acc, a) => acc * x + a, 0);
+    const base = value(1) + 1;
+    if (base === 1) {
+      assert.deepEqual(coefficients, [0]);
+      continue;
+    }
+    const digits = [];
+    for (let n = value(base); n > 0; n = Math.floor(n / base)) digits.push(n % base);
+    assert.deepEqual(digits, coefficients);
+  }
 });
 
 test("composition limit follows the actual transcribed piecewise formulas",()=>{

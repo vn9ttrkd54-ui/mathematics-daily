@@ -49,3 +49,20 @@ test("every catalog question, choice, and solution renders its LaTeX", () => {
     }
   }
 });
+
+test("every public question has distinct choices after formatting", () => {
+  for (const question of [...muQuestions, ...alphaQuestions, ...thetaQuestions]) {
+    const seen = new Map();
+    for (const [i, choice] of question.choices.entries()) {
+      // Ignore the original TeX annotation so equivalent markup compares by its rendered math.
+      const normalized = choice.replace(mathDelimiter, (_, block, inline) =>
+        katex.renderToString(block ?? inline, { output: "mathml", trust: false, strict: false })
+          .replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, "")
+      ).trim().replace(/\s+/g, " ");
+      const letter = "ABCDE"[i];
+      assert.ok(!seen.has(normalized),
+        `${question.division} #${question.number} repeats choices ${seen.get(normalized)} and ${letter}`);
+      seen.set(normalized, letter);
+    }
+  }
+});

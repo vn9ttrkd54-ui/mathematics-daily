@@ -55,9 +55,9 @@ test("existing retained IDs, numbering, topics, methods, difficulty, choices and
     delete content.source;
     return content;
   })),
-    "1b2e78d0282aaed469a7ddbd4f55693fd87089698181c3d5d797bf07f6e9e981");
+    "a9f278b180bb025e56f3bd8f9d43d878e6cce1ad2a2696e1fb6cd0c79f4f09ed");
   assert.equal(hash(muQuestions.filter(q=>q.id<=10681)),
-    "7c9451a91cc915049939f165f3a14b0c595cbe3b195a3bbc71935f16c4719375");
+    "2ed6322a8e1f7f493a0087d9136b78ab07fcdfc64589b7de5a0ee63dde5f8add");
   // Later authorized Alpha source credits must leave all reviewed content intact.
   assert.equal(hash(alphaQuestions.filter(q=>q.id<=20330).map(q=>{
     const content={...q};

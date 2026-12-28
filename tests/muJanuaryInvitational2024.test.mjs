@@ -34,7 +34,7 @@ test("all 30 January Invitational questions have corrected keys, unique IDs, con
 test("all 381 previously approved records remain unchanged",()=>{
   const old=muQuestions.filter(q=>q.id<10505);
   assert.equal(old.length,381);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"79efa94c883b6131adaab4885f769cfe9313376adff8b63ccd6f11fb37b3cb57");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"1a3aa460863b31e91d29a8f99ac4d08328fd234c9216d3931aeef3602e3b1352");
 });
 
 test("labels reuse existing vocabulary and calibrated difficulty without misusing Integral Properties",()=>{

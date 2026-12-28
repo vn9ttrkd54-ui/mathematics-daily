@@ -32,7 +32,7 @@ test("the credit-only change preserves every question, answer, solution, label, 
     return copy;
   });
   assert.equal(reviewedCatalog.length,447);
-  assert.equal(hash(content),"5017f65ae6248a1b8676db7c2d6ecd190daa7310b11cb7a3e2c486a3fd8f2217");
+  assert.equal(hash(content),"90451032bb1f641a16bd7e2c35fee5fcd983561d8ca3605b30ad880ded23f39a");
   assert.equal(hash(reviewedCatalog.filter(q=>q.id<30180||q.id>30419).map(q=>[q.id,q.source??null])),
     "5c7335c60ff3857db0035d4eddd41aa1f1248506d6a56dcb38a5b4d16687884f");
   assert.equal(reviewedCatalog.some(q=>q.source?.competition==="2025 January Regional"),false,

@@ -118,7 +118,7 @@ This produces candidates \(x=5\) and \(x=40\). At \(x=5\), the original left sid
     id: 30012, number: 12, division: "Theta", topic: "Analytic Geometry", difficulty: 3, methods: [],
     source: { ...chilesStatewide2025Source, questionNumber: 12 },
     question: String.raw`A circle is graphed on the \(xy\)-plane so that it passes through the points \((0,1)\), \((0,3)\) and \((5,8)\). Find the radius of the circle.`,
-    choices: [String.raw`\(\sqrt{37}\)`, "6", String.raw`\(\sqrt{35}\)`, String.raw`\(\sqrt{35}\)`, "NOTA"], answer: "A",
+    choices: [String.raw`\(\sqrt{37}\)`, "6", String.raw`\(\sqrt{35}\)`, String.raw`\(5\sqrt{2}\)`, "NOTA"], answer: "A",
     solution: String.raw`Let the circle have equation \(x^2+y^2+ax+by+c=0\). From \((0,1)\), we get \(1+b+c=0\), or \(b+c=-1\). From \((0,3)\), we have \(9+3b+c=0\), or \(3b+c=-9\). Subtract \(b+c=-1\) to get \(2b=-8\), so \(b=-4\) and \(c=3\). Use \((5,8)\) to get
 \[25+64+5a+8b+c=0,\]
 \[25+64+5a-32+3=0,\qquad a=-12.\]
@@ -2991,8 +2991,8 @@ Which of the following statement(s) is(are) always true?`, choices: ["I only", "
     solution: String.raw`Allowing the hour to advance gives \(\frac{x}{5x-30}=\frac23\), so \(x=9\). The time is 9:45 and \(a+b=\boxed{54}\).` },
   { id: 30310, number: 310, division: "Theta", topic: "Geometry", difficulty: 2, methods: [],
     source: { competition: "2022 FAMAT State Convention", event: "Theta Individual", questionNumber: 11 },
-    question: String.raw`At 9:45, find the smaller angle (in degrees) formed by the minute hand and the hour hand of an analog clock.`, choices: [String.raw`\(15^\circ\)`,String.raw`\(20^\circ\)`,String.raw`\(\frac{45^\circ}{2}\)`,String.raw`\(15^\circ\)`,"NOTA"], answer: "C",
-    solution: String.raw`The preceding setup gives 9:45. The smaller angle is \(\left|30(9)-\frac{11}{2}(45)\right|=\boxed{\frac{45^\circ}{2}}\).` },
+    question: String.raw`At 9:45, find the smaller angle (in degrees) formed by the minute hand and the hour hand of an analog clock.`, choices: [String.raw`\(15^\circ\)`,String.raw`\(20^\circ\)`,String.raw`\(\frac{45^\circ}{2}\)`,String.raw`\(30^\circ\)`,"NOTA"], answer: "C",
+    solution: String.raw`At 9:45 the minute hand points at 9. The hour hand has moved \(45/60\) of the way from 9 to 10. Each hour mark is \(360^\circ/12=30^\circ\) apart, so the smaller angle is \(\frac{45}{60}\cdot30^\circ=\boxed{\frac{45^\circ}{2}}\).` },
   { id: 30311, number: 311, division: "Theta", topic: "Geometry", difficulty: 2, methods: [],
     source: { competition: "2022 FAMAT State Convention", event: "Theta Individual", questionNumber: 12 },
     question: String.raw`In the second round of the Squid Game, the contestants cut out a particular shape from a circular Dalgona with a radius of 1. Albert must cut out a circle with half the radius of the Dalgona. Iris must cut out an inscribed equilateral triangle. Pierre has to cut out an inscribed square. If the correct way to cut out a shape is to suck and lick the Dalgona around a shape until there is only the shape left with no excess, who consumes the most amount of Dalgona?`, choices: ["Albert","Iris","Pierre","There is a Tie","NOTA"], answer: "A",

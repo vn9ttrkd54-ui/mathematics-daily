@@ -85,8 +85,8 @@ test("source repairs resolve undefined sampling, additive constants and maximal 
   assert.match(get(23).question,/probability proportional to its area/);
   assert.match(get(23).question,/Overlapping regions are counted separately/);
   assert.ok(get(24).choices[0].includes(String.raw`\frac{e^x+C}{x^3}`));
-  assert.equal(get(25).choices[0],get(25).choices[3]);
-  assert.equal(get(26).choices[1],get(26).choices[3]);
+  assert.equal(get(25).choices[3],String.raw`\(y=4-4e^{1-1/x}\)`);
+  assert.equal(get(26).choices[3],String.raw`\(e^{x^2-4}-1\)`);
   assert.ok(get(28).choices[2].includes(String.raw`(\frac43,2)`));
   assert.match(get(28).solution,/strictly increasing across/);
   assert.ok(get(29).solution.includes(String.raw`k=\frac\pi2-\frac32`));

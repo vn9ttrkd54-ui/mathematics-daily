@@ -13,7 +13,7 @@
 
 ## Per-Question Review
 
-The retained answer key remains **`BAABDADCDDACBCBABBACCEBCABDCA`**. Only originals 1, 5, 14, 16, and 19 need mathematical stem clarification; original 29 needs a layout-dependent figure reference repaired, and original 12 needs a distractor transcription restored. All other existing stems and choices are fingerprint-checked for preservation. Valid source reasoning is retained; skipped steps and faulty explanations are expanded or repaired.
+The retained answer key remains **`BAABDADCDDACBCBABBACCEBCABDCA`**. Only originals 1, 5, 14, 16, and 19 need mathematical stem clarification; original 29 needs a layout-dependent figure reference repaired, and original 12 needs a distinct fourth choice. All other existing stems and choices are fingerprint-checked for preservation. Valid source reasoning is retained; skipped steps and faulty explanations are expanded or repaired.
 
 | Original | Answer | Review |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ The retained answer key remains **`BAABDADCDDACBCBABBACCEBCABDCA`**. Only origin
 | 9 | Excluded | Explicitly documented thrown-out question remains absent even though supplied PDFs contain a corrected version. |
 | 10 | D | Derive 56k, 56k/3, 28k/3; divisibility forces k to be a positive multiple of 3, proving the minimum largest part 168. |
 | 11 | D | Explain real domain, isolate and square twice, derive candidates 5 and 40, and substitute back. Reject 40 as extraneous; sum 5. |
-| 12 | A | Restore source choice D to sqrt(35), not the previous bank's invented cube root. Source C and D duplicate the same incorrect distractor; A remains uniquely correct. Derive a=-12, b=-4, c=3 from the three points; radius sqrt(37). |
+| 12 | A | The paper repeats sqrt(35) in C and D. Keep C and use the chord length 5 sqrt(2) from (0,3) to (5,8) for D. The center is (6,2) and the radius is sqrt(37). |
 | 13 | C | Both stages of the composition must exist. Exclude x=-5 and f(x)=8 at x=-6; cancellation cannot erase the first exclusion. |
 | 14 | B | Explicit real negative parameter and principal roots. Introduce two factors of i to get -4 abs(a). Repair the source's invalid blanket square-root multiplication rule for all real radicands and its claim that A, B, D are positive: A and C are positive and D is nonreal. |
 | 15 | C | Explain units-digit cycles 3,9,7,1 and 4,6. Correct source typo that 3^1 ends with 1; it ends with 3. Remainder 4. |

@@ -52,8 +52,8 @@ Correct original wording/prose retained with typesetting and additional explanat
 | 22 | Correct the claim that concavity controls left/right error: monotonicity controls those, concavity controls midpoint/trapezoidal error. All five numerical approximations verified. Simpson is exact for this quadratic. |
 | 23 | Geometric regions overlap; official area-sum denominator requires counting labeled copies, not geometric union or uniformly chosen functions. Make that experiment explicit so A is uniquely correct. |
 | 24 | Printed A places C in exponent; source preceding equation correctly gives x cubed y = e to x + C. Repair A to (e to x + C)/x cubed and verify arbitrary additive constant, on intervals excluding zero. Intended A retained. Other distractors unchanged. |
-| 25 | Replace invalid reciprocal-differential notation with actual separated integrals; apply initial value, interval x positive, and check excluded equilibrium. Preserve duplicate wrong options A/D. |
-| 26 | Show product equals 4 minus x squared and subtract omitted n=0 term; preserve duplicate wrong options B/D. |
+| 25 | Replace invalid reciprocal-differential notation with actual separated integrals; apply initial value, interval x positive, and check excluded equilibrium. The paper repeats A in D. Reverse the exponent's sign in D so the initial condition holds but the derivative has the wrong sign. |
+| 26 | Show product equals 4 minus x squared and subtract omitted n=0 term; the paper repeats B in D. Use a reversed exponent with the constant subtracted for D. |
 | 27 | Derivative 3 f(3x), graph ordinate -1/2, reversed negative triangle giving F(3/2)=1/8, point-slope line. |
 | 28 | Correct stretch language to horizontal compression by factor 3. Also repair C to (0,1/3) union (4/3,2): F prime is increasing through x=5/3, so F is concave up there despite undefined F double prime. Source's split intervals characterize only F double prime exists and positive, not maximal strict concavity intervals. |
 | 29 | Correct source's intermediate sign error in k: k=pi/2-3/2. Preserve correct final B. Identify the two separate quarter-circle contributions and verify by G(6)-G(1). |

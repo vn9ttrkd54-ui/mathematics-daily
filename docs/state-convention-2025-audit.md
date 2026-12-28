@@ -56,11 +56,12 @@ detailed solutions remain; errors are repaired and missing working is restored.
 - Q16: retain the full Maclaurin coefficient/factorial calculation.
 - Q17: keep the existing omission; no record is newly deleted or renumbered.
 - Q18: retain the substitution and odd/even integral calculation.
-- Q19: preserve the catalog's existing unrestricted-query answer E (one exact
-  transcendental evaluation), not the PDF's positive-integer-query answer A.
-  Explicitly allow exact real input to resolve the ambiguous n domain. Restore
-  the source's two-query base-expansion argument as a contrasting restricted
-  variant, including S=0 and why one positive-integer query is insufficient.
+- Q19 (Mu #47) leaves the domain of n unspecified in the printed test. The
+  practice version specifies positive integers and allows the second input
+  to depend on the first answer. This gives the official answer A (two).
+  Show the zero case, a base-six example and a pair of polynomials that agree
+  at any chosen positive integer. The previous exact-real version had answer
+  E (one), as the explanation about evaluating at pi shows.
   Exact uniqueness is not represented as finite-precision numerical recovery.
 - Q20: preserve the upper-branch maximum calculation; check the extraneous root
   from squaring and compare the domain endpoints. Repeat positive-integer A,B,C.
