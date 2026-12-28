@@ -42,7 +42,7 @@ export default function Home() {
       <h1
         className={`${styles.title} font-black tracking-tight`}
         style={{
-          fontSize: "clamp(4rem, 8vw, 7.5rem)",
+          fontSize: "clamp(min(4rem, 15vw), 8vw, 7.5rem)",
           lineHeight: 0.95,
           letterSpacing: "-0.05em",
         }}
@@ -74,6 +74,21 @@ export default function Home() {
       >
         Play
       </Link>
+
+      <aside className={styles.update} aria-labelledby="latest-update">
+        <div className={styles.updateHeading}>
+          <h2 id="latest-update">Latest update</h2>
+          <time dateTime="2026-12-28">12/28/2026</time>
+        </div>
+        <p>
+          Practice all 180 questions from six 2025 Alpha tests.
+          You can now bookmark questions in Daily Trainer.
+        </p>
+        <p>
+          Share ideas in the{" "}
+          <Link href="/suggestions/new" prefetch={false}>Suggestion Box</Link>.
+        </p>
+      </aside>
     </main>
   );
 }
