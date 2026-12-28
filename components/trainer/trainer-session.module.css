@@ -13,6 +13,11 @@
 .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: 24px; align-items: start; margin-top: 24px; }
 .questionColumn { min-width: 0; }
 .question { min-width: 0; background: white; padding: 28px; border-top: 3px solid var(--detail-color); }
+.questionHeading { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.questionHeading > div { min-width: 0; }
+.questionHeading > button { flex: none; }
+.bookmarkError { margin: 0 0 14px; font-size: 14px; color: #942038; }
+.bookmarkError button { font-weight: 700; text-decoration: underline; }
 .question h2 { font-size: 16px; font-weight: 700; }
 .problem { font-size: 18px; line-height: 1.8; max-width: 1000px; margin: 28px 0; overflow-wrap: anywhere; }
 .problem :global(.katex-display) { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

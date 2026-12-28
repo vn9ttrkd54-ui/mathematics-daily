@@ -9,6 +9,7 @@ import { muNationalReferences } from "../data/question-references/muNationals.ts
 import { alphaQuestions } from "../data/questions/alpha.ts";
 import { thetaQuestions } from "../data/questions/theta.ts";
 import { selectNextTrainerQuestion } from "../lib/trainer.ts";
+import { isTrainerChallengeQuestion } from "../lib/trainerAdaptive.ts";
 import { withRequestTimeout } from "../lib/requestTimeout.ts";
 import { createApiObserver } from "../lib/apiMetrics.ts";
 
@@ -74,7 +75,7 @@ test("960 seeded selections match the pre-refactor algorithm across all division
   let seed = 1;
   const math = Object.create(Math);
   math.random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
-  const { selectNextTrainerQuestion: select } = await load("lib/trainer.ts", {}, { Math: math });
+  const { selectNextTrainerQuestion: select } = await load("lib/trainer.ts", { "./trainerAdaptive.ts": { isTrainerChallengeQuestion } }, { Math: math });
   const now = 1800000000000;
   const selected = [];
   for (const division of ["Mu", "Alpha", "Theta"]) for (let scenario = 0; scenario < 8; scenario++) {
@@ -97,7 +98,7 @@ test("960 seeded selections match the pre-refactor algorithm across all division
 async function selectionFixture() {
   const items = Array.from({ length: 1105 }, (_, i) => ({ id: i + 1, number: i + 1, division: "Mu", topic: "Calculus", difficulty: 2 }));
   const state = { owner: "first", authError: false, calls: [], fetches: [], progress: [], level: { level: 4, progress: 7 },
-    guest: new Map(), fail: null, stall: null, switchDuringRead: false, switchDuringBody: false, mismatch: false };
+    guest: new Map(), bookmarks: [], guestBookmarks: [], fail: null, stall: null, switchDuringRead: false, switchDuringBody: false, mismatch: false };
   const supabase = {
     auth: { getSession: async () => state.stall === "auth" ? new Promise(() => {}) : ({ data: { session: state.owner ? { user: { id: state.owner } } : null }, error: state.authError ? {} : null }) },
     from(table) {
@@ -115,7 +116,7 @@ async function selectionFixture() {
           state.calls.push(spec);
           if (state.stall === table) return new Promise(() => {}).then(resolve, reject);
           if (state.switchDuringRead) state.owner = "second";
-          const data = table === "user_levels" ? state.level : state.progress.filter(row => row.user_id === spec.owner && row.question_id >= spec.min && row.question_id <= spec.max)
+          const data = table === "user_levels" ? state.level : (table === "bookmarks" ? state.bookmarks : state.progress).filter(row => row.user_id === spec.owner && row.question_id >= spec.min && row.question_id <= spec.max)
             .sort((a, b) => a.question_id - b.question_id).slice(spec.start, spec.end + 1);
           return Promise.resolve({ data, error: state.fail === table ? {} : null }).then(resolve, reject);
         },
@@ -125,6 +126,7 @@ async function selectionFixture() {
   };
   const service = await load("lib/services/trainerSelectionService.ts", {
     "@/lib/supabase/client": { createClient: () => supabase },
+    "@/lib/storage/bookmarks/memoryBookmarkStorage": { getMemoryBookmarkIds: () => state.guestBookmarks },
     "@/lib/storage/progress/memoryProgressStorage": { getMemoryProgressSnapshot: () => state.guest },
     "@/lib/storage/levels/memoryLevelStorage": { memoryLevelStorage: { getLevelProgress: async () => ({ level: 2, progress: 3 }) } },
     "@/lib/storage/levels/levelStorage": { createDefaultLevel: () => ({ level: 1, progress: 0 }) },
@@ -143,8 +145,123 @@ async function selectionFixture() {
       } };
     },
   });
-  return { state, items, read: service.getNextTrainerSelection };
+  return { state, items, read: service.getNextTrainerSelection, loadBookmarks: service.loadTrainerBookmarks };
 }
+
+async function bookmarkSelector(random) {
+  const math = Object.create(Math);
+  math.random = random;
+  return (await load("lib/trainer.ts", { "./trainerAdaptive.ts": { isTrainerChallengeQuestion } }, { Math: math })).selectNextTrainerQuestion;
+}
+
+test("one distinct review per three questions, including across challenge boundaries and after bookmarks run out", async () => {
+  const items = Array.from({ length: 130 }, (_, i) => ({
+    id: i + 1, number: i + 1, division: "Mu", topic: "Limits", difficulty: 1 + i % 5,
+  }));
+  let seed = 17;
+  const select = await bookmarkSelector(() => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32));
+  const tenQuestionCounts = new Set();
+  const firstSlots = new Set();
+  for (const count of [2, 5, 50]) {
+    const preferredQuestionIds = new Set(items.slice(0, count).map(q => q.id));
+    for (let trial = 0; trial < 100; trial++) {
+      const sessionResults = [];
+      const reviewed = new Set();
+      let lastBookmarkPosition = 0;
+      for (let position = 1; position <= 33; position++) {
+        const forceChallenge = isTrainerChallengeQuestion(position);
+        const targetDifficulty = 1 + (trial + position) % 5;
+        const q = select(items, new Map(), {
+          division: "Mu", targetDifficulty, sessionResults, forceChallenge, preferredQuestionIds, lastBookmarkPosition,
+          previousQuestionId: sessionResults.at(-1)?.questionId,
+        });
+        if (position === 1) assert.equal(q.difficulty, targetDifficulty);
+        if (forceChallenge) assert.equal(q.difficulty, 5);
+        if (preferredQuestionIds.has(q.id)) {
+          if (!reviewed.size) firstSlots.add(position);
+          assert.ok(!reviewed.has(q.id));
+          assert.ok(!lastBookmarkPosition || position - lastBookmarkPosition >= 2);
+          reviewed.add(q.id);
+          lastBookmarkPosition = position;
+        } else if (!forceChallenge) assert.equal(q.difficulty, targetDifficulty);
+        if (position % 3 === 0) assert.equal(reviewed.size, Math.min(count, position / 3));
+        if (position === 10 && count === 50) tenQuestionCounts.add(reviewed.size);
+        sessionResults.push({ questionId: q.id, result: "incorrect" });
+      }
+    }
+  }
+  assert.deepEqual(tenQuestionCounts, new Set([3, 4]));
+  assert.deepEqual(firstSlots, new Set([1, 2, 3]));
+});
+
+test("bookmark draw uses 3:2:1 difficulty weights and multiplies missed questions by 1.5", async () => {
+  const items = [3, 2, 5, 3, 1, 3].map((difficulty, i) =>
+    ({ id: i + 1, number: i + 1, division: "Mu", topic: "Limits", difficulty }));
+  const progress = new Map([[4, { lastResult: "incorrect" }], [5, { lastResult: "give-up" }]]);
+  const options = { division: "Mu", targetDifficulty: 3, preferredQuestionIds: new Set([1, 2, 3, 4, 5]),
+    sessionResults: [{ questionId: 7 }, { questionId: 8 }] };
+  let sample;
+  const select = await bookmarkSelector(() => sample);
+  const counts = [0, 0, 0, 0, 0];
+  for (let i = 0; i < 24; i++) {
+    sample = (i + 0.5) / 24;
+    counts[select(items, progress, options).id - 1]++;
+  }
+  assert.deepEqual(counts, [6, 4, 2, 9, 3]);
+});
+
+test("reviews respect explicit starts, division, challenges and session history while bypassing cooldown", async () => {
+  const select = await bookmarkSelector(() => 0);
+  const items = [1, 2, 2, 5].map((difficulty, i) => ({ id: i + 1, number: i + 1, division: "Mu", topic: "Limits", difficulty }));
+  items.push({ ...items[0], id: 99, division: "Alpha" });
+  const now = Date.now();
+  const progress = new Map([[3, { attempts: 1, correct: 0, lastResult: "incorrect", lastCorrectAt: null }]]);
+  const pick = (overrides = {}) => select(items, progress, {
+    division: "Mu", preferredQuestionIds: new Set([3, 99]), ...overrides,
+  }, now).id;
+  assert.equal(pick(), 3);
+  assert.equal(pick({ targetDifficulty: 2 }), 3);
+  assert.equal(pick({ targetDifficulty: 1 }), 1);
+  assert.equal(pick({ targetDifficulty: 2, forceChallenge: true }), 4);
+  assert.equal(pick({ targetDifficulty: 2, preferredQuestionIds: undefined }), 2);
+  assert.equal(pick({ targetDifficulty: 2, preferredQuestionIds: new Set() }), 2);
+  assert.equal(pick({ targetDifficulty: 2, previousQuestionId: 3 }), 2);
+  assert.equal(pick({ targetDifficulty: 2, sessionResults: [{ questionId: 3, result: "incorrect" }] }), 2);
+  progress.set(3, { attempts: 2, correct: 1, lastResult: "correct", lastCorrectAt: now });
+  assert.equal(pick({ targetDifficulty: 2 }), 3);
+  assert.equal(pick({ targetDifficulty: 2, preferredQuestionIds: undefined }), 2);
+  assert.equal(pick({ targetDifficulty: 5, preferredQuestionIds: new Set([1, 2, 3, 4]) }), 4);
+  assert.equal(pick({ targetDifficulty: 2, sessionResults: [{ questionId: 1 }], lastBookmarkPosition: 1 }), 2);
+});
+
+test("Trainer loads only the owner's bookmarked IDs once, including later pages, and respects guest and account boundaries", async () => {
+  const { state, items, read, loadBookmarks } = await selectionFixture();
+  state.bookmarks = items.slice(0, 1000).map(q => ({ user_id: "first", question_id: q.id }));
+  state.bookmarks.push({ user_id: "second", question_id: 1001 }, { user_id: "first", question_id: 1105 });
+  const result = await read(items, { division: "Mu" }, { includeBookmarks: true });
+  assert.equal(result.bookmarkIds.size, 1001);
+  assert.ok(result.bookmarkIds.has(1105));
+  assert.ok(!result.bookmarkIds.has(1001));
+  const queries = state.calls.filter(c => c.table === "bookmarks");
+  assert.equal(queries.length, 2);
+  assert.ok(queries.every(c => c.fields === "question_id" && c.owner === "first"));
+  state.calls = [];
+  await read(items, { division: "Mu", preferredQuestionIds: result.bookmarkIds }, { expectedUserId: "first" });
+  assert.deepEqual(state.calls.map(c => c.table), ["question_progress"]);
+  const signal = new AbortController().signal;
+  const sparse = [items[0], items.at(-1)];
+  assert.deepEqual([...await loadBookmarks(sparse, "Mu", "first", signal)], [1, 1105]);
+  state.fail = "bookmarks";
+  await assert.rejects(read(items, { division: "Mu" }, { includeBookmarks: true }), /bookmarks/);
+  await assert.rejects(loadBookmarks(items, "Mu", "second", signal), /account changed/);
+  state.owner = null;
+  state.calls = [];
+  state.guestBookmarks = [2, 9988];
+  const guest = await read(items, { division: "Mu", sessionResults: [{ questionId: 1 }, { questionId: 3 }] }, { includeBookmarks: true });
+  assert.deepEqual([...guest.bookmarkIds], [2]);
+  assert.equal(guest.question.id, 2);
+  assert.equal(state.calls.length, 0);
+});
 
 test("Trainer honors each starting difficulty and keeps the existing nearest eligible fallback", async () => {
   const { state, items, read } = await selectionFixture();

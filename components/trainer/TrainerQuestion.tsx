@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type {
   AnswerChoice,
   Question,
@@ -12,9 +13,11 @@ import styles from "./trainer-session.module.css";
 
 type TrainerQuestionProps = {
   question: Question;
+  bookmark?: ReactNode;
   selectedAnswer: AnswerChoice | null;
   submitted: boolean;
   saving: boolean;
+  restoringBookmarks?: boolean;
   answerLocked: boolean;
   onSelectAnswer: (answer: AnswerChoice) => void;
   onSubmit: () => void;
@@ -24,9 +27,11 @@ type TrainerQuestionProps = {
 
 export default function TrainerQuestion({
   question,
+  bookmark,
   selectedAnswer,
   submitted,
   saving,
+  restoringBookmarks = false,
   answerLocked,
   onSelectAnswer,
   onSubmit,
@@ -35,10 +40,13 @@ export default function TrainerQuestion({
 }: TrainerQuestionProps) {
   return (
     <section className={styles.question}>
-      <h2>
-        Question
-      </h2>
-      <QuestionSourceCredit source={question.source} />
+      <div className={styles.questionHeading}>
+        <div>
+          <h2>Question</h2>
+          <QuestionSourceCredit source={question.source} />
+        </div>
+        {bookmark}
+      </div>
 
       <div className={styles.problem}>
         <MathText>{question.question}</MathText>
@@ -92,10 +100,10 @@ export default function TrainerQuestion({
           <button
             type="button"
             onClick={onNextQuestion}
-            disabled={saving}
+            disabled={saving || restoringBookmarks}
             className={styles.primary}
           >
-            {saving ? "Loading question…" : "Next Question"}
+            {restoringBookmarks ? "Loading bookmarks…" : saving ? "Loading question…" : "Next Question"}
           </button>
         </div>
       )}

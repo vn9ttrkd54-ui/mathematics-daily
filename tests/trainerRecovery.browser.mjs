@@ -16,6 +16,7 @@ const compiler = webpack.webpack({
   mode: "development", entry: fixture("trainerRecovery.tsx"), output: { path: dir, filename: "client.js" }, devtool: false,
   resolve: { extensions: [".tsx", ".ts", ".js"], alias: {
     "next/navigation": fixture("trainerRouter.ts"), "next/link": fixture("link.tsx"), "next/image": fixture("image.tsx"),
+    "@/lib/supabase/browserOwnerHint": fixture("trainerSupabase.ts"),
     "@/lib/supabase/client": fixture("trainerSupabase.ts"), "@": root,
   } },
   module: { rules: [{ test: /\.tsx?$/, exclude: /node_modules/, use: fixture("loader.cjs") }, { test: /\.css$/, use: fixture("css.cjs") }, { test: /\.png$/, type: "asset/inline" }] },
@@ -46,6 +47,7 @@ try {
     const page = await context.newPage();
     page.setDefaultTimeout(10_000);
     const state = { attempts: [], results: [], saves: [], questions: [], reads: [], errors: [], held: [],
+      bookmarks: new Set(), changes: [], failBookmark: false, failLoad: false, holdBookmark: false, holdLoad: null,
       starts: new Map(), commits: new Map(), holdAttempt: false, holdResult: false, holdSession: false, failQuestion: false };
     page.on("pageerror", error => state.errors.push(error.message));
     await page.clock.install();
@@ -58,10 +60,34 @@ try {
       const req = route.request(), url = new URL(req.url());
       if (url.origin !== origin) return route.abort();
       if (url.pathname === "/fixture/trainer-read") {
-        state.reads.push(url.searchParams.get("table"));
+        const params = url.searchParams;
+        if (params.get("table") === "bookmarks") {
+          assert.equal(params.get("owner"), "first");
+          if (params.has("action")) {
+            const id = Number(params.get("question_id"));
+            const action = params.get("action");
+            state.changes.push({ id, action });
+            if (action === "add") state.bookmarks.add(id);
+            else state.bookmarks.delete(id);
+            const json = { error: state.failBookmark ? { message: "Lost confirmation" } : null };
+            if (state.holdBookmark) { state.held.push({ route, json }); return; }
+            return route.fulfill({ json });
+          }
+          assert.equal(params.get("fields"), "question_id");
+          state.reads.push("bookmarks");
+          const json = { data: [...state.bookmarks].map(question_id => ({ question_id })),
+            error: state.failLoad ? { message: "Bookmark read unavailable" } : null };
+          if (state.holdLoad) { state.holdLoad.resolve({ route, json }); return; }
+          return route.fulfill({ json });
+        }
+        state.reads.push(params.get("table"));
         return route.fulfill({ json: {
           data: url.searchParams.get("table") === "user_levels" ? { level: 3, progress: 4 } : [], error: null,
         } });
+      }
+      if (url.pathname === "/api/practice/question-bank/state") {
+        assert.equal(url.searchParams.get("owner"), "first");
+        return route.fulfill({ json: { userId: "first", statuses: {}, bookmarkedQuestionIds: [...state.bookmarks] } });
       }
       if (url.pathname === "/api/practice/trainer/question") {
         state.questions.push(Number(url.searchParams.get("id")));
@@ -124,6 +150,107 @@ try {
     assert.deepEqual(state.errors, []);
     await page.context().close();
   }
+  const toggle = (page, saved = false) => page.getByRole("button", { name: saved ? "Remove bookmark" : "Bookmark question", exact: true });
+  const prioritize = page => page.getByRole("switch", { name: "Prioritize bookmarks" });
+  {
+    const { page, state } = await open();
+    assert.equal(await prioritize(page).isChecked(), false);
+    state.bookmarks.add(10006);
+    state.bookmarks.add(10011);
+    await prioritize(page).click();
+    await page.getByRole("button", { name: "Start Trainer", exact: true }).click();
+    await page.getByText("Fixture question 10006", { exact: true }).waitFor();
+    await toggle(page, true).waitFor();
+    assert.equal((await draft(page)).prioritizeBookmarks, true);
+    assert.equal((await draft(page)).lastBookmarkPosition, 1);
+    await toggle(page, true).click();
+    await toggle(page).waitFor();
+    assert.deepEqual(state.changes, [{ id: 10006, action: "remove" }]);
+    assert.deepEqual(await page.evaluate(() => window.readBankBookmarks()), [10011]);
+    await reload(page, 10006);
+    await toggle(page).waitFor();
+    assert.equal((await draft(page)).lastBookmarkPosition, 1);
+    await answer(page);
+    state.failBookmark = true;
+    await toggle(page).evaluate(b => { b.click(); b.click(); });
+    const retry = page.getByRole("button", { name: "Retry bookmark" });
+    await retry.waitFor();
+    assert.equal(state.changes.length, 2);
+    state.failBookmark = false;
+    await retry.click();
+    await toggle(page, true).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.readBankBookmarks()), [10011, 10006]);
+    assert.deepEqual(state.changes.slice(1), Array(2).fill({ id: 10006, action: "add" }));
+    for (const id of [10001, 10002]) {
+      await page.getByRole("button", { name: "Next Question", exact: true }).click();
+      await page.getByText(`Fixture question ${id}`, { exact: true }).waitFor();
+      await toggle(page).waitFor();
+      await answer(page);
+    }
+    assert.equal(state.reads.filter(t => t === "bookmarks").length, 2, "no bookmark reads on Next");
+    state.holdLoad = Promise.withResolvers();
+    await reload(page, 10002);
+    const loading = page.getByRole("button", { name: "Loading bookmarks…", exact: true });
+    await loading.waitFor();
+    assert.ok(await loading.isDisabled());
+    const held = await state.holdLoad.promise;
+    state.holdLoad = null;
+    await held.route.fulfill({ json: held.json });
+    await page.getByRole("button", { name: "Next Question", exact: true }).click();
+    await page.getByText("Fixture question 10011", { exact: true }).waitFor();
+    await toggle(page, true).waitFor();
+    assert.equal((await draft(page)).lastBookmarkPosition, 4);
+    assert.equal(state.reads.filter(t => t === "bookmarks").length, 3, "one read per start or restore, none on Next");
+    assert.equal(state.commits.size, 3);
+    await close(page, state);
+  }
+  {
+    const { page, state } = await open();
+    state.failLoad = true;
+    await start(page);
+    await page.getByRole("button", { name: "Retry bookmark" }).waitFor();
+    state.failLoad = false;
+    await page.getByRole("button", { name: "Retry bookmark" }).click();
+    await toggle(page).waitFor();
+    state.holdBookmark = true;
+    await toggle(page).click();
+    await answer(page);
+    await page.getByRole("button", { name: "Next Question", exact: true }).click();
+    await page.getByText("Fixture question 10006", { exact: true }).waitFor();
+    const [held] = state.held.splice(0);
+    await held.route.fulfill({ json: held.json });
+    await page.waitForSelector('button[aria-label="Bookmark question"]:enabled');
+    assert.deepEqual([...state.bookmarks], [10001], "a late save belongs to the earlier question");
+    await close(page, state);
+  }
+  {
+    const { page, state } = await open("?guest");
+    await start(page);
+    await toggle(page).click();
+    await toggle(page, true).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.readBankBookmarks()), [10001]);
+    await answer(page);
+    await toggle(page, true).click();
+    await toggle(page).waitFor();
+    assert.deepEqual(await page.evaluate(() => window.readBankBookmarks()), []);
+    assert.deepEqual(state.changes, []);
+    assert.deepEqual(state.reads, []);
+    await close(page, state);
+  }
+  {
+    const { page, state } = await open();
+    await start(page);
+    state.holdBookmark = true;
+    const sent = page.waitForRequest(req => req.url().includes("action=add"));
+    await toggle(page).click();
+    await sent;
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("trainer-account", { detail: "second" })));
+    await page.getByRole("heading", { name: "Your account changed", exact: true }).waitFor();
+    assert.equal(await toggle(page, true).count(), 0);
+    assert.equal(await draft(page), null);
+    assert.deepEqual(state.changes, [{ id: 10001, action: "add" }]);
+    await close(page, state);
+  }
   for (const guest of [false, true]) for (const difficulty of [1, 2, 3, 4, 5]) {
     const { page, state } = await open(guest ? "?guest" : "");
     const selector = page.getByLabel("Starting difficulty", { exact: true });
@@ -142,7 +269,8 @@ try {
     assert.equal(before.adaptiveState.difficulty, difficulty);
     assert.deepEqual(before.startingLevelProgress, guest ? { level: 1, progress: 0 } : { level: 3, progress: 4 });
     assert.equal(state.questions.length, 1, "starting difficulty adds no question fetches");
-    assert.deepEqual(state.reads.sort(), guest ? [] : ["question_progress", "user_levels"]);
+    await toggle(page).waitFor();
+    assert.deepEqual(state.reads.sort(), guest ? [] : ["bookmarks", "question_progress", "user_levels"]);
     await reload(page, id);
     assert.deepEqual(await draft(page), before, "chosen difficulty survives active-session recovery");
     await answer(page);
@@ -292,7 +420,7 @@ try {
     await page.getByText("Session history saved.", { exact: true }).waitFor();
     await close(page, state);
   }
-  console.log(`PASS: Starting difficulties 1-5 for accounts/guests without extra reads, unchanged earned levels, adaptive continuation and refresh recovery; Strict Mode recovery for active/answered/pending/finalizing sessions, identical retries without duplicate scoring, timer and answer retention, recovery retry, account/guest isolation, corrupted/expired drafts, guest levels, blocked storage, completed cleanup and mobile width. Screenshots: ${dir}`);
+  console.log(`PASS: Shared bookmarks, priority, retry and late-save isolation, starting difficulties 1-5 for accounts/guests, unchanged earned levels, adaptive continuation and refresh recovery; Strict Mode recovery for active/answered/pending/finalizing sessions, identical retries without duplicate scoring, timer and answer retention, recovery retry, account/guest isolation, corrupted/expired drafts, guest levels, blocked storage, completed cleanup and mobile width. Screenshots: ${dir}`);
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

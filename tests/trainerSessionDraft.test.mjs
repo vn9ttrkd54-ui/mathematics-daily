@@ -38,6 +38,12 @@ test("active, pending, answered and unconfirmed-summary drafts preserve their ex
     assert.deepEqual(JSON.parse(JSON.stringify(parse(d))), d);
   }
   assert.ok(parse({ ...draft(), owner: null }, null));
+  assert.equal(parse({ ...draft(), prioritizeBookmarks: true }).prioritizeBookmarks, true);
+  assert.equal(parse({ ...draft(), prioritizeBookmarks: "yes" }), null);
+  assert.equal(parse({ ...answered(draft()), prioritizeBookmarks: true, lastBookmarkPosition: 1 }).lastBookmarkPosition, 1);
+  for (const position of [-1, 0.5, "1", 2]) {
+    assert.equal(parse({ ...draft(), lastBookmarkPosition: position }), null);
+  }
 });
 
 test("recovery never crosses account or guest boundaries", () => {

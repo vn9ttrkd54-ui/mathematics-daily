@@ -28,6 +28,17 @@
 .selectWrap select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .selectWrap select:disabled { opacity: .65; cursor: wait; }
 .selectWrap svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--accent); pointer-events: none; }
+.bookmarkOption { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 0 20px; border-bottom: 1px solid #dce7f5; cursor: pointer; }
+.bookmarkOption strong { display: block; font-size: 14px; }
+.bookmarkOption span span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: #52637c; }
+.bookmarkOption input { appearance: none; flex: none; width: 46px; height: 26px; margin: 0; padding: 3px; background: #718198; border-radius: 20px; cursor: pointer; }
+.bookmarkOption input::before { display: block; content: ""; width: 20px; height: 20px; border-radius: 50%; background: white; }
+.bookmarkOption input:checked { background: var(--accent); }
+.bookmarkOption input:checked::before { transform: translateX(20px); }
+.bookmarkOption input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.bookmarkOption input:disabled { opacity: .65; cursor: wait; }
+@media (prefers-reduced-motion: no-preference) { .bookmarkOption input::before { transition: transform 160ms; } }
+@media (forced-colors: active) { .bookmarkOption input { appearance: auto; } }
 .start { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; width: 240px; max-width: 100%; margin: 0 auto; padding: 12px 18px; border-radius: 6px; color: white; background: var(--accent); font-weight: 700; cursor: pointer; }
 .start:hover { filter: brightness(.95); }
 .start:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

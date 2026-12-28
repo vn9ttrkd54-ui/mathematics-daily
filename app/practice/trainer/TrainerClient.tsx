@@ -46,6 +46,8 @@ import {
   saveTrainerSession,
 } from "@/lib/services/trainerHistoryService";
 
+import BookmarkButton from "@/components/practice/BookmarkButton";
+import { useTrainerBookmarks } from "@/components/trainer/useTrainerBookmarks";
 import TrainerSetup from "@/components/trainer/TrainerSetup";
 import detailStyles from "@/components/practice/question-detail.module.css";
 import sessionStyles from "@/components/trainer/trainer-session.module.css";
@@ -94,6 +96,10 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     useState<Division>("Mu");
 
   const [startingDifficulty, setStartingDifficulty] = useState<number | null>(null);
+  const [prioritizeBookmarks, setPrioritizeBookmarks] = useState(false);
+  // Track the question as it was selected. Toggling its bookmark later
+  // must not add or erase a review slot in this session.
+  const lastBookmarkPosition = useRef(0);
 
   const [
     currentQuestion,
@@ -151,8 +157,11 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     setTrainerHistory,
   ] = useState<TrainerHistoryPoint[]>([]);
 
-  const [hasAccount, setHasAccount] =
-    useState(false);
+  const [trainerUser, setTrainerUser] = useState<string | null | undefined>(undefined);
+  const bookmarks = useTrainerBookmarks(items, division, accountChanged ? undefined : trainerUser, setAccountChanged);
+  // After a refresh, wait for the saved IDs before picking the next question.
+  // If the read fails, keep practice usable while offering a bookmark retry.
+  const restoringBookmarks = prioritizeBookmarks && bookmarks.ids === null && !bookmarks.error;
 
   const [startError, setStartError] =
     useState<string | null>(null);
@@ -243,6 +252,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
           pending.current = draft.pending;
           if (owner === null) restoreGuestTrainerLevel(draft.levelProgress);
           setDivision(draft.division);
+          setPrioritizeBookmarks(draft.prioritizeBookmarks ?? false);
+          lastBookmarkPosition.current = draft.lastBookmarkPosition ?? 0;
           setCurrentQuestion(question);
           setSelectedAnswer(draft.selectedAnswer);
           setSubmitted(draft.submitted);
@@ -256,7 +267,7 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
           setStartTime(draft.startTime);
           setQuestionFinishedAt(draft.questionFinishedAt);
           setSessionEndedAt(draft.endedAt);
-          setHasAccount(owner !== null);
+          setTrainerUser(owner);
           setSessionStarted(true);
           if (draft.endedAt !== null) {
             pendingSession.current = {
@@ -293,11 +304,12 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
       questionId: currentQuestion.id, requestId: attempt.current.requestId,
       sessionStartedAt, startTime, questionFinishedAt, endedAt: sessionEndedAt,
       selectedAnswer, submitted, pending: pending.current, results, adaptiveState,
-      currentIsChallenge, levelProgress, startingLevelProgress, ...overrides,
+      currentIsChallenge, levelProgress, startingLevelProgress, prioritizeBookmarks,
+      lastBookmarkPosition: lastBookmarkPosition.current, ...overrides,
     });
     if (!stored) setStorageWarning("Your browser could not keep a recovery copy. Keep this tab open until you finish.");
   }, [currentQuestion, adaptiveState, sessionStartedAt, division, startTime, questionFinishedAt,
-    sessionEndedAt, selectedAnswer, submitted, results, currentIsChallenge, levelProgress, startingLevelProgress]);
+    sessionEndedAt, selectedAnswer, submitted, results, currentIsChallenge, levelProgress, startingLevelProgress, prioritizeBookmarks]);
 
   useEffect(() => {
     if (recoveryStatus === "ready" && sessionStarted && !accountChanged && sessionSaveStatus !== "saved") persistSession();
@@ -326,8 +338,9 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     setStartError(null);
 
     try {
-      const { question: firstQuestion, level: currentLevel, userId } = await getNextTrainerSelection(
-        items, { division, previousQuestionId: null, targetDifficulty: startingDifficulty }, { signal: controller.signal, includeLevel: true },
+      const { question: firstQuestion, level: currentLevel, userId, bookmarkIds } = await getNextTrainerSelection(
+        items, { division, previousQuestionId: null, targetDifficulty: startingDifficulty },
+        { signal: controller.signal, includeLevel: true, includeBookmarks: prioritizeBookmarks },
       );
       if (selectionRequest.current !== controller || controller.signal.aborted) return;
 
@@ -339,6 +352,7 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
       }
 
       sessionOwner.current = userId;
+      lastBookmarkPosition.current = bookmarkIds?.has(firstQuestion.id) ? 1 : 0;
       sessionId.current = crypto.randomUUID();
       pendingSession.current = null;
       setSessionSaveStatus("idle");
@@ -360,7 +374,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
       setSessionEndedAt(null);
       setLevelProgress(currentLevel);
       setStartingLevelProgress(currentLevel);
-      setHasAccount(userId !== null);
+      bookmarks.reset(bookmarkIds);
+      setTrainerUser(userId);
       setSessionStarted(true);
       setShowSummary(false);
       setShowEndDialog(false);
@@ -485,6 +500,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
             currentQuestion.id,
           targetDifficulty: adaptiveState?.difficulty,
           sessionResults: results,
+          preferredQuestionIds: prioritizeBookmarks ? bookmarks.ids ?? undefined : undefined,
+          lastBookmarkPosition: lastBookmarkPosition.current,
           forceChallenge,
         }, { signal: controller.signal, expectedUserId: sessionOwner.current });
       if (selectionRequest.current !== controller || controller.signal.aborted) return;
@@ -494,6 +511,9 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
         return;
       }
 
+      if (prioritizeBookmarks && bookmarks.ids?.has(nextQuestion.id)) {
+        lastBookmarkPosition.current = nextQuestionNumber;
+      }
       openAttempt(nextQuestion);
       setCurrentQuestion(nextQuestion);
       setCurrentIsChallenge(forceChallenge);
@@ -534,6 +554,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     if (pendingSession.current && sessionSaveStatus !== "saved") return;
     clearTrainerDraft();
     sessionOwner.current = undefined;
+    setTrainerUser(undefined);
+    bookmarks.reset(null);
     sessionId.current = null;
     pendingSession.current = null;
     setSessionSaveStatus("idle");
@@ -590,6 +612,11 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
       <TrainerSetup
         division={division}
         startingDifficulty={startingDifficulty}
+        prioritizeBookmarks={prioritizeBookmarks}
+        onPrioritizeBookmarksChange={enabled => {
+          setPrioritizeBookmarks(enabled);
+          setStartError(null);
+        }}
         error={startError ?? storageWarning}
         loading={isSaving}
         onDivisionChange={(newDivision) => {
@@ -630,7 +657,7 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
         saveStatus={sessionSaveStatus}
         saveError={sessionSaveError}
         onRetrySave={() => { void finishSession(); }}
-        hasAccount={hasAccount}
+        hasAccount={trainerUser != null}
         onStartNewSession={handleStartNewSession}
         onReturnToPractice={handleReturnToPractice}
       />
@@ -683,11 +710,28 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
 
       <div className={sessionStyles.workspace}>
         <div className={sessionStyles.questionColumn}>
+          {bookmarks.error && (
+            <p className={sessionStyles.bookmarkError} role="alert">
+              {bookmarks.error}{" "}
+              <button type="button" onClick={bookmarks.retry}>Retry bookmark</button>
+            </p>
+          )}
           <TrainerQuestion
             question={currentQuestion}
+            bookmark={
+              <BookmarkButton
+                compact
+                known={bookmarks.ids !== null}
+                bookmarked={bookmarks.ids?.has(currentQuestion.id) ?? false}
+                saving={bookmarks.savingId === currentQuestion.id}
+                disabled={bookmarks.ids === null || bookmarks.savingId !== null || bookmarks.error !== null || (isSaving && submitted)}
+                onToggle={() => bookmarks.toggle(currentQuestion)}
+              />
+            }
             selectedAnswer={selectedAnswer}
             submitted={submitted}
             saving={isSaving}
+            restoringBookmarks={restoringBookmarks}
             answerLocked={hasPending}
             onSelectAnswer={setSelectedAnswer}
             onSubmit={() => {

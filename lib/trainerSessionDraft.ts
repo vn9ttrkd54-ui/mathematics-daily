@@ -13,6 +13,8 @@ export type TrainerSessionDraft = {
   owner: string | null;
   id: string;
   division: Division;
+  prioritizeBookmarks?: boolean;
+  lastBookmarkPosition?: number;
   questionId: number;
   requestId: string;
   sessionStartedAt: number;
@@ -42,6 +44,7 @@ export function parseTrainerDraft(raw: string, owner: string | null, items: Trai
     const d = JSON.parse(raw) as TrainerSessionDraft;
     if (!d || d.version !== 1 || d.owner !== owner || !uuid.test(d.id) || !uuid.test(d.requestId)
       || !["Mu", "Alpha", "Theta"].includes(d.division)
+      || (d.prioritizeBookmarks !== undefined && typeof d.prioritizeBookmarks !== "boolean")
       || !integer(d.sessionStartedAt, 0, now) || now - d.sessionStartedAt >= TRAINER_DRAFT_MAX_AGE_MS
       || !integer(d.startTime, d.sessionStartedAt, now)
       || (d.questionFinishedAt !== null && !integer(d.questionFinishedAt, d.startTime, now))
@@ -53,6 +56,8 @@ export function parseTrainerDraft(raw: string, owner: string | null, items: Trai
       || !integer(d.adaptiveState.correctStreak, 0, MAX_TRAINER_SESSION_RESULTS)
       || !integer(d.adaptiveState.incorrectStreak, 0, MAX_TRAINER_SESSION_RESULTS)
       || !Array.isArray(d.results) || d.results.length > MAX_TRAINER_SESSION_RESULTS) return null;
+    if (d.lastBookmarkPosition !== undefined
+      && !integer(d.lastBookmarkPosition, 0, d.results.length + (d.submitted ? 0 : 1))) return null;
     const catalog = new Map(items.filter(item => item.division === d.division).map(item => [item.id, item]));
     if (!catalog.has(d.questionId) || d.results.some(r => !r || !catalog.has(r.questionId)
       || catalog.get(r.questionId)?.number !== r.questionNumber || !answer(r.correctAnswer)

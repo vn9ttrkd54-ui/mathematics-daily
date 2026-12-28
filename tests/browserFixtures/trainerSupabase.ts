@@ -1,6 +1,7 @@
 type Session = { user: { id: string } } | null;
 const params = new URLSearchParams(location.search);
 let owner: string | null = params.has("guest") ? null : params.has("second") ? "second" : "first";
+export function browserOwnerHint() { return owner; }
 const listeners = new Set<(event: string, session: Session) => void>();
 window.addEventListener("trainer-account", ((event: CustomEvent<string | null>) => {
   owner = event.detail;
@@ -33,7 +34,14 @@ export function createClient() {
       let signal: AbortSignal | undefined;
       const query = {
         select: (fields: string) => { params.set("fields", fields); return query; },
-        eq: (_key: string, value: string) => { params.set("owner", value); return query; },
+        upsert: (row: { user_id: string; question_id: number }) => {
+          params.set("owner", row.user_id);
+          params.set("question_id", String(row.question_id));
+          params.set("action", "add");
+          return query;
+        },
+        delete: () => { params.set("action", "remove"); return query; },
+        eq: (key: string, value: string | number) => { params.set(key === "user_id" ? "owner" : key, String(value)); return query; },
         gte: (_key: string, value: number) => { params.set("min", String(value)); return query; },
         lte: (_key: string, value: number) => { params.set("max", String(value)); return query; },
         order: () => query,

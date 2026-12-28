@@ -1,11 +1,12 @@
 import { createClient } from "@/lib/supabase/client";
+import { getMemoryBookmarkIds } from "@/lib/storage/bookmarks/memoryBookmarkStorage";
 import { getMemoryProgressSnapshot } from "@/lib/storage/progress/memoryProgressStorage";
 import { memoryLevelStorage } from "@/lib/storage/levels/memoryLevelStorage";
 import { createDefaultLevel } from "@/lib/storage/levels/levelStorage";
 import { selectNextTrainerQuestion, type TrainerSelectionOptions } from "@/lib/trainer";
 import { withRequestTimeout } from "@/lib/requestTimeout";
 import type { TrainerQuestionItem, TrainerSelectionProgress } from "@/types/trainer";
-import type { Question } from "@/types/question";
+import type { Division, Question } from "@/types/question";
 import type { LevelProgress } from "@/types/level";
 
 type ProgressRow = {
@@ -18,6 +19,41 @@ type ProgressRow = {
 
 export class TrainerAccountChangedError extends Error {
   constructor() { super("Your account changed. Reload Trainer to start a new session."); }
+}
+
+async function readOwner(client: ReturnType<typeof createClient>, signal: AbortSignal) {
+  const { data: { session }, error } = await client.auth.getSession();
+  signal.throwIfAborted();
+  if (error) throw new Error("Unable to verify your account. Please retry.");
+  return session?.user.id ?? null;
+}
+
+// One compact snapshot per division per session. Bookmark changes update it locally.
+async function readBookmarkIds(client: ReturnType<typeof createClient>, ids: Set<number>, owner: string | null, signal: AbortSignal) {
+  if (!owner) return new Set(getMemoryBookmarkIds().filter(id => ids.has(id)));
+  const saved = new Set<number>();
+  if (!ids.size) return saved;
+  const min = Math.min(...ids), max = Math.max(...ids);
+  for (let offset = 0; ; offset += 1000) {
+    signal.throwIfAborted();
+    const { data, error } = await client.from("bookmarks").select("question_id")
+      .eq("user_id", owner).gte("question_id", min).lte("question_id", max)
+      .order("question_id", { ascending: true }).range(offset, offset + 999).abortSignal(signal);
+    if (error || !Array.isArray(data)) throw new Error("Unable to load bookmarks. Please retry.");
+    for (const row of data) if (ids.has(row.question_id)) saved.add(row.question_id);
+    if (data.length < 1000) return saved;
+  }
+}
+
+export function loadTrainerBookmarks(items: TrainerQuestionItem[], division: Division, owner: string | null, signal: AbortSignal) {
+  return withRequestTimeout(async requestSignal => {
+    const client = createClient();
+    if (await readOwner(client, requestSignal) !== owner) throw new TrainerAccountChangedError();
+    const ids = new Set(items.filter(item => item.division === division).map(item => item.id));
+    const saved = await readBookmarkIds(client, ids, owner, requestSignal);
+    if (await readOwner(client, requestSignal) !== owner) throw new TrainerAccountChangedError();
+    return saved;
+  }, { signal, message: "Loading bookmarks took too long. Please retry." });
 }
 
 // Recovery fetches the same public question, not a fresh adaptive selection.
@@ -40,19 +76,13 @@ export async function loadTrainerQuestion(selected: TrainerQuestionItem, signal:
 export async function getNextTrainerSelection(
   items: TrainerQuestionItem[],
   options: TrainerSelectionOptions,
-  request: { signal?: AbortSignal; expectedUserId?: string | null; includeLevel?: boolean } = {},
-): Promise<{ question: Question | null; userId: string | null; level: LevelProgress }> {
+  request: { signal?: AbortSignal; expectedUserId?: string | null; includeLevel?: boolean; includeBookmarks?: boolean } = {},
+): Promise<{ question: Question | null; userId: string | null; level: LevelProgress; bookmarkIds: Set<number> | null }> {
   return withRequestTimeout(async signal => {
     const supabase = createClient();
-    const readOwner = async () => {
-      const { data: { session }, error } = await supabase.auth.getSession();
-      signal.throwIfAborted();
-      if (error) throw new Error("Unable to verify your account. Please retry.");
-      return session?.user.id ?? null;
-    };
-    const userId = await readOwner();
+    const userId = await readOwner(supabase, signal);
     if (request.expectedUserId !== undefined && request.expectedUserId !== userId) throw new TrainerAccountChangedError();
-    const verifyOwner = async () => { if (await readOwner() !== userId) throw new TrainerAccountChangedError(); };
+    const verifyOwner = async () => { if (await readOwner(supabase, signal) !== userId) throw new TrainerAccountChangedError(); };
     const divisionItems = items.filter(item => item.division === options.division);
     const ids = new Set(divisionItems.map(item => item.id));
     const currentTime = Date.now();
@@ -97,18 +127,23 @@ export async function getNextTrainerSelection(
       return data ?? createDefaultLevel();
     }
 
-    let progress: Map<number, TrainerSelectionProgress>, level: LevelProgress;
+    let progress: Map<number, TrainerSelectionProgress>, level: LevelProgress, bookmarkIds: Set<number> | null;
     try {
-      [progress, level] = await Promise.all([readProgress(), readLevel()]);
+      [progress, level, bookmarkIds] = await Promise.all([
+        readProgress(), readLevel(),
+        request.includeBookmarks ? readBookmarkIds(supabase, ids, userId, reads.signal) : null,
+      ]);
     } finally {
       reads.abort();
       signal.removeEventListener("abort", cancelReads);
     }
     await verifyOwner();
-    const selected = selectNextTrainerQuestion(divisionItems, progress, options, currentTime);
-    if (!selected) return { question: null, userId, level };
+    const selected = selectNextTrainerQuestion(divisionItems, progress, {
+      ...options, preferredQuestionIds: bookmarkIds ?? options.preferredQuestionIds,
+    }, currentTime);
+    if (!selected) return { question: null, userId, level, bookmarkIds };
     const question = await loadTrainerQuestion(selected, signal);
     await verifyOwner();
-    return { question, userId, level };
+    return { question, userId, level, bookmarkIds };
   }, { signal: request.signal, message: "Loading Trainer took too long. Please retry." });
 }

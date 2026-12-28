@@ -8,6 +8,8 @@ import styles from "./trainer-setup.module.css";
 type TrainerSetupProps = {
   division: Division;
   startingDifficulty: number | null;
+  prioritizeBookmarks: boolean;
+  onPrioritizeBookmarksChange: (enabled: boolean) => void;
   error: string | null;
   loading: boolean;
   onDivisionChange: (division: Division) => void;
@@ -17,7 +19,7 @@ type TrainerSetupProps = {
 
 const divisions = [{ name: "Mu", symbol: "Μ" }, { name: "Alpha", symbol: "Α" }, { name: "Theta", symbol: "Θ" }] as const;
 
-export default function TrainerSetup({ division, startingDifficulty, error, loading, onDivisionChange, onStartingDifficultyChange, onStart }: TrainerSetupProps) {
+export default function TrainerSetup({ division, startingDifficulty, prioritizeBookmarks, onPrioritizeBookmarksChange, error, loading, onDivisionChange, onStartingDifficultyChange, onStart }: TrainerSetupProps) {
   return (
     <main className={`${styles.page} ${styles[division.toLowerCase()]}`}>
       <div className={styles.inner}>
@@ -55,6 +57,21 @@ export default function TrainerSetup({ division, startingDifficulty, error, load
               <ChevronDown size={18} aria-hidden="true" />
             </div>
           </div>
+          <label className={styles.bookmarkOption}>
+            <span>
+              <strong>Prioritize bookmarks</strong>
+              <span id="trainer-bookmark-hint">Mix in about one saved question every three questions.</span>
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              aria-label="Prioritize bookmarks"
+              aria-describedby="trainer-bookmark-hint"
+              checked={prioritizeBookmarks}
+              disabled={loading}
+              onChange={event => onPrioritizeBookmarksChange(event.target.checked)}
+            />
+          </label>
           {error && <p role="alert" className={styles.error}>{error}</p>}
           <button type="submit" disabled={loading} aria-busy={loading} className={styles.start}>
             {loading ? "Loading Trainer..." : "Start Trainer"}<ArrowRight size={19} aria-hidden="true" />
