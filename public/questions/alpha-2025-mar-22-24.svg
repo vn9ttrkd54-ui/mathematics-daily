@@ -24,28 +24,33 @@
 <path d="M34 55 H382" stroke="#d4dae0" stroke-width="1"/>
 <path d="M34 30 H382" stroke="#d4dae0" stroke-width="1"/>
 <path d="M24 130 H395 M389 127 L395 130 L389 133 M222 219 V14 M219 21 L222 14 L225 21" stroke-width="1.4"/>
-<text x="47" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-7</text>
-<text x="72" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-6</text>
-<text x="97" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-5</text>
-<text x="122" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-4</text>
-<text x="147" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-3</text>
-<text x="172" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-2</text>
-<text x="197" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">-1</text>
-<text x="247" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">1</text>
-<text x="272" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">2</text>
-<text x="297" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">3</text>
-<text x="322" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">4</text>
-<text x="347" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">5</text>
-<text x="372" y="145" font-size="13" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">6</text>
-<text x="214" y="209" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">-3</text>
-<text x="214" y="184" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">-2</text>
-<text x="214" y="159" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">-1</text>
-<text x="214" y="109" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">1</text>
-<text x="214" y="84" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">2</text>
-<text x="214" y="59" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">3</text>
-<text x="214" y="34" font-size="13" text-anchor="end" font-family="Arial,sans-serif" fill="#162534" stroke="none">4</text>
-<text x="397" y="146" font-size="12" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">x</text>
-<text x="236" y="17" font-size="12" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">y</text>
+<g font-family="Arial,sans-serif" font-size="15" fill="#162534" stroke="none" text-anchor="middle">
+  <text x="47" y="231">−7</text>
+  <text x="72" y="231">−6</text>
+  <text x="97" y="231">−5</text>
+  <text x="122" y="231">−4</text>
+  <text x="147" y="231">−3</text>
+  <text x="172" y="231">−2</text>
+  <text x="197" y="231">−1</text>
+  <text x="222" y="231">0</text>
+  <text x="247" y="231">1</text>
+  <text x="272" y="231">2</text>
+  <text x="297" y="231">3</text>
+  <text x="322" y="231">4</text>
+  <text x="347" y="231">5</text>
+  <text x="372" y="231">6</text>
+  <text x="397" y="231">7</text>
+  <text x="17" y="210">−3</text>
+  <text x="17" y="185">−2</text>
+  <text x="17" y="160">−1</text>
+  <text x="17" y="135">0</text>
+  <text x="17" y="110">1</text>
+  <text x="17" y="85">2</text>
+  <text x="17" y="60">3</text>
+  <text x="17" y="35">4</text>
+  <text x="397" y="146">x</text>
+  <text x="236" y="16">y</text>
+</g>
 <path d="M72 80 C82 82 91 124 97 205 C109 161 118 155 145 155 C172 155 181 146 197 105 M202 17 C204 54 207 112 222 130 M198 30 L202 17 L208 29 M222 55 L297 105 H347" />
 <circle cx="72" cy="80" r="3.8" fill="white"/>
 <circle cx="197" cy="105" r="3.8" fill="#172939"/>

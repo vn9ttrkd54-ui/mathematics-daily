@@ -1,5 +1,5 @@
 {
-  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Earlier question content and SVGs remain unchanged.",
+  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. The five corrected reintroductions use additionalIds so the original ID ranges and existing student progress are preserved.",
   "publicCatalog": {
     "Mu": {
       "questions": 708,
@@ -7,8 +7,8 @@
       "missing": []
     },
     "Alpha": {
-      "questions": 472,
-      "credited": 472,
+      "questions": 507,
+      "credited": 507,
       "missing": []
     },
     "Theta": {
@@ -16,7 +16,7 @@
       "credited": 596,
       "missing": []
     },
-    "total": 1776,
+    "total": 1811,
     "missingCount": 0
   },
   "subsequentImports": [
@@ -106,15 +106,16 @@
     {
       "division": "Alpha",
       "competition": "2025 January Regional",
-      "reviewNotes": "Regional rulings exclude 8 and 16. In 20 the omitted ordered pairs (2,4) and (6,4) bring the count to 22 (E). In 7 the side ratio refers to the sides opposite A and C; the original ordering contradicts that ratio. In 21 the first equation has 16 solutions.",
+      "reviewNotes": "Regional rulings flagged 8 and 16. The practice versions require coprime coefficients in 8 and use the vertex in 16 because the focus lies on the latus rectum. In 20 the omitted ordered pairs (2,4) and (6,4) bring the count to 22 (E). In 7 the ratio refers to sides opposite A and C. In 21 the first equation has 16 solutions. In 26 the least positive period is requested.",
       "event": "Precalculus Individual",
       "first": 20391,
       "last": 20418,
-      "retainedOriginals": "1,2,3,4,5,6,7,9,10,11,12,13,14,15,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
-      "excludedOriginals": [
-        8,
-        16
+      "additionalIds": [
+        20536,
+        20537
       ],
+      "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+      "excludedOriginals": [],
       "svgs": []
     },
     {
@@ -136,15 +137,16 @@
     {
       "division": "Alpha",
       "competition": "2025 March Regional",
-      "reviewNotes": "Regional rulings exclude 10 and 15. Question 23 specifies one-sided continuity at the included endpoint, settling the C/D dispute with three discontinuities (C). Questions 22 through 24 share the same graph.",
+      "reviewNotes": "Corrected practice versions of the disputed items restrict t to cover both branches with nonnegative y in 10 and sum a_k in 15. Question 23 uses continuity within the domain at x=5, giving three discontinuities (C). Questions 22 through 24 share one graph.",
       "event": "Precalculus Individual",
       "first": 20449,
       "last": 20476,
-      "retainedOriginals": "1,2,3,4,5,6,7,8,9,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
-      "excludedOriginals": [
-        10,
-        15
+      "additionalIds": [
+        20538,
+        20539
       ],
+      "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+      "excludedOriginals": [],
       "svgs": [
         "alpha-2025-mar-22-24.svg",
         "alpha-2025-mar-25.svg",
@@ -154,14 +156,15 @@
     {
       "division": "Alpha",
       "competition": "2025 February King Statewide",
-      "reviewNotes": "The red corrections exclude 12 and change 13 to D. Including pi/6 and 5pi/6 gives a sum of 4pi. The supplied key lists answers for 29 and 30 but stops its worked explanations at 28; both missing derivations are supplied.",
+      "reviewNotes": "The corrected key discarded 12. The practice version requires only angle R to be acute, since S is obtuse. The red correction for 13 gives D after including pi/6 and 5pi/6. Solutions for 29 and 30 were absent in the supplied key and were worked out separately.",
       "event": "Precalculus Individual",
       "first": 20477,
       "last": 20505,
-      "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
-      "excludedOriginals": [
-        12
+      "additionalIds": [
+        20540
       ],
+      "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+      "excludedOriginals": [],
       "svgs": [
         "alpha-2025-king-7.svg",
         "alpha-2025-king-9.svg",
@@ -177,6 +180,17 @@
       "event": "Precalculus Individual",
       "first": 20506,
       "last": 20535,
+      "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 March NSU Statewide",
+      "reviewNotes": "All 30 retained. In 2 both roots are checked. Question 11 permits equality in the hypotheses. In 13 the smaller indices are ruled out. In 26 the original A also followed from C, so A now tests whether a zero eigenvalue is possible. Question 27 specifies independent tosses and rounding to the nearest hundredth. Question 28 asks for the least parameter to account for repeated turns of the spiral.",
+      "event": "Precalculus Individual",
+      "first": 20541,
+      "last": 20570,
       "retainedOriginals": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30",
       "excludedOriginals": [],
       "svgs": []

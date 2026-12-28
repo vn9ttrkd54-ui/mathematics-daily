@@ -102,7 +102,7 @@ export const alphaFeb2025Questions: Question[] = [
     difficulty: 2,
     methods: ["Pythagorean Theorem"],
     source: { competition: "2025 February Regional", event: "Precalculus Individual", questionNumber: 8 },
-    question: String.raw`A square with area 80 is inscribed in a semicircle as shown. The midpoint of the side of the square is on the center of the circle. What is the radius of the semicircle?`,
+    question: String.raw`A square with area 80 is inscribed in a semicircle as shown. The midpoint of the bottom side of the square is the center of the circle. What is the radius of the semicircle?`,
     choices: [String.raw`\(6\sqrt5\)`, String.raw`\(6\sqrt7\)`, String.raw`\(4\sqrt6\)`, String.raw`\(10\)`, "NOTA"],
     answer: "D",
     solution: String.raw`Draw from the center to the top right vertex of the square as shown. One side of the square is \(4\sqrt5\) since area is 80. The horizontal leg is half a side, or \(2\sqrt5\). \((2\sqrt5)^2+(4\sqrt5)^2=r^2\). \(r=10\).
@@ -221,7 +221,7 @@ export const alphaFeb2025Questions: Question[] = [
     difficulty: 1,
     methods: ["Double-Angle Identity"],
     source: { competition: "2025 February Regional", event: "Precalculus Individual", questionNumber: 17 },
-    question: String.raw`For \(f(x)=8\sin x\cos x\), let \(P\) be the period of the graph and \(Q\) be the amplitude of the graph. Find \(|P\cdot Q|\).`,
+    question: String.raw`For \(f(x)=8\sin x\cos x\), let \(P\) be the least positive period of the graph and \(Q\) be the amplitude of the graph. Find \(|P\cdot Q|\).`,
     choices: [String.raw`\(8\pi\)`, String.raw`\(4\pi\)`, String.raw`\(2\pi\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "B",
     solution: String.raw`\(f(x)=8\sin x\cos x\), so \(f(x)=4\sin(2x)\). \(P=\) the period \(=\frac{2\pi}2=\pi\) and \(Q=4\). So \(|PQ|=4\pi\).`,
@@ -276,7 +276,7 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(7x^2-6\sqrt3xy+13y^2-16=0\) is considered on the rotated coordinate axes (the \(x'\) and \(y'\) axes) which are used to eliminate the \(xy\) term. If the new equation \(Ax'^2+By'^2+Cx'+Dy'+E=0\) is graphed, what is the length of the major axis, on the rotated axes, of the conic?`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(2\)`, String.raw`\(2\sqrt3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`A rotation through \(30^\circ\) substitutes \(x=(\sqrt3x'-y')/2\), \(y=(x'+\sqrt3y')/2\). The resulting equation is \(4x'^2+16y'^2=16\), or \(x'^2/4+y'^2=1\). The major semiaxis is 2, giving full length 4.`,
+    solution: String.raw`To eliminate the mixed term, choose a rotation with \(\tan(2\theta)=\frac{-6\sqrt3}{7-13}=\sqrt3\). Taking \(\theta=30^\circ\) gives the substitutions \(x=(\sqrt3x'-y')/2\), \(y=(x'+\sqrt3y')/2\). The resulting equation is \(4x'^2+16y'^2=16\), or \(x'^2/4+y'^2=1\). The major semiaxis is 2, giving full length 4.`,
   },
   {
     id: 20440,
@@ -380,7 +380,7 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(r=6\sin\theta-1\) intersects the graph of \(r=\frac2{\sin\theta}\) at four distinct points over \(0\le\theta\le2\pi\). The graphs intersect twice on the “outer loop” of \(r=6\sin\theta-1\). Find the positive difference of the values of \(\theta\) for those two intersection points, using the parameter of the limaçon.`,
     choices: [String.raw`\(\frac\pi2\)`, String.raw`\(\frac{2\pi}3\)`, String.raw`\(\frac{5\pi}6\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Set the two radii equal to obtain \((3\sin\theta-2)(2\sin\theta+1)=0\). For \(\sin\theta=2/3\), \(r=3\) on the inner loop. For \(\sin\theta=-1/2\), \(r=-4\) on the outer loop. The outer angles are \(7\pi/6\) and \(11\pi/6\), a difference of \(2\pi/3\).`,
+    solution: String.raw`Every point of the second graph has \(y=r\sin\theta=2\). Substituting the limaçon’s radius gives \(6\sin^2\theta-\sin\theta-2=0\). Factor to obtain \((3\sin\theta-2)(2\sin\theta+1)=0\). For \(\sin\theta=2/3\), \(r=3\) on the inner loop. For \(\sin\theta=-1/2\), \(r=-4\) on the outer loop. The outer angles are \(7\pi/6\) and \(11\pi/6\), a difference of \(2\pi/3\).`,
   },
   {
     id: 20448,

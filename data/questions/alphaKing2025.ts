@@ -367,7 +367,7 @@ export const alphaKing2025Questions: Question[] = [
     question: String.raw`The side lengths of a triangle are three consecutive integers. If the largest angle measure in degrees is twice the smallest angle measure in degrees, then give the perimeter of the triangle.`,
     choices: [String.raw`\(12\)`, String.raw`\(15\)`, String.raw`\(18\)`, String.raw`\(21\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let the sides be \(n-1,n,n+1\), with angles \(\theta\) and \(2\theta\) opposite the shortest and longest. The sine law gives \((n+1)/(n-1)=2\cos\theta\). The cosine law gives \(2\cos\theta=(n^2+(n+1)^2-(n-1)^2)/(n(n+1))=(n+4)/(n+1)\). Equating and expanding yields \((n+1)^2=(n-1)(n+4)\), hence \(n=5\). The sides \(4,5,6\) have perimeter 15.`,
+    solution: String.raw`Let the sides be \(n-1,n,n+1\), with angles \(\theta\) and \(2\theta\) opposite the shortest and longest. The sine law gives \((n+1)/(n-1)=2\cos\theta\). The cosine law gives \(2\cos\theta=(n^2+(n+1)^2-(n-1)^2)/(n(n+1))=(n+4)/(n+1)\). Equating and expanding yields \((n+1)^2=(n-1)(n+4)\), hence \(n=5\). For sides \(4,5,6\), the smallest angle has cosine \(3/4\). Its double has cosine \(2(3/4)^2-1=1/8\), exactly the cosine of the largest angle, \((4^2+5^2-6^2)/(2\cdot4\cdot5)\). Both angles being compared lie between \(0\) and \(\pi\), so they agree. The perimeter is \(15\).`,
     illustration: { src: "/questions/alpha-2025-king-29.svg", alt: "Triangle with sides n−1, n and n+1. Angles θ and 2θ face the shortest and longest sides.", width: 320, height: 200 },
   },
   {
@@ -378,7 +378,7 @@ export const alphaKing2025Questions: Question[] = [
     difficulty: 2,
     methods: ["Rationalization"],
     source: { competition: "2025 February King Statewide", event: "Precalculus Individual", questionNumber: 30 },
-    question: String.raw`\(\frac1{\sqrt[3]{10}+\sqrt[3]3}=\frac{\sqrt[3]a-\sqrt[3]b+\sqrt[3]c}{13}\) for positive integers \(a,b\) and \(c\). Find the value of \(a+b+c\).`,
+    question: String.raw`Rationalize using the sum of cubes identity to write \(\frac1{\sqrt[3]{10}+\sqrt[3]3}=\frac{\sqrt[3]a-\sqrt[3]b+\sqrt[3]c}{13}\) for positive integers \(a,b\) and \(c\). Find the value of \(a+b+c\).`,
     choices: [String.raw`\(79\)`, String.raw`\(120\)`, String.raw`\(139\)`, String.raw`\(409\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Let \(u=\sqrt[3]{10}\) and \(v=\sqrt[3]3\). Multiply numerator and denominator by \(u^2-uv+v^2\). The denominator becomes \(u^3+v^3=13\) and the numerator is \(\sqrt[3]{100}-\sqrt[3]{30}+\sqrt[3]9\). Thus \(a+b+c=100+30+9=139\).`,

@@ -230,7 +230,7 @@ export const alphaChiles2025Questions: Question[] = [
     difficulty: 1,
     methods: [],
     source: { competition: "2025 Chiles Statewide", event: "Precalculus Individual", questionNumber: 18 },
-    question: String.raw`What is the period of the graph of \(y=-6\cos(4x-\frac\pi4)\)?`,
+    question: String.raw`What is the least positive period of the graph of \(y=-6\cos(4x-\frac\pi4)\)?`,
     choices: [String.raw`\(\frac\pi2\)`, String.raw`\(\frac\pi4\)`, String.raw`\(\frac23\)`, String.raw`\(4\)`, "NOTA"],
     answer: "A",
     solution: String.raw`One cycle corresponds to an increase of \(2\pi\) in the argument. Thus \(4P=2\pi\) and \(P=\pi/2\).`,

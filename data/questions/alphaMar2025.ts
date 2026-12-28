@@ -217,7 +217,7 @@ export const alphaMar2025Questions: Question[] = [
     difficulty: 2,
     methods: ["Geometric Sequence"],
     source: { competition: "2025 March Regional", event: "Precalculus Individual", questionNumber: 19 },
-    question: String.raw`Two terms in a geometric series are \(g_2=-54\) and \(g_5=16\), respectively. What is \(g_1\)? Assume the terms are real.`,
+    question: String.raw`Two terms in a geometric sequence are \(g_2=-54\) and \(g_5=16\), respectively. What is \(g_1\)? Assume the terms are real.`,
     choices: [String.raw`\(-81\)`, String.raw`\(36\)`, String.raw`\(81\)`, String.raw`\(243\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Let \(r\) be the common ratio. Then \(-54\cdot r^3=16\) so \(r=\sqrt[3]{-16/54}=-\frac23\). Hence \(g_1=\frac{g_2}r=81\).`,
@@ -301,7 +301,7 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which most closely shows the graph of \(f(x)=x^2(x-2)(1-2x)\) over the interval shown?`,
     choices: ["Graph A", "Graph B", "Graph C", "Graph D", "NOTA"],
     answer: "A",
-    solution: String.raw`After expanding, the degree of \(f\) is 4 (even) with a negative leading coefficient. Therefore, \(y\to-\infty\) as \(|x|\to\infty\). Further, the roots are \(x=0\) (multiplicity 2), \(x=2\) (multiplicity 1), and \(x=\frac12\) (multiplicity 1). This information best matches graph A.`,
+    solution: String.raw`After expanding, the degree of \(f\) is 4 (even) with a negative leading coefficient. Therefore, \(y\to-\infty\) as \(|x|\to\infty\). Further, the roots are \(x=0\) (multiplicity 2), \(x=2\) (multiplicity 1), and \(x=\frac12\) (multiplicity 1). The graph touches the axis at \(0\) without changing sign. It crosses upward at \(1/2\) and downward at \(2\), since the product is positive only for \(1/2<x<2\). This matches graph A.`,
     illustration: { src: "/questions/alpha-2025-mar-25.svg", alt: "Graph A has both ends down, touches the origin, and crosses twice to the right. Graph B has both ends up, touches the origin, and crosses twice to the right. Graph C reflects B across the vertical axis. Graph D has both ends up, touches the origin from below, and crosses once on either side.", width: 328, height: 315 },
   },
   {

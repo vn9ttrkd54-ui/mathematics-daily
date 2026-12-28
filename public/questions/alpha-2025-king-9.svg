@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 185" role="img" aria-labelledby="title">
 <title id="title">Right triangle RST with S at the right angle, TS equal to 6 and hypotenuse RT equal to 8.</title>
 <rect width="300" height="185" fill="white"/>
-<g fill="none" stroke="#172939" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M54 30 V145 H255 Z M54 132 H67 V145" />
-<text x="42" y="27" font-size="16" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">T</text>
-<text x="42" y="158" font-size="16" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">S</text>
-<text x="268" y="152" font-size="16" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">R</text>
-<text x="36" y="92" font-size="16" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">6</text>
-<text x="165" y="77" font-size="16" text-anchor="middle" font-family="Arial,sans-serif" fill="#162534" stroke="none">8</text>
+<path d="M89 24 V162 H210.705 Z M89 148 H103 V162" fill="none" stroke="#172939" stroke-width="2" stroke-linejoin="round"/>
+<g text-anchor="middle" font-size="17" font-family="Arial,sans-serif" fill="#162534">
+  <text x="76" y="22">T</text>
+  <text x="76" y="174">S</text>
+  <text x="224" y="168">R</text>
+  <text x="70" y="99">6</text>
+  <text x="171" y="90">8</text>
 </g>
 </svg>

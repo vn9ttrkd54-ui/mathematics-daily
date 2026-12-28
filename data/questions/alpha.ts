@@ -7,6 +7,8 @@ import { alphaFeb2025Questions } from "./alphaFeb2025.ts";
 import { alphaMar2025Questions } from "./alphaMar2025.ts";
 import { alphaKing2025Questions } from "./alphaKing2025.ts";
 import { alphaChiles2025Questions } from "./alphaChiles2025.ts";
+import { alphaRestored2025Questions } from "./alphaRestored2025.ts";
+import { alphaNsu2025Questions } from "./alphaNsu2025.ts";
 
 export const alphaQuestions: Question[] = [
   {
@@ -5272,4 +5274,6 @@ Therefore the first-row sum is \(833+918=1751\), and the answer is \(\boxed{\tex
   ...alphaMar2025Questions,
   ...alphaKing2025Questions,
   ...alphaChiles2025Questions,
+  ...alphaRestored2025Questions,
+  ...alphaNsu2025Questions,
 ];
