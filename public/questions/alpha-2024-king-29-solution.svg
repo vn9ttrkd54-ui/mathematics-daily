@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 194" width="340" height="194" role="img">
+<title>Isosceles trapezoid RSTU with shorter base RS of length 5, legs of length 8 and a resting lion. Feet P and Q lie on UT below R and S.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 32H220L325.83 152H14.17Z" stroke="#263951" stroke-width="2" fill="none"/>
+<text x="106" y="26" font-size="17">R</text><text x="234" y="26" font-size="17">S</text><text x="328" y="175" font-size="17">T</text><text x="13" y="175" font-size="17">U</text><text x="170" y="24" font-size="17">5</text><text x="52" y="83" font-size="17">8</text><text x="288" y="83" font-size="17">8</text>
+<g transform="translate(119 90) scale(.83)" stroke="#483224" stroke-width="2"><path fill="#edbc76" d="M34 24Q99 2 101 43Q105 62 71 59H12Q3 53 17 48L40 46Z"/><path fill="#b46d37" d="M9 36Q0 25 9 15Q9 4 21 6Q32 -5 40 7Q55 6 51 22Q61 34 45 44Q37 55 21 45Z"/><path fill="#f7cf8a" d="M14 26Q12 10 29 13Q46 9 44 28Q37 46 19 37Z"/><path fill="none" d="M18 25q4 4 7 0m7 0q4 4 7 0M83 35q-19 6 -11 20H55Q43 55 48 49M93 52Q119 55 102 29"/><path d="M25 30h7l-4 4Z"/></g>
+<path d="M120 32V152h-10v-10h10 M220 32V152h10v-10h-10" stroke="#155ab6" stroke-width="2" fill="none"/><text x="120" y="175" font-size="17">P</text><text x="220" y="175" font-size="17">Q</text>
+</g>
+</svg>

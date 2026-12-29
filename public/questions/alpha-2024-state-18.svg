@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 202" width="220" height="202" role="img">
+<title>Undirected square with edges AB, BC, CD and DA, plus diagonal AC.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 171H182V27H38Z M38 171L182 27" stroke="#263951" stroke-width="2" fill="none"/>
+<circle cx="38" cy="27" r="4"/>
+<circle cx="38" cy="171" r="4"/>
+<circle cx="182" cy="27" r="4"/>
+<circle cx="182" cy="171" r="4"/>
+<text x="23" y="190" font-size="17">A</text><text x="197" y="190" font-size="17">B</text><text x="197" y="21" font-size="17">C</text><text x="23" y="21" font-size="17">D</text>
+</g>
+</svg>

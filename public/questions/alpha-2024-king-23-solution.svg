@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 145" width="310" height="145" role="img">
+<title>R, S and U lie on one straight line with a ray ST forming two adjacent angles.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 109H295l-9 -5m9 5l-9 5 M15 109l9 -5m-9 5l9 5 M145 109L231 23l-10 3m10 -3l-3 10" stroke="#263951" stroke-width="2" fill="none"/>
+<circle cx="70" cy="109" r="3"/>
+<circle cx="145" cy="109" r="3"/>
+<circle cx="241" cy="109" r="3"/>
+<text x="70" y="131" font-size="17">R</text><text x="145" y="131" font-size="17">S</text><text x="241" y="131" font-size="17">U</text><text x="247" y="22" font-size="17">T</text>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 315" width="236" height="315" role="img">
+<title>Unfolded 8 by 6 ceiling and front wall with a straight segment from ceiling center S to floor corner P.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38 26H218V296H38Z M38 161H218" stroke="#263951" stroke-width="2" fill="none"/>
+<path d="M38 296L128 93.5" stroke="#155ab6" stroke-width="3" fill="none"/>
+<path d="M128 93.5V296H38 M118 296v-10h10" stroke="#cbd5e1" stroke-width="1.7" fill="none"/>
+<circle cx="128" cy="93.5" r="4"/>
+<circle cx="38" cy="296" r="4"/>
+<text x="145" y="97" font-size="17">S</text><text x="21" y="304" font-size="17">P</text><text x="128" y="19" font-size="17">8</text><text x="128" y="312" font-size="17">8</text><text x="21" y="98" font-size="17">6</text><text x="21" y="234" font-size="17">6</text>
+</g>
+</svg>

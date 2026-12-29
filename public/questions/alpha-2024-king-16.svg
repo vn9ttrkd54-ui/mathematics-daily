@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 228" width="300" height="228" role="img">
+<title>Room of width 8, depth 6 and height 6 feet. S is centered on the ceiling and P is the front left floor corner.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#e9f1ff" d="M204 70L267 19V149L204 200Z"/>
+<path d="M31 70H204V200H31Z M31 70L94 19H267V149L204 200 M204 70L267 19" stroke="#263951" stroke-width="2" fill="none"/>
+<circle cx="149" cy="44.5" r="4"/>
+<text x="132" y="50" font-size="17">S</text><text x="17" y="209" font-size="17">P</text><text x="15" y="138" font-size="17">6</text><text x="117" y="219" font-size="17">8</text><text x="247" y="61" font-size="17">6</text>
+</g>
+</svg>

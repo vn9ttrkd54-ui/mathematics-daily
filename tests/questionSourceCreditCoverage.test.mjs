@@ -22,9 +22,9 @@ const clean=qs=>qs.map(q=>{
   return content;
 });
 
-test("all 1811 public questions have complete source credits and unique original-paper identities",()=>{
-  assert.equal(questions.length,1811);
-  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[708,507,596]);
+test("all 2051 public questions have complete source credits and unique original-paper identities",()=>{
+  assert.equal(questions.length,2051);
+  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[708,747,596]);
   const identities=new Set();
   for(const q of questions){
     assert.ok(q.source,"missing source: "+q.division+" #"+q.number);
@@ -74,7 +74,7 @@ test("all earlier SVGs remain byte-identical and the subsequent imports have ful
   const files=readdirSync(new URL("../public/questions/",import.meta.url)).filter(file=>file.endsWith(".svg")&&!importedSVGs.has(file)).sort();
   const digests=files.map(file=>[file,createHash("sha256").update(readFileSync(new URL("../public/questions/"+file,import.meta.url))).digest("hex")]);
   assert.equal(hash(digests),report.fingerprints.unchangedSVGs);
-  assert.equal(new Set(questions.map(q=>q.id)).size,1811);
+  assert.equal(new Set(questions.map(q=>q.id)).size,2051);
   for(const group of report.subsequentImports){
     const imported=questions.filter(q=>q.division===group.division&&importedIds.has(q.id)&&q.source.competition===group.competition);
     assert.deepEqual(imported.map(q=>q.id),idsForGroup(group));

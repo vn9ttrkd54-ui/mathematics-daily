@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2025-(?:feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:mu-2023-mar-26]]": {
@@ -14,6 +14,56 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
     src: "/questions/mu-2023-sw-11-solution.svg",
     alt: "The river is 4 miles wide. The destination is 8 miles downstream. The red diagonal swimming path has length Y and lands X miles downstream. The remaining red segment along the shore has length 8 minus X.",
     width: 367, height: 232,
+  },
+  "[[solution-diagram:alpha-2024-king-15]]": {
+    src: "/questions/alpha-2024-king-15-solution.svg",
+    alt: "Triangle STR with right angle T. P lies on ST with PT equal to 3 and TR equal to 4. Segment SP is labeled x.",
+    width: 256, height: 220,
+  },
+  "[[solution-diagram:alpha-2024-king-16]]": {
+    src: "/questions/alpha-2024-king-16-solution.svg",
+    alt: "Unfolded 8 by 6 ceiling and front wall with a straight segment from ceiling center S to floor corner P.",
+    width: 236, height: 315,
+  },
+  "[[solution-diagram:alpha-2024-king-17]]": {
+    src: "/questions/alpha-2024-king-17-solution.svg",
+    alt: "A westward leg of length m, a 150° turn and a 3-mile leg ending √3 miles from the starting point S.",
+    width: 330, height: 150,
+  },
+  "[[solution-diagram:alpha-2024-king-18]]": {
+    src: "/questions/alpha-2024-king-18-solution.svg",
+    alt: "Triangle TRS with side TS of length 11 and SR of length 10. Altitude SU meets TR at U.",
+    width: 326, height: 216,
+  },
+  "[[solution-diagram:alpha-2024-king-23]]": {
+    src: "/questions/alpha-2024-king-23-solution.svg",
+    alt: "R, S and U lie on one straight line with a ray ST forming two adjacent angles.",
+    width: 310, height: 145,
+  },
+  "[[solution-diagram:alpha-2024-king-24]]": {
+    src: "/questions/alpha-2024-king-24-solution.svg",
+    alt: "Quartic crossing the x-axis at −2 and 2 and tangent at 1. Its outer branches are positive.",
+    width: 346, height: 300,
+  },
+  "[[solution-diagram:alpha-2024-king-29]]": {
+    src: "/questions/alpha-2024-king-29-solution.svg",
+    alt: "Isosceles trapezoid RSTU with shorter base RS of length 5, legs of length 8 and a resting lion. Feet P and Q lie on UT below R and S.",
+    width: 340, height: 194,
+  },
+  "[[solution-diagram:alpha-2024-king-7]]": {
+    src: "/questions/alpha-2024-king-7-solution.svg",
+    alt: "Right triangle with angle θ opposite a side of length x and hypotenuse 1.",
+    width: 272, height: 164,
+  },
+  "[[solution-diagram:alpha-2024-mar-19-21]]": {
+    src: "/questions/alpha-2024-mar-19-21-solution.svg",
+    alt: "Course counts. Only Calculus 24, only Pre-Calculus 2, only Statistics 23. The corresponding pair-only counts are 11, 22 and 27. Three take all courses and 76 take none.",
+    width: 350, height: 314,
+  },
+  "[[solution-diagram:alpha-2025-state-30]]": {
+    src: "/questions/alpha-2025-state-30-solution.svg",
+    alt: "A disk of radius 3 centered at the origin contains two disks of radius 2 centered at (−1, 0) and (1, 0). The shaded area lies outside both smaller disks.",
+    width: 318, height: 318,
   },
   "[[solution-diagram:alpha-2025-feb-8]]": {
     src: "/questions/alpha-2025-feb-8-solution.svg",

@@ -7,8 +7,8 @@
       "missing": []
     },
     "Alpha": {
-      "questions": 507,
-      "credited": 507,
+      "questions": 747,
+      "credited": 747,
       "missing": []
     },
     "Theta": {
@@ -16,7 +16,7 @@
       "credited": 596,
       "missing": []
     },
-    "total": 1811,
+    "total": 2051,
     "missingCount": 0
   },
   "subsequentImports": [
@@ -259,6 +259,117 @@
       "excludedOriginals": [],
       "svgs": [
         "mu-2023-sw-11-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 January Regional",
+      "reviewNotes": "No solution key was supplied. Mathematics Daily solved all 30 questions independently. The period in 8 is least positive and 11 averages all 90 entries.",
+      "event": "Precalculus Individual",
+      "first": 20571,
+      "last": 20600,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2024-jan-14.svg",
+        "alpha-2024-jan-19-20.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 January Invitational",
+      "reviewNotes": "Applied the January errata for 6, 8, 9, 10, 12, 17 and the repairs to withdrawn 18 and 21. In 9 the circle boundary matches the intended extrema. Removed equivalent distractors in 1 and 19. Corrected the count in 24 and proved the bound in 26.",
+      "event": "Precalculus Individual",
+      "first": 20601,
+      "last": 20630,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 February King Statewide",
+      "reviewNotes": "Repaired withdrawn 7 as an identity and 29 with the longer base specified. For disputed 11 and 14, restored the imaginary unit and the linear coefficient from the worked solutions. For 26, the new intercept is (0,11), choice E. Separated duplicate distractors in 23.",
+      "event": "Precalculus Individual",
+      "first": 20631,
+      "last": 20660,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2024-king-15-solution.svg",
+        "alpha-2024-king-15.svg",
+        "alpha-2024-king-16-solution.svg",
+        "alpha-2024-king-16.svg",
+        "alpha-2024-king-17-solution.svg",
+        "alpha-2024-king-18-solution.svg",
+        "alpha-2024-king-18.svg",
+        "alpha-2024-king-23-solution.svg",
+        "alpha-2024-king-24-solution.svg",
+        "alpha-2024-king-29-solution.svg",
+        "alpha-2024-king-29.svg",
+        "alpha-2024-king-7-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 March Regional",
+      "reviewNotes": "In 17 the graph rotates clockwise with axes fixed. In 19–21 the pair counts include the triple intersection. In 22 the argument interval is explicit.",
+      "event": "Precalculus Individual",
+      "first": 20661,
+      "last": 20690,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2024-mar-19-21-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 March NSU Statewide",
+      "reviewNotes": "In 9 the acute angle restriction rules out a second triangle. In 16 a second guaranteed choice was replaced. In 27 the eigenvalues count algebraic multiplicity.",
+      "event": "Precalculus Individual",
+      "first": 20691,
+      "last": 20720,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 FAMAT State Convention",
+      "reviewNotes": "Specified real logarithm domains and the inverse cotangent branch. Rechecked excluded angles in 13, the translated hyperbola in 14 and the constant in 23.",
+      "event": "Alpha Individual",
+      "first": 20721,
+      "last": 20750,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2024 FAMAT State Convention",
+      "reviewNotes": "Corrected the factorization in 1, justified the unbounded period in 12 and made 4–8, 17 and 19 standalone. Rechecked both matrix powers in 18 and the two additional roots in 30.",
+      "event": "Alpha Individual",
+      "first": 20751,
+      "last": 20780,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2024-state-10.svg",
+        "alpha-2024-state-18.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "In 15 the intercept belongs to the asymptote. In 21 the composition excludes zero and one. In 25 the removable limit is −1/2. In 26 only II covers the entire parabola.",
+      "event": "Alpha Individual",
+      "first": 20781,
+      "last": 20810,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2025-state-30-solution.svg"
       ]
     }
   ],

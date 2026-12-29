@@ -9,6 +9,14 @@ import { alphaKing2025Questions } from "./alphaKing2025.ts";
 import { alphaChiles2025Questions } from "./alphaChiles2025.ts";
 import { alphaRestored2025Questions } from "./alphaRestored2025.ts";
 import { alphaNsu2025Questions } from "./alphaNsu2025.ts";
+import { alphaJan2024Questions } from "./alphaJan2024.ts";
+import { alphaInvitational2024Questions } from "./alphaInvitational2024.ts";
+import { alphaKing2024Questions } from "./alphaKing2024.ts";
+import { alphaMar2024Questions } from "./alphaMar2024.ts";
+import { alphaNsu2024Questions } from "./alphaNsu2024.ts";
+import { alphaState2023Questions } from "./alphaState2023.ts";
+import { alphaState2024Questions } from "./alphaState2024.ts";
+import { alphaState2025Questions } from "./alphaState2025.ts";
 
 export const alphaQuestions: Question[] = [
   {
@@ -5276,4 +5284,12 @@ Therefore the first-row sum is \(833+918=1751\), and the answer is \(\boxed{\tex
   ...alphaChiles2025Questions,
   ...alphaRestored2025Questions,
   ...alphaNsu2025Questions,
+  ...alphaJan2024Questions,
+  ...alphaInvitational2024Questions,
+  ...alphaKing2024Questions,
+  ...alphaMar2024Questions,
+  ...alphaNsu2024Questions,
+  ...alphaState2023Questions,
+  ...alphaState2024Questions,
+  ...alphaState2025Questions,
 ];

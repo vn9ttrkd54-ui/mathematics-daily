@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="330" height="150" role="img">
+<title>A westward leg of length m, a 150° turn and a 3-mile leg ending √3 miles from the starting point S.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 111H300L249 22L96 111 M10 111l9 -5m-9 5l9 5" stroke="#263951" stroke-width="2" fill="none"/>
+<path d="M68 111A28 28 0 0 1 120.2 97 M138 111A42 42 0 0 0 132.4 90" stroke="#155ab6" stroke-width="2" fill="none"/>
+<circle cx="96" cy="111" r="4"/>
+<circle cx="300" cy="111" r="4"/>
+<circle cx="249" cy="22" r="4"/>
+<text x="47" y="80" font-size="16">150°</text><text x="158" y="104" font-size="16">30°</text><text x="192" y="134" font-size="16">m</text><text x="165" y="56" font-size="16">3</text><text x="299" y="61" font-size="16">√3</text><text x="313" y="118" font-size="16">S</text>
+</g>
+</svg>

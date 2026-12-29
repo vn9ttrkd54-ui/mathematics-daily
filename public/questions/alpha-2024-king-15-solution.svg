@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 220" width="256" height="220" role="img">
+<title>Triangle STR with right angle T. P lies on ST with PT equal to 3 and TR equal to 4. Segment SP is labeled x.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path d="M49 24V182H207Z M49 182v-11h11v11" stroke="#263951" stroke-width="2" fill="none"/>
+<path d="M49 63L207 182" stroke="#155ab6" stroke-width="2" fill="none"/>
+<text x="37" y="19" font-size="17">S</text><text x="32" y="68" font-size="17">P</text><text x="36" y="202" font-size="17">T</text><text x="219" y="201" font-size="17">R</text><text x="29" y="127" font-size="17">3</text><text x="130" y="205" font-size="17">4</text>
+<text x="30" y="47" font-size="17">x</text>
+</g>
+</svg>
