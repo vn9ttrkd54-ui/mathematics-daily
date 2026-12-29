@@ -40,7 +40,7 @@ test("all 30 NSU originals retain source numbers and correct only answer keys 13
 test("all 528 previously approved records remain unchanged",()=>{
   const old=muQuestions.filter(q=>q.id<10652);
   assert.equal(old.length,528);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"5cbf750276e2bc3e6e6dfed6b2896e13523fd55abf0ba7dd0bbc5ebc460fb2be");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"fd72a73eab2cb8b1b502294a861d464233d117f96806671ee01dcdeb87c56eee");
 });
 
 test("NSU labels reuse existing vocabulary and difficulty is calibrated by work rather than question position",()=>{

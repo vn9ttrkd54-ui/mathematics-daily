@@ -12,7 +12,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`If \(\log_2 x+\log_4 x=6\), then what is \(\log_{16}x\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(6\)`, String.raw`\(16\)`, String.raw`\(64\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Use a log property to write the given equation as \(\log_4 x^2+\log_4 x=6\) so \(\log_4 x^3=6\). Hence, \(x^3=4^6=16^3\) so \(x=16\). Therefore, \(\log_{16}x=1\).`,
+    solution: String.raw`Change the base in the first term using \(\log_2 x=\log_4 x/\log_4 2=2\log_4 x\). As \(x\) is positive, the factor \(2\) may be moved into the exponent on \(x\).
+Use a log property to write the given equation as \(\log_4 x^2+\log_4 x=6\) so \(\log_4 x^3=6\). Hence, \(x^3=4^6=16^3\) so \(x=16\). Therefore, \(\log_{16}x=1\).`,
   },
   {
     id: 20450,
@@ -25,7 +26,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`What are the asymptotes for the hyperbola \((\frac{x-1}{2})^2-(\frac{y+3}{4})^2=1\)?`,
     choices: [String.raw`\(y+3=\pm\frac12(x-1)\)`, String.raw`\(y+3=\pm2(x-1)\)`, String.raw`\(y-3=\pm2(x+1)\)`, String.raw`\(y-3=\pm\frac12(x+1)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The horizontal hyperbola has \(a=2\) and \(b=4\) so the slopes of the asymptotes are \(\pm\frac ba=\pm2\). Since the hyperbola’s center is \((1,-3)\), the hyperbola has asymptotes \(y+3=\pm2(x-1)\).`,
+    solution: String.raw`The horizontal hyperbola has \(a=2\) and \(b=4\) so the slopes of the asymptotes are \(\pm\frac ba=\pm2\). Since the hyperbola’s center is \((1,-3)\), the hyperbola has asymptotes \(y+3=\pm2(x-1)\).
+Set the difference of squares on the left equal to zero to obtain the asymptotes. Equating the normalized coordinates with both possible signs gives \((y+3)/4=\pm(x-1)/2\), which also confirms that both lines pass through the center.`,
   },
   {
     id: 20451,
@@ -38,7 +40,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`For events \(A\) and \(B\), \(P(A)=\frac35\), \(P(B)=\frac34\), and \(P(A\cup B)=\frac{17}{20}\). Which statement below is false?`,
     choices: [String.raw`\(P(A\cap B)=\frac12\)`, String.raw`\(P(A\mid B)=\frac23\)`, "Events A and B are independent.", String.raw`\(P(A\cap B^c)\le P(B\cap A^c)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Using the Addition Law, \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\) to find \(P(A\cap B)=\frac35+\frac34-\frac{17}{20}=\frac12\), so choice A is true. \(P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{1/2}{3/4}=\frac23\) so B is true. \(P(A\cap B^c)=\frac35-\frac12=\frac1{10}\) but \(P(B\cap A^c)=\frac34-\frac12=\frac14\), so choice D is true. However, C is false since \(P(A\mid B)\ne P(A)\), so events \(A\) and \(B\) are dependent.`,
+    solution: String.raw`Adding the two individual probabilities counts the overlap twice. Subtracting the given union therefore isolates the overlap. Dividing it by the probability of the conditioning event gives the conditional probability. If the events were independent, that conditioning would leave the other probability unchanged.
+Using the Addition Law, \(P(A\cup B)=P(A)+P(B)-P(A\cap B)\) to find \(P(A\cap B)=\frac35+\frac34-\frac{17}{20}=\frac12\), so choice A is true. \(P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac{1/2}{3/4}=\frac23\) so B is true. \(P(A\cap B^c)=\frac35-\frac12=\frac1{10}\) but \(P(B\cap A^c)=\frac34-\frac12=\frac14\), so choice D is true. However, C is false since \(P(A\mid B)\ne P(A)\), so events \(A\) and \(B\) are dependent.`,
   },
   {
     id: 20452,
@@ -51,7 +54,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`For what value of \(m\) will the vectors \(\vec a=\langle2,m,m-1\rangle\) and \(\vec b=\langle1-m,3,4\rangle\) be perpendicular?`,
     choices: [String.raw`\(-\frac35\)`, String.raw`\(-\frac25\)`, String.raw`\(\frac25\)`, String.raw`\(\frac52\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`To be perpendicular, the dot product should be zero: \(2(1-m)+3m+4(m-1)=0\). Expanding, \(2-2m+3m+4m-4=0\) and \(m=\frac25\).`,
+    solution: String.raw`To be perpendicular, the dot product should be zero: \(2(1-m)+3m+4(m-1)=0\). Expanding, \(2-2m+3m+4m-4=0\) and \(m=\frac25\).
+Each term pairs the components in the same position. Collecting the coefficients gives \((-2+3+4)m+(2-4)=5m-2\). At \(m=2/5\) the dot product vanishes, and both vectors are nonzero.`,
   },
   {
     id: 20453,
@@ -64,7 +68,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`There are 6 players on a hockey team (5 skaters and a goalie) with 6 distinct jersey numbers who are about to head out of the gate onto the ice for a game in a completely random order. What is the probability that the order in which they exit the gate onto the ice is such that none of them are in the location of the order that they would be in if they all exited the gate in ascending numerical order according to their jersey numbers? For instance, the player with the lowest jersey number does not exit the gate first and the player with the highest jersey number does not exit the gate last, etc.`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(\frac{53}{144}\)`, String.raw`\(\frac1{720}\)`, String.raw`\(\frac{500}{1359}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`There are \(6!=720\) equally likely orders. Requiring a specified group of \(k\) skaters or goalies to be in their original positions leaves \((6-k)!\) orders. By inclusion-exclusion, the number with nobody in position is \(\sum_{k=0}^6(-1)^k\binom6k(6-k)!=720-720+360-120+30-6+1=265\). The probability is \(265/720=53/144\).`,
+    solution: String.raw`Start by subtracting orders in which any one player exits in their original position. Orders with two fixed players get subtracted twice, so add their overlap back. Continuing this correction alternates signs, with \(\binom6k\) ways to specify the fixed players.
+There are \(6!=720\) equally likely orders. Requiring a specified group of \(k\) skaters or goalies to be in their original positions leaves \((6-k)!\) orders. By inclusion-exclusion, the number with nobody in position is \(\sum_{k=0}^6(-1)^k\binom6k(6-k)!=720-720+360-120+30-6+1=265\). The probability is \(265/720=53/144\).`,
   },
   {
     id: 20454,
@@ -77,7 +82,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`For which of the following values of \(k\) will the graph of \(2kx^2+ky^2+4x=4xy+6y\) be a parabola?`,
     choices: [String.raw`\(-2\sqrt2\)`, String.raw`\(-\sqrt2\)`, String.raw`\(1\)`, String.raw`\(2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Rearranging gives \(2kx^2-4xy+ky^2+4x-6y=0\). A parabola requires \(B^2-4AC=16-8k^2=0\). Only \(-\sqrt2\) is listed. At that value the quadratic part is \(-\sqrt2(\sqrt2 x+y)^2\) and the linear part is not parallel to \(\sqrt2 x+y\), so the conic is nondegenerate.`,
+    solution: String.raw`Rearranging gives \(2kx^2-4xy+ky^2+4x-6y=0\). A parabola requires \(B^2-4AC=16-8k^2=0\). Only \(-\sqrt2\) is listed. At that value the quadratic part is \(-\sqrt2(\sqrt2 x+y)^2\) and the linear part is not parallel to \(\sqrt2 x+y\), so the conic is nondegenerate.
+For the listed value, let \(u=\sqrt2 x+y\) and \(v=x-\sqrt2 y\). Their coefficient vectors are perpendicular and have equal length. The quadratic term involves only \(u^2\), while the linear part has a nonzero \(v\) coefficient because \((4,-6)\cdot(1,-\sqrt2)=4+6\sqrt2\). Solving for \(v\) therefore gives a genuine quadratic in \(u\).`,
   },
   {
     id: 20455,
@@ -90,7 +96,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which of the following is not a complex solution to \(z^6=-64\), where \(i=\sqrt{-1}\)?`,
     choices: [String.raw`\(\sqrt3+i\)`, String.raw`\(2i\)`, String.raw`\(\sqrt3-i\)`, String.raw`\(-1+\sqrt3i\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The sixth roots have modulus 2 and arguments \(\pi/6+k\pi/3\). The first three choices have arguments \(\pi/6,\pi/2,-\pi/6\), all in this family. Choice D has argument \(2\pi/3\), so its sixth power is \(+64\).`,
+    solution: String.raw`Write \(-64\) with magnitude \(64\) and angle \(\pi+2k\pi\). A sixth power raises the magnitude to the sixth power and multiplies the angle by six. Dividing the possible angles by six gives the whole family of roots.
+The sixth roots have modulus 2 and arguments \(\pi/6+k\pi/3\). The first three choices have arguments \(\pi/6,\pi/2,-\pi/6\), all in this family. Choice D has argument \(2\pi/3\), so its sixth power is \(+64\).`,
   },
   {
     id: 20456,
@@ -103,7 +110,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\log_4(x+4)\), \(g(x)=\log_4(6-x)\), and \(h(x)=\sqrt{x^2-4}\). What is the domain of \((f+g-h)(x)\)?`,
     choices: [String.raw`\((-4,6)\)`, String.raw`\([-4,-2]\cup[2,6]\)`, String.raw`\((-4,-2)\cup(2,6)\)`, String.raw`\((-4,-2]\cup[2,6)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The domain of \(f+g-h\) is the intersection of each individual domain. For each function to be defined, \(x+4>0\), \(6-x>0\), and \(x^2-4\ge0\). Therefore, \(x>-4\), \(x<6\), and either \(x\ge2\) or \(x\le-2\). The intersection of these intervals is \((-4,-2]\cup[2,6)\).`,
+    solution: String.raw`Logarithms require strictly positive arguments, whereas the square root allows zero. These restrictions must hold simultaneously. The logarithms set two open outer endpoints and the radical removes the interval between its two zeros while retaining the zeros themselves.
+The domain of \(f+g-h\) is the intersection of each individual domain. For each function to be defined, \(x+4>0\), \(6-x>0\), and \(x^2-4\ge0\). Therefore, \(x>-4\), \(x<6\), and either \(x\ge2\) or \(x\le-2\). The intersection of these intervals is \((-4,-2]\cup[2,6)\).`,
   },
   {
     id: 20457,
@@ -116,7 +124,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\log_4(x+4)\) and \(g(x)=\log_4(6-x)\). What is the product of solutions to \(f(x)+g(x)=2\)?`,
     choices: [String.raw`\(-16\)`, String.raw`\(-8\)`, String.raw`\(-4\)`, String.raw`\(4\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\((f+g)(x)=\log_4(x+4)+\log_4(6-x)=\log_4(-x^2+2x+24)=2\). Converting to exponential form, \(-x^2+2x+24=16\) or \(x^2-2x-8=0\). Factor to find \(x=4\) or \(x=-2\), both of which fit the domain. The product of these solutions is \(-8\).`,
+    solution: String.raw`Both original logarithm arguments must be positive, giving \(-4<x<6\). Within that interval the sum of two logarithms with base four equals the logarithm of the product, so the product must equal \(4^2\).
+\((f+g)(x)=\log_4(x+4)+\log_4(6-x)=\log_4(-x^2+2x+24)=2\). Converting to exponential form, \(-x^2+2x+24=16\) or \(x^2-2x-8=0\). Factor to find \(x=4\) or \(x=-2\), both of which fit the domain. The product of these solutions is \(-8\).`,
   },
   {
     id: 20458,
@@ -129,7 +138,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`What is the coefficient of the \(x^{22}\) term in the expansion of \((\frac2{x^2}-3x^4)^{10}\)?`,
     choices: [String.raw`\(-\binom{10}3\cdot3^7\cdot2^3\)`, String.raw`\(\binom{10}3\cdot3^7\cdot2^3\)`, String.raw`\(\binom{10}4\cdot3^6\cdot2^4\)`, String.raw`\(-\binom{10}5\cdot3^5\cdot2^5\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The general term when \((\frac2{x^2}-3x^4)^{10}\) is expanded is \(\binom{10}k(\frac2{x^2})^k(-3x^4)^{10-k}\). This simplifies to \(\binom{10}k2^k(-3)^{10-k}x^{40-6k}\). To have \(x^{22}\), let \(k=3\) so that its coefficient is \(\binom{10}3 2^3(-3)^7\), which is choice A.`,
+    solution: String.raw`Selecting \(2/x^2\) in place of \(-3x^4\) decreases the exponent by six. Starting with exponent \(40\), we need to lose \(18\), so exactly three factors must use the first term. The remaining seven negative factors make the coefficient negative.
+The general term when \((\frac2{x^2}-3x^4)^{10}\) is expanded is \(\binom{10}k(\frac2{x^2})^k(-3x^4)^{10-k}\). This simplifies to \(\binom{10}k2^k(-3)^{10-k}x^{40-6k}\). To have \(x^{22}\), let \(k=3\) so that its coefficient is \(\binom{10}3 2^3(-3)^7\), which is choice A.`,
   },
   {
     id: 20459,
@@ -142,7 +152,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Vectors \(\mathbf a=\langle2,3\rangle\) and \(\mathbf b=\langle-2,1\rangle\) extend from the same point in the plane. Which expression below can be used to determine the angle between these two vectors?`,
     choices: [String.raw`\(\cos^{-1}(-\frac{\sqrt{65}}{65})\)`, String.raw`\(\cos^{-1}(\frac{\sqrt{65}}{65})\)`, String.raw`\(\cos^{-1}(-\frac1{65})\)`, String.raw`\(\cos^{-1}(-\frac{4\sqrt{65}}{65})\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(\theta\) be the angle between the two vectors. Then \(\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta\). Therefore, \(\cos\theta=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}=\frac{-4+3}{\sqrt{13}\cdot\sqrt5}=-\frac1{\sqrt{65}}\). Hence, \(\theta=\cos^{-1}(-\frac{\sqrt{65}}{65})\).`,
+    solution: String.raw`Let \(\theta\) be the angle between the two vectors. Then \(\mathbf a\cdot\mathbf b=|\mathbf a||\mathbf b|\cos\theta\). Therefore, \(\cos\theta=\frac{\mathbf a\cdot\mathbf b}{|\mathbf a||\mathbf b|}=\frac{-4+3}{\sqrt{13}\cdot\sqrt5}=-\frac1{\sqrt{65}}\). Hence, \(\theta=\cos^{-1}(-\frac{\sqrt{65}}{65})\).
+The negative dot product means the angle is obtuse. Rationalizing \(-1/\sqrt{65}\) gives \(-\sqrt{65}/65\), so the inverse cosine in the final expression has the expected negative input.`,
   },
   {
     id: 20460,
@@ -155,7 +166,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which of the following is not a correct Polar representation of the point \((-4\sqrt2,4\sqrt6)\)?`,
     choices: [String.raw`\((8\sqrt2,\frac{2\pi}3)\)`, String.raw`\((-8\sqrt2,-\frac\pi3)\)`, String.raw`\((8\sqrt2,-\frac{4\pi}3)\)`, String.raw`\((-8\sqrt2,\frac{7\pi}3)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The radius of \((-4\sqrt2,4\sqrt6)\) is \(\sqrt{(-4\sqrt2)^2+(4\sqrt6)^2}=\sqrt{32+96}=\sqrt{128}=8\sqrt2\). The point is in Quadrant II with angle \(\theta=\frac{2\pi}3\) so choice A is correct. Since \(\frac{2\pi}3\) and \(-\frac{4\pi}3\) are coterminal, choice C is also correct. Choice B is also correct by rotating into Quadrant IV with the same reference angle and backtracking into Quadrant II with a negative radius. Choice D is not correct since this point is located in Quadrant III.`,
+    solution: String.raw`The ratio of vertical to horizontal coordinates has magnitude \(\sqrt3\), so the reference angle is \(\pi/3\). After locating the point by its signs, compare each option with the resulting direction. A full turn preserves a point, and a half-turn preserves it if the radius changes sign too.
+The radius of \((-4\sqrt2,4\sqrt6)\) is \(\sqrt{(-4\sqrt2)^2+(4\sqrt6)^2}=\sqrt{32+96}=\sqrt{128}=8\sqrt2\). The point is in Quadrant II with angle \(\theta=\frac{2\pi}3\) so choice A is correct. Since \(\frac{2\pi}3\) and \(-\frac{4\pi}3\) are coterminal, choice C is also correct. Choice B is also correct by rotating into Quadrant IV with the same reference angle and backtracking into Quadrant II with a negative radius. Choice D is not correct since this point is located in Quadrant III.`,
   },
   {
     id: 20461,
@@ -168,7 +180,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Find \(a+b\) if \(f(x)=\frac{ax^2-2x-3ax+6}{bx^2-3bx+x-3}\) has a hole (or removable discontinuity) at \((3,\frac{16}7)\) and a horizontal asymptote at \(y=3\).`,
     choices: [String.raw`\(-2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Factor \(f(x)=\frac{ax^2-2x-3ax+6}{bx^2-3bx+x-3}=\frac{(x-3)(ax-2)}{(x-3)(bx+1)}\) showing there is indeed a hole when \(x=3\) for the values found below. Therefore, \(\frac{3a-2}{3b+1}=\frac{16}7\) and \(7a-16b=10\) after simplifying. Due to the horizontal asymptote, \(y=\frac ab=3\) so \(a=3b\). Substitute \(a=3b\) into \(7a-16b=10\) to get \(b=2\) and \(a=6\) so \(a+b=8\).`,
+    solution: String.raw`A hole gives information about the limiting value after cancellation. Factor by grouping the terms containing \(a\) together in the numerator and those containing \(b\) together in the denominator. The common factor vanishes at \(3\), while the remaining denominator must stay nonzero there.
+Factor \(f(x)=\frac{ax^2-2x-3ax+6}{bx^2-3bx+x-3}=\frac{(x-3)(ax-2)}{(x-3)(bx+1)}\) showing there is indeed a hole when \(x=3\) for the values found below. Therefore, \(\frac{3a-2}{3b+1}=\frac{16}7\) and \(7a-16b=10\) after simplifying. Due to the horizontal asymptote, \(y=\frac ab=3\) so \(a=3b\). Substitute \(a=3b\) into \(7a-16b=10\) to get \(b=2\) and \(a=6\) so \(a+b=8\).`,
   },
   {
     id: 20462,
@@ -181,7 +194,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which expression represents the value of \(x\) for the system of equations below? \(\begin{aligned}2x-3y+4z&=6\\3x-4y-5z&=-2\\5x+7y-3z&=1\end{aligned}\)`,
     choices: [String.raw`\(\frac{\begin{vmatrix}2&-3&4\\3&-4&-5\\5&7&-3\end{vmatrix}}{\begin{vmatrix}2&-3&6\\3&-4&-2\\5&7&1\end{vmatrix}}\)`, String.raw`\(\frac{\begin{vmatrix}2&-3&6\\3&-4&-2\\5&7&1\end{vmatrix}}{\begin{vmatrix}2&-3&4\\3&-4&-5\\5&7&-3\end{vmatrix}}\)`, String.raw`\(\frac{\begin{vmatrix}2&6&4\\3&-2&-5\\5&1&-3\end{vmatrix}}{\begin{vmatrix}2&-3&4\\3&-4&-5\\5&7&-3\end{vmatrix}}\)`, String.raw`\(\frac{\begin{vmatrix}6&-3&4\\-2&-4&-5\\1&7&-3\end{vmatrix}}{\begin{vmatrix}2&-3&4\\3&-4&-5\\5&7&-3\end{vmatrix}}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Using Cramer's Rule, \(x=D_x/D\) where \(D\) is the determinant of the coefficient matrix and \(D_x\) is the determinant of the matrix formed by replacing the first column (corresponding to \(x\)) with the column vector of constants \((6,-2,1)\). This is choice D.`,
+    solution: String.raw`Using Cramer's Rule, \(x=D_x/D\) where \(D\) is the determinant of the coefficient matrix and \(D_x\) is the determinant of the matrix formed by replacing the first column (corresponding to \(x\)) with the column vector of constants \((6,-2,1)\). This is choice D.
+As a check, expansion along the first row gives \(D=2(47)+3(16)+4(41)=306\). The replacement gives \(D_x=6(47)+3(11)+4(-10)=275\). The nonzero denominator guarantees a unique solution.`,
   },
   {
     id: 20463,
@@ -194,7 +208,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`What are the domain and the range (in interval notation) of the parametric equations shown below? \(x=2^t,\ y=1-2^{-t}\), with \(t\) real.`,
     choices: [String.raw`\(x\in(-\infty,\infty),\ y\in(1,\infty)\)`, String.raw`\(x\in(0,\infty),\ y\in(-\infty,-1)\)`, String.raw`\(x\in(0,\infty),\ y\in(-\infty,1)\)`, String.raw`\(x\in(0,\infty),\ y\in(1,\infty)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`As \(t\) runs through all real values, \(2^t\) and \(2^{-t}\) each attain every positive real number. Thus the x-values fill \((0,\infty)\) and \(y=1-2^{-t}\) fills \((-\infty,1)\).`,
+    solution: String.raw`As \(t\) runs through all real values, \(2^t\) and \(2^{-t}\) each attain every positive real number. Thus the x-values fill \((0,\infty)\) and \(y=1-2^{-t}\) fills \((-\infty,1)\).
+Eliminating \(t\) gives \(y=1-1/x\) for \(x>0\). As \(x\) decreases toward zero the output has no lower bound. As \(x\) grows the subtracted term stays positive and tends to zero, so \(1\) is excluded.`,
   },
   {
     id: 20464,
@@ -207,7 +222,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`On the tennis team, there are 12 players: 6 are underclassmen and 6 are upperclassmen. The team lines up in a uniformly random order for a photo. What is the probability the captain and co-captain are on opposite ends in the line?`,
     choices: [String.raw`\(\frac1{11!}\)`, String.raw`\(\frac1{132}\)`, String.raw`\(\frac1{33}\)`, String.raw`\(\frac12\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`There are \(12!\) ways to rearrange the team in a line without restriction. There are 2 ways to put the captain and co-captain at the ends and \(10!\) ways to rearrange the other team members between them. The desired probability is \(\frac{2\cdot10!}{12!}=\frac{2}{12\cdot11}=\frac1{66}\), which is not an answer choice.`,
+    solution: String.raw`There are \(12!\) ways to rearrange the team in a line without restriction. There are 2 ways to put the captain and co-captain at the ends and \(10!\) ways to rearrange the other team members between them. The desired probability is \(\frac{2\cdot10!}{12!}=\frac{2}{12\cdot11}=\frac1{66}\), which is not an answer choice.
+Equivalently, the captain has two acceptable places out of twelve. Once one of those ends is occupied, the co-captain has exactly one acceptable place among eleven. Multiplying \(2/12\) by \(1/11\) gives the same probability regardless of the players' grade levels.`,
   },
   {
     id: 20465,
@@ -220,7 +236,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Two terms in a geometric sequence are \(g_2=-54\) and \(g_5=16\), respectively. What is \(g_1\)? Assume the terms are real.`,
     choices: [String.raw`\(-81\)`, String.raw`\(36\)`, String.raw`\(81\)`, String.raw`\(243\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(r\) be the common ratio. Then \(-54\cdot r^3=16\) so \(r=\sqrt[3]{-16/54}=-\frac23\). Hence \(g_1=\frac{g_2}r=81\).`,
+    solution: String.raw`From term \(2\) to term \(5\) there are three multiplications by the ratio. Thus \(g_5/g_2=r^3\). The signs differ, so the real cube root must be negative. Going back one term requires division by \(r\).
+Let \(r\) be the common ratio. Then \(-54\cdot r^3=16\) so \(r=\sqrt[3]{-16/54}=-\frac23\). Hence \(g_1=\frac{g_2}r=81\).`,
   },
   {
     id: 20466,
@@ -233,7 +250,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`If \(\mathbf u=-3\mathbf i+2\mathbf j-4\mathbf k\) and \(\mathbf w=2\mathbf i+\mathbf j-3\mathbf k\), then what is \(2\mathbf w-3\mathbf u\)?`,
     choices: [String.raw`\(-5\mathbf i-4\mathbf j-18\mathbf k\)`, String.raw`\(13\mathbf i-4\mathbf j+6\mathbf k\)`, String.raw`\(-12\mathbf i+\mathbf j+\mathbf k\)`, String.raw`\(13\mathbf i-4\mathbf j-18\mathbf k\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\(2\mathbf w-3\mathbf u=2(2\mathbf i+\mathbf j-3\mathbf k)-3(-3\mathbf i+2\mathbf j-4\mathbf k)=13\mathbf i-4\mathbf j+6\mathbf k\).`,
+    solution: String.raw`Distribute both scalar factors across the three components. In coordinate order \(2\mathbf w=(4,2,-6)\) and \(-3\mathbf u=(9,-6,12)\). Adding corresponding entries keeps the negative signs on the correct components.
+\(2\mathbf w-3\mathbf u=2(2\mathbf i+\mathbf j-3\mathbf k)-3(-3\mathbf i+2\mathbf j-4\mathbf k)=13\mathbf i-4\mathbf j+6\mathbf k\).`,
   },
   {
     id: 20467,
@@ -246,7 +264,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`The score on a standardized test is normally distributed with mean \(m\) and standard deviation \(n\). A test score of 87 has a z-score of 1.5 and a test score of 63 has a z-score of \(-2.5\). What is the value of \(m+n\)?`,
     choices: [String.raw`\(74\)`, String.raw`\(78\)`, String.raw`\(84\)`, String.raw`\(88\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The z-score of a value \(x\) is \(z=\frac{x-m}n\) with mean \(m\) and standard deviation \(n\). Based on the given information, \(\frac{87-m}n=1.5\) and \(\frac{63-m}n=-2.5\). Rearranging, \(n=\frac{87-m}{1.5}=\frac{63-m}{-2.5}\). Cross multiply to get \(-2.5(87-m)=1.5(63-m)\) so \(m=78\) and \(n=6\) yielding \(m+n=78+6=84\).`,
+    solution: String.raw`The z-score of a value \(x\) is \(z=\frac{x-m}n\) with mean \(m\) and standard deviation \(n\). Based on the given information, \(\frac{87-m}n=1.5\) and \(\frac{63-m}n=-2.5\). Rearranging, \(n=\frac{87-m}{1.5}=\frac{63-m}{-2.5}\). Cross multiply to get \(-2.5(87-m)=1.5(63-m)\) so \(m=78\) and \(n=6\) yielding \(m+n=78+6=84\).
+Alternatively, the two scores differ by \(87-63=24\) points and their standardized scores differ by \(1.5-(-2.5)=4\). One standard deviation is therefore \(24/4=6\) points. Moving \(1.5\) standard deviations down from \(87\) gives the mean \(87-9=78\).`,
   },
   {
     id: 20468,
@@ -259,7 +278,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Use the graph of \(y=f(x)\) on \((-6,5]\). Which limit is greatest in value?`,
     choices: [String.raw`\(\lim_{x\to-1^-}f(x)\)`, String.raw`\(\lim_{x\to3}f(x)\)`, String.raw`\(\lim_{x\to-6^+}f(x)\)`, String.raw`\(\lim_{x\to0^+}f(x)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Use the graph to evaluate each limit: \(\lim_{x\to-1^-}f(x)=1\), \(\lim_{x\to3}f(x)=1\), \(\lim_{x\to-6^+}f(x)=2\), and \(\lim_{x\to0^+}f(x)=3\), therefore choice D is greatest in value. The filled point at \(x=3\) gives the function value there, while the open point shows the height approached from both sides.`,
+    solution: String.raw`A superscript minus tells us to trace the graph toward the input from smaller values. A plus tells us to approach from larger values. For a two-sided limit the approaching heights must agree. Compare those heights rather than the values at isolated dots.
+Use the graph to evaluate each limit: \(\lim_{x\to-1^-}f(x)=1\), \(\lim_{x\to3}f(x)=1\), \(\lim_{x\to-6^+}f(x)=2\), and \(\lim_{x\to0^+}f(x)=3\), therefore choice D is greatest in value. The filled point at \(x=3\) gives the function value there, while the open point shows the height approached from both sides.`,
     illustration: { src: "/questions/alpha-2025-mar-22-24.svg", alt: "Graph of f on (−6,5]. The first branch starts open at (−6,2), reaches (−5,−3), and ends filled at (−1,1). The next branch rises without bound toward −1 from the right and ends filled at (0,0). A line runs from open (0,3) to open (3,1), then horizontally to filled (5,1). A separate filled point lies at (3,−1).", width: 411, height: 237 },
   },
   {
@@ -273,7 +293,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`How many discontinuities does the graphed function \(f\) have on \((-6,5]\)? At the included endpoint \(x=5\), use continuity from within the domain.`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`There are three discontinuities: \(x=-1\) (infinite right-hand limit), \(x=0\) (jump), and \(x=3\) (removable hole with a different function value). At \(x=5\) the left-hand limit equals \(f(5)\), so the endpoint is continuous on this domain.`,
+    solution: String.raw`At each interior point compare the incoming height from the left, the outgoing height on the right and the filled point. All three must agree. The open endpoint \(-6\) is outside the stated domain.
+There are three discontinuities: \(x=-1\) (infinite right-hand limit), \(x=0\) (jump), and \(x=3\) (removable hole with a different function value). At \(x=5\) the left-hand limit equals \(f(5)\), so the endpoint is continuous on this domain.`,
     illustration: { src: "/questions/alpha-2025-mar-22-24.svg", alt: "Graph of f on (−6,5]. The first branch starts open at (−6,2), reaches (−5,−3), and ends filled at (−1,1). The next branch rises without bound toward −1 from the right and ends filled at (0,0). A line runs from open (0,3) to open (3,1), then horizontally to filled (5,1). A separate filled point lies at (3,−1).", width: 411, height: 237 },
   },
   {
@@ -287,7 +308,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Use the graph of \(y=f(x)\) on \((-6,5]\). What is the absolute maximum value of the function \(g(x)=-2f(x)-1\)?`,
     choices: [String.raw`\(-7\)`, String.raw`\(-5\)`, String.raw`\(3\)`, String.raw`\(5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The absolute minimum value of \(f\) is \(-3\). The function \(g\) scales \(f\) vertically by 2, reflects it about the x-axis, and shifts down 1. Therefore, the corresponding absolute maximum of \(g\) is \(-2(-3)-1=5\).`,
+    solution: String.raw`The absolute minimum value of \(f\) is \(-3\). The function \(g\) scales \(f\) vertically by 2, reflects it about the x-axis, and shifts down 1. Therefore, the corresponding absolute maximum of \(g\) is \(-2(-3)-1=5\).
+For every input, \(f(x)\ge-3\). Multiplying by \(-2\) reverses the inequality, so \(-2f(x)-1\le5\). The graph actually reaches \(-3\), which makes the upper bound for \(g\) attainable.`,
     illustration: { src: "/questions/alpha-2025-mar-22-24.svg", alt: "Graph of f on (−6,5]. The first branch starts open at (−6,2), reaches (−5,−3), and ends filled at (−1,1). The next branch rises without bound toward −1 from the right and ends filled at (0,0). A line runs from open (0,3) to open (3,1), then horizontally to filled (5,1). A separate filled point lies at (3,−1).", width: 411, height: 237 },
   },
   {
@@ -301,7 +323,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which most closely shows the graph of \(f(x)=x^2(x-2)(1-2x)\) over the interval shown?`,
     choices: ["Graph A", "Graph B", "Graph C", "Graph D", "NOTA"],
     answer: "A",
-    solution: String.raw`After expanding, the degree of \(f\) is 4 (even) with a negative leading coefficient. Therefore, \(y\to-\infty\) as \(|x|\to\infty\). Further, the roots are \(x=0\) (multiplicity 2), \(x=2\) (multiplicity 1), and \(x=\frac12\) (multiplicity 1). The graph touches the axis at \(0\) without changing sign. It crosses upward at \(1/2\) and downward at \(2\), since the product is positive only for \(1/2<x<2\). This matches graph A.`,
+    solution: String.raw`Keep the factored form to locate the crossings. The factor \(x^2\) is positive on either side of zero, so only the two linear factors can switch the sign. Their highest powers also give the leading term \(x^2(x)(-2x)=-2x^4\).
+After expanding, the degree of \(f\) is 4 (even) with a negative leading coefficient. Therefore, \(y\to-\infty\) as \(|x|\to\infty\). Further, the roots are \(x=0\) (multiplicity 2), \(x=2\) (multiplicity 1), and \(x=\frac12\) (multiplicity 1). The graph touches the axis at \(0\) without changing sign. It crosses upward at \(1/2\) and downward at \(2\), since the product is positive only for \(1/2<x<2\). This matches graph A.`,
     illustration: { src: "/questions/alpha-2025-mar-25.svg", alt: "Graph A has both ends down, touches the origin, and crosses twice to the right. Graph B has both ends up, touches the origin, and crosses twice to the right. Graph C reflects B across the vertical axis. Graph D has both ends up, touches the origin from below, and crosses once on either side.", width: 328, height: 315 },
   },
   {
@@ -315,7 +338,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`What is the product of all values of \(k\) so that the determinant \(\begin{vmatrix}1&2&k\\0&k&2\\-1&1&k-1\end{vmatrix}=0\)?`,
     choices: [String.raw`\(-6\)`, String.raw`\(-4\)`, String.raw`\(-1\)`, String.raw`\(3\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`To be singular, \(\det(A)=1(k(k-1)-2)-1(4-k^2)=0\). Simplifying yields \(2k^2-k-6=(2k+3)(k-2)=0\) so \(k=-\frac32\) or \(k=2\) whose product is \(-3\). Choose NOTA.`,
+    solution: String.raw`Expand down the first column, whose signs are \(+,-,+\). The middle entry vanishes. The bottom entry is \(-1\), and its minor has determinant \(2\cdot2-k\cdot k\), so that contribution is subtracted.
+To be singular, \(\det(A)=1(k(k-1)-2)-1(4-k^2)=0\). Simplifying yields \(2k^2-k-6=(2k+3)(k-2)=0\) so \(k=-\frac32\) or \(k=2\) whose product is \(-3\). Choose NOTA.`,
   },
   {
     id: 20473,
@@ -328,7 +352,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`The sequence \(a_n\) is arithmetic with \(a_3=\log_2 5\) and \(a_5=\log_2 10\). What is the value of \(a_{1037}-a_{1019}\)?`,
     choices: [String.raw`\(\log_2(\frac{1037}{1019})\)`, String.raw`\(\frac{\log_2 1037}{\log_2 1019}\)`, String.raw`\(7\)`, String.raw`\(9\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The common difference, \(d\), satisfies \(\log_2 5+2d=\log_2 10\), therefore \(d=\frac{\log_2 10-\log_2 5}{2}=\frac{\log_2 2}{2}=\frac12\). Hence, \(a_{1037}-a_{1019}=18d=18(\frac12)=9\).`,
+    solution: String.raw`An arithmetic sequence gains one common difference for each increase of one in the index. The given terms are two steps apart. The requested terms are \(1037-1019=18\) steps apart, so the initial value is unnecessary.
+The common difference, \(d\), satisfies \(\log_2 5+2d=\log_2 10\), therefore \(d=\frac{\log_2 10-\log_2 5}{2}=\frac{\log_2 2}{2}=\frac12\). Hence, \(a_{1037}-a_{1019}=18d=18(\frac12)=9\).`,
   },
   {
     id: 20474,
@@ -341,7 +366,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`To prove \(\sum_{i=1}^n i=\frac{n(n+1)}2\) is true for all positive integers \(n\ge1\) by induction, which is the correct assumption in the inductive step?`,
     choices: [String.raw`\(\sum_{i=1}^1i=\frac{1(1+1)}2\)`, String.raw`\(\sum_{i=1}^k i=\frac{k(k+1)}2\ \text{for a fixed positive integer }k\)`, String.raw`\(\sum_{i=1}^n i=\frac{n(n+1)}2\ \text{for all positive integers }n\)`, String.raw`\(\sum_{i=1}^{k+1}i=\frac{(k+1)(k+2)}2\ \text{for a positive integer }k\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The inductive step proves that if the statement holds for any given case \(n=k\), then it must also hold for the next case \(n=k+1\). Choice B correctly lists this assumption for \(n=k\).`,
+    solution: String.raw`The inductive step proves that if the statement holds for any given case \(n=k\), then it must also hold for the next case \(n=k+1\). Choice B correctly lists this assumption for \(n=k\).
+The hypothesis is \(1+\cdots+k=k(k+1)/2\). Adding \(k+1\) to both sides then gives \((k+1)(k+2)/2\). This last equality is what we must derive for the next index.`,
   },
   {
     id: 20475,
@@ -354,7 +380,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Which of the following is a Polar representation of the Cartesian equation \(4xy=x^2-y^2\)?`,
     choices: [String.raw`\(\tan(2\theta)=2\)`, String.raw`\(\cot(2\theta)=2\)`, String.raw`\(r=\cot(2\theta)\)`, String.raw`\(r=\tan(2\theta)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(x=r\cos\theta\) and \(y=r\sin\theta\) to get \(4r^2\sin\theta\cos\theta=r^2(\cos^2\theta-\sin^2\theta)\). Use the double angle identities \(\sin(2\theta)=2\sin\theta\cos\theta\) and \(\cos(2\theta)=\cos^2\theta-\sin^2\theta\) and, for \(r\ne0\), cancel \(r^2\) from both sides to get \(2\sin(2\theta)=\cos(2\theta)\) or \(\cot(2\theta)=2\). The origin is also represented by taking \(r=0\) at any of the resulting angles.`,
+    solution: String.raw`Let \(x=r\cos\theta\) and \(y=r\sin\theta\) to get \(4r^2\sin\theta\cos\theta=r^2(\cos^2\theta-\sin^2\theta)\). Use the double angle identities \(\sin(2\theta)=2\sin\theta\cos\theta\) and \(\cos(2\theta)=\cos^2\theta-\sin^2\theta\) and, for \(r\ne0\), cancel \(r^2\) from both sides to get \(2\sin(2\theta)=\cos(2\theta)\) or \(\cot(2\theta)=2\). The origin is also represented by taking \(r=0\) at any of the resulting angles.
+Dividing by \(\sin(2\theta)\) is safe at a nonzero point on the curve. If that sine vanished, the equation would force \(\cos(2\theta)\) to vanish too, which is impossible. The separate check at the origin completes the equivalence.`,
   },
   {
     id: 20476,
@@ -367,7 +394,8 @@ export const alphaMar2025Questions: Question[] = [
     question: String.raw`Let \(f(n)\) be the number of ways positive integer \(n\) can be written as the sum of 2 or more consecutive positive integers. For example, \(f(5)=1\) since \(5=2+3\) and \(f(15)=3\) since \(15=7+8\), \(15=4+5+6\), and \(15=1+2+3+4+5\). What is the value of \(f(325)\)?`,
     choices: [String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(a\) be the first term and \(n\) the length. Then \(n(2a+n-1)=650\), so \(n\) divides 650 and \(a=(650/n-n+1)/2\). Since \(a\ge1\), \(n(n+1)\le650\), giving \(2\le n\le25\). The possible divisors of \(650=2\cdot5^2\cdot13\) are \(2,5,10,13,25\), yielding starting terms \(162,63,28,19,1\). Each works, so there are five sums.
+    solution: String.raw`Suppose there are \(n\) consecutive integers starting at \(a\). The last is \(a+n-1\). The average is halfway between the first and last, so multiplying by the number of terms gives\[325=\frac{n(2a+n-1)}2.\]Thus \(n\) divides \(650\) and \(a=(650/n-n+1)/2\). The starting term must be positive, so \(650\ge n(n+1)\). Since \(25\cdot26=650\) and we need at least two terms, \(2\le n\le25\).
+Factor \(650=2\cdot5^2\cdot13\). Its divisors in that range are \(2,5,10,13,25\). Substituting each length gives starting terms \(162,63,28,19,1\) respectively. Each is a positive integer and each length determines just one start. This gives \(\boxed5\) sums.
 [[solution-diagram:alpha-2025-mar-30]]`,
   },
 ];

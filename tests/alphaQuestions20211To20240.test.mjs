@@ -9,7 +9,7 @@ test("supplied Alpha set contains all 30 sequential questions and preserved IDs"
   assert.equal(questions.length, 30);
   assert.deepEqual(questions.map(question => question.number), Array.from({ length: 30 }, (_, index) => index + 148));
   assert.deepEqual(questions.map(question => question.id), Array.from({ length: 30 }, (_, index) => index + 20211));
-  assert.equal(questions.map(question => question.answer).join(""), "DBCABCBCDDAAABCBBCCCCDEABADDCC");
+  assert.equal(questions.map(question => question.answer).join(""), "DBCABCBCDDAAABCBECCCCDEABADDCC");
   assert.ok(questions.every(question => question.division === "Alpha"));
   assert.ok(questions.every(question => question.choices.length === 5));
   assert.ok(questions.every(question => Number.isInteger(question.difficulty) && question.difficulty >= 1 && question.difficulty <= 5));
@@ -21,6 +21,20 @@ test("the set is self-contained and requires no missing illustration", () => {
   for (const question of questions) {
     assert.doesNotMatch(question.question, /diagram|figure|shown below|graph below|pictured/i);
   }
+});
+
+test("Alpha 164 rounds down before taking the population limit", () => {
+  const deer = questions.find(question => question.id === 20227);
+  assert.equal(deer.number, 164);
+  assert.match(deer.question, /\\lfloor/);
+  // After 10 days the denominator is strictly between 4 and 4.1.
+  // Evaluating exp(-1400) directly would underflow and lose the strict bound.
+  assert.ok(100 / 2 ** 10 < 0.1);
+  assert.ok(120 / 4.1 > 29);
+  assert.equal(120 / 4, 30);
+  assert.deepEqual(deer.choices, ["120", "30", "20", "1", "NOTA"]);
+  assert.equal(deer.answer, "E");
+  assert.match(deer.solution, /\\boxed\{29\}/);
 });
 
 test("the Ferris-wheel model is corrected to honor its initial position", () => {

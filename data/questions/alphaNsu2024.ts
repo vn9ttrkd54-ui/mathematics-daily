@@ -12,7 +12,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`The domain of the function \(f(x)=\frac{\sqrt{4-x^2}}{\ln(1+x)}\) is`,
     choices: [String.raw`\([-2,2]\)`, String.raw`\((-1,2]\)`, String.raw`\((-1,0)\cup(0,2]\)`, String.raw`\((-1,1)\cup(1,2]\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`We need \(4-x^2\ge0\), i.e., \(x\in[-2,2]\), and \(1+x>0\), i.e., \(x>-1\). Also \(1+x\ne1\), i.e., \(x\ne0\), since the denominator cannot vanish. So \(x\in(-1,0)\cup(0,2]\).`,
+    solution: String.raw`Intersect three conditions. A square root allows zero under the radical. A logarithm requires a strictly positive argument, and using it as a denominator also excludes \(\ln 1=0\).
+We need \(4-x^2\ge0\), i.e., \(x\in[-2,2]\), and \(1+x>0\), i.e., \(x>-1\). Also \(1+x\ne1\), i.e., \(x\ne0\), since the denominator cannot vanish. So \(x\in(-1,0)\cup(0,2]\).`,
   },
   {
     id: 20692,
@@ -25,7 +26,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=\frac{1-x}{1+x}\). Which of the following is an odd function?`,
     choices: [String.raw`\(f(x-1)-1\)`, String.raw`\(f(x-1)+1\)`, String.raw`\(f(x+1)-1\)`, String.raw`\(f(x+1)+1\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Write \(f(x)=2/(1+x)-1\). Then \(f(x-1)+1=2/x\) is odd. A equals \(2/x-2\), which fails the sign test, and C and D have domains excluding \(-2\) but including \(2\).`,
+    solution: String.raw`For an odd function \(h\), every allowed \(x\) must have \(-x\) in the domain and \(h(-x)=-h(x)\). Split the numerator as \(1-x=2-(1+x)\) to see which shifts remove the constant and center the excluded point at zero.
+Write \(f(x)=2/(1+x)-1\). Then \(f(x-1)+1=2/x\) is odd. A equals \(2/x-2\), which fails the sign test, and C and D have domains excluding \(-2\) but including \(2\).`,
   },
   {
     id: 20693,
@@ -38,7 +40,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`In \(\triangle ABC\) (with opposite sides \(a,b,c\), respectively), if \(A=\frac\pi3\), \(b=2\), \(c=4\), find \(a\).`,
     choices: [String.raw`\(12\)`, String.raw`\(2\sqrt3\)`, String.raw`\(2\sqrt5\)`, String.raw`\(2\sqrt2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`By the law of cosines, \(a^2=2^2+4^2-2(2)(4)\cos(\pi/3)=20-8=12\). Thus \(a=2\sqrt3\).`,
+    solution: String.raw`The known sides \(b,c\) meet at the given angle \(A\), so the opposite side satisfies \(a^2=b^2+c^2-2bc\cos A\). Here \(\cos(\pi/3)=1/2\). After solving for \(a^2\), take the positive root because \(a\) is a length.
+By the law of cosines, \(a^2=2^2+4^2-2(2)(4)\cos(\pi/3)=20-8=12\). Thus \(a=2\sqrt3\).`,
   },
   {
     id: 20694,
@@ -51,7 +54,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=\begin{cases}x+2,&x\le0\\x+\frac1x,&x>0.\end{cases}\) If \(f(f(a))=2\), then what are all possible values of \(a\)?`,
     choices: [String.raw`\(0\) or \(1\)`, String.raw`\(-1\) or \(1\)`, String.raw`\(0\) or \(-2\)`, String.raw`\(-2\) or \(-1\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`If \(f(y)=2\), the first branch gives \(y=0\) and the second gives \((y-1)^2=0\), so \(y=1\). For positive \(a\), \(a+1/a\ge2\), ruling out that branch for the inner value. Solving \(a+2=0\) or \(1\) gives \(a=-2\) or \(-1\).`,
+    solution: String.raw`Work backward through the composition, writing \(y=f(a)\). For a positive input \(t\), the second branch satisfies \(t+1/t-2=(t-1)^2/t\ge0\). It takes the value \(2\) only at \(t=1\).
+If \(f(y)=2\), the first branch gives \(y=0\) and the second gives \((y-1)^2=0\), so \(y=1\). For positive \(a\), \(a+1/a\ge2\), ruling out that branch for the inner value. Solving \(a+2=0\) or \(1\) gives \(a=-2\) or \(-1\).`,
   },
   {
     id: 20695,
@@ -64,7 +68,7 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(a,b,c\) be real numbers. Define a binary operation \(a\star b=ab+a-b\). Which of the following is NOT an identity?`,
     choices: [String.raw`\(a\star a=a^2\)`, String.raw`\(a\star b=(-b)\star(-a)\)`, String.raw`\((a\star b)\star a=a^2\star b\)`, String.raw`\((a\star b)\star c=(a\star c)\star b\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`A and B follow by direct substitution. For C, \((ab+a-b)a+(ab+a-b)-a=a^2b+a^2-b=a^2\star b\). For D, \((a\star b)\star c=abc+ac-bc+ab+a-b-c\) is unchanged on exchanging \(b,c\). All four are correct.`,
+    solution: String.raw`For A, \(a\star a=a^2+a-a=a^2\). For B, \((-b)\star(-a)=ab-b+a=a\star b\). For C, insert \(ab+a-b\) as the first input and \(a\) as the second. The result simplifies to \(a^2b+a^2-b=a^2\star b\). For D, expanding \((a\star b)\star c\) gives \(abc+ac-bc+ab+a-b-c\). Swapping \(b\) and \(c\) leaves every term unchanged, so this equals \((a\star c)\star b\). All four are identities, so select NOTA.`,
   },
   {
     id: 20696,
@@ -77,7 +81,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(x\) and \(y\) be real numbers such that \(x>y>0\). Which of the following is always true?`,
     choices: [String.raw`\((\tfrac12)^{1/x}-(\tfrac12)^{1/y}<0\)`, String.raw`\(\cos x-\cos y<0\)`, String.raw`\((\tfrac12)^x-(\tfrac12)^y<0\)`, String.raw`\(\ln(x-y)>0\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Since \((1/2)^t\) is decreasing, \((1/2)^x<(1/2)^y\). Also \(1/x<1/y\), so A has the wrong sign. Cosine is periodic, and taking \(x-y=1\) makes the logarithm zero. Only C always holds.`,
+    solution: String.raw`Since \((1/2)^t\) is decreasing, \((1/2)^x<(1/2)^y\). Also \(1/x<1/y\), so A has the wrong sign. Cosine is periodic, and taking \(x-y=1\) makes the logarithm zero. Only C always holds.
+For example \(x=2\pi,y=\pi\) gives \(\cos x-\cos y=2\), disproving B. In A the reciprocal reverses the order and the decreasing exponential reverses it again, giving a positive difference.`,
   },
   {
     id: 20697,
@@ -90,7 +95,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Evaluate \(\sum_{k=1}^\infty 2(\frac23)^{k-1}\).`,
     choices: [String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(9\)`, String.raw`\(\infty\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`This is a convergent geometric series with first term \(2\) and common ratio \(r=2/3\). Thus \(2+4/3+8/9+\cdots=2/(1-2/3)=6\).`,
+    solution: String.raw`This is a convergent geometric series with first term \(2\) and common ratio \(r=2/3\). Thus \(2+4/3+8/9+\cdots=2/(1-2/3)=6\).
+To derive the sum, multiply \(S\) by \(2/3\). This shifts the series by one term. Subtracting cancels the entire tail, leaving \(S-(2/3)S=2\). This works because the powers of \(2/3\) tend to zero.`,
   },
   {
     id: 20698,
@@ -103,7 +109,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`If \(x\) is such a real number that \(x+\frac1x=3\), then \(\frac{x^2}{x^4+x^2+1}\) equals`,
     choices: [String.raw`\(8\)`, String.raw`\(9\)`, String.raw`\(\frac14\)`, String.raw`\(\frac18\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Divide by \(x^2\) in the numerator and denominator. The expression becomes \(1/(x^2+1+x^{-2})=1/((x+1/x)^2-1)=1/(9-1)=1/8\).`,
+    solution: String.raw`The given reciprocal requires \(x\ne0\). Squaring the known sum produces \(x^2+2+1/x^2\), so look for a way to make the outer powers in the denominator reciprocal to one another.
+Divide by \(x^2\) in the numerator and denominator. The expression becomes \(1/(x^2+1+x^{-2})=1/((x+1/x)^2-1)=1/(9-1)=1/8\).`,
   },
   {
     id: 20699,
@@ -116,7 +123,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(\triangle ABC\) be a triangle with interior angles \(\alpha,\beta,\gamma\), where \(\alpha\) is acute. If \((3-4\sin^2\alpha)^2+(\frac{\sqrt3}2-\cos\beta)^2=0\), then \(\triangle ABC\) is`,
     choices: ["an acute triangle", "a right triangle", "an obtuse triangle", "non-existent", "NOTA"],
     answer: "B",
-    solution: String.raw`Both squares must vanish, so \(\sin\alpha=\sqrt3/2=\cos\beta\). The acute-angle condition selects \(\alpha=\pi/3\) rather than \(2\pi/3\). Thus \(\beta=\pi/6\) and \(\gamma=\pi-\alpha-\beta=\pi/2\). The triangle is right.`,
+    solution: String.raw`The squares of real numbers are nonnegative. If either were positive, adding the other could never bring the sum back to zero. This lets us solve the two angle conditions separately.
+Both squares must vanish, so \(\sin\alpha=\sqrt3/2=\cos\beta\). The acute-angle condition selects \(\alpha=\pi/3\) rather than \(2\pi/3\). Thus \(\beta=\pi/6\) and \(\gamma=\pi-\alpha-\beta=\pi/2\). The triangle is right.`,
   },
   {
     id: 20700,
@@ -129,7 +137,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(a_1=1,a_2=2\), and \(a_{n+2}=a_n+(-1)^n\), \(n=1,2,\ldots\). Then \(a_1+a_2+\cdots+a_{40}\) equals`,
     choices: [String.raw`\(-60\)`, String.raw`\(80\)`, String.raw`\(60\)`, String.raw`\(90\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For any positive integer \(k\), \(a_{2k+2}=a_{2k}+1\) and \(a_{2k+1}=a_{2k-1}-1\). Thus \(a_{2k+2}+a_{2k+1}=a_{2k}+a_{2k-1}\). Each consecutive pair beginning with an odd index sums to \(a_1+a_2=3\). The twenty pairs give \(20(3)=60\).`,
+    solution: String.raw`The recurrence skips one position. The first few terms are \(1,2,0,3,-1,4\), suggesting that each step down in an odd position is balanced by a step up in the neighboring even position.
+For any positive integer \(k\), \(a_{2k+2}=a_{2k}+1\) and \(a_{2k+1}=a_{2k-1}-1\). Thus \(a_{2k+2}+a_{2k+1}=a_{2k}+a_{2k-1}\). Each consecutive pair beginning with an odd index sums to \(a_1+a_2=3\). The twenty pairs give \(20(3)=60\).`,
   },
   {
     id: 20701,
@@ -142,7 +151,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=\ln(x^2-2x-8)\). If \(f(x)\) is an increasing function defined throughout the interval \((a,\infty)\), then the smallest possible value of \(a\) is`,
     choices: [String.raw`\(-\infty\)`, String.raw`\(-2\)`, String.raw`\(4\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The logarithm needs \((x-4)(x+2)>0\), so its domain is \(x<-2\) or \(x>4\). The entire ray must avoid the gap. On \(x>4\), \((x-1)^2-9\) is increasing and so is its logarithm. Thus the smallest \(a\) is \(4\).`,
+    solution: String.raw`The logarithm needs \((x-4)(x+2)>0\), so its domain is \(x<-2\) or \(x>4\). The entire ray must avoid the gap. On \(x>4\), \((x-1)^2-9\) is increasing and so is its logarithm. Thus the smallest \(a\) is \(4\).
+Any \(a<4\) puts \(x=4\) inside \((a,\infty)\), where the logarithm would have argument zero. Choosing \(a=4\) excludes that endpoint, as required.`,
   },
   {
     id: 20702,
@@ -155,7 +165,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`The equation \(x^2+y^2+10x-6y+25=0\) represents`,
     choices: [String.raw`the circle with center at \((-5,3)\) and radius \(3\)`, String.raw`the circle with center at \((-5,3)\) and radius \(5\)`, String.raw`the circle with center at \((5,-3)\) and radius \(3\)`, String.raw`the ellipse with foci at \((-5,3)\) and \((5,3)\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Complete each square to obtain \((x+5)^2+(y-3)^2=25+9-25=9\). It is the circle centered at \((-5,3)\) with radius \(3\).`,
+    solution: String.raw`Split the constant between the completed squares using \(x^2+10x=(x+5)^2-25\) and \(y^2-6y=(y-3)^2-9\). Compare with \((x-h)^2+(y-k)^2=r^2\) to read off the center and radius.
+Complete each square to obtain \((x+5)^2+(y-3)^2=25+9-25=9\). It is the circle centered at \((-5,3)\) with radius \(3\).`,
   },
   {
     id: 20703,
@@ -168,7 +179,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=e^{-x}-\ln(x+a)\). If \(f(c)=0\) for some \(c>0\), which of the following intervals shows all possible real values of \(a\)?`,
     choices: [String.raw`\((-1/e,+\infty)\)`, String.raw`\((-e,+\infty)\)`, String.raw`\((-\infty,1/e)\)`, String.raw`\((-\infty,e)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Solving \(\ln(c+a)=e^{-c}\) gives \(a=e^{e^{-c}}-c\). This is continuous and strictly decreasing for \(c>0\). It approaches \(e\) as \(c\) approaches zero from above and tends to \(-\infty\) as \(c\) grows. Every value below \(e\) occurs, and the endpoint does not.`,
+    solution: String.raw`Solving \(\ln(c+a)=e^{-c}\) gives \(a=e^{e^{-c}}-c\). This is continuous and strictly decreasing for \(c>0\). It approaches \(e\) as \(c\) approaches zero from above and tends to \(-\infty\) as \(c\) grows. Every value below \(e\) occurs, and the endpoint does not.
+Indeed, increasing \(c\) decreases both \(e^{e^{-c}}\) and \(-c\). The first term tends to \(1\) as \(c\) grows. Also \(c+a=e^{e^{-c}}>0\) throughout, so every value obtained respects the logarithm's domain.`,
   },
   {
     id: 20704,
@@ -181,7 +193,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Compute \(\frac{\sin30^\circ}{\cos45^\circ-\cos60^\circ}-2\sin45^\circ+\sqrt3\tan30^\circ\).`,
     choices: [String.raw`\(2\)`, String.raw`\(\frac{\sqrt3}2\)`, String.raw`\(\sqrt3-\sqrt2\)`, String.raw`\(\frac{\sqrt2}2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The first term is \((1/2)/(\sqrt2/2-1/2)=1/(\sqrt2-1)=\sqrt2+1\). The remaining terms are \(-\sqrt2\) and \(1\). Adding gives \(2\).`,
+    solution: String.raw`Substitute the special-angle values \(\sin30^\circ=\cos60^\circ=1/2\), \(\sin45^\circ=\cos45^\circ=\sqrt2/2\) and \(\tan30^\circ=1/\sqrt3\). Rationalize the first fraction with \(\sqrt2+1\) since \((\sqrt2-1)(\sqrt2+1)=1\).
+The first term is \((1/2)/(\sqrt2/2-1/2)=1/(\sqrt2-1)=\sqrt2+1\). The remaining terms are \(-\sqrt2\) and \(1\). Adding gives \(2\).`,
   },
   {
     id: 20705,
@@ -194,7 +207,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=\sqrt{(x-1)^2}+\frac{|x|}x\). Find \(f(\frac32)f(-1)f(\frac15)\).`,
     choices: [String.raw`\(1\)`, String.raw`\(\frac{27}{10}\)`, String.raw`\(\frac59\)`, String.raw`\(\frac32\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The radical equals \(|x-1|\) and the other term is the sign of \(x\). Thus \(f(3/2)=1/2+1=3/2\), \(f(-1)=2-1=1\), and \(f(1/5)=4/5+1=9/5\). Multiplying gives \(27/10\).`,
+    solution: String.raw`A square root returns the nonnegative magnitude, even when \(x-1\) is negative. Compare each input to \(1\) for the radical and separately to \(0\) for the quotient. At \(x=1/5\), for example, those two signs differ.
+The radical equals \(|x-1|\) and the other term is the sign of \(x\). Thus \(f(3/2)=1/2+1=3/2\), \(f(-1)=2-1=1\), and \(f(1/5)=4/5+1=9/5\). Multiplying gives \(27/10\).`,
   },
   {
     id: 20706,
@@ -207,7 +221,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(p(x)\) be a polynomial. Suppose that \(x-1\) divides \(p(x^k)\) for some positive integer \(k\). Which of the following statements must be correct?`,
     choices: [String.raw`\(x+1\) divides \(p(x)\)`, String.raw`\(x^2-1\) divides \(p(x)\)`, String.raw`\(x^2-1\) divides \(p(x+1)\)`, String.raw`\(x^k-1\) divides \(p(x^k)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Since \(x-1\) divides \(p(x^k)\), we have \(p(1^k)=p(1)=0\). Thus \(p(x)=(x-1)q(x)\) for a polynomial \(q\). Substitution gives \(p(x^k)=(x^k-1)q(x^k)\). Taking \(p(x)=x-1\) shows none of A–C is guaranteed.`,
+    solution: String.raw`Since \(x-1\) divides \(p(x^k)\), we have \(p(1^k)=p(1)=0\). Thus \(p(x)=(x-1)q(x)\) for a polynomial \(q\). Substitution gives \(p(x^k)=(x^k-1)q(x^k)\). Taking \(p(x)=x-1\) shows none of A–C is guaranteed.
+In the counterexample \(p(-1)=-2\), so neither \(x+1\) nor \(x^2-1\) divides \(p(x)\). Also \(p(x+1)=x\) has degree one, too small for \(x^2-1\) to divide it. Therefore only D is forced.`,
   },
   {
     id: 20707,
@@ -220,7 +235,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f\) and \(g\) be functions that satisfy \(f(x)+f(y)+g(x)-g(y)=\sin x+\cos y\) for all \(x,y\in\mathbb R\). If \(g(0)=1\), which of the following is NOT correct?`,
     choices: [String.raw`\(f(0)=\frac12\)`, String.raw`\(g(\frac\pi2)=2\)`, String.raw`\(g(\pi)=2\)`, String.raw`\(f(0)+g(0)=g(\frac\pi4)\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Setting \(x=y\) reveals \(2f(x)=\sin x+\cos x\). Putting \(y=0\) with \(g(0)=1\) gives \(g(x)=(\sin x-\cos x)/2+3/2\). Hence \(f(0)=1/2\), \(g(\pi/2)=g(\pi)=2\) and \(g(\pi/4)=3/2=f(0)+g(0)\). All four are correct.`,
+    solution: String.raw`Setting \(x=y\) reveals \(2f(x)=\sin x+\cos x\). Putting \(y=0\) with \(g(0)=1\) gives \(g(x)=(\sin x-\cos x)/2+3/2\). Hence \(f(0)=1/2\), \(g(\pi/2)=g(\pi)=2\) and \(g(\pi/4)=3/2=f(0)+g(0)\). All four are correct.
+For the second substitution the equation reads \(f(x)+1/2+g(x)-1=\sin x+1\). Isolating \(g(x)\) and subtracting \((\sin x+\cos x)/2\) gives the expression above. Since none of the listed statements is false, choose NOTA.`,
   },
   {
     id: 20708,
@@ -233,7 +249,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`The solution set of the logarithmic equation \(\ln(x-4)=\ln(x+6)-\ln x\) is`,
     choices: [String.raw`\(\{-1,6\}\)`, String.raw`\(\{5,1,6\}\)`, String.raw`\(\{6\}\)`, String.raw`\(\{5,-5,1\}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The domain requires \(x>4\). Combining the logarithms gives \(x-4=(x+6)/x\), or \(x^2-5x-6=(x-6)(x+1)=0\). Only \(6\) belongs to the domain.`,
+    solution: String.raw`The three arguments \(x-4,x+6,x\) must all be positive. On that domain \(\ln u-\ln v=\ln(u/v)\) and equal natural logarithms have equal arguments. Check the resulting roots against the original inequalities.
+The domain requires \(x>4\). Combining the logarithms gives \(x-4=(x+6)/x\), or \(x^2-5x-6=(x-6)(x+1)=0\). Only \(6\) belongs to the domain.`,
   },
   {
     id: 20709,
@@ -246,7 +263,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`The points of intersection of the graphs of \(x^2+y^2=25\) and \((x-4)^2+(y+2)^2=25\) are`,
     choices: [String.raw`\((-5,0)\) and \((4,3)\)`, String.raw`\((0,5)\) and \((4,-3)\)`, String.raw`\((0,-5)\) and \((4,3)\)`, String.raw`\((0,-5),(0,5),(5,0)\), and \((-5,0)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Expanding the second equation and using the first gives \(25=25-8x+4y+20\). Thus \(y=2x-5\). Substitution gives \(x^2+(2x-5)^2=25\), or \(5x(x-4)=0\). The two points are \((0,-5)\) and \((4,3)\).`,
+    solution: String.raw`Both circles have the same \(x^2+y^2\) terms. Subtracting their equations eliminates those terms, leaving a line containing both intersections. Solving the line together with either circle therefore finds every intersection.
+Expanding the second equation and using the first gives \(25=25-8x+4y+20\). Thus \(y=2x-5\). Substitution gives \(x^2+(2x-5)^2=25\), or \(5x(x-4)=0\). The two points are \((0,-5)\) and \((4,3)\).`,
   },
   {
     id: 20710,
@@ -259,7 +277,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(A=\frac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}\), where \(i=\sqrt{-1}\). Which of the following is correct?`,
     choices: [String.raw`\(A^2=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\)`, String.raw`\(A^2=2A\)`, String.raw`\(A^8=\begin{pmatrix}1&0\\0&1\end{pmatrix}\)`, String.raw`\(A^{-1}=\sqrt2 A\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Multiply to find \(A^2=i\begin{pmatrix}0&1\\1&0\end{pmatrix}\) since \(1+i^2=0\). The exchange matrix squares to \(I\), so \(A^4=-I\) and \(A^8=I\). D would imply \(A^2=I/\sqrt2\), contradicting the computed square.`,
+    solution: String.raw`Multiply to find \(A^2=i\begin{pmatrix}0&1\\1&0\end{pmatrix}\) since \(1+i^2=0\). The exchange matrix squares to \(I\), so \(A^4=-I\) and \(A^8=I\). D would imply \(A^2=I/\sqrt2\), contradicting the computed square.
+Before applying the scale factor \((1/\sqrt2)^2\), each off-diagonal entry is \(1\cdot i+i\cdot1=2i\). The zero diagonal rules out A and B. Squaring twice more confirms C.`,
   },
   {
     id: 20711,
@@ -272,7 +291,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`If \(z=-1+\sqrt3i\), where \(i=\sqrt{-1}\), then \(\frac z{z\bar z-1}\) equals`,
     choices: [String.raw`\(-1+\sqrt3i\)`, String.raw`\(-1-\sqrt3i\)`, String.raw`\(-\frac13-\frac{\sqrt3}3i\)`, String.raw`\(-\frac13+\frac{\sqrt3}3i\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The product \(z\bar z=|z|^2=(-1)^2+(\sqrt3)^2=4\). The denominator is \(3\), so the quotient is \(z/3=-1/3+(\sqrt3/3)i\).`,
+    solution: String.raw`The conjugate \(\bar z=-1-\sqrt3i\) changes the sign of the imaginary part. Multiplying the pair cancels the cross terms since \((a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2\).
+The product \(z\bar z=|z|^2=(-1)^2+(\sqrt3)^2=4\). The denominator is \(3\), so the quotient is \(z/3=-1/3+(\sqrt3/3)i\).`,
   },
   {
     id: 20712,
@@ -285,7 +305,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Evaluate the determinant \(\begin{vmatrix}1&2&3\\3&1&2\\2&3&1\end{vmatrix}\).`,
     choices: [String.raw`\(18\)`, String.raw`\(0\)`, String.raw`\(6\)`, String.raw`\(3\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Expand along the first row. The determinant equals \(1(1-6)-2(3-4)+3(9-2)=-5+2+21=18\).`,
+    solution: String.raw`The cofactor signs across the first row are \(+,-,+\). For each entry remove its row and column and compute the remaining determinant as \(ad-bc\). For instance the first minor has rows \((1,2)\) and \((3,1)\), giving \(1-6\).
+Expand along the first row. The determinant equals \(1(1-6)-2(3-4)+3(9-2)=-5+2+21=18\).`,
   },
   {
     id: 20713,
@@ -298,7 +319,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`\(\lim_{x\to4}\frac{\sqrt{2x+1}-3}{\sqrt{x-2}-\sqrt2}\) is equal to`,
     choices: [String.raw`\(\frac{\sqrt2}3\)`, String.raw`\(\frac{2\sqrt3}3\)`, String.raw`\(\frac{3\sqrt2}2\)`, String.raw`\(\frac{2\sqrt2}3\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Rationalize both differences. The numerator becomes \(2(x-4)/(\sqrt{2x+1}+3)\) and the denominator becomes \((x-4)/(\sqrt{x-2}+\sqrt2)\). Cancel \(x-4\) before taking the limit to obtain \(2(2\sqrt2)/6=2\sqrt2/3\).`,
+    solution: String.raw`Substitution gives \(0/0\). Use \((a-b)(a+b)=a^2-b^2\) to reveal the shared factor. The squared differences are \((2x+1)-9=2(x-4)\) and \((x-2)-2=x-4\).
+Rationalize both differences. The numerator becomes \(2(x-4)/(\sqrt{2x+1}+3)\) and the denominator becomes \((x-4)/(\sqrt{x-2}+\sqrt2)\). Cancel \(x-4\) before taking the limit to obtain \(2(2\sqrt2)/6=2\sqrt2/3\).`,
   },
   {
     id: 20714,
@@ -311,7 +333,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=2\cos^2(x+\theta)-1\), where \(\theta\) is some real number. If \(f(x)\) is an odd function in \(x\), then which of the following is a possible value for \(\theta\)?`,
     choices: [String.raw`\(0\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\frac{5\pi}4\)`, String.raw`\(\frac\pi3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`We have \(f(x)=\cos(2x+2\theta)\). Oddness requires \(f(0)=\cos2\theta=0\), so \(\theta=\pi/4+n\pi/2\). Each such value gives \(f(x)=\pm\sin2x\), indeed odd. Of the given answers only \(5\pi/4\) works.`,
+    solution: String.raw`We have \(f(x)=\cos(2x+2\theta)\). Oddness requires \(f(0)=\cos2\theta=0\), so \(\theta=\pi/4+n\pi/2\). Each such value gives \(f(x)=\pm\sin2x\), indeed odd. Of the given answers only \(5\pi/4\) works.
+For sufficiency, expand the shifted cosine as \(\cos2x\cos2\theta-\sin2x\sin2\theta\). The even term vanishes when \(\cos2\theta=0\). The remaining sine term changes sign under \(x\mapsto-x\).`,
   },
   {
     id: 20715,
@@ -324,7 +347,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(u=(1,2,3),v=(2,3,5)\). The cross product \(u\times v\) is`,
     choices: [String.raw`\((-1,-1,1)\)`, String.raw`\((2,6,15)\)`, String.raw`\((1,1,-1)\)`, String.raw`\((1,-1,-1)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For a cross product, take the signed two-by-two minors of the array with rows \(u\) and \(v\). In coordinate order the cross product is \((2\cdot5-3\cdot3,3\cdot2-1\cdot5,1\cdot3-2\cdot2)=(1,1,-1)\).`,
+    solution: String.raw`For a cross product, take the signed two-by-two minors of the array with rows \(u\) and \(v\). In coordinate order the cross product is \((2\cdot5-3\cdot3,3\cdot2-1\cdot5,1\cdot3-2\cdot2)=(1,1,-1)\).
+The middle coordinate has the opposite minor sign, giving \(-(1\cdot5-3\cdot2)=1\). As a check, the result is perpendicular to both inputs since \(1+2-3=0\) and \(2+3-5=0\).`,
   },
   {
     id: 20716,
@@ -337,7 +361,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`\(\lim_{n\to\infty}\left(\frac{1+2+\cdots+n}{n^2}\right)^2\) is equal to`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(\frac14\)`, String.raw`\(2\)`, String.raw`\(1\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Note that \(1+2+\cdots+n=n(n+1)/2\). After cancellation the expression is \(((1+1/n)/2)^2\), which approaches \((1/2)^2=1/4\).`,
+    solution: String.raw`Write the sum forward and backward and add. Each of the \(n\) pairs totals \(n+1\), so twice the numerator inside the parentheses is \(n(n+1)\). Divide by \(n^2\) before taking the limit, using \(1/n\to0\).
+Note that \(1+2+\cdots+n=n(n+1)/2\). After cancellation the expression is \(((1+1/n)/2)^2\), which approaches \((1/2)^2=1/4\).`,
   },
   {
     id: 20717,
@@ -350,7 +375,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(A=\begin{pmatrix}1&x\\y&-1\end{pmatrix}\), where \(x,y\in\mathbb C\). Let \(\lambda_1,\lambda_2\) be its two eigenvalues, counted with algebraic multiplicity. Which of the following statements must be true?`,
     choices: [String.raw`\(\lambda_1=1,\ \lambda_2=-1\)`, String.raw`\(\lambda_1=x,\ \lambda_2=y\)`, String.raw`\(\lambda_1+\lambda_2=0\)`, String.raw`\(\lambda_1\lambda_2=xy+1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For \(Av=\lambda v\) with \(v\ne0\), \(\det(A-\lambda I)=0\). This gives \((1-\lambda)(-1-\lambda)-xy=\lambda^2-1-xy=0\). The sum of the two roots is the trace \(0\), and the product is \(-1-xy\). The sum remains zero even for a repeated root.`,
+    solution: String.raw`Rearranging the eigenvector equation gives \((A-\lambda I)v=0\). A nonzero vector in the kernel means this matrix is singular. In the resulting monic quadratic, the negative linear coefficient gives the sum by Vieta's formulas.
+For \(Av=\lambda v\) with \(v\ne0\), \(\det(A-\lambda I)=0\). This gives \((1-\lambda)(-1-\lambda)-xy=\lambda^2-1-xy=0\). The sum of the two roots is the trace \(0\), and the product is \(-1-xy\). The sum remains zero even for a repeated root.`,
   },
   {
     id: 20718,
@@ -363,7 +389,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Let \(\alpha\in(0,\frac\pi2)\) and \(\beta\in(0,\frac\pi2)\). If \(\tan\alpha=\frac{1+\sin\beta}{\cos\beta}\), then which identity must hold?`,
     choices: [String.raw`\(3\alpha-\beta=\frac\pi2\)`, String.raw`\(2\alpha-\beta=\frac\pi2\)`, String.raw`\(3\alpha+\beta=\frac\pi2\)`, String.raw`\(2\alpha+\beta=\frac\pi2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Replace \(\tan\alpha\) by \(\sin\alpha/\cos\alpha\). Then \(\sin\alpha\cos\beta=\cos\alpha(1+\sin\beta)\). Thus \(\sin(\alpha-\beta)=\cos\alpha=\sin(\pi/2-\alpha)\). Both angles are in \((-\pi/2,\pi/2)\), where sine is one-to-one. Hence \(\alpha-\beta=\pi/2-\alpha\), or \(2\alpha-\beta=\pi/2\).`,
+    solution: String.raw`Both cosines are strictly positive, so cross multiplication is valid. Expand the right side and move the term containing \(\sin\beta\) to the left. The resulting two products have exactly the form of the sine of a difference.
+Replace \(\tan\alpha\) by \(\sin\alpha/\cos\alpha\). Then \(\sin\alpha\cos\beta=\cos\alpha(1+\sin\beta)\). Thus \(\sin(\alpha-\beta)=\cos\alpha=\sin(\pi/2-\alpha)\). Both angles are in \((-\pi/2,\pi/2)\), where sine is one-to-one. Hence \(\alpha-\beta=\pi/2-\alpha\), or \(2\alpha-\beta=\pi/2\).`,
   },
   {
     id: 20719,
@@ -376,7 +403,8 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`Which of the following is a polar equation equivalent to the rectangular equation \(x^2+(y-2)^2=4\)?`,
     choices: [String.raw`\(r=\sin\theta\)`, String.raw`\(r=2\sin\theta\)`, String.raw`\(r=4\sin\theta\)`, String.raw`\(r=\sin\theta+2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Expanding gives \(x^2+y^2=4y\). Substitute \(x=r\cos\theta,y=r\sin\theta\) to obtain \(r^2=4r\sin\theta\). For nonzero \(r\) this gives \(r=4\sin\theta\), which also includes the origin at \(\theta=0\).`,
+    solution: String.raw`Expanding gives \(x^2+y^2=4y\). Substitute \(x=r\cos\theta,y=r\sin\theta\) to obtain \(r^2=4r\sin\theta\). For nonzero \(r\) this gives \(r=4\sin\theta\), which also includes the origin at \(\theta=0\).
+The substitution works because \(r^2(\cos^2\theta+\sin^2\theta)=r^2\). Factoring gives \(r(r-4\sin\theta)=0\). Checking \(r=0\) separately ensures division does not omit the point where the circle touches the origin.`,
   },
   {
     id: 20720,
@@ -389,6 +417,7 @@ export const alphaNsu2024Questions: Question[] = [
     question: String.raw`A drawer contains red socks and black socks. When two socks are drawn at random without replacement, the probability that both are red is \(\frac12\). How small can the number of socks in the drawer be?`,
     choices: [String.raw`\(4\)`, String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(r\) be the number of red socks and \(n\) the total. We need \(\binom r2/\binom n2=1/2\). For \(n=2,3\) the number of pairs is \(1,3\) respectively, so exactly half cannot be favorable. With \(n=4\) and \(r=3\), three of the six pairs are red, giving the minimum \(4\).`,
+    solution: String.raw`Drawing two different socks without replacement makes each unordered pair equally likely. With \(m\) socks there are \(m(m-1)/2\) pairs, since choosing first and second in order counts each pair twice.
+Let \(r\) be the number of red socks and \(n\) the total. We need \(\binom r2/\binom n2=1/2\). For \(n=2,3\) the number of pairs is \(1,3\) respectively, so exactly half cannot be favorable. With \(n=4\) and \(r=3\), three of the six pairs are red, giving the minimum \(4\).`,
   },
 ];

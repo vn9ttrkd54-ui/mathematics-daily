@@ -12,7 +12,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`How far from the origin is the intersection point of the lines \(y=2x+3\) and \(y=3x+2\)?`,
     choices: [String.raw`\(2\sqrt5\)`, String.raw`\(\sqrt{26}\)`, String.raw`\(5\sqrt2\)`, String.raw`\(3\sqrt3\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`At the intersection the two formulas for \(y\) agree. Solve \(2x+3=3x+2\) to find \(x=1\) so \(y=5\). The point \((1,5)\) is \(\sqrt{1^2+5^2}=\sqrt{26}\) from the origin.`,
+    solution: String.raw`The two steps use different facts. A point on both lines has one common height, and its coordinates give the horizontal and vertical legs of a right triangle back to the origin.
+At the intersection the two formulas for \(y\) agree. Solve \(2x+3=3x+2\) to find \(x=1\) so \(y=5\). The point \((1,5)\) is \(\sqrt{1^2+5^2}=\sqrt{26}\) from the origin.`,
   },
   {
     id: 20782,
@@ -25,7 +26,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`For real number \(x\), if \(\sqrt{\sqrt[3]{\sqrt[4]x}}=2\), then what is \(\sqrt{\sqrt{\sqrt x}}\)?`,
     choices: [String.raw`\(4\)`, String.raw`\(8\)`, String.raw`\(16\)`, String.raw`\(64\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The nested roots give \(x^{(1/4)(1/3)(1/2)}=x^{1/24}=2\), so \(x=2^{24}\). Three square roots give \(x^{1/8}\). So \((2^{24})^{1/8}=2^3=8\).`,
+    solution: String.raw`Taking an \(m\)th root raises a positive number to \(1/m\). Each successive root acts on the entire previous expression, so the exponents multiply.
+The nested roots give \(x^{(1/4)(1/3)(1/2)}=x^{1/24}=2\), so \(x=2^{24}\). Three square roots give \(x^{1/8}\). So \((2^{24})^{1/8}=2^3=8\).`,
   },
   {
     id: 20783,
@@ -38,7 +40,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`What is the maximum value of \(f(x)=8-(2x+1)^2\)?`,
     choices: [String.raw`\(16\)`, String.raw`\(9\)`, String.raw`\(8\)`, String.raw`\(6\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Since \((2x+1)^2\) is nonnegative, \(8-(2x+1)^2\le8\). At \(x=-1/2\) the square is zero, so the maximum is \(8\).`,
+    solution: String.raw`Write the function as a fixed starting value minus a penalty. To maximize it, make the penalty as small as possible. Solving \(2x+1=0\) gives the only input where that penalty vanishes.
+Since \((2x+1)^2\) is nonnegative, \(8-(2x+1)^2\le8\). At \(x=-1/2\) the square is zero, so the maximum is \(8\).`,
   },
   {
     id: 20784,
@@ -51,7 +54,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`An ellipse has foci \((\pm6,0)\) and vertices \((\pm10,0)\). Find the product of the \(y\)-intercepts.`,
     choices: [String.raw`\(-36\)`, String.raw`\(-48\)`, String.raw`\(-64\)`, String.raw`\(-136\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For this ellipse, \(a=10,c=6\) so \(b^2=a^2-c^2=100-36=64\) and \(b=8\). The \(y\)-intercepts are \((0,\pm8)\) and the desired product is \(-8\cdot8=-64\).`,
+    solution: String.raw`The vertices and foci share the horizontal axis and have midpoint \((0,0)\). Their distances from the center give the semimajor axis \(a\) and focal distance \(c\). In \(x^2/a^2+y^2/b^2=1\), setting \(x=0\) gives \(y=\pm b\).
+For this ellipse, \(a=10,c=6\) so \(b^2=a^2-c^2=100-36=64\) and \(b=8\). The \(y\)-intercepts are \((0,\pm8)\) and the desired product is \(-8\cdot8=-64\).`,
   },
   {
     id: 20785,
@@ -64,7 +68,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=x^2-x\) and \(g(x)=x+1\). What is the value of \((f\circ g)(2)-(g\circ f)(2)\)?`,
     choices: [String.raw`\(-3\)`, String.raw`\(3\)`, String.raw`\(6\)`, String.raw`\(0\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`In each composition, evaluate the inside function first. \((f\circ g)(2)=f(g(2))=f(3)=3^2-3=6\) and \((g\circ f)(2)=g(f(2))=g(2)=3\). The difference is \(3\).`,
+    solution: String.raw`In each composition, evaluate the inside function first. \((f\circ g)(2)=f(g(2))=f(3)=3^2-3=6\) and \((g\circ f)(2)=g(f(2))=g(2)=3\). The difference is \(3\).
+The order matters because \(g\) adds one. In the first expression it changes the input to \(f\) from \(2\) to \(3\). In the second it increases the output \(f(2)=4-2=2\) by one.`,
   },
   {
     id: 20786,
@@ -77,7 +82,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(\sin\theta=\frac12\) and \(\tan\theta<0\). What is the value of \(\sec^2\theta\)?`,
     choices: [String.raw`\(2\)`, String.raw`\(\frac32\)`, String.raw`\(\frac43\)`, String.raw`\(3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`If \(\sin\theta=1/2\) and \(\tan\theta<0\), then \(\theta=5\pi/6\) on \([0,2\pi)\). Then \(\cos\theta=-\sqrt3/2\), \(\sec\theta=-2/\sqrt3\) and \(\sec^2\theta=4/3\).`,
+    solution: String.raw`Since \(\tan\theta=\sin\theta/\cos\theta\), a positive sine and negative tangent require a negative cosine. The reference angle is \(\pi/6\), so we need the angle in Quadrant II.
+If \(\sin\theta=1/2\) and \(\tan\theta<0\), then \(\theta=5\pi/6\) on \([0,2\pi)\). Then \(\cos\theta=-\sqrt3/2\), \(\sec\theta=-2/\sqrt3\) and \(\sec^2\theta=4/3\).`,
   },
   {
     id: 20787,
@@ -90,7 +96,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(a,b,c\) be positive integers and \(f(x)=a\sin(bx)+c\). If \(f\) has a range of \([-4,12]\) and passes through the point \((\frac\pi4,12)\), what is the least possible value of \(a\cdot b\cdot c\)?`,
     choices: [String.raw`\(8\)`, String.raw`\(16\)`, String.raw`\(32\)`, String.raw`\(64\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Based on the range, \(c-a=-4\) and \(c+a=12\). Solve to find \(c=4,a=8\). So \(12=8\sin(\pi b/4)+4\), giving \(\sin(\pi b/4)=1\). Thus \(\pi b/4=\pi/2+2\pi k\) for any integer \(k\). The least positive \(b\) is \(2\). The product is \(8\cdot2\cdot4=64\).`,
+    solution: String.raw`As sine varies between \(-1\) and \(1\), the graph swings a distance \(a\) above and below the midline \(y=c\). The specified point reaches the top of that swing.
+Based on the range, \(c-a=-4\) and \(c+a=12\). Solve to find \(c=4,a=8\). So \(12=8\sin(\pi b/4)+4\), giving \(\sin(\pi b/4)=1\). Thus \(\pi b/4=\pi/2+2\pi k\) for any integer \(k\). The least positive \(b\) is \(2\). The product is \(8\cdot2\cdot4=64\).`,
   },
   {
     id: 20788,
@@ -103,7 +110,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`The dot product of \(\langle2t,t+2\rangle\) and \(\langle-2,t+1\rangle\) is \(8\). What is the product of all possible values of \(t\)?`,
     choices: [String.raw`\(6\)`, String.raw`\(-6\)`, String.raw`\(3\)`, String.raw`\(-2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The dot product evaluates to \(2t(-2)+(t+2)(t+1)=8\). Expand and simplify to \(t^2-t-6=0\). This factors as \((t-3)(t+2)=0\), so \(t=3,-2\). Their product is \(-6\).`,
+    solution: String.raw`For a dot product, multiply corresponding components and then add. The first pair contributes \(-4t\) and the second contributes \(t^2+3t+2\). Moving the required value \(8\) to the left changes the constant to \(-6\).
+The dot product evaluates to \(2t(-2)+(t+2)(t+1)=8\). Expand and simplify to \(t^2-t-6=0\). This factors as \((t-3)(t+2)=0\), so \(t=3,-2\). Their product is \(-6\).`,
   },
   {
     id: 20789,
@@ -116,7 +124,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`A rectangle has vertices \((0,0),(0,8),(4,8)\), and \((4,0)\). The line \(y=kx\) subdivides the rectangular region into two smaller regions where the area to the left of the line is \(\frac13\) the area to the right of the line. What is \(k\)?`,
     choices: [String.raw`\(\frac32\)`, String.raw`\(3\)`, String.raw`\(\frac52\)`, String.raw`\(5\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`The area of the rectangular region is \(8\cdot4=32\). The desired area on the left is \(\frac14(32)=8\). The diagonal splits the area equally, so this steeper line meets the top edge. At \(y=8\), \(x=8/k\), the base of the triangle with height \(8\). Therefore \(8=\frac12(8/k)(8)\), giving \(k=4\).`,
+    solution: String.raw`If the left side has area \(L\), the right side has area \(3L\), so the whole rectangle has area \(4L\). The line must therefore leave less than half the rectangle on its left.
+The area of the rectangular region is \(8\cdot4=32\). The desired area on the left is \(\frac14(32)=8\). The diagonal splits the area equally, so this steeper line meets the top edge. At \(y=8\), \(x=8/k\), the base of the triangle with height \(8\). Therefore \(8=\frac12(8/k)(8)\), giving \(k=4\).`,
   },
   {
     id: 20790,
@@ -129,7 +138,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Given \(\sin A=\frac{-2\sqrt2}{3}\) with \(\frac{3\pi}2<A<2\pi\). What is the value of \(\cos(\frac A2)\)?`,
     choices: [String.raw`\(-\frac{\sqrt3}6\)`, String.raw`\(\frac{\sqrt6}2\)`, String.raw`\(-\frac{\sqrt6}3\)`, String.raw`\(\frac{\sqrt3}6\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`First, \(\cos A=+\sqrt{1-\sin^2 A}=1/3\) for \(A\) in Quadrant IV. By a half-angle identity, \(\cos(A/2)=\pm\sqrt{(1+\cos A)/2}=\pm\sqrt{2/3}\). Since \(3\pi/4<A/2<\pi\), cosine is negative. Thus \(\cos(A/2)=-\sqrt6/3\).`,
+    solution: String.raw`Determine the signs of the two cosines separately. The original angle lies in Quadrant IV, where cosine is positive. Halving both ends of its interval puts the new angle in Quadrant II, where cosine is negative. This is why the two square roots below require different signs.
+First, \(\cos A=+\sqrt{1-\sin^2 A}=1/3\) for \(A\) in Quadrant IV. By a half-angle identity, \(\cos(A/2)=\pm\sqrt{(1+\cos A)/2}=\pm\sqrt{2/3}\). Since \(3\pi/4<A/2<\pi\), cosine is negative. Thus \(\cos(A/2)=-\sqrt6/3\).`,
   },
   {
     id: 20791,
@@ -142,7 +152,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Solve the equation \(\frac12=\frac4{1+e^{-x}}\) for \(x\).`,
     choices: [String.raw`\(0\)`, String.raw`\(\ln7\)`, String.raw`\(\ln\frac17\)`, String.raw`\(\ln\frac13\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Cross-multiply to get \(1+e^{-x}=8\). Thus \(e^{-x}=7\) and \(-x=\ln7\). Hence, \(x=-\ln7=\ln(1/7)\) by a log property.`,
+    solution: String.raw`The denominator is positive for every real \(x\) because \(e^{-x}>0\). We can multiply by it without losing solutions. Once the exponential is isolated, use \(\ln(e^u)=u\) to recover its exponent.
+Cross-multiply to get \(1+e^{-x}=8\). Thus \(e^{-x}=7\) and \(-x=\ln7\). Hence, \(x=-\ln7=\ln(1/7)\) by a log property.`,
   },
   {
     id: 20792,
@@ -155,7 +166,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`If \(\log_2(\log_4(\log_{16}x))=4\), then what is \(\log_2(\log_2 x)\)?`,
     choices: [String.raw`\(16\)`, String.raw`\(17\)`, String.raw`\(32\)`, String.raw`\(34\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Exponentiate with base \(2\) to get \(\log_4(\log_{16}x)=2^4=16\). Exponentiate again with base \(4\) to get \(\log_{16}x=4^{16}=2^{32}\). Since \(16=2^4\), \(\log_2 x=4\cdot2^{32}=2^{34}\) and \(\log_2(\log_2 x)=34\).`,
+    solution: String.raw`Exponentiate with base \(2\) to get \(\log_4(\log_{16}x)=2^4=16\). Exponentiate again with base \(4\) to get \(\log_{16}x=4^{16}=2^{32}\). Since \(16=2^4\), \(\log_2 x=4\cdot2^{32}=2^{34}\) and \(\log_2(\log_2 x)=34\).
+The base change follows directly from \(16^a=(2^4)^a=2^{4a}\). This lets us work with the exponent of \(x\) throughout, without computing \(x\) itself.`,
   },
   {
     id: 20793,
@@ -168,7 +180,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Determine the value of \(n\) such that \(\sum_{k=1}^n(7k-20)=4940\).`,
     choices: [String.raw`\(39\)`, String.raw`\(40\)`, String.raw`\(41\)`, String.raw`\(80\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`This is an arithmetic series with \(n\) terms such that \(a_1=-13,a_n=7n-20\). The sum is \(4940=n(-13+7n-20)/2\). Simplify to \(7n^2-33n-9880=0\). Factor as \((n-40)(7n+247)=0\). The only sensible value is \(n=40\) since the number of terms must be a positive integer.`,
+    solution: String.raw`Pairing the first and last terms gives the same total as pairing the second and next-to-last terms. The average term is therefore half the sum of the endpoints.
+This is an arithmetic series with \(n\) terms such that \(a_1=-13,a_n=7n-20\). The sum is \(4940=n(-13+7n-20)/2\). Simplify to \(7n^2-33n-9880=0\). Factor as \((n-40)(7n+247)=0\). The only sensible value is \(n=40\) since the number of terms must be a positive integer.`,
   },
   {
     id: 20794,
@@ -181,7 +194,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`What is the product of the \(x\)-coordinates of all vertical asymptotes in the graph of \(f(x)=\ln|x^4-13x^2+36|\)?`,
     choices: [String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(36\)`, String.raw`\(48\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Factor as \(f(x)=\ln|(x^2-9)(x^2-4)|\). At each zero the absolute value tends to \(0\) and its logarithm tends to \(-\infty\). Vertical asymptotes occur at \(x=3,-3,2,-2\) whose product is \(36\).`,
+    solution: String.raw`Regard the polynomial as a quadratic in \(x^2\). Its two factors use \(9\) and \(4\) because they add to \(13\) and multiply to \(36\). Away from the zeros, the logarithm has a positive, finite argument.
+Factor as \(f(x)=\ln|(x^2-9)(x^2-4)|\). At each zero the absolute value tends to \(0\) and its logarithm tends to \(-\infty\). Vertical asymptotes occur at \(x=3,-3,2,-2\) whose product is \(36\).`,
   },
   {
     id: 20795,
@@ -194,7 +208,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Consider a hyperbola of the form \(\frac{(x-b)^2}{b^2}-\frac{(y-b)^2}{(b+1)^2}=1\) where \(b>0\). What is the \(x\)-coordinate of the \(x\)-intercept of its asymptote with negative slope?`,
     choices: [String.raw`\(\frac{b(2b+1)}{b+1}\)`, String.raw`\(\frac{b(2b-1)}{b+1}\)`, String.raw`\(\frac{b(2b+1)}{b-1}\)`, String.raw`\(b+1\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`This hyperbola opens horizontally so the slopes of the asymptotes are \(\pm(b+1)/b\), passing through center \((b,b)\). The asymptote with negative slope has equation \(y-b=-\frac{b+1}b(x-b)\). When \(y=0\), \(x-b=b^2/(b+1)\) and \(x=b(2b+1)/(b+1)\).`,
+    solution: String.raw`The asymptotes come from replacing the \(1\) on the right by \(0\). Equating the two squared fractions and taking both square-root signs gives the two lines through the center.
+This hyperbola opens horizontally so the slopes of the asymptotes are \(\pm(b+1)/b\), passing through center \((b,b)\). The asymptote with negative slope has equation \(y-b=-\frac{b+1}b(x-b)\). When \(y=0\), \(x-b=b^2/(b+1)\) and \(x=b(2b+1)/(b+1)\).`,
   },
   {
     id: 20796,
@@ -207,7 +222,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\frac{3x+5}{2x+k}\). What is the value of \(k\) so that \(f^{-1}(x)=f(x)\)?`,
     choices: [String.raw`\(-3\)`, String.raw`\(-1\)`, String.raw`\(1\)`, String.raw`\(3\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Set \(x=(3y+5)/(2y+k)\) so \(2xy+kx=3y+5\). Therefore, \(y(2x-3)=-kx+5\) and \(f^{-1}(x)=(-kx+5)/(2x-3)\). Comparing the poles gives \(-k/2=3/2\), so \(k=-3\). Both expressions then coincide.`,
+    solution: String.raw`To find the inverse, interchange the input and output and solve for the new output. The original function must be invertible, so its denominator cannot cancel to leave a constant. Thus equal functions must exclude the same input.
+Set \(x=(3y+5)/(2y+k)\) so \(2xy+kx=3y+5\). Therefore, \(y(2x-3)=-kx+5\) and \(f^{-1}(x)=(-kx+5)/(2x-3)\). Comparing the poles gives \(-k/2=3/2\), so \(k=-3\). Both expressions then coincide.`,
   },
   {
     id: 20797,
@@ -220,7 +236,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`A parabola of the form \(f(x)=ax^2+bx+c\) passes through the points \((3,3),(4,15),(-1,35)\). What is the value of \(f(2)\)?`,
     choices: [String.raw`\(-1\)`, String.raw`\(1\)`, String.raw`\(-3\)`, String.raw`\(15\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Substitute to get \(3=9a+3b+c\), \(15=16a+4b+c\) and \(35=a-b+c\). Subtraction gives \(12=7a+b\) and \(20=-15a-5b\), so \(-4=3a+b\). Subtract to get \(16=4a\), so \(a=4,b=-16,c=15\). Hence \(f(2)=16-32+15=-1\).`,
+    solution: String.raw`Each point gives one linear equation in the three unknown coefficients. Subtracting the first equation from the second and then the second from the third eliminates \(c\) twice, leaving two equations in \(a,b\).
+Substitute to get \(3=9a+3b+c\), \(15=16a+4b+c\) and \(35=a-b+c\). Subtraction gives \(12=7a+b\) and \(20=-15a-5b\), so \(-4=3a+b\). Subtract to get \(16=4a\), so \(a=4,b=-16,c=15\). Hence \(f(2)=16-32+15=-1\).`,
   },
   {
     id: 20798,
@@ -233,7 +250,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`The point \(P(8,1)\) is reflected about the line \(y=2x\) to form \(P'\). Point \(P'\) is reflected about the line \(y=4\) to form \(P''\). What is the distance between \(P\) and \(P''\)?`,
     choices: [String.raw`\(12\)`, String.raw`\(14\)`, String.raw`\(2\sqrt{37}\)`, String.raw`\(2\sqrt{35}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The line perpendicular to \(y=2x\) through \((8,1)\) is \(y=-\frac12(x-8)+1=-\frac12x+5\). Solve \(-\frac12x+5=2x\) to get \(x=2,y=4\). This is the midpoint of \(PP'\), so \(P'=(4-8,8-1)=(-4,7)\). Reflecting about \(y=4\) gives \(P''=(-4,1)\). The points are \(12\) units apart.`,
+    solution: String.raw`A reflection line is the perpendicular bisector of the segment joining a point to its image. If \(M\) is the foot of the perpendicular, the image is \(2M-P\). For the second reflection, only the height changes.
+The line perpendicular to \(y=2x\) through \((8,1)\) is \(y=-\frac12(x-8)+1=-\frac12x+5\). Solve \(-\frac12x+5=2x\) to get \(x=2,y=4\). This is the midpoint of \(PP'\), so \(P'=(4-8,8-1)=(-4,7)\). Reflecting about \(y=4\) gives \(P''=(-4,1)\). The points are \(12\) units apart.`,
   },
   {
     id: 20799,
@@ -246,7 +264,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`The line \(y=x\) is both an angle bisector and a perpendicular bisector for \(\triangle ABC\). If two of the vertices are \(A(0,0)\) and \(B(4,6)\), what is the area of \(\triangle ABC\)?`,
     choices: [String.raw`\(20\)`, String.raw`\(12\)`, String.raw`\(10\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The line through \(A\) must bisect the opposite side perpendicularly, so the triangle is isosceles with vertex \(A\). Reflect \(B(4,6)\) about \(y=x\) to get \(C(6,4)\). The area is half the absolute determinant of the two vectors from \(A\), namely \(\frac12|4\cdot4-6\cdot6|=10\).`,
+    solution: String.raw`The line through \(A\) must bisect the opposite side perpendicularly, so the triangle is isosceles with vertex \(A\). Reflect \(B(4,6)\) about \(y=x\) to get \(C(6,4)\). The area is half the absolute determinant of the two vectors from \(A\), namely \(\frac12|4\cdot4-6\cdot6|=10\).
+Reflection across \(y=x\) swaps the coordinates. The determinant measures the parallelogram spanned by \(AB\) and \(AC\), and its diagonal splits that area into two equal triangles.`,
   },
   {
     id: 20800,
@@ -259,7 +278,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Find the sum of all \(\theta\) on \([0,2\pi)\) such that \(\begin{vmatrix}\sin2\theta&\cos2\theta\\\sin\theta&\cos\theta\end{vmatrix}=0\).`,
     choices: [String.raw`\(0\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\pi\)`, String.raw`\(\frac{3\pi}2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Expanding gives \(\sin2\theta\cos\theta-\sin\theta\cos2\theta=0\). By the sine difference identity this is \(\sin(2\theta-\theta)=0\). On the given interval, \(\theta=0,\pi\) whose sum is \(\pi\).`,
+    solution: String.raw`For a \(2\times2\) determinant, subtract the product on the other diagonal from the top-left times bottom-right product. The order matches \(\sin(u-v)=\sin u\cos v-\cos u\sin v\) with \(u=2\theta\) and \(v=\theta\).
+Expanding gives \(\sin2\theta\cos\theta-\sin\theta\cos2\theta=0\). By the sine difference identity this is \(\sin(2\theta-\theta)=0\). On the given interval, \(\theta=0,\pi\) whose sum is \(\pi\).`,
   },
   {
     id: 20801,
@@ -272,7 +292,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\frac1{1-x}\). For \(x\ne0,1\), which of the following is \((f\circ f\circ f\circ f)(x)\)?`,
     choices: [String.raw`\(\frac1{1+x}\)`, String.raw`\(-x\)`, String.raw`\(\frac{1-x}x\)`, String.raw`\(\frac1{1-x}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`\((f\circ f)(x)=1/(1-1/(1-x))=1-1/x\). Applying \(f\) again gives \(1/(1-(1-1/x))=x\), the identity. A fourth application returns \(f(x)=1/(1-x)\).`,
+    solution: String.raw`In the second application, the new denominator is \(1-1/(1-x)=-x/(1-x)\). Its reciprocal is \((x-1)/x\), defined because the two excluded inputs remove both possible zero denominators.
+\((f\circ f)(x)=1/(1-1/(1-x))=1-1/x\). Applying \(f\) again gives \(1/(1-(1-1/x))=x\), the identity. A fourth application returns \(f(x)=1/(1-x)\).`,
   },
   {
     id: 20802,
@@ -285,7 +306,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Let \(i=\sqrt{-1}\). If \((1-i)^3\cdot(-1+i)^6=a+bi\) for real \(a,b\), find \(a+b\).`,
     choices: [String.raw`\(-32\)`, String.raw`\(-16\)`, String.raw`\(0\)`, String.raw`\(32\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Use \(1-i=\sqrt2\operatorname{cis}(-\pi/4)\) and \(-1+i=\sqrt2\operatorname{cis}(3\pi/4)\). By De Moivre’s theorem the product has magnitude \((\sqrt2)^9=16\sqrt2\) and argument \(-3\pi/4+9\pi/2=15\pi/4\), equivalent to \(-\pi/4\). It is \(16-16i\). Thus \(a+b=0\).`,
+    solution: String.raw`In polar form, \(\operatorname{cis}u=\cos u+i\sin u\). Both numbers have modulus \(\sqrt{1^2+1^2}=\sqrt2\). Their signs put them in Quadrants IV and II, respectively. Raising to a power multiplies the angle by that exponent.
+Use \(1-i=\sqrt2\operatorname{cis}(-\pi/4)\) and \(-1+i=\sqrt2\operatorname{cis}(3\pi/4)\). By De Moivre’s theorem the product has magnitude \((\sqrt2)^9=16\sqrt2\) and argument \(-3\pi/4+9\pi/2=15\pi/4\), equivalent to \(-\pi/4\). It is \(16-16i\). Thus \(a+b=0\).`,
   },
   {
     id: 20803,
@@ -298,7 +320,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`What is the minimum value of the function \(f(x)=\sin x\cos x\cos2x\cos4x\)?`,
     choices: [String.raw`\(-\frac12\)`, String.raw`\(-\frac14\)`, String.raw`\(-\frac18\)`, String.raw`\(-\frac1{16}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Successively apply \(\sin2u=2\sin u\cos u\). Then \(\sin x\cos x=\frac12\sin2x\). Similarly, \(\frac12\sin2x\cos2x=\frac14\sin4x\). Finally, \(\frac14\sin4x\cos4x=\frac18\sin8x\). Since sine ranges from \(-1\) to \(1\), the minimum is \(-1/8\).`,
+    solution: String.raw`Successively apply \(\sin2u=2\sin u\cos u\). Then \(\sin x\cos x=\frac12\sin2x\). Similarly, \(\frac12\sin2x\cos2x=\frac14\sin4x\). Finally, \(\frac14\sin4x\cos4x=\frac18\sin8x\). Since sine ranges from \(-1\) to \(1\), the minimum is \(-1/8\).
+The bound is attained. For example, \(x=3\pi/16\) gives \(8x=3\pi/2\), where sine is \(-1\).`,
   },
   {
     id: 20804,
@@ -311,7 +334,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`The sides of an obtuse triangle are in arithmetic progression. The measure of the largest angle is \(120^\circ\). What is the ratio of the length of the largest side to the length of the shortest side?`,
     choices: [String.raw`\(7:5\)`, String.raw`\(7:3\)`, String.raw`\(5:3\)`, String.raw`\(7:2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Denote the sides as \(a-d,a,a+d\) for \(d>0\). By the Law of Cosines, \((a+d)^2=a^2+(a-d)^2-2a(a-d)\cos120^\circ\). Expanding gives \(a^2+2ad+d^2=3a^2-3ad+d^2\), so \(a(2a-5d)=0\). Since \(a>0\), \(d=2a/5\). The extreme sides are \(3a/5\) and \(7a/5\), giving \(7:3\).`,
+    solution: String.raw`The obtuse angle is the largest, so the side opposite it must be the longest term in the progression. Since \(\cos120^\circ=-1/2\), the cosine term contributes a positive \(a(a-d)\).
+Denote the sides as \(a-d,a,a+d\) for \(d>0\). By the Law of Cosines, \((a+d)^2=a^2+(a-d)^2-2a(a-d)\cos120^\circ\). Expanding gives \(a^2+2ad+d^2=3a^2-3ad+d^2\), so \(a(2a-5d)=0\). Since \(a>0\), \(d=2a/5\). The extreme sides are \(3a/5\) and \(7a/5\), giving \(7:3\).`,
   },
   {
     id: 20805,
@@ -324,7 +348,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`A function of the form \(f(x)=\frac{x^2+qx+r}{sx^2+tx+u}\) has the following properties. \(f(0)=-1\). The only hole occurs at \((1,-\frac12)\). The only vertical asymptote occurs at \(x=-2\). The only \(x\)-intercept occurs at \((4,0)\). What is the value of \(q\cdot r\cdot s\cdot t\cdot u\)?`,
     choices: [String.raw`\(-320\)`, String.raw`\(-160\)`, String.raw`\(160\)`, String.raw`\(320\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Due to the hole, \((x-1)\) must be a common factor. The vertical asymptote gives a denominator factor \((x+2)\) and the intercept gives a numerator factor \((x-4)\). Thus \(f(x)=(x-4)(x-1)/(s(x-1)(x+2))\). At zero, \(-1=4/(-2s)\), so \(s=2\). The simplified expression tends to \(-1/2\) at \(1\). Expanding gives numerator \(x^2-5x+4\) and denominator \(2x^2+2x-4\), so the product is \((-5)(4)(2)(2)(-4)=320\).`,
+    solution: String.raw`The numerator and denominator are both quadratic. A hole consumes one linear factor from each. The remaining factors must account for the genuine intercept and the vertical asymptote, so the only undetermined scale is the leading coefficient of the denominator.
+Due to the hole, \((x-1)\) must be a common factor. The vertical asymptote gives a denominator factor \((x+2)\) and the intercept gives a numerator factor \((x-4)\). Thus \(f(x)=(x-4)(x-1)/(s(x-1)(x+2))\). At zero, \(-1=4/(-2s)\), so \(s=2\). The simplified expression tends to \(-1/2\) at \(1\). Expanding gives numerator \(x^2-5x+4\) and denominator \(2x^2+2x-4\), so the product is \((-5)(4)(2)(2)(-4)=320\).`,
   },
   {
     id: 20806,
@@ -337,7 +362,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Consider the three sets of parametric equations for all real \(t\) where defined. I. \(x=e^{-t},y=4e^{-2t}\). II. \(x=2\cot t,y=4\csc^2t\). III. \(x=2/\sqrt t,y=(4t+4)/t\). Which have the same graph in the Cartesian plane as \(y=x^2+4\)?`,
     choices: ["I only", "II only", "II and III only", "I and III only", "NOTA"],
     answer: "B",
-    solution: String.raw`For I, \(x^2=e^{-2t}\) so \(y=4x^2\). For II, \(x^2=4\cot^2t=4(\csc^2t-1)=y-4\), and cotangent takes every real value. For III, \(x^2=4/t\) and \(y=4+4/t=4+x^2\). However, no \(t\) gives \(x\le0\), so III traces only part of the parabola. Only II works.`,
+    solution: String.raw`To trace exactly the same graph, every parameter value must yield a point on the parabola, and every real \(x\) must be attainable. Eliminating the parameter alone checks only the first requirement.
+For I, \(x^2=e^{-2t}\) so \(y=4x^2\). For II, \(x^2=4\cot^2t=4(\csc^2t-1)=y-4\), and cotangent takes every real value. For III, \(x^2=4/t\) and \(y=4+4/t=4+x^2\). However, no \(t\) gives \(x\le0\), so III traces only part of the parabola. Only II works.`,
   },
   {
     id: 20807,
@@ -350,7 +376,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Find the sum of all solutions on \([0,4\pi)\) to \(\frac{\sin5x\cos3x-\sin3x\cos5x}{\cos x}=1\).`,
     choices: [String.raw`\(\pi\)`, String.raw`\(2\pi\)`, String.raw`\(3\pi\)`, String.raw`\(5\pi\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Use the sine difference identity to rewrite the equation as \(\sin2x/\cos x=1\). Since \(\cos x\ne0\), cancel it to get \(2\sin x=1\). The solutions \(\pi/6,5\pi/6,13\pi/6,17\pi/6\) all have nonzero cosine and sum to \(6\pi\).`,
+    solution: String.raw`Use the sine difference identity to rewrite the equation as \(\sin2x/\cos x=1\). Since \(\cos x\ne0\), cancel it to get \(2\sin x=1\). The solutions \(\pi/6,5\pi/6,13\pi/6,17\pi/6\) all have nonzero cosine and sum to \(6\pi\).
+The reference angle is \(\pi/6\). Sine is positive in Quadrants I and II, and adding \(2\pi\) repeats those two solutions in the second period. No excluded point can solve the original fraction.`,
   },
   {
     id: 20808,
@@ -363,7 +390,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Evaluate \(\sum_{n=1}^{90}\sin^2(n^\circ)\).`,
     choices: [String.raw`\(44\)`, String.raw`\(44.5\)`, String.raw`\(45\)`, String.raw`\(45.5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Since \(\sin n^\circ=\cos(90^\circ-n^\circ)\), pair each angle from \(1^\circ\) to \(44^\circ\) with its complement. Each pair contributes \(1\) by the Pythagorean identity. The remaining terms give \(\sin^245^\circ+\sin^290^\circ=1/2+1\). The sum is \(45.5\).`,
+    solution: String.raw`Since \(\sin n^\circ=\cos(90^\circ-n^\circ)\), pair each angle from \(1^\circ\) to \(44^\circ\) with its complement. Each pair contributes \(1\) by the Pythagorean identity. The remaining terms give \(\sin^245^\circ+\sin^290^\circ=1/2+1\). The sum is \(45.5\).
+There are \(44\) complete pairs. The angle \(45^\circ\) is its own complement and must be counted just once, while the complement of \(90^\circ\) is outside the sum.`,
   },
   {
     id: 20809,
@@ -376,7 +404,8 @@ export const alphaState2025Questions: Question[] = [
     question: String.raw`Find the sum of solutions to \(\sum_{n=1}^\infty\sin^{2n}x=1\) on \([0,2\pi)\).`,
     choices: [String.raw`\(\pi\)`, String.raw`\(2\pi\)`, String.raw`\(4\pi\)`, String.raw`\(6\pi\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The sum is \(\sin^2x+\sin^4x+\cdots\), an infinite geometric series with \(a_1=r=\sin^2x\). It diverges when \(r=1\). Otherwise \(r/(1-r)=1\), so \(\sin^2x=1/2\). The solutions \(\pi/4,3\pi/4,5\pi/4,7\pi/4\) sum to \(4\pi\).`,
+    solution: String.raw`Consecutive terms differ by a factor of \(\sin^2 x\). This ratio lies between zero and one inclusive, so check the upper endpoint before using the infinite sum formula.
+The sum is \(\sin^2x+\sin^4x+\cdots\), an infinite geometric series with \(a_1=r=\sin^2x\). It diverges when \(r=1\). Otherwise \(r/(1-r)=1\), so \(\sin^2x=1/2\). The solutions \(\pi/4,3\pi/4,5\pi/4,7\pi/4\) sum to \(4\pi\).`,
   },
   {
     id: 20810,
@@ -390,6 +419,9 @@ export const alphaState2025Questions: Question[] = [
     choices: [String.raw`\(\frac{11\pi}3-2\sqrt3\)`, String.raw`\(\frac{7\pi}3+2\sqrt3\)`, String.raw`\(5\pi\)`, String.raw`\(\frac{10\pi}3-\sqrt3\)`, "NOTA"],
     answer: "A",
     solution: String.raw`[[solution-diagram:alpha-2025-state-30]]
-Both disks of radius \(2\) lie inside the disk of radius \(3\). Subtracting their boundary equations gives \(x=0\), so they meet at \((0,\pm\sqrt3)\). Their overlap consists of two equal segments. Each is a \(120^\circ\) sector of radius \(2\) (area \(4\pi/3\)) minus a triangle of base \(2\sqrt3\) and height \(1\) (area \(\sqrt3\)). Subtract both smaller disks and restore the overlap once. The area is \(9\pi-8\pi+2(4\pi/3-\sqrt3)=11\pi/3-2\sqrt3\).`,
+The desired region lies inside the radius-\(3\) disk and outside both radius-\(2\) disks. Since each small center is one unit from the origin, each entire small disk fits inside the large one. Subtracting both small areas removes their overlap twice, so we must add that overlap back once.
+Subtract the two small circle equations to get \(4x=0\). Setting \(x=0\) gives \(1+y^2=4\), so the common chord runs from \((0,-\sqrt3)\) to \((0,\sqrt3)\). Its length is \(2\sqrt3\).
+Join either small center to both ends of the chord. The perpendicular from the center to the chord has length \(1\) and bisects the central angle. The radius is \(2\), so the half-angle has cosine \(1/2\) and equals \(60^\circ\). Each \(120^\circ\) sector is one third of a small disk, with area \(4\pi/3\). The triangle inside it has area \(\tfrac12(2\sqrt3)(1)=\sqrt3\).
+The overlap consists of two such sectors with their triangles removed. The shaded area is\[\begin{aligned}A&=9\pi-2(4\pi)+2(4\pi/3-\sqrt3)\\&=\boxed{11\pi/3-2\sqrt3}.\end{aligned}\]`,
   },
 ];

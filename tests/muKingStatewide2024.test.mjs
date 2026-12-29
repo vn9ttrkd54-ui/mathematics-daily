@@ -38,7 +38,7 @@ test("King 2024 excludes exactly three official throw-outs and retains all corre
 test("all 471 earlier approved records remain unchanged",()=>{
   const old=muQuestions.filter(q=>q.id<10595);
   assert.equal(old.length,471);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"109397f0de917e16959677c7354dd9b4050f51506e296a9ea93a0e96fc97e787");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"a19dbe549635f0f98d9c56af7cd3c641faa738dfdc39fc4686955a6489da129c");
 });
 
 test("labels reuse existing vocabulary and difficulty tracks actual mathematical work",()=>{

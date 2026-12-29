@@ -12,7 +12,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Let \(D\) be the number of ordered pairs of positive integers \((x,y)\) with \(xy-3x-5y+7=8\). Find \(D\).`,
     choices: [String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`To complete the product \(xy-3x-5y+15\), we need \(8\) more on the left. Adding \(8\) to both sides gives \((x-5)(y-3)=16\). Each positive divisor \(1,2,4,8,16\) can serve as \(x-5\), fixing \(y-3\) uniquely. If both factors are negative, their magnitudes are at most \(4\) and \(2\), so their product cannot reach \(16\). There are five solutions.`,
+    solution: String.raw`To complete the product \(xy-3x-5y+15\), we need \(8\) more on the left. Adding \(8\) to both sides gives \((x-5)(y-3)=16\). Each positive divisor \(1,2,4,8,16\) can serve as \(x-5\), fixing \(y-3\) uniquely. If both factors are negative, their magnitudes are at most \(4\) and \(2\), so their product cannot reach \(16\). There are five solutions.
+Writing \(d=x-5>0\) gives \((x,y)=(5+d,3+16/d)\). The five possible ordered pairs are \((6,19)\), \((7,11)\), \((9,7)\), \((13,5)\) and \((21,4)\). Exchanging the factor assignments is already covered as \(d\) runs through its divisors.`,
   },
   {
     id: 20752,
@@ -25,7 +26,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Angle \(\Theta\) in standard position measures \(\frac{2024\pi}{3}\) radians. What quadrant is angle \(\Theta\)’s terminal ray in?`,
     choices: ["I", "II", "III", "IV", "NOTA"],
     answer: "B",
-    solution: String.raw`\(2022\) is a multiple of \(6\), so \(\frac{2022\pi}{3}\) is coterminal with the positive \(x\)-axis. \(\frac{2024\pi}{3}\) is coterminal with \(\frac{2\pi}{3}\), which lies in Quadrant II.`,
+    solution: String.raw`Each full revolution is \(2\pi=6\pi/3\), so reducing the numerator modulo \(6\) preserves the terminal ray. Since \(2024=337(6)+2\), the remaining angle is \(120^\circ\), between \(90^\circ\) and \(180^\circ\).
+\(2022\) is a multiple of \(6\), so \(\frac{2022\pi}{3}\) is coterminal with the positive \(x\)-axis. \(\frac{2024\pi}{3}\) is coterminal with \(\frac{2\pi}{3}\), which lies in Quadrant II.`,
   },
   {
     id: 20753,
@@ -38,7 +40,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`If \(\sum_{n=1}^{10}ni^n=\alpha+\beta i\) for integers \(\alpha\) and \(\beta\), find \(\alpha+\beta\).`,
     choices: [String.raw`\(-11\)`, String.raw`\(-5\)`, String.raw`\(-1\)`, String.raw`\(1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The powers of \(i\) repeat in blocks of \(i,-1,-i,1\). The real part is \(-2+4-6+8-10=-6\), and the imaginary terms sum to \(i-3i+5i-7i+9i=5i\). Thus \(\alpha+\beta=-6+5=-1\).`,
+    solution: String.raw`Because \(i^2=-1\) and \(i^4=1\), even exponents contribute only to the real part and odd exponents only to the imaginary part. Keep each coefficient \(n\) attached to its power.
+The powers of \(i\) repeat in blocks of \(i,-1,-i,1\). The real part is \(-2+4-6+8-10=-6\), and the imaginary terms sum to \(i-3i+5i-7i+9i=5i\). Thus \(\alpha+\beta=-6+5=-1\).`,
   },
   {
     id: 20754,
@@ -51,7 +54,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Circle \(O\) passes through \(A=(4,-2)\), \(B=(5,-1)\), and \(C=(6,2)\). Find the area of Circle \(O\).`,
     choices: [String.raw`\(10\pi\)`, String.raw`\(13\pi\)`, String.raw`\(18\pi\)`, String.raw`\(20\pi\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Consider triangle \(ABC\). \(AB=\sqrt2\), \(BC=\sqrt{10}\), and \(CA=\sqrt{20}\). Using the vectors \((1,1)\) and \((2,4)\) from \(A\), the area is \(\frac12|4-2|=1\). Using the formula for circumradius, \(R=\frac{abc}{4K}=\frac{20}4=5\), and the area of circle \(O\) is \(25\pi\).`,
+    solution: String.raw`The circle through the three vertices is their circumcircle. The extended sine rule gives \(a=2R\sin A\), and the area formula gives \(K=bc\sin A/2\). Eliminating \(\sin A\) connects the radius to the three side lengths.
+Consider triangle \(ABC\). \(AB=\sqrt2\), \(BC=\sqrt{10}\), and \(CA=\sqrt{20}\). Using the vectors \((1,1)\) and \((2,4)\) from \(A\), the area is \(\frac12|4-2|=1\). Using the formula for circumradius, \(R=\frac{abc}{4K}=\frac{20}4=5\), and the area of circle \(O\) is \(25\pi\).`,
   },
   {
     id: 20755,
@@ -64,7 +68,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Circle \(O\) passes through \(A=(4,-2)\), \(B=(5,-1)\), and \(C=(6,2)\). Find the number of lattice points that Circle \(O\) passes through that are not \(A\), \(B\), or \(C\).`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(5\)`, String.raw`\(9\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The perpendicular bisectors of \(AB\) and \(AC\) are \(y=-x+3\) and \(y=-x/2+5/2\). Setting these equal, the circumcenter is \((1,2)\), a lattice point. Circle \(O\) has radius \(5\), so it can be translated to \(x^2+y^2=25\). The solutions are \((0,\pm5),(\pm5,0),(\pm3,\pm4),(\pm4,\pm3)\). This is \(12\) lattice points, \(9\) in addition to those already listed.`,
+    solution: String.raw`The perpendicular bisectors of \(AB\) and \(AC\) are \(y=-x+3\) and \(y=-x/2+5/2\). Setting these equal, the circumcenter is \((1,2)\), a lattice point. Circle \(O\) has radius \(5\), so it can be translated to \(x^2+y^2=25\). The solutions are \((0,\pm5),(\pm5,0),(\pm3,\pm4),(\pm4,\pm3)\). This is \(12\) lattice points, \(9\) in addition to those already listed.
+The bisectors have slopes \(-1\) and \(-1/2\) because the chords have slopes \(1\) and \(2\). After translating, only the square pairs \(0+25\) and \(9+16\) work. They contribute four axis points and eight off-axis points.`,
   },
   {
     id: 20756,
@@ -77,7 +82,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Circle \(O\) passes through \(A=(4,-2)\), \(B=(5,-1)\), and \(C=(6,2)\). Point \(D\) is on Circle \(O\) at \((3,k)\), where \(k\) is maximized. Find \(\tan\angle CDA\).`,
     choices: [String.raw`\(-2\)`, String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, String.raw`\(2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The three points are all \(5\) units from \((1,2)\), so \(k=2+\sqrt{21}\). Thus \(D\) and \(B\) are on opposite sides of \(AC\) (the line \(y=2x-10\)). Opposite angles of a cyclic quadrilateral are supplementary. By the Law of Cosines, \(\cos\angle ABC=(2+10-20)/(2\sqrt{20})=-2/\sqrt5\). Thus \(\sin\angle ABC=1/\sqrt5\) and \(\tan\angle ABC=-1/2\). Therefore \(\tan\angle CDA=1/2\).`,
+    solution: String.raw`The perpendicular bisectors \(y=3-x\) and \(y=(5-x)/2\) meet at \((1,2)\). At \(x=3\) the circle equation becomes \(4+(k-2)^2=25\). Choose the positive square root to get the upper intersection.
+The three points are all \(5\) units from \((1,2)\), so \(k=2+\sqrt{21}\). Thus \(D\) and \(B\) are on opposite sides of \(AC\) (the line \(y=2x-10\)). Opposite angles of a cyclic quadrilateral are supplementary. By the Law of Cosines, \(\cos\angle ABC=(2+10-20)/(2\sqrt{20})=-2/\sqrt5\). Thus \(\sin\angle ABC=1/\sqrt5\) and \(\tan\angle ABC=-1/2\). Therefore \(\tan\angle CDA=1/2\).`,
   },
   {
     id: 20757,
@@ -90,7 +96,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Let \(p\) be the largest positive integer such that \(5^p\) is a factor of \(2024!\). Find the largest positive integer \(q\) such that \(5^q\) is a factor of \(p!\).`,
     choices: [String.raw`\(81\)`, String.raw`\(83\)`, String.raw`\(100\)`, String.raw`\(124\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Count multiples of \(5\), then count an extra factor for every multiple of \(25\), and so on. Thus \(p=\sum_{k\ge1}\lfloor2024/5^k\rfloor=404+80+16+3=503\). Afterwards, \(q=\lfloor503/5\rfloor+\lfloor503/25\rfloor+\lfloor503/125\rfloor=100+20+4=124\).`,
+    solution: String.raw`A multiple of \(5^j\) contributes a factor of \(5\) at each of the first \(j\) counting stages. There are \(\lfloor N/5^j\rfloor\) such multiples up to \(N\), and the count stops once \(5^j>N\).
+Count multiples of \(5\), then count an extra factor for every multiple of \(25\), and so on. Thus \(p=\sum_{k\ge1}\lfloor2024/5^k\rfloor=404+80+16+3=503\). Afterwards, \(q=\lfloor503/5\rfloor+\lfloor503/25\rfloor+\lfloor503/125\rfloor=100+20+4=124\).`,
   },
   {
     id: 20758,
@@ -103,7 +110,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Let \(p\) be the largest positive integer such that \(5^p\) divides \(2024!\). For how many integers \(n>5\) is \(p\) also the largest exponent such that \(n^p\) divides \(2024!\)?`,
     choices: [String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(7\)`, String.raw`\(19\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Counting multiples of successive prime powers in \(2024!\) gives exponents \(2017,1006,503\) for \(2,3,5\). Larger primes have fewer than \(503\) copies. Write \(n=2^a3^b5^c\). For \(n^{503}\) to divide the factorial we need \(a\le4,b\le2,c\le1\). For \(n^{504}\) to fail we need \(c=1\) or \(b=2\), since \(4\cdot504\le2017\). With \(c=1\) there are \(5\cdot3-1=14\) possibilities after excluding \(5\). With \(c=0,b=2\) there are five more. The total is \(19\).`,
+    solution: String.raw`For each prime \(r\), the available exponent is \(\sum_{j\ge1}\lfloor2024/r^j\rfloor\). For \(5\) this gives \(404+80+16+3=503\). We need enough of every prime in \(n\) for \(503\) copies, but a shortage of at least one prime for copy \(504\).
+Counting multiples of successive prime powers in \(2024!\) gives exponents \(2017,1006,503\) for \(2,3,5\). Larger primes have fewer than \(503\) copies. Write \(n=2^a3^b5^c\). For \(n^{503}\) to divide the factorial we need \(a\le4,b\le2,c\le1\). For \(n^{504}\) to fail we need \(c=1\) or \(b=2\), since \(4\cdot504\le2017\). With \(c=1\) there are \(5\cdot3-1=14\) possibilities after excluding \(5\). With \(c=0,b=2\) there are five more. The total is \(19\).`,
   },
   {
     id: 20759,
@@ -116,7 +124,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`If \(\log 2\approx0.30\) and \(\log 3\approx0.48\), which of the following is closest to \(\log_{48}27\)?`,
     choices: [String.raw`\(\frac45\)`, String.raw`\(\frac56\)`, String.raw`\(\frac67\)`, String.raw`\(\frac89\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(27=3^3\), so \(\log27=3\log3\approx1.44\). \(48=2^4\cdot3\), so \(\log48=4\log2+\log3\approx1.68\). By change of base, \(\log_{48}27\approx1.44/1.68=6/7\).`,
+    solution: String.raw`Write \(48^u=27\) and take the common logarithm. This gives \(u\log48=\log27\), so both quantities can be built from the two given estimates using the product and power rules.
+\(27=3^3\), so \(\log27=3\log3\approx1.44\). \(48=2^4\cdot3\), so \(\log48=4\log2+\log3\approx1.68\). By change of base, \(\log_{48}27\approx1.44/1.68=6/7\).`,
   },
   {
     id: 20760,
@@ -130,7 +139,8 @@ export const alphaState2024Questions: Question[] = [
     illustration: { src: "/questions/alpha-2024-state-10.svg", alt: "First-quadrant arc from the positive y-axis to the positive x-axis, decreasing and flattening to the right.", width: 260, height: 220 },
     choices: ["Circle", "Ellipse (non-circular)", "Hyperbola", "Parabola", "NOTA"],
     answer: "D",
-    solution: String.raw`Squaring, \(x+y+2\sqrt{xy}=4\), so \(2\sqrt{xy}=4-x-y\). Squaring again and simplifying gives \((x-y)^2=8(x+y)-16\). In rotated coordinates \(u=(x-y)/\sqrt2\), \(v=(x+y)/\sqrt2\), this becomes \(u^2=4\sqrt2v-8\), a parabola. The original equation selects only part of it.`,
+    solution: String.raw`Squaring, \(x+y+2\sqrt{xy}=4\), so \(2\sqrt{xy}=4-x-y\). Squaring again and simplifying gives \((x-y)^2=8(x+y)-16\). In rotated coordinates \(u=(x-y)/\sqrt2\), \(v=(x+y)/\sqrt2\), this becomes \(u^2=4\sqrt2v-8\), a parabola. The original equation selects only part of it.
+The rotation puts the squared difference along one coordinate axis and the linear sum along the other. Squaring drops the restriction \(4-x-y\ge0\), so the entire rotated parabola need not satisfy the starting equation.`,
   },
   {
     id: 20761,
@@ -143,7 +153,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Determine the maximum value of \(y=\cos(2\theta)-2\sqrt3\sin\theta\cos\theta\).`,
     choices: [String.raw`\(1\)`, String.raw`\(2\sqrt3\)`, String.raw`\(\frac{\sqrt3}2\)`, String.raw`\(2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Using \(2\sin\theta\cos\theta=\sin(2\theta)\) gives \(2(\frac12\cos(2\theta)-\frac{\sqrt3}2\sin(2\theta))=2\cos(2\theta+\pi/3)\). The maximum is \(2\), attained at \(\theta=-\pi/6\).`,
+    solution: String.raw`Let \(u=2\theta\). To combine \(\cos u-\sqrt3\sin u\) into one cosine, factor out the amplitude \(\sqrt{1^2+(\sqrt3)^2}=2\). The remaining coefficients are the cosine and negative sine of \(\pi/3\).
+Using \(2\sin\theta\cos\theta=\sin(2\theta)\) gives \(2(\frac12\cos(2\theta)-\frac{\sqrt3}2\sin(2\theta))=2\cos(2\theta+\pi/3)\). The maximum is \(2\), attained at \(\theta=-\pi/6\).`,
   },
   {
     id: 20762,
@@ -156,7 +167,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`\(f(x)\) is a periodic function whose roots include \(12,16\), and \(24\). Find the maximum possible fundamental period of \(f(x)\).`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(8\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`The roots could all lie in one period. For any \(T>24\), set \(u=x-T\lfloor x/T\rfloor\) and \(f(x)=(u-12)(u-16)(u-24)\). This repeats every \(T\) and has jumps exactly at multiples of \(T\), so no smaller positive period works. There is no maximum.`,
+    solution: String.raw`The roots could all lie in one period. For any \(T>24\), set \(u=x-T\lfloor x/T\rfloor\) and \(f(x)=(u-12)(u-16)(u-24)\). This repeats every \(T\) and has jumps exactly at multiples of \(T\), so no smaller positive period works. There is no maximum.
+Here \(u\) is the remainder in \([0,T)\). At a reset the polynomial jumps from a positive left limit (all three factors at \(T\) are positive) to a negative value at zero. A period must take each jump to another jump.`,
   },
   {
     id: 20763,
@@ -169,7 +181,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sine of the reflex angle formed by line segments drawn in the Argand plane from the origin to both \(z_1=7+i\) and \(z_2=-5+5i\).`,
     choices: [String.raw`\(-\frac45\)`, String.raw`\(-\frac35\)`, String.raw`\(\frac35\)`, String.raw`\(\frac45\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`For the smaller angle \(\theta\), the dot product gives \(\cos\theta=(-35+5)/(\sqrt{50}\sqrt{50})=-3/5\), so \(\sin\theta=4/5\). Since \(\sin(2\pi-\theta)=-\sin\theta\), the sine of the reflex angle is \(-4/5\).`,
+    solution: String.raw`In the complex plane the rays have direction vectors \((7,1)\) and \((-5,5)\). Divide their dot product by the product of their lengths. The smaller angle is between \(0\) and \(\pi\), so take the positive square root for its sine.
+For the smaller angle \(\theta\), the dot product gives \(\cos\theta=(-35+5)/(\sqrt{50}\sqrt{50})=-3/5\), so \(\sin\theta=4/5\). Since \(\sin(2\pi-\theta)=-\sin\theta\), the sine of the reflex angle is \(-4/5\).`,
   },
   {
     id: 20764,
@@ -182,7 +195,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sum of the roots of \(8x^3-4x^2+2x-1=0\).`,
     choices: [String.raw`\(4\)`, String.raw`\(-4\)`, String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`By Vieta’s formulas, the sum of the three roots is the negative of the coefficient of \(x^2\) divided by the leading coefficient. This gives \(-(-4)/8=1/2\).`,
+    solution: String.raw`By Vieta’s formulas, the sum of the three roots is the negative of the coefficient of \(x^2\) divided by the leading coefficient. This gives \(-(-4)/8=1/2\).
+To see the sign, expand \(8(x-r_1)(x-r_2)(x-r_3)\). The \(x^2\) term comes from choosing one constant and two \(x\) terms. Its coefficient is \(-8(r_1+r_2+r_3)=-4\), even if some roots are nonreal.`,
   },
   {
     id: 20765,
@@ -195,7 +209,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sine of the largest angle in a triangle with sides of length \(13,14\), and \(15\).`,
     choices: [String.raw`\(\frac{21}{29}\)`, String.raw`\(\frac{15}{17}\)`, String.raw`\(\frac{12}{13}\)`, String.raw`\(\frac{24}{25}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The desired angle is opposite the largest side. Using the Law of Cosines, \(\cos\theta=(169+196-225)/(2\cdot13\cdot14)=5/13\). The sine of an acute angle with this cosine is \(\sqrt{1-25/169}=12/13\).`,
+    solution: String.raw`The two sides forming the largest angle have lengths \(13\) and \(14\). Solving \(15^2=13^2+14^2-2(13)(14)\cos\theta\) isolates its cosine. Because it is an interior triangle angle, its sine must be positive.
+The desired angle is opposite the largest side. Using the Law of Cosines, \(\cos\theta=(169+196-225)/(2\cdot13\cdot14)=5/13\). The sine of an acute angle with this cosine is \(\sqrt{1-25/169}=12/13\).`,
   },
   {
     id: 20766,
@@ -208,7 +223,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sum of the digits in the area of a triangle with sides of length \(51,52\), and \(53\).`,
     choices: [String.raw`\(9\)`, String.raw`\(12\)`, String.raw`\(15\)`, String.raw`\(18\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The semiperimeter is \(78\). By Heron’s formula, the area is \(\sqrt{78\cdot27\cdot26\cdot25}=26\sqrt{3\cdot27\cdot25}=26\cdot9\cdot5=1170\). \(1+1+7+0=9\).`,
+    solution: String.raw`With sides \(a,b,c\), set \(s=(a+b+c)/2\). Heron's formula uses \(s\) and the three differences \(s-a,s-b,s-c\). Here the differences are \(27,26,25\), and \(78=3\cdot26\) lets us pull a factor of \(26\) outside the radical.
+The semiperimeter is \(78\). By Heron’s formula, the area is \(\sqrt{78\cdot27\cdot26\cdot25}=26\sqrt{3\cdot27\cdot25}=26\cdot9\cdot5=1170\). \(1+1+7+0=9\).`,
   },
   {
     id: 20767,
@@ -221,7 +237,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Consider a triangle with side lengths \(n-1,n,n+1\). We call it “nearly-equilateral” and call it “Heronian” if its sides and area are all integers. The second, third and fourth smallest Heronian nearly-equilateral triangles have \(n=14,52,194\), respectively. Given that the sequence follows \(n_k=an_{k-1}+bn_{k-2}\) for \(k\ge3\) and constants \(a,b\), find \(n\) for the fifth-smallest such triangle.`,
     choices: [String.raw`\(720\)`, String.raw`\(722\)`, String.raw`\(724\)`, String.raw`\(728\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The first is the \(3\)–\(4\)–\(5\) right triangle, with \(n_1=4\), since \(1,2,3\) is degenerate and \(2,3,4\) gives nonintegral area. Setting up a system, \(14a+4b=52\) and \(52a+14b=194\). The first can be scaled to \(49a+14b=182\). Eliminating, \(3a=12\), so \(a=4\). Back-substituting, \(b=-1\). The next value is \(4(194)-52=724\).`,
+    solution: String.raw`For sides \(2,3,4\), Heron's formula gives area \(3\sqrt{15}/4\), whereas \(3,4,5\) gives area \(6\). With the first four middle sides known, apply the recurrence at indices \(3\) and \(4\) to determine its two coefficients.
+The first is the \(3\)–\(4\)–\(5\) right triangle, with \(n_1=4\), since \(1,2,3\) is degenerate and \(2,3,4\) gives nonintegral area. Setting up a system, \(14a+4b=52\) and \(52a+14b=194\). The first can be scaled to \(49a+14b=182\). Eliminating, \(3a=12\), so \(a=4\). Back-substituting, \(b=-1\). The next value is \(4(194)-52=724\).`,
   },
   {
     id: 20768,
@@ -235,7 +252,8 @@ export const alphaState2024Questions: Question[] = [
     illustration: { src: "/questions/alpha-2024-state-18.svg", alt: "Undirected square with edges AB, BC, CD and DA, plus diagonal AC.", width: 220, height: 202 },
     choices: [String.raw`The first row of \(M_1^{2024}\)`, String.raw`The main diagonal of \(M_1^{2024}\)`, String.raw`The first row of \(M_2^{2024}\)`, String.raw`The main diagonal of \(M_2^{2024}\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`For a transition matrix \(T\), the first row of \(T^{2024}\) gives the desired probabilities. Each row must distribute probability equally over the adjacent vertices. In particular, \(P(A)-P(C)\) starts at \(1\) and is multiplied by \(-1/3\) each move, since \(B,D\) feed both equally. Both proposed diagonals have equal entries for \(A,C\) by symmetry. The first row for \(M_2\) gives difference \((-1/5)^{2024}\) instead. For \(M_1\), rows \(B,D\) sum to \(2/3\), so probability is lost by move two and never recovered. None works.`,
+    solution: String.raw`Write \(p_A,p_B,p_C,p_D\) for the current probabilities. The next probability at \(A\) is \(p_B/2+p_C/3+p_D/2\), and at \(C\) it is \(p_B/2+p_A/3+p_D/2\). Subtracting cancels both half-probability terms. This gives a way to test the proposed matrix powers without computing thousands of steps.
+For a transition matrix \(T\), the first row of \(T^{2024}\) gives the desired probabilities. Each row must distribute probability equally over the adjacent vertices. In particular, \(P(A)-P(C)\) starts at \(1\) and is multiplied by \(-1/3\) each move, since \(B,D\) feed both equally. Both proposed diagonals have equal entries for \(A,C\) by symmetry. The first row for \(M_2\) gives difference \((-1/5)^{2024}\) instead. For \(M_1\), rows \(B,D\) sum to \(2/3\), so probability is lost by move two and never recovered. None works.`,
   },
   {
     id: 20769,
@@ -248,7 +266,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sum of the entries of \[M_1M_2\] for \[M_1=\frac13\begin{bmatrix}0&1&1&1\\1&0&1&0\\1&1&0&1\\1&0&1&0\end{bmatrix}\] and \[M_2=\frac1{10}\begin{bmatrix}0&4&2&4\\5&0&5&0\\2&4&0&4\\5&0&5&0\end{bmatrix}\].`,
     choices: [String.raw`\(1\)`, String.raw`\(\frac52\)`, String.raw`\(3\)`, String.raw`\(\frac{10}3\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Using the Distributive Property, this is the inner product of the column sums of \(M_1\) with the row sums of \(M_2\), the latter of which are all \(1\). Equivalently, multiplying by \(M_2\) preserves every row sum. This is \(\frac13(3+2+3+2)=\frac{10}3\).`,
+    solution: String.raw`In \(\sum_{i,j}(M_1M_2)_{ij}\), group the products by their shared index \(k\). The contribution for a fixed \(k\) is \((\sum_i (M_1)_{ik})(\sum_j (M_2)_{kj})\), since each entry in that column multiplies every entry in that row.
+Using the Distributive Property, this is the inner product of the column sums of \(M_1\) with the row sums of \(M_2\), the latter of which are all \(1\). Equivalently, multiplying by \(M_2\) preserves every row sum. This is \(\frac13(3+2+3+2)=\frac{10}3\).`,
   },
   {
     id: 20770,
@@ -261,7 +280,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`In regular octagon \(ZLUSATON\), find \(m\angle SNO+m\angle LUZ+2\cdot m\angle SAN+m\angle TOS\).`,
     choices: [String.raw`\(315^\circ\)`, String.raw`\(337.5^\circ\)`, String.raw`\(360^\circ\)`, String.raw`\(382.5^\circ\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Inscribe the octagon in a circle. Consecutive vertices are the endpoints of arcs whose measures are \(360^\circ/8=45^\circ\). The arcs intercepted by the given angles measure \(135^\circ,45^\circ,180^\circ\), and \(90^\circ\). The angles are half of these, or \(67.5^\circ,22.5^\circ,90^\circ\), and \(45^\circ\). Their weighted sum is \(67.5^\circ+22.5^\circ+2\cdot90^\circ+45^\circ=315^\circ\).`,
+    solution: String.raw`Inscribe the octagon in a circle. Consecutive vertices are the endpoints of arcs whose measures are \(360^\circ/8=45^\circ\). The arcs intercepted by the given angles measure \(135^\circ,45^\circ,180^\circ\), and \(90^\circ\). The angles are half of these, or \(67.5^\circ,22.5^\circ,90^\circ\), and \(45^\circ\). Their weighted sum is \(67.5^\circ+22.5^\circ+2\cdot90^\circ+45^\circ=315^\circ\).
+To count each arc, take the route between the endpoints that avoids the angle's vertex. In order the routes are \(S,A,T,O\) and \(L,Z\) and \(S,U,L,Z,N\) and \(T,A,S\), spanning \(3,1,4,2\) edges.`,
   },
   {
     id: 20771,
@@ -274,7 +294,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`How many ways can a \(2\)-by-\(12\) rectangular region be completely covered by twelve identical \(1\)-by-\(2\) rectangular dominoes?`,
     choices: [String.raw`\(144\)`, String.raw`\(191\)`, String.raw`\(233\)`, String.raw`\(256\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`A tiling of a \(2\)-by-\(n\) region can begin with a single vertical domino or a pair of horizontal dominoes. These leave \(n-1\) or \(n-2\) columns to fill. Thus \(T_n=T_{n-1}+T_{n-2}\) with \(T_1=1\) and \(T_2=2\). The next ten values are \(3,5,8,13,21,34,55,89,144,233\).`,
+    solution: String.raw`A tiling of a \(2\)-by-\(n\) region can begin with a single vertical domino or a pair of horizontal dominoes. These leave \(n-1\) or \(n-2\) columns to fill. Thus \(T_n=T_{n-1}+T_{n-2}\) with \(T_1=1\) and \(T_2=2\). The next ten values are \(3,5,8,13,21,34,55,89,144,233\).
+Why must horizontal tiles come in a pair at the left edge? Once the top-left square extends into the next column, the square below it cannot belong to a vertical tile. This forces the bottom tile to extend right too, so the two cases cover every tiling exactly once.`,
   },
   {
     id: 20772,
@@ -287,7 +308,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Gwen mixes \(10\) liters of a \(25\%\) salt solution with \(\ell\) liters of a \(60\%\) salt solution to form a \(40\%\) salt solution. Find \(\ell\).`,
     choices: [String.raw`\(2.5\)`, String.raw`\(6.4\)`, String.raw`\(7.5\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The initial solution has \(2.5\) liters of salt. The salinity is \(\frac{2.5+0.6\ell}{10+\ell}=0.4\). Multiplying, \(2.5+0.6\ell=4+0.4\ell\), so \(0.2\ell=1.5\) and \(\ell=7.5\).`,
+    solution: String.raw`Conserve the amount of salt. A solution's volume times its concentration gives its salt content. The added liquid contributes \(0.60\ell\) liters of salt while increasing the total volume by \(\ell\) liters.
+The initial solution has \(2.5\) liters of salt. The salinity is \(\frac{2.5+0.6\ell}{10+\ell}=0.4\). Multiplying, \(2.5+0.6\ell=4+0.4\ell\), so \(0.2\ell=1.5\) and \(\ell=7.5\).`,
   },
   {
     id: 20773,
@@ -300,7 +322,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the number of integers with absolute value less than or equal to \(6\) that satisfy the inequality \(n-2\le\frac{2n^2-3n-8}{n+2}\).`,
     choices: [String.raw`\(4\)`, String.raw`\(5\)`, String.raw`\(8\)`, String.raw`\(9\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Exclude \(n=-2\). For \(n>-2\), multiplication gives \(n^2-4\le2n^2-3n-8\), so \((n+1)(n-4)\ge0\). This gives \(-1,4,5,6\) in range. For \(n<-2\), multiplication reverses the inequality, requiring \(-1\le n\le4\), a contradiction. There are four solutions.`,
+    solution: String.raw`Exclude \(n=-2\). For \(n>-2\), multiplication gives \(n^2-4\le2n^2-3n-8\), so \((n+1)(n-4)\ge0\). This gives \(-1,4,5,6\) in range. For \(n<-2\), multiplication reverses the inequality, requiring \(-1\le n\le4\), a contradiction. There are four solutions.
+The sign test uses roots \(-1\) and \(4\). Outside those roots the two factors have the same sign, and between them they have opposite signs. Equality includes the roots whenever the original denominator is defined.`,
   },
   {
     id: 20774,
@@ -313,7 +336,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Let the complex roots of \(z^4-2024z^3+1337z^2-1729z+1111=0\) be \(\tan\theta_1,\tan\theta_2,\tan\theta_3,\tan\theta_4\). If \(\tan(\theta_1+\theta_2+\theta_3+\theta_4)=-\frac AB\) in lowest terms with \(A,B\) positive integers, find \(A+B\).`,
     choices: [String.raw`\(104\)`, String.raw`\(442\)`, String.raw`\(689\)`, String.raw`\(6202\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let the roots be \(z_j\) and their elementary symmetric sums be \(S_j\). Expanding \(\prod(1+iz_j)\) gives \((1-S_2+S_4)+i(S_1-S_3)\). By the angle addition formulas, the two grouped coefficients are the cosine and sine of the sum divided by \(\prod\cos\theta_j\). Their ratio gives the tangent. By Vieta’s formulas this is \((2024-1729)/(1-1337+1111)=-59/45\). Thus \(59+45=104\).`,
+    solution: String.raw`Each \(z_j=\tan\theta_j\) gives \(1\pm iz_j=(\cos\theta_j\pm i\sin\theta_j)/\cos\theta_j\). Multiplying all four factors adds the angles. Taking the sum and difference of the two sign choices separates cosine and sine even for complex angles. The coefficient \(S_k\) sums products of \(k\) distinct roots.
+Let the roots be \(z_j\) and their elementary symmetric sums be \(S_j\). Expanding \(\prod(1+iz_j)\) gives \((1-S_2+S_4)+i(S_1-S_3)\). By the angle addition formulas, the two grouped coefficients are the cosine and sine of the sum divided by \(\prod\cos\theta_j\). Their ratio gives the tangent. By Vieta’s formulas this is \((2024-1729)/(1-1337+1111)=-59/45\). Thus \(59+45=104\).`,
   },
   {
     id: 20775,
@@ -326,7 +350,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`For some \(2\times2\) matrix \(A\), \(A\begin{bmatrix}3\\4\end{bmatrix}=\begin{bmatrix}-6\\13\end{bmatrix}\) and \(A\begin{bmatrix}-1\\-3\end{bmatrix}=\begin{bmatrix}7\\-6\end{bmatrix}\). Find \(|A|\).`,
     choices: [String.raw`\(9\)`, String.raw`\(11\)`, String.raw`\(13\)`, String.raw`\(17\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Stack the given vectors as columns to obtain \(A\begin{bmatrix}3&-1\\4&-3\end{bmatrix}=\begin{bmatrix}-6&7\\13&-6\end{bmatrix}\). Determinants multiply, so \(|A|(-9+4)=36-91\). Thus \(|A|=(-55)/(-5)=11\).`,
+    solution: String.raw`Matrix multiplication applies the same linear map to each column independently. Putting both input columns into one matrix lets us use \(\det(AX)=\det(A)\det(X)\), avoiding a separate calculation of the four entries of \(A\).
+Stack the given vectors as columns to obtain \(A\begin{bmatrix}3&-1\\4&-3\end{bmatrix}=\begin{bmatrix}-6&7\\13&-6\end{bmatrix}\). Determinants multiply, so \(|A|(-9+4)=36-91\). Thus \(|A|=(-55)/(-5)=11\).`,
   },
   {
     id: 20776,
@@ -339,7 +364,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`If \(\tan\theta=-\frac34\) and \(\cos\phi=\frac{12}{13}\), find the maximum possible value of \(\sin(\theta-\phi)\).`,
     choices: [String.raw`\(\frac{16}{65}\)`, String.raw`\(\frac{33}{65}\)`, String.raw`\(\frac{56}{65}\)`, String.raw`\(\frac{63}{65}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(\sin(\theta-\phi)=\sin\theta\cos\phi-\cos\theta\sin\phi\). Here \(\sin\phi=\pm5/13\), and \(\sin\theta=\pm3/5\) with \(\cos\theta=\mp4/5\). Both terms contribute positively when \(\theta\) is in Quadrant II and \(\phi\) is in Quadrant I. The maximum is \(36/65+20/65=56/65\).`,
+    solution: String.raw`The tangent ratio gives a \(3\)–\(4\)–\(5\) reference triangle with opposite signs for sine and cosine. The other angle has a \(5\)–\(12\)–\(13\) triangle. To maximize the difference, make the first product positive and the subtracted product negative.
+\(\sin(\theta-\phi)=\sin\theta\cos\phi-\cos\theta\sin\phi\). Here \(\sin\phi=\pm5/13\), and \(\sin\theta=\pm3/5\) with \(\cos\theta=\mp4/5\). Both terms contribute positively when \(\theta\) is in Quadrant II and \(\phi\) is in Quadrant I. The maximum is \(36/65+20/65=56/65\).`,
   },
   {
     id: 20777,
@@ -352,7 +378,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Evaluate \(\lim_{n\to\infty}\sum_{k=1}^n\left(\frac1{k!}\prod_{j=0}^{k-1}\left(1-\frac jn\right)\right)\).`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(e-1\)`, String.raw`\(e\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The product is \(n(n-1)\cdots(n-k+1)/n^k\). Dividing by \(k!\) makes the summand \(\binom nk/n^k\). If \(1\) is added for the missing \(k=0\) term, we have the binomial expansion of \((1+1/n)^n\). This approaches \(e\), so the desired limit is \(e-1\).`,
+    solution: String.raw`Rewrite \(1-j/n\) as \((n-j)/n\). There are \(k\) factors, starting with \(n/n\) and ending with \((n-k+1)/n\). The numerator is \(n!/(n-k)!\), explaining why the outside \(k!\) produces a binomial coefficient.
+The product is \(n(n-1)\cdots(n-k+1)/n^k\). Dividing by \(k!\) makes the summand \(\binom nk/n^k\). If \(1\) is added for the missing \(k=0\) term, we have the binomial expansion of \((1+1/n)^n\). This approaches \(e\), so the desired limit is \(e-1\).`,
   },
   {
     id: 20778,
@@ -365,7 +392,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Find the sum of all real values of \(n\) such that \((n^2-5n+5)^{n^2-4n-15}=1\).`,
     choices: [String.raw`\(5\)`, String.raw`\(9\)`, String.raw`\(12\)`, String.raw`\(14\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`There are three cases. Base \(1\) gives \(n^2-5n+4=0\), so \(n=1,4\). Base \(-1\) gives \(n=2,3\), with exponents \(-19,-18\), respectively. Only \(3\) works. Otherwise the exponent must be zero, giving \(n=2\pm\sqrt{19}\). The base there is \(20-n\ne0\). These two roots sum to \(4\), so the total is \(1+4+3+4=12\).`,
+    solution: String.raw`For a nonzero real base whose magnitude differs from one, a defined real power can equal one only when the exponent is zero. Zero as a base cannot supply a solution since a positive exponent gives zero and a negative exponent is undefined. Here the base and exponent cannot vanish together.
+There are three cases. Base \(1\) gives \(n^2-5n+4=0\), so \(n=1,4\). Base \(-1\) gives \(n=2,3\), with exponents \(-19,-18\), respectively. Only \(3\) works. Otherwise the exponent must be zero, giving \(n=2\pm\sqrt{19}\). The base there is \(20-n\ne0\). These two roots sum to \(4\), so the total is \(1+4+3+4=12\).`,
   },
   {
     id: 20779,
@@ -378,7 +406,8 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Evaluate \(\begin{vmatrix}2023&2024\\2024&2025\end{vmatrix}\).`,
     choices: [String.raw`\(-1\)`, String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2024\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(a=2024\). Expanding the determinant gives \((a-1)(a+1)-a^2=(a^2-1)-a^2=-1\).`,
+    solution: String.raw`The determinant of a two-by-two matrix is the product down the main diagonal minus the product down the other diagonal. The first pair straddles \(2024\) by exactly one on each side, so use the difference of squares.
+Let \(a=2024\). Expanding the determinant gives \((a-1)(a+1)-a^2=(a^2-1)-a^2=-1\).`,
   },
   {
     id: 20780,
@@ -391,6 +420,7 @@ export const alphaState2024Questions: Question[] = [
     question: String.raw`Let \(p(x)=x^{2024}+a_{2023}x^{2023}+\cdots+a_1x+a_0\) be a monic polynomial of degree \(2024\) with the property that \(p(1/k)=k^2\) for all integers \(k\) with \(1\le |k|\le1012\). Find the product of all other nonzero real numbers \(\ell\) such that \(p(1/\ell)=\ell^2\).`,
     choices: [String.raw`\(-\frac1{1012!}\)`, String.raw`\(-\frac1{(1012!)^2}\)`, String.raw`\(\frac1{(1012!)^2}\)`, String.raw`\(\frac1{1012!}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Clearing denominators gives \(F(x)=x^{2026}-x^{2024}p(1/x)=0\). This is monic with constant term \(-1\) and no \(x^{2025}\) term. The given roots give the factor \(\prod_{k=1}^{1012}(x^2-k^2)\). Since this factor is even, the remaining monic quadratic must have zero linear coefficient. Comparing constants gives \(c(1012!)^2=-1\). Thus the quadratic \(x^2+c\) has distinct roots \(\pm1/1012!\), both new and real. Their product is \(-1/(1012!)^2\).`,
+    solution: String.raw`Clearing denominators gives \(F(x)=x^{2026}-x^{2024}p(1/x)=0\). This is monic with constant term \(-1\) and no \(x^{2025}\) term. The given roots give the factor \(\prod_{k=1}^{1012}(x^2-k^2)\). Since this factor is even, the remaining monic quadratic must have zero linear coefficient. Comparing constants gives \(c(1012!)^2=-1\). Thus the quadratic \(x^2+c\) has distinct roots \(\pm1/1012!\), both new and real. Their product is \(-1/(1012!)^2\).
+In detail, \(x^{2024}p(1/x)\) starts with the constant \(1\) and has degree at most \(2024\). The known factor has degree \(2024\) and constant \((-1)^{1012}(1012!)^2\). Its product with \(x^2+bx+c\) has coefficient \(b\) at degree \(2025\), so \(b=0\).`,
   },
 ];

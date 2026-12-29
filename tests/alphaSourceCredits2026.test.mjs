@@ -37,7 +37,7 @@ test("the original 267 questions retain their content, labels, stable IDs, numbe
     return copy;
   });
   assert.equal(existing.length,267);
-  assert.equal(hash(clean),"58432486ac41dd54186ca3f6c8894a24be6b3b0d688bee53cb361d9e1ab17e0c");
+  assert.equal(hash(clean),"12f464a79d1a217d3a647657da315236d51d97056d9c4f555bb7df949a9ac084");
   // Subsequent Statewide imports are independently covered by alphaStatewide2026.test.mjs.
 });
 

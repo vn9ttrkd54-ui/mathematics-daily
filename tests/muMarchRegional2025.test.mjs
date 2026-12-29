@@ -45,7 +45,7 @@ test("March excludes the documented throw-out while retaining all 29 other sourc
 test("all 352 previously approved records remain byte-for-byte equivalent as structured records",()=>{
   const old=muQuestions.filter(q=>q.id<10475);
   assert.equal(old.length,352);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"e42d0d10dc454ee3130a248628960e7e7c1e778c1b500bbaa937aa9b33c16a8f");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"b2e1f8b56530d8d46b452d09bfecc3e330040fe551a392ce6ad89f34d2025dd5");
 });
 
 test("topics and methods reuse established labels and calibrated difficulty ratings",()=>{

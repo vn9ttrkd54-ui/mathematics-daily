@@ -32,7 +32,7 @@ test("February Regional 2025 keeps all 30 source answers and credits without cha
   assert.deepEqual(muQuestions.map(q=>q.number),Array.from({length:muQuestions.length},(_,i)=>i+1));
   const old=muQuestions.filter(q=>q.id<=10444);
   assert.equal(old.length,322);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"f5d7672d458765478ad01ab810a8cf2fcbe609ad024ccbc9885115dedcdd44be");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"92ce7bf11be91d75b2550b49d13d98a99b90b07535462bc214cfa639bad9b641");
 });
 
 test("topics and optional methods use existing labels with calibrated difficulties",()=>{

@@ -12,7 +12,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`How many distinct non-real complex zeroes are there for \(x\) in the function \(f(x)=x^{2021}-1\)?`,
     choices: [String.raw`\(2021\)`, String.raw`\(2020\)`, String.raw`\(2019\)`, String.raw`\(2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The \(2021\) roots of unity are distinct and equally spaced around the unit circle. Only \(1\) and \(-1\) on that circle are real. Since \(2021\) is odd, only \(1\) works. There are \(2021-1=2020\) non-real complex roots.`,
+    solution: String.raw`Write \(x=r e^{i\theta}\). The equation \(x^{2021}=1\) forces \(r=1\) and \(2021\theta=2\pi k\). The values \(k=0,1,\ldots,2020\) give one full turn without repeating any direction.
+The \(2021\) roots of unity are distinct and equally spaced around the unit circle. Only \(1\) and \(-1\) on that circle are real. Since \(2021\) is odd, only \(1\) works. There are \(2021-1=2020\) non-real complex roots.`,
   },
   {
     id: 20662,
@@ -25,7 +26,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Compute the sum \(\operatorname{arccot}(-\sqrt3)+\arcsin(-\frac{\sqrt3}2)+\arccos(-\frac12)\), taking \(\operatorname{arccot}\) in \((0,\pi)\).`,
     choices: [String.raw`\(\frac\pi3\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\frac{7\pi}6\)`, String.raw`\(\frac{4\pi}3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The cotangent angle lies in Quadrant II with reference angle \(\pi/6\). The principal arcsine is \(-\pi/3\) and the principal arccosine is \(2\pi/3\). Thus \(5\pi/6-\pi/3+2\pi/3=7\pi/6\).`,
+    solution: String.raw`The inverse functions choose specific angles. Arccotangent and arccosine here return angles between \(0\) and \(\pi\), while arcsine returns one between \(-\pi/2\) and \(\pi/2\). Use \(\cot(\pi/6)=\sqrt3\) and the signs to choose the quadrants.
+The cotangent angle lies in Quadrant II with reference angle \(\pi/6\). The principal arcsine is \(-\pi/3\) and the principal arccosine is \(2\pi/3\). Thus \(5\pi/6-\pi/3+2\pi/3=7\pi/6\).`,
   },
   {
     id: 20663,
@@ -38,7 +40,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Two cards are randomly drawn consecutively and without replacement from a standard deck of \(52\) cards. A standard deck has four suits, clubs, spades, diamonds, and hearts. Each suit consists of \(9\) numbered cards (\(2\) through \(10\), inclusive), an Ace card, and three face cards, a Jack, a Queen, and a King. What is the probability of drawing a face card in the first draw and a red ace in the second draw?`,
     choices: [String.raw`\(\frac2{221}\)`, String.raw`\(\frac1{169}\)`, String.raw`\(\frac8{663}\)`, String.raw`\(\frac4{221}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`There are \(12\) face cards among \(52\) cards. Drawing one leaves both red aces among the \(51\) remaining cards. Multiply the first probability by the conditional second probability to get \((12/52)(2/51)=2/221\).`,
+    solution: String.raw`There are three face ranks (jack, queen and king) in each of four suits. Neither red ace is a face card. Since the draws are ordered, first count the face cards, then update the deck size without replacing the first card.
+There are \(12\) face cards among \(52\) cards. Drawing one leaves both red aces among the \(51\) remaining cards. Multiply the first probability by the conditional second probability to get \((12/52)(2/51)=2/221\).`,
   },
   {
     id: 20664,
@@ -51,7 +54,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`What is the equation of the slant asymptote of the graph of \(f(x)=\frac{2x^3-3x^2+7x+6}{x^2+x-2}\)?`,
     choices: [String.raw`\(y=5-2x\)`, String.raw`\(y=16x-4\)`, String.raw`\(y=x-1\)`, String.raw`\(y=2x-5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`To find the slant asymptote, use long division. Subtracting \(2x(x^2+x-2)\) leaves \(-5x^2+11x+6\). Subtracting \(-5(x^2+x-2)\) then leaves \(16x-4\). The remainder divided by the denominator tends to zero as \(|x|\to\infty\), so the asymptote is \(y=2x-5\).`,
+    solution: String.raw`Divide the leading terms first. The ratio \(2x^3/x^2=2x\) gives the first quotient term. After removing that multiple of the divisor, repeat with \(-5x^2/x^2=-5\).
+To find the slant asymptote, use long division. Subtracting \(2x(x^2+x-2)\) leaves \(-5x^2+11x+6\). Subtracting \(-5(x^2+x-2)\) then leaves \(16x-4\). The remainder divided by the denominator tends to zero as \(|x|\to\infty\), so the asymptote is \(y=2x-5\).`,
   },
   {
     id: 20665,
@@ -64,7 +68,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`In the DBHS auditorium, the seats are organized into a single column and the seats are in rows within the column. The first row is the longest row and it has \(m\) seats and each subsequent row has three fewer seats than the preceding row. If there are a total of \(14\) rows and \(413\) seats, what is the value of \(m\)?`,
     choices: [String.raw`\(20\)`, String.raw`\(44\)`, String.raw`\(49\)`, String.raw`\(52\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The last row has \(m-3(14-1)=m-39\) seats. The sum of an arithmetic series is the number of terms times the average of the first and last, so \(413=14(2m-39)/2\). Thus \(2m-39=59\) and \(m=49\).`,
+    solution: String.raw`There are \(13\) changes in seat count between rows \(1\) and \(14\). Pair the first row with the last, then the second with the next-to-last. All seven pairs have equal totals because one row gains exactly what the other loses.
+The last row has \(m-3(14-1)=m-39\) seats. The sum of an arithmetic series is the number of terms times the average of the first and last, so \(413=14(2m-39)/2\). Thus \(2m-39=59\) and \(m=49\).`,
   },
   {
     id: 20666,
@@ -77,7 +82,10 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Which of the following is true of the graph of \(f(x)=\frac{x+2}{|x^2-4|}\) as \(x\) approaches \(2\) from both directions?`,
     choices: [String.raw`There is no finite limit. The values of \(f(x)\) approach \(-\infty\).`, String.raw`There is no finite limit. The values of \(f(x)\) approach \(+\infty\).`, String.raw`\(\lim_{x\to2}f(x)=0\)`, String.raw`\(\lim_{x\to2^-}f(x)=-\lim_{x\to2^+}f(x)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Near \(2\), \(x+2>0\), so the denominator is \((x+2)|x-2|\). Canceling gives \(1/|x-2|\). The denominator approaches zero through positive values on either side, so both one-sided limits are \(+\infty\).`,
+    solution: String.raw`Factor the difference of squares and use \(|ab|=|a
+b|\). This gives \(|x^2-4|=|x+2
+x-2|\). Only \(x-2\) changes sign near the point of interest.
+Near \(2\), \(x+2>0\), so the denominator is \((x+2)|x-2|\). Canceling gives \(1/|x-2|\). The denominator approaches zero through positive values on either side, so both one-sided limits are \(+\infty\).`,
   },
   {
     id: 20667,
@@ -90,7 +98,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Find the constant term in the expansion of \(\left(2x^2-\frac1{2x}\right)^9\).`,
     choices: [String.raw`\(\frac{21}2\)`, String.raw`\(\frac{63}4\)`, String.raw`\(\frac9{128}\)`, String.raw`\(-\frac98\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Choosing \(2x^2\) from \(k\) factors gives exponent \(2k-(9-k)=3k-9\). Set this to zero to get \(k=3\). The constant term is \(\binom93 2^3(-1/2)^6=84/8=21/2\).`,
+    solution: String.raw`Choosing \(2x^2\) from \(k\) factors gives exponent \(2k-(9-k)=3k-9\). Set this to zero to get \(k=3\). The constant term is \(\binom93 2^3(-1/2)^6=84/8=21/2\).
+There are \(\binom93\) ways to place the three positive powers among nine factors. The other six contribute \(x^{-6}\), canceling \(x^6\), and their even number makes the coefficient positive.`,
   },
   {
     id: 20668,
@@ -103,7 +112,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Compute \(\begin{bmatrix}-8&-5\\10&7\end{bmatrix}^{-1}\).`,
     choices: [String.raw`\(\begin{bmatrix}\frac8{45}&\frac19\\-\frac29&-\frac7{45}\end{bmatrix}\)`, String.raw`\(\begin{bmatrix}-\frac43&-\frac53\\\frac56&\frac76\end{bmatrix}\)`, String.raw`\(\begin{bmatrix}\frac4{53}&\frac5{106}\\-\frac5{53}&-\frac7{106}\end{bmatrix}\)`, String.raw`\(\begin{bmatrix}-\frac76&-\frac56\\\frac53&\frac43\end{bmatrix}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The determinant is \((-8)(7)-(-5)(10)=-6\). Swap the diagonal entries, negate the off-diagonal entries and divide by the determinant. This gives \(-\frac16\begin{bmatrix}7&5\\-10&-8\end{bmatrix}=\begin{bmatrix}-7/6&-5/6\\5/3&4/3\end{bmatrix}\).`,
+    solution: String.raw`The determinant is \((-8)(7)-(-5)(10)=-6\). Swap the diagonal entries, negate the off-diagonal entries and divide by the determinant. This gives \(-\frac16\begin{bmatrix}7&5\\-10&-8\end{bmatrix}=\begin{bmatrix}-7/6&-5/6\\5/3&4/3\end{bmatrix}\).
+A nonzero determinant guarantees the inverse exists. As a check, the first row of the original matrix times the first column of the inverse gives \(56/6-25/3=1\), as required for the identity matrix.`,
   },
   {
     id: 20669,
@@ -116,7 +126,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`The student test scores on the Statistics Midterm in Mr. Snow’s class are approximately normally distributed. One of the students, Oshmita, scored fifteen points above the mean. Another student, Aditi, scored six points below the mean. The difference in their \(z\)-scores is \(\frac32\). What is the standard deviation of the distribution of these scores on the Statistics Midterm in Snow’s class?`,
     choices: [String.raw`\(6\)`, String.raw`\(13\)`, String.raw`\(14\)`, String.raw`\(26\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`A \(z\)-score is the deviation from the mean divided by \(\sigma\). Thus \(15/\sigma-(-6)/\sigma=3/2\). Solving \(21/\sigma=3/2\) gives \(\sigma=14\).`,
+    solution: String.raw`Measure each score relative to the same mean. Oshmita's deviation is \(+15\) and Aditi's is \(-6\), so they are \(21\) points apart. That gap represents \(1.5\) standard deviations.
+A \(z\)-score is the deviation from the mean divided by \(\sigma\). Thus \(15/\sigma-(-6)/\sigma=3/2\). Solving \(21/\sigma=3/2\) gives \(\sigma=14\).`,
   },
   {
     id: 20670,
@@ -129,7 +140,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Using interval notation, what is the range of the function \(f(x)=e^{2-x^2+x}\)?`,
     choices: [String.raw`\((0,e^{-2.25})\)`, String.raw`\((0,e^{2.25}]\)`, String.raw`\([e^2,\infty)\)`, String.raw`\((-\infty,e^2]\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The exponent is \(9/4-(x-1/2)^2\). It takes every value up to and including \(9/4\). The exponential is increasing and always positive, so the range is \((0,e^{2.25}]\).`,
+    solution: String.raw`Completing the square uses \(x^2-x=(x-1/2)^2-1/4\). The square is smallest at \(x=1/2\) and grows without bound in either direction. Thus the upper endpoint is attained, while the output approaches zero without reaching it.
+The exponent is \(9/4-(x-1/2)^2\). It takes every value up to and including \(9/4\). The exponential is increasing and always positive, so the range is \((0,e^{2.25}]\).`,
   },
   {
     id: 20671,
@@ -142,7 +154,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Triangle \(SNO\) is drawn such that \(NO=7\), \(NS=9\), and \(OS=11\). What is the measure of \(\angle ONS\) in radians?`,
     choices: [String.raw`\(\arccos(17/22)\)`, String.raw`\(\arccos(1/53)\)`, String.raw`\(\arccos(-89/154)\)`, String.raw`\(\arccos(1/14)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`By the Law of Cosines, \(11^2=9^2+7^2-2(9)(7)\cos\angle ONS\). Thus \(\cos\angle ONS=(130-121)/126=1/14\), so the angle is \(\arccos(1/14)\).`,
+    solution: String.raw`The middle letter \(N\) locates the angle. Its adjacent sides are \(NO\) and \(NS\), and the opposite side is \(OS\). The inverse cosine selects the unique angle between \(0\) and \(\pi\) with the computed cosine.
+By the Law of Cosines, \(11^2=9^2+7^2-2(9)(7)\cos\angle ONS\). Thus \(\cos\angle ONS=(130-121)/126=1/14\), so the angle is \(\arccos(1/14)\).`,
   },
   {
     id: 20672,
@@ -155,7 +168,8 @@ export const alphaMar2024Questions: Question[] = [
     question: "Nine performers have volunteered to perform at a charity concert in Deerfield Beach. The city has mandated that exactly five performers are allowed to perform at the concert. No performer can perform more than once nor together with another performer. Only the five performers who perform can be listed in the printed program for the concert. How many different ordered performance lineups are possible in the printed program? Only the volunteers will perform in the concert.",
     choices: [String.raw`\(15120\)`, String.raw`\(3024\)`, String.raw`\(1080\)`, String.raw`\(630\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Order matters, so use permutations. There are \(9\) choices for the first performer, then \(8,7,6,5\) choices for the next slots. This gives \(9!/4!=9\cdot8\cdot7\cdot6\cdot5=15120\).`,
+    solution: String.raw`Order matters, so use permutations. There are \(9\) choices for the first performer, then \(8,7,6,5\) choices for the next slots. This gives \(9!/4!=9\cdot8\cdot7\cdot6\cdot5=15120\).
+Equivalently, the \(9!\) full lineups count each five-person program \(4!\) times because the four unused volunteers can be rearranged freely. Dividing removes that overcount.`,
   },
   {
     id: 20673,
@@ -168,7 +182,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Which of the following represents the scalar equation of the plane containing the points \(M=(6,-4,-5)\), \(A=(2,-3,-2)\), and \(O=(-3,1,4)\)?`,
     choices: [String.raw`\(6x-9y+21z=-3\)`, String.raw`\(6x+9y+11z=-37\)`, String.raw`\(6x-9y+11z=17\)`, String.raw`\(-18x-9y+21z=-51\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The vectors \(M-A=(4,-1,-3)\) and \(O-A=(-5,4,6)\) lie in the plane. Their cross product is \((-6+12,15-24,16-5)=(6,-9,11)\). This normal gives \(6x-9y+11z=d\). Using \(A\) gives \(d=12+27-22=17\).`,
+    solution: String.raw`Subtract the same point from the other two to obtain directions along the plane. A normal must be perpendicular to both. Their cross product supplies its components, which become the coefficients of \(x,y,z\).
+The vectors \(M-A=(4,-1,-3)\) and \(O-A=(-5,4,6)\) lie in the plane. Their cross product is \((-6+12,15-24,16-5)=(6,-9,11)\). This normal gives \(6x-9y+11z=d\). Using \(A\) gives \(d=12+27-22=17\).`,
   },
   {
     id: 20674,
@@ -181,7 +196,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Which of the following is equivalent to the rectangular form of \(\frac{z_1}{z_2}\), where \(z_1=8\operatorname{cis}(5\pi/12)\) and \(z_2=12\operatorname{cis}(\pi/4)\)? Here \(\operatorname{cis}\theta=\cos\theta+i\sin\theta\).`,
     choices: [String.raw`\(\frac{\sqrt3+i}3\)`, String.raw`\(\frac{1+i\sqrt3}3\)`, String.raw`\(\frac{\sqrt3-i}3\)`, String.raw`\(\frac{\sqrt3+i}2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Divide the moduli and subtract the arguments. The quotient is \(\frac23\operatorname{cis}(\pi/6)=\frac23(\sqrt3/2+i/2)=(\sqrt3+i)/3\).`,
+    solution: String.raw`For angles \(u,v\), the addition formulas give \(\operatorname{cis}(u)/\operatorname{cis}(v)=\operatorname{cis}(u-v)\). Here \(8/12=2/3\) and \(5\pi/12-\pi/4=(5-3)\pi/12=\pi/6\).
+Divide the moduli and subtract the arguments. The quotient is \(\frac23\operatorname{cis}(\pi/6)=\frac23(\sqrt3/2+i/2)=(\sqrt3+i)/3\).`,
   },
   {
     id: 20675,
@@ -194,7 +210,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Find the maximum value of the function \(f(x)=8\cos(x)\sin(x)-8\).`,
     choices: [String.raw`\(-8\)`, String.raw`\(-4\)`, String.raw`\(0\)`, String.raw`\(8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(8\cos x\sin x=4\sin2x\), the maximum is \(4(1)-8=-4\), attained at \(x=\pi/4\).`,
+    solution: String.raw`Sine and cosine cannot both be \(1\) at the same input. Combine them first using \(2\sin x\cos x=\sin2x\). The resulting sine is bounded above by \(1\), with equality when \(2x=\pi/2\).
+Since \(8\cos x\sin x=4\sin2x\), the maximum is \(4(1)-8=-4\), attained at \(x=\pi/4\).`,
   },
   {
     id: 20676,
@@ -207,7 +224,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Compute \(\sum_{n=1}^{11}\frac2{n^2+8n+15}\).`,
     choices: [String.raw`\(\frac{77}{240}\)`, String.raw`\(\frac{29}{240}\)`, String.raw`\(\frac{13}{240}\)`, String.raw`\(-\frac7{48}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The denominator factors as \((n+3)(n+5)\), so the summand equals \(1/(n+3)-1/(n+5)\). Terms with denominators \(6\) through \(14\) cancel. This leaves \(1/4+1/5-1/15-1/16=3/16+2/15=77/240\).`,
+    solution: String.raw`Subtracting the fractions over a common denominator gives numerator \((n+5)-(n+3)=2\). The positive denominators run from \(4\) to \(14\) and the negative ones from \(6\) to \(16\), so only the ends survive.
+The denominator factors as \((n+3)(n+5)\), so the summand equals \(1/(n+3)-1/(n+5)\). Terms with denominators \(6\) through \(14\) cancel. This leaves \(1/4+1/5-1/15-1/16=3/16+2/15=77/240\).`,
   },
   {
     id: 20677,
@@ -220,7 +238,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Which of the following represents the graph of \(r=\frac4{\sin\theta}\) after the graph is rotated \(45^\circ\) clockwise about the origin, with the axes fixed?`,
     choices: [String.raw`\(x-y=4\sqrt2\)`, String.raw`\(y-x=\sqrt2\)`, String.raw`\(x-y=4\)`, String.raw`\(x+y=4\sqrt2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The original equation is \(r\sin\theta=4\). A clockwise rotation through \(\pi/4\) replaces the old angle by the new angle plus \(\pi/4\) in that equation. Thus \(r\sin(\theta+\pi/4)=4\), or \(r(\sin\theta+\cos\theta)=4\sqrt2\). Therefore \(x+y=4\sqrt2\).`,
+    solution: String.raw`The original equation is \(r\sin\theta=4\). A clockwise rotation through \(\pi/4\) replaces the old angle by the new angle plus \(\pi/4\) in that equation. Thus \(r\sin(\theta+\pi/4)=4\), or \(r(\sin\theta+\cos\theta)=4\sqrt2\). Therefore \(x+y=4\sqrt2\).
+For a point with new angle \(\theta\), its old angle was \(\theta+\pi/4\) because clockwise motion decreased it. Expanding the sine uses \(\sin(\pi/4)=\cos(\pi/4)=1/\sqrt2\). Finally \(r\cos\theta=x\) and \(r\sin\theta=y\).`,
   },
   {
     id: 20678,
@@ -233,7 +252,8 @@ export const alphaMar2024Questions: Question[] = [
     question: String.raw`Find the sum of the absolute values of the real zeroes of the function \(f(x)=x^5+2x^4-x-2\).`,
     choices: [String.raw`\(4\)`, String.raw`\(2\)`, String.raw`\(-1\)`, String.raw`\(-2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Factor by grouping to get \(x(x^4-1)+2(x^4-1)=(x+2)(x-1)(x+1)(x^2+1)\). The real zeroes are \(-2,-1,1\), so the sum is \(2+1+1=4\).`,
+    solution: String.raw`Factor by grouping to get \(x(x^4-1)+2(x^4-1)=(x+2)(x-1)(x+1)(x^2+1)\). The real zeroes are \(-2,-1,1\), so the sum is \(2+1+1=4\).
+The key factor splits twice by the difference of squares, \(x^4-1=(x^2-1)(x^2+1)\). Since \(x^2+1\ge1\) for real inputs, this last factor adds no real zeros.`,
   },
   {
     id: 20679,
@@ -247,7 +267,8 @@ export const alphaMar2024Questions: Question[] = [
     choices: [String.raw`\(\frac{33}{47}\)`, String.raw`\(\frac{18}{47}\)`, String.raw`\(\frac14\)`, String.raw`\(\frac{11}{47}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`[[solution-diagram:alpha-2024-mar-19-21]]
-The two-course-only counts for Pre-Calculus with Statistics and Calculus with Statistics are \(30-3=27\) and \(25-3=22\). Calculus with Pre-Calculus only contributes \(43-2-27-3=11\). Only Calculus gives \(60-11-22-3=24\), and only Statistics gives \(75-27-22-3=23\). Thus \((24+23)/188=1/4\).`,
+The two-course-only counts for Pre-Calculus with Statistics and Calculus with Statistics are \(30-3=27\) and \(25-3=22\). Calculus with Pre-Calculus only contributes \(43-2-27-3=11\). Only Calculus gives \(60-11-22-3=24\), and only Statistics gives \(75-27-22-3=23\). Thus \((24+23)/188=1/4\).
+Start at the center of the diagram to avoid subtracting a student twice. The two qualifying outer regions are disjoint, giving \(47\) favorable students. The sampling group is the entire club, including students taking none of the courses.`,
   },
   {
     id: 20680,
@@ -261,7 +282,8 @@ The two-course-only counts for Pre-Calculus with Statistics and Calculus with St
     choices: [String.raw`\(\frac{11}{43}\)`, String.raw`\(\frac{14}{43}\)`, String.raw`\(\frac{17}{43}\)`, String.raw`\(\frac7{16}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`[[solution-diagram:alpha-2024-mar-19-21]]
-Among \(43\) Pre-Calculus students, \(2\) take that course alone and \(30-3=27\) also take Statistics without Calculus. The other \(43-2-27=14\) take Calculus, including the three in all courses. The conditional probability is \(14/43\).`,
+Among \(43\) Pre-Calculus students, \(2\) take that course alone and \(30-3=27\) also take Statistics without Calculus. The other \(43-2-27=14\) take Calculus, including the three in all courses. The conditional probability is \(14/43\).
+Conditioning changes the denominator from all \(188\) members to the \(43\) in Pre-Calculus. The target includes students who also take Statistics, so the central three stay in the numerator. Equivalently, the favorable count is \(11+3\).`,
   },
   {
     id: 20681,
@@ -275,7 +297,8 @@ Among \(43\) Pre-Calculus students, \(2\) take that course alone and \(30-3=27\)
     choices: [String.raw`\(\frac{113}{188}\)`, String.raw`\(\frac{41}{94}\)`, String.raw`\(\frac{19}{47}\)`, String.raw`\(\frac{93}{188}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`[[solution-diagram:alpha-2024-mar-19-21]]
-The \(60\) Calculus students include everyone in all three courses. Outside Calculus, \(2\) take only Pre-Calculus, \(30-3=27\) take both remaining courses, and \(75-25-27=23\) take only Statistics. Thus \(188-60-2-27-23=76\) take none. Their probability is \(76/188=19/47\).`,
+The \(60\) Calculus students include everyone in all three courses. Outside Calculus, \(2\) take only Pre-Calculus, \(30-3=27\) take both remaining courses, and \(75-25-27=23\) take only Statistics. Thus \(188-60-2-27-23=76\) take none. Their probability is \(76/188=19/47\).
+This partitions the club into mutually exclusive groups. Counting all of Calculus first removes the \(25\) students who also take Statistics, including the central three. Subtracting those three again would count them twice.`,
   },
   {
     id: 20682,
@@ -288,7 +311,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Which of the following is equivalent to \(\ln(-25i)\) when the argument is chosen in \([0,2\pi)\)?`,
     choices: [String.raw`\(\ln(25)-\pi i\)`, String.raw`\(\ln(5)-3\pi i\)`, String.raw`\(2\ln(5)+\frac{\pi i}2\)`, String.raw`\(2\ln(5)+\frac{3\pi i}2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The modulus is \(25\). The negative imaginary axis has argument \(3\pi/2\) in the specified interval. Hence \(\ln(-25i)=\ln25+3\pi i/2=2\ln5+3\pi i/2\). The principal argument \(-\pi/2\) would give a different representative.`,
+    solution: String.raw`For \(z=r(\cos\theta+i\sin\theta)\), exponentiating \(\ln r+i\theta\) recovers \(z\). Thus the real part of the logarithm comes from the length and the imaginary part from the angle on the requested branch.
+The modulus is \(25\). The negative imaginary axis has argument \(3\pi/2\) in the specified interval. Hence \(\ln(-25i)=\ln25+3\pi i/2=2\ln5+3\pi i/2\). The principal argument \(-\pi/2\) would give a different representative.`,
   },
   {
     id: 20683,
@@ -301,7 +325,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Find the area of triangle \(DBH\) with vertices located at \(D(1,7)\), \(B(5,-1)\), and \(H(-4,-5)\).`,
     choices: [String.raw`\(40\)`, String.raw`\(44\)`, String.raw`\(80\)`, String.raw`\(88\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The area is half the absolute determinant of the vectors \(B-D=(4,-8)\) and \(H-D=(-5,-12)\). This gives \(\frac12|4(-12)-(-8)(-5)|=\frac12|-88|=44\).`,
+    solution: String.raw`Translate the triangle so \(D\) is the origin. Translation preserves area. The determinant gives the signed area of the parallelogram spanned by the two remaining vertices, so take its magnitude and divide by two.
+The area is half the absolute determinant of the vectors \(B-D=(4,-8)\) and \(H-D=(-5,-12)\). This gives \(\frac12|4(-12)-(-8)(-5)|=\frac12|-88|=44\).`,
   },
   {
     id: 20684,
@@ -314,7 +339,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Compute \(\tan\left(\frac{11\pi}{12}\right)\).`,
     choices: [String.raw`\(\sqrt3-2\)`, String.raw`\(2-\sqrt3\)`, String.raw`\(\frac{\sqrt3}3\)`, String.raw`\(\sqrt{2+\sqrt3}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The angle is in Quadrant II, so its tangent is negative. Put \(u=11\pi/6\). The half-angle identity gives \(\tan(u/2)=-\sqrt{\frac{1-\cos u}{1+\cos u}}\). Since \(\cos u=\sqrt3/2\), this is \(-\sqrt{\frac{2-\sqrt3}{2+\sqrt3}}\). Rationalize using \((2+\sqrt3)(2-\sqrt3)=1\). The result is \(-\sqrt{(2-\sqrt3)^2}=\sqrt3-2\).`,
+    solution: String.raw`The angle is in Quadrant II, so its tangent is negative. Put \(u=11\pi/6\). The half-angle identity gives \(\tan(u/2)=-\sqrt{\frac{1-\cos u}{1+\cos u}}\). Since \(\cos u=\sqrt3/2\), this is \(-\sqrt{\frac{2-\sqrt3}{2+\sqrt3}}\). Rationalize using \((2+\sqrt3)(2-\sqrt3)=1\). The result is \(-\sqrt{(2-\sqrt3)^2}=\sqrt3-2\).
+The final sign follows from \(\sqrt{v^2}=|v|\). Here \(v=2-\sqrt3\) is positive, so the square root is \(2-\sqrt3\). Keeping the minus sign for Quadrant II gives \(\sqrt3-2\).`,
   },
   {
     id: 20685,
@@ -327,7 +353,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Find the area of the region bounded by the graph of the following parametric equations for real \(t\). \(3x=6\cos t\), \(y=3\sin t-2\).`,
     choices: [String.raw`\(36\pi\)`, String.raw`\(\frac{81\pi}{16}\)`, String.raw`\(6\pi\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Since \(\cos t=x/2\) and \(\sin t=(y+2)/3\), the graph is \(x^2/4+(y+2)^2/9=1\). This is an ellipse with semiaxes \(2\) and \(3\). The area is \(\pi ab=6\pi\).`,
+    solution: String.raw`Divide the first equation by \(6\) and add \(2\) to the second before dividing by \(3\). Square and add to eliminate \(t\) using \(\cos^2t+\sin^2t=1\). The vertical shift moves the center to \((0,-2)\) without changing the area.
+Since \(\cos t=x/2\) and \(\sin t=(y+2)/3\), the graph is \(x^2/4+(y+2)^2/9=1\). This is an ellipse with semiaxes \(2\) and \(3\). The area is \(\pi ab=6\pi\).`,
   },
   {
     id: 20686,
@@ -340,7 +367,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Find the determinant of the following matrix. \(\begin{bmatrix}4&2&1\\-3&3&-2\\2&3&5\end{bmatrix}\)`,
     choices: [String.raw`\(47\)`, String.raw`\(59\)`, String.raw`\(77\)`, String.raw`\(91\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Expand along the first row with alternating signs. The determinant is \(4(15-(-6))-2(-15-(-4))+1(-9-6)=84+22-15=91\).`,
+    solution: String.raw`For each entry in row one, delete its row and column and use \(ad-bc\) on the remaining square. The middle entry has a negative cofactor sign, so its minor \((-3)(5)-(-2)(2)=-11\) contributes \(+22\).
+Expand along the first row with alternating signs. The determinant is \(4(15-(-6))-2(-15-(-4))+1(-9-6)=84+22-15=91\).`,
   },
   {
     id: 20687,
@@ -353,7 +381,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Evaluate \(\lim_{x\to0}\frac{2-\sqrt{x+4}}x\).`,
     choices: [String.raw`\(-\frac14\)`, String.raw`\(\frac16\)`, String.raw`\(\frac14\)`, String.raw`\(2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Direct substitution gives the indeterminate form \(0/0\). Multiply by the conjugate over itself. The numerator becomes \(4-(x+4)=-x\). Cancel \(x\ne0\) to get \(-1/(2+\sqrt{x+4})\), which tends to \(-1/4\).`,
+    solution: String.raw`Direct substitution gives the indeterminate form \(0/0\). Multiply by the conjugate over itself. The numerator becomes \(4-(x+4)=-x\). Cancel \(x\ne0\) to get \(-1/(2+\sqrt{x+4})\), which tends to \(-1/4\).
+The conjugate is \(2+\sqrt{x+4}\). It tends to \(4\), so after cancellation the new denominator stays away from zero. That is why substituting \(x=0\) now gives the limit.`,
   },
   {
     id: 20688,
@@ -366,7 +395,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Find the sum of the following infinite geometric series. \(20-16+\frac{64}5-\frac{256}{25}+\cdots\)`,
     choices: [String.raw`\(\frac{10}3\)`, String.raw`\(\frac{100}9\)`, String.raw`\(25\)`, String.raw`\(\frac{500}9\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The common ratio is \(-16/20=-4/5\). Since its magnitude is less than \(1\), the series converges to \(20/(1-(-4/5))=100/9\).`,
+    solution: String.raw`The common ratio is \(-16/20=-4/5\). Since its magnitude is less than \(1\), the series converges to \(20/(1-(-4/5))=100/9\).
+To see the formula, write \(S=20+rS\) since the tail is the whole series multiplied by \(r\). Solving gives \(S=20/(1-r)\). The negative ratio makes the denominator \(1+4/5\).`,
   },
   {
     id: 20689,
@@ -379,7 +409,8 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Define \(\overline{z_n}\) as the complex conjugate of \(z_n\). Express \(z_1\overline{z_2}\) in Cartesian form, where \(z_1=3\operatorname{cis}(5\pi/3)\), \(z_2=4\operatorname{cis}(5\pi/6)\) and \(\operatorname{cis}\theta=\cos\theta+i\sin\theta\).`,
     choices: [String.raw`\(3i+3\sqrt3\)`, String.raw`\(-6i\)`, String.raw`\(6i-6\sqrt3\)`, String.raw`\(6\sqrt3+6i\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Conjugation negates the argument of \(z_2\). Thus the product has modulus \(12\) and argument \(5\pi/3-5\pi/6=5\pi/6\). Substituting cosine and sine gives \(12(-\sqrt3/2+i/2)=6i-6\sqrt3\).`,
+    solution: String.raw`Reflecting \(z_2\) across the real axis preserves its length and reverses its angle. Multiplying polar forms multiplies the lengths \(3\) and \(4\) and adds the angles, with the second angle now negative.
+Conjugation negates the argument of \(z_2\). Thus the product has modulus \(12\) and argument \(5\pi/3-5\pi/6=5\pi/6\). Substituting cosine and sine gives \(12(-\sqrt3/2+i/2)=6i-6\sqrt3\).`,
   },
   {
     id: 20690,
@@ -392,6 +423,7 @@ The \(60\) Calculus students include everyone in all three courses. Outside Calc
     question: String.raw`Which of the following best describes the graph of the conic defined by \(2x^2+8xy-7y^2+5y+8=0\)?`,
     choices: ["Parabola", "Hyperbola", "Ellipse", "Circle", "NOTA"],
     answer: "B",
-    solution: String.raw`The discriminant is \(B^2-4AC=8^2-4(2)(-7)=120>0\). The center satisfies \(4x+8y=0\) and \(8x-14y+5=0\), giving \((-1/3,1/6)\). The expression there is \(8+5/12\ne0\), ruling out intersecting lines. Thus the graph is a hyperbola.`,
+    solution: String.raw`The discriminant is \(B^2-4AC=8^2-4(2)(-7)=120>0\). The center satisfies \(4x+8y=0\) and \(8x-14y+5=0\), giving \((-1/3,1/6)\). The expression there is \(8+5/12\ne0\), ruling out intersecting lines. Thus the graph is a hyperbola.
+The center equations remove the linear terms after translating the origin. A positive discriminant gives two opposing squared directions. If the translated constant vanished, the equation would split into two lines through the center, which the nonzero value excludes.`,
   },
 ];

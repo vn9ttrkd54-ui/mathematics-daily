@@ -39,7 +39,7 @@ test("all 30 February Regional 2024 questions retain source numbers and correct 
 test("all 441 previously approved records remain unchanged",()=>{
   const old=muQuestions.filter(q=>q.id<10565);
   assert.equal(old.length,441);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"2b89cfc37958d97869c71409bd82fe6015184ecac03f82519cf6640c04db182f");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"75a2532d15f45efa401e82d7fb8a86e201a5e0e971e28c6b9f11ad4e32a48bd0");
 });
 
 test("new labels reuse existing vocabulary and consistent difficulty without Integral Properties overreach",()=>{

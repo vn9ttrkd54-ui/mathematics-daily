@@ -12,7 +12,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Which function below has a domain of \((-\infty,-3)\cup(-3,2]\)?`,
     choices: [String.raw`\(f(x)=\frac{x+3}{\sqrt{x-2}}\)`, String.raw`\(f(x)=\frac{x-3}{\sqrt{2-x}}\)`, String.raw`\(f(x)=\frac{\sqrt{2-x}}{x+3}\)`, String.raw`\(f(x)=\frac{\ln(2-x)}{x+3}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The endpoint \(2\) is included, so a square root of \(2-x\) can occur in the numerator but not the denominator. In C the radicand requires \(x\le2\) and the denominator excludes exactly \(x=-3\). A needs \(x>2\), while B and D both exclude \(2\).`,
+    solution: String.raw`The endpoint \(2\) is included, so a square root of \(2-x\) can occur in the numerator but not the denominator. In C the radicand requires \(x\le2\) and the denominator excludes exactly \(x=-3\). A needs \(x>2\), while B and D both exclude \(2\).
+In particular, C has value \(0/5=0\) at \(2\), while its denominator vanishes at \(-3\). Every other input below \(2\) gives a nonnegative radicand and a nonzero denominator.`,
   },
   {
     id: 20572,
@@ -25,7 +26,8 @@ export const alphaJan2024Questions: Question[] = [
     question: "Which of the following functions has even symmetry over its domain?",
     choices: [String.raw`\(a(x)=\frac{2x}{x^3-x}\)`, String.raw`\(b(x)=\sin(\tan x)\)`, String.raw`\(c(x)=\cos x+\sin x\)`, String.raw`\(d(x)=\lvert e^x+1\rvert\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`On its original domain \(x\ne-1,0,1\), \(a(x)=2/(x^2-1)\). Both the domain and value are unchanged by replacing \(x\) with \(-x\). The second function is odd and nonzero, the third has a nonzero odd part, and the last is strictly increasing.`,
+    solution: String.raw`On its original domain \(x\ne-1,0,1\), \(a(x)=2/(x^2-1)\). Both the domain and value are unchanged by replacing \(x\) with \(-x\). The second function is odd and nonzero, the third has a nonzero odd part, and the last is strictly increasing.
+For A, factor \(x^3-x=x(x-1)(x+1)\) before canceling \(x\) to keep track of the hole. In B both tangent and sine reverse sign, so their composition is odd. In C only the sine term changes sign, and in D the absolute value leaves \(e^x+1\) unchanged.`,
   },
   {
     id: 20573,
@@ -38,7 +40,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`A parabola with a vertical axis of symmetry has a vertex at \((4,-2)\) and passes through the point \((1,-8)\). If \((x,-26)\) lies on the parabola, what is the sum of all possible values of \(x\)?`,
     choices: [String.raw`\(4\)`, String.raw`\(8\)`, String.raw`\(12\)`, String.raw`\(16\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Write \(y=a(x-4)^2-2\). Substitution gives \(-8=9a-2\), so \(a=-2/3\). At \(y=-26\) we get \((x-4)^2=36\). The two values \(4-6\) and \(4+6\) add to \(8\), twice the axis coordinate.`,
+    solution: String.raw`For a vertical parabola with vertex \((h,k)\), start with \(y=a(x-h)^2+k\). Once we know the horizontal line cuts the graph in two points, their distances to the axis \(x=h\) must be equal.
+Write \(y=a(x-4)^2-2\). Substitution gives \(-8=9a-2\), so \(a=-2/3\). At \(y=-26\) we get \((x-4)^2=36\). The two values \(4-6\) and \(4+6\) add to \(8\), twice the axis coordinate.`,
   },
   {
     id: 20574,
@@ -51,7 +54,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`What is the smallest value of \(k\) for which the matrix \(A=\begin{pmatrix}k-2&2\\k+10&k+2\end{pmatrix}\) has no inverse?`,
     choices: [String.raw`\(-6\)`, String.raw`\(-3\)`, String.raw`\(2\)`, String.raw`\(6\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`A square matrix is singular exactly when its determinant vanishes. Here \((k-2)(k+2)-2(k+10)=k^2-2k-24=(k-6)(k+4)\). The smaller root is \(-4\), which is not listed.`,
+    solution: String.raw`A square matrix is singular exactly when its determinant vanishes. Here \((k-2)(k+2)-2(k+10)=k^2-2k-24=(k-6)(k+4)\). The smaller root is \(-4\), which is not listed.
+The determinant subtracts the off-diagonal product from the main diagonal product. The two factors vanish at \(k=6\) and \(k=-4\). Since the question asks for the smaller one, choose NOTA.`,
   },
   {
     id: 20575,
@@ -64,7 +68,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`If \(4^{\log_2 3}+9^{\log_3 x}=25\), what is \(\log_2(x)\)?`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Using \(4=2^2\) and \(9=3^2\), the left side becomes \(3^2+x^2\). Thus \(x^2=16\). The logarithm requires \(x>0\), so \(x=4\) and \(\log_2 x=2\).`,
+    solution: String.raw`A logarithm is an exponent, so \(b^{\log_b u}=u\) whenever \(u>0\). In particular \((b^2)^{\log_b u}=(b^{\log_b u})^2=u^2\). This removes both logarithms from the equation.
+Using \(4=2^2\) and \(9=3^2\), the left side becomes \(3^2+x^2\). Thus \(x^2=16\). The logarithm requires \(x>0\), so \(x=4\) and \(\log_2 x=2\).`,
   },
   {
     id: 20576,
@@ -77,7 +82,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`A parabola has focus \((-3,3)\) and directrix \(y=7\). Which point below does not lie on this parabola?`,
     choices: [String.raw`\((5,-3)\)`, String.raw`\((0,4)\)`, String.raw`\((-7,3)\)`, String.raw`\((3,0.5)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The vertex is halfway from the focus to the directrix at \((-3,5)\), with signed focal distance \(-2\). Thus \((x+3)^2=-8(y-5)\). At \(x=5,0,-7,3\) the respective heights are \(-3,31/8,3,1/2\). Only \((0,4)\) has the wrong height.`,
+    solution: String.raw`The vertex is halfway from the focus to the directrix at \((-3,5)\), with signed focal distance \(-2\). Thus \((x+3)^2=-8(y-5)\). At \(x=5,0,-7,3\) the respective heights are \(-3,31/8,3,1/2\). Only \((0,4)\) has the wrong height.
+The axis is vertical, so the equation has form \((x-h)^2=4p(y-k)\). Isolating the height gives \(y=5-(x+3)^2/8\). At \(x=0\) the difference from \(4\) is \(-1/8\), enough to rule out that point.`,
   },
   {
     id: 20577,
@@ -90,7 +96,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`If \(\frac{4^x+4^x+4^x+4^x+4^x}{5^x+5^x+5^x+5^x}=\frac{125}{64}\), what is the value of \(x\)?`,
     choices: [String.raw`\(-4\)`, String.raw`\(-3\)`, String.raw`\(-2\)`, String.raw`\(-1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`There are five equal terms above and four below. The fraction is \(\frac54(4/5)^x=(5/4)^{1-x}\). Since \(125/64=(5/4)^3\), we get \(1-x=3\), hence \(x=-2\).`,
+    solution: String.raw`There are five equal terms above and four below. The fraction is \(\frac54(4/5)^x=(5/4)^{1-x}\). Since \(125/64=(5/4)^3\), we get \(1-x=3\), hence \(x=-2\).
+The exponent \(1-x\) comes from \((4/5)^x=(5/4)^{-x}\) and the extra factor \(5/4\) from counting terms. Since \(5/4>1\), two powers with that base are equal only for equal exponents.`,
   },
   {
     id: 20578,
@@ -103,7 +110,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`For what positive value of \(k\) will the least positive period of \(f(x)=\sin(kx)+\cos(kx)\) be \(\pi/6\)?`,
     choices: [String.raw`\(\frac16\)`, String.raw`\(\frac13\)`, String.raw`\(6\)`, String.raw`\(12\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Write \(f(x)=\sqrt2\sin(kx+\pi/4)\). The phase shift and amplitude do not change the period \(2\pi/k\). Equating this to \(\pi/6\) gives \(k=12\).`,
+    solution: String.raw`Write \(f(x)=\sqrt2\sin(kx+\pi/4)\). The phase shift and amplitude do not change the period \(2\pi/k\). Equating this to \(\pi/6\) gives \(k=12\).
+To get the shifted sine, expand \(\sin(kx+\pi/4)\) and use \(\cos(\pi/4)=\sin(\pi/4)=1/\sqrt2\). One full cycle requires an increase of \(2\pi\) in the angle, so \(k(\pi/6)=2\pi\).`,
   },
   {
     id: 20579,
@@ -116,7 +124,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`A line has the parametric form \(x=2+\frac t3\), \(y=3-\frac t2\). What is the slope of the line?`,
     choices: [String.raw`\(-\frac52\)`, String.raw`\(-\frac23\)`, String.raw`\(\frac13\)`, String.raw`\(\frac32\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`For each unit increase in \(t\), \(x\) increases by \(1/3\) while \(y\) changes by \(-1/2\). The slope is rise over run, \((-1/2)/(1/3)=-3/2\), which is not listed.`,
+    solution: String.raw`For each unit increase in \(t\), \(x\) increases by \(1/3\) while \(y\) changes by \(-1/2\). The slope is rise over run, \((-1/2)/(1/3)=-3/2\), which is not listed.
+The fixed terms in \(x\) and \(y\) cancel when taking changes between two parameter values. Dividing by \(1/3\) multiplies the vertical change by \(3\), so the line falls three units for every two units to the right.`,
   },
   {
     id: 20580,
@@ -129,7 +138,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`In \(\triangle ABC\), \(m\angle ABC=120^\circ\), \(AC=13\), and \(BC\) is one more than \(AB\). What is the area interior to \(\triangle ABC\)?`,
     choices: [String.raw`\(7\sqrt3\)`, String.raw`\(14\)`, String.raw`\(14\sqrt3\)`, String.raw`\(16\sqrt3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(AB=x\) and \(BC=x+1\). The law of cosines gives \(169=x^2+(x+1)^2+x(x+1)=3x(x+1)+1\), so \(AB\cdot BC=56\). The area is \(\frac12(56)\sin120^\circ=14\sqrt3\).`,
+    solution: String.raw`The angle at \(B\) lies between the unknown sides. In the cosine rule, \(\cos120^\circ=-1/2\), so the cross term becomes positive. The area formula needs only the product of those sides, allowing us to stop before solving for \(x\).
+Let \(AB=x\) and \(BC=x+1\). The law of cosines gives \(169=x^2+(x+1)^2+x(x+1)=3x(x+1)+1\), so \(AB\cdot BC=56\). The area is \(\frac12(56)\sin120^\circ=14\sqrt3\).`,
   },
   {
     id: 20581,
@@ -142,7 +152,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Define \(x_n=\sin^2(n^\circ)\) for each positive integer \(n\) where \(1\le n\le90\). What is the arithmetic mean of the set \(\{x_1,x_2,\ldots,x_{90}\}\)?`,
     choices: [String.raw`\(\frac{11}{45}\)`, String.raw`\(\frac{22}{45}\)`, String.raw`\(\frac{89}{180}\)`, String.raw`\(\frac{91}{180}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Pair each angle from \(1^\circ\) to \(44^\circ\) with its complement. Each pair sums to \(\sin^2\theta+\cos^2\theta=1\). The remaining terms at \(45^\circ\) and \(90^\circ\) are \(1/2\) and \(1\). The mean is \((44+1/2+1)/90=91/180\).`,
+    solution: String.raw`Pair each angle from \(1^\circ\) to \(44^\circ\) with its complement. Each pair sums to \(\sin^2\theta+\cos^2\theta=1\). The remaining terms at \(45^\circ\) and \(90^\circ\) are \(1/2\) and \(1\). The mean is \((44+1/2+1)/90=91/180\).
+The \(44\) pairs account for \(88\) terms. The complement of \(45^\circ\) is itself, and the complement of \(90^\circ\) is missing. Sine increases on this interval, so all \(90\) squared values are distinct.`,
   },
   {
     id: 20582,
@@ -155,7 +166,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`The line \(6x-8y=13\) intersects the curve whose equation is \(4x^2-12x+4y^2+4y=15\) at the points \((a,b)\) and \((c,d)\). What is the value of \(a+b+c+d\)?`,
     choices: [String.raw`\(-2\)`, String.raw`\(\frac32\)`, String.raw`\(2\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Complete the squares to get \((x-3/2)^2+(y+1/2)^2=25/4\). The center \((3/2,-1/2)\) satisfies the line equation since \(9+4=13\). The chord is a diameter, so its midpoint gives \(a+c=3\) and \(b+d=-1\). The sum is \(2\).`,
+    solution: String.raw`The two intersections are the endpoints of a chord. Its midpoint is \(((a+c)/2,(b+d)/2)\), which gives exactly the coordinate sums we want if we can identify that midpoint.
+Complete the squares to get \((x-3/2)^2+(y+1/2)^2=25/4\). The center \((3/2,-1/2)\) satisfies the line equation since \(9+4=13\). The chord is a diameter, so its midpoint gives \(a+c=3\) and \(b+d=-1\). The sum is \(2\).`,
   },
   {
     id: 20583,
@@ -168,7 +180,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`How many real values of \(x\) on the interval \([0,4\pi)\) satisfy the equation \(\sin^2(x)=\sin(2x)\)?`,
     choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Factor to get \(\sin x(\sin x-2\cos x)=0\). The first factor gives \(0,\pi,2\pi,3\pi\). The second gives \(\tan x=2\), with one solution in each interval of length \(\pi\) here. The sets are disjoint, giving \(4+4=8\).`,
+    solution: String.raw`Use \(\sin(2x)=2\sin x\cos x\) and move everything to one side. Avoid dividing by \(\sin x\) immediately, since that would remove all the solutions where it vanishes.
+Factor to get \(\sin x(\sin x-2\cos x)=0\). The first factor gives \(0,\pi,2\pi,3\pi\). The second gives \(\tan x=2\), with one solution in each interval of length \(\pi\) here. The sets are disjoint, giving \(4+4=8\).`,
   },
   {
     id: 20584,
@@ -182,7 +195,8 @@ export const alphaJan2024Questions: Question[] = [
     illustration: { src: "/questions/alpha-2024-jan-14.svg", alt: "For x equal to −1, 0, 1 the y values are 1/32, 1/8, 1/2 respectively.", width: 340, height: 116 },
     choices: [String.raw`\(\frac74\)`, String.raw`\(\frac94\)`, String.raw`\(\frac{31}{8}\)`, String.raw`\(-\frac{33}{8}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`At \(x=0\) the expression equals \(a\), so \(a=1/8\). At \(x=1\) we have \(ab=1/2\), giving \(b=4\). This also gives \(a/b=1/32\) at \(x=-1\). Hence \(b-a=4-1/8=31/8\).`,
+    solution: String.raw`A unit increase in \(x\) multiplies the output by \(b\), because \(ab^{x+1}/(ab^x)=b\). The entries at zero and one therefore give the initial value and the growth factor directly.
+At \(x=0\) the expression equals \(a\), so \(a=1/8\). At \(x=1\) we have \(ab=1/2\), giving \(b=4\). This also gives \(a/b=1/32\) at \(x=-1\). Hence \(b-a=4-1/8=31/8\).`,
   },
   {
     id: 20585,
@@ -195,7 +209,8 @@ export const alphaJan2024Questions: Question[] = [
     question: "Which function below has an inverse that is an odd function?",
     choices: [String.raw`\(f(x)=x^3-x+1\)`, String.raw`\(f(x)=\frac{x^2}{x-1}\)`, String.raw`\(f(x)=3^x-1\)`, String.raw`\(f(x)=2\tan^{-1}(x)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`A takes the value \(1\) at both \(0\) and \(1\). B takes the value \(9/2\) at both \(3\) and \(3/2\). Neither is one-to-one. The inverse in C is \(\log_3(x+1)\), whose domain is not symmetric about zero. In D the inverse is \(\tan(x/2)\) on \((-\pi,\pi)\), which is odd.`,
+    solution: String.raw`A takes the value \(1\) at both \(0\) and \(1\). B takes the value \(9/2\) at both \(3\) and \(3/2\). Neither is one-to-one. The inverse in C is \(\log_3(x+1)\), whose domain is not symmetric about zero. In D the inverse is \(\tan(x/2)\) on \((-\pi,\pi)\), which is odd.
+In D, solving \(y=2\arctan x\) gives \(x=\tan(y/2)\). Negating \(y\) negates the tangent while keeping it in the inverse's domain. C fails that test because \(2\) belongs to its inverse domain but \(-2\) does not.`,
   },
   {
     id: 20586,
@@ -208,7 +223,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Let \(f(x)=\frac{2}{x+3}\), \(g(x)=\frac1{x-1}\) and \(h(x)=(f\circ g)(x)\). Which of the following values of \(x\) is not in the domain of \(h\)?`,
     choices: [String.raw`\(-3\)`, String.raw`\(-\frac23\)`, String.raw`\(0\)`, String.raw`\(\frac23\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`First exclude \(x=1\), where \(g\) is undefined. Also exclude inputs where \(g(x)=-3\), since that makes the denominator of \(f\) zero. Solving \(1/(x-1)=-3\) gives \(x=2/3\), the only excluded input listed.`,
+    solution: String.raw`First exclude \(x=1\), where \(g\) is undefined. Also exclude inputs where \(g(x)=-3\), since that makes the denominator of \(f\) zero. Solving \(1/(x-1)=-3\) gives \(x=2/3\), the only excluded input listed.
+Multiplying by the nonzero \(x-1\) gives \(1=-3(x-1)\), so \(x-1=-1/3\). Though \(1\) is absent from the choices, it must still be excluded before simplifying the composition.`,
   },
   {
     id: 20587,
@@ -221,7 +237,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`For what listed value of \(k\) will the graph of the equation \(4x^2-kxy+9y^2+2x-y=5\) be an ellipse?`,
     choices: [String.raw`\(10\)`, String.raw`\(12\)`, String.raw`\(14\)`, String.raw`\(16\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`An ellipse requires \(B^2-4AC=k^2-144<0\). Of the choices only \(10\) qualifies. The quadratic part is then positive definite, and at the origin the left side is \(0<5\), so the level set is a real, nondegenerate ellipse.`,
+    solution: String.raw`In the conic test, take \(A=4\), \(B=-k\) and \(C=9\) from the quadratic terms. The strict inequality requires \(|k|<12\). Linear terms shift the center, so we also check that the curve has real points.
+An ellipse requires \(B^2-4AC=k^2-144<0\). Of the choices only \(10\) qualifies. The quadratic part is then positive definite, and at the origin the left side is \(0<5\), so the level set is a real, nondegenerate ellipse.`,
   },
   {
     id: 20588,
@@ -234,7 +251,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Felix invests money into an account that compounds continuously with an interest rate of \(5\%\) per year. Which expression represents the number of years, \(t\), that it takes for an investment to double in this account?`,
     choices: [String.raw`\(t=10\ln(2)\)`, String.raw`\(t=20\ln(2)\)`, String.raw`\(t=25\ln\left(\frac12\right)\)`, String.raw`\(t=2\ln(20)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Continuous compounding gives \(A=Pe^{0.05t}\). To double, set \(A=2P\) and cancel \(P\). Taking natural logarithms yields \(0.05t=\ln2\), so \(t=20\ln2\).`,
+    solution: String.raw`Continuous compounding gives \(A=Pe^{0.05t}\). To double, set \(A=2P\) and cancel \(P\). Taking natural logarithms yields \(0.05t=\ln2\), so \(t=20\ln2\).
+Here \(5\%=0.05\) per year. Since both sides have the same positive starting principal, the doubling time is independent of the amount invested. Dividing by \(0.05\) is the same as multiplying by \(20\).`,
   },
   {
     id: 20589,
@@ -248,7 +266,8 @@ export const alphaJan2024Questions: Question[] = [
     illustration: { src: "/questions/alpha-2024-jan-19-20.svg", alt: "Graph of f with a solid endpoint at (−4, −2), a line segment to (4, 6) and a ray continuing through (6, 10).", width: 344, height: 410 },
     choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The first segment runs from \((-4,-2)\) to \((4,6)\) and has equation \(y=x+2\). Thus \(f(3)=5\). The horizontal line \(y=3\) meets the graph only at \(x=1\), so \(f^{-1}(3)=1\). The sum is \(6\).`,
+    solution: String.raw`Read \(f(3)\) by fixing the horizontal coordinate at \(3\). For \(f^{-1}(3)\) reverse the roles and find the input producing height \(3\). On the indicated segment the slope is \((6+2)/(4+4)=1\).
+The first segment runs from \((-4,-2)\) to \((4,6)\) and has equation \(y=x+2\). Thus \(f(3)=5\). The horizontal line \(y=3\) meets the graph only at \(x=1\), so \(f^{-1}(3)=1\). The sum is \(6\).`,
   },
   {
     id: 20590,
@@ -262,7 +281,8 @@ export const alphaJan2024Questions: Question[] = [
     illustration: { src: "/questions/alpha-2024-jan-19-20.svg", alt: "Graph of f with a solid endpoint at (−4, −2), a line segment to (4, 6) and a ray continuing through (6, 10).", width: 344, height: 410 },
     choices: [String.raw`The domain of \(g\) is \([-2,\infty)\).`, String.raw`The range of \(g\) is \((-\infty,5]\).`, String.raw`\(g(2)=-11\)`, String.raw`The only solution to \(g(x)=0\) is \(x=-2\).`, "NOTA"],
     answer: "B",
-    solution: String.raw`The ray continues upward and the lowest value of \(f\) is \(-2\). Multiplying by \(-2\) reverses the inequality and adding \(1\) gives a maximum of \(5\), with no lower bound. The domain starts at \(x=-8\) because \(x/2\ge-4\). Also \(g(2)=-5\) and \(f(x/2)=1/2\) gives \(x=-3\).`,
+    solution: String.raw`The ray continues upward and the lowest value of \(f\) is \(-2\). Multiplying by \(-2\) reverses the inequality and adding \(1\) gives a maximum of \(5\), with no lower bound. The domain starts at \(x=-8\) because \(x/2\ge-4\). Also \(g(2)=-5\) and \(f(x/2)=1/2\) gives \(x=-3\).
+For example, \(f(1)=3\) gives \(g(2)=-2(3)+1=-5\). For the zero, solve \(x/2+2=1/2\) on the rising segment. It gives \(x/2=-3/2\), hence \(x=-3\). Only the range statement holds.`,
   },
   {
     id: 20591,
@@ -275,7 +295,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Regular pentagon \(ABCDE\) has a perimeter of \(20\). Which expression below represents the length of the diagonal \(AC\)?`,
     choices: [String.raw`\(4\sqrt{2-2\cos108^\circ}\)`, String.raw`\(4\sqrt{1-\cos108^\circ}\)`, String.raw`\(4\sqrt{2-2\cos120^\circ}\)`, String.raw`\(4\sqrt{2+2\cos108^\circ}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Each side is \(20/5=4\) and each interior angle is \(3(180^\circ)/5=108^\circ\). In triangle \(ABC\), \(AC^2=4^2+4^2-2(4)(4)\cos108^\circ\). Taking the positive square root gives A.`,
+    solution: String.raw`The diagonal connects the endpoints of two consecutive sides. Since the pentagon is regular they have equal length, and the angle between them is the interior angle at \(B\). A pentagon splits into three triangles, giving the total angle sum.
+Each side is \(20/5=4\) and each interior angle is \(3(180^\circ)/5=108^\circ\). In triangle \(ABC\), \(AC^2=4^2+4^2-2(4)(4)\cos108^\circ\). Taking the positive square root gives A.`,
   },
   {
     id: 20592,
@@ -288,7 +309,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`If \(\log_2 x+2\log_2 y=-4\) and \(2\log_2 x+\log_2 y=1\), what is the value of \(\log_2(xy)\)?`,
     choices: [String.raw`\(-2\)`, String.raw`\(-1\)`, String.raw`\(\frac12\)`, String.raw`\(2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Adding the equations gives \(3(\log_2 x+\log_2 y)=-3\). Divide by \(3\) and use the product rule for logarithms to obtain \(\log_2(xy)=-1\).`,
+    solution: String.raw`The target is the sum of the two individual logarithms because \(x,y>0\). Notice that the coefficients are interchanged in the given equations. Adding makes both coefficients equal, so there is no need to find \(x\) and \(y\) separately.
+Adding the equations gives \(3(\log_2 x+\log_2 y)=-3\). Divide by \(3\) and use the product rule for logarithms to obtain \(\log_2(xy)=-1\).`,
   },
   {
     id: 20593,
@@ -301,7 +323,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`What is the domain of the function \(f(x)=\cot(\arccos(2x))\)?`,
     choices: [String.raw`\([-2,2]\)`, String.raw`\((-\infty,-2]\cup[2,\infty)\)`, String.raw`\(\left(-\frac12,\frac12\right)\)`, String.raw`\(\left[-\frac12,\frac12\right]\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The inverse cosine requires \(-1\le2x\le1\). At the endpoints it equals \(\pi\) or \(0\), where cotangent is undefined. All interior angles have nonzero sine, so the domain is \((-1/2,1/2)\).`,
+    solution: String.raw`This composition has two restrictions. The inner input must be in the real domain of arccosine, and the resulting angle must have nonzero sine because \(\cot u=\cos u/\sin u\).
+The inverse cosine requires \(-1\le2x\le1\). At the endpoints it equals \(\pi\) or \(0\), where cotangent is undefined. All interior angles have nonzero sine, so the domain is \((-1/2,1/2)\).`,
   },
   {
     id: 20594,
@@ -314,7 +337,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`The general solution to the equation \(\sin(ax)=\frac12\) is \(x=\frac{\pi}{24}+\frac{\pi}{2}k\) or \(x=\frac{5\pi}{24}+\frac{\pi}{2}k\), where \(k\) is any integer. What is the value of \(a\)?`,
     choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Each branch repeats after \(2\pi/|a|=\pi/2\), so \(|a|=4\). Substituting \(x=\pi/24\) gives \(\sin(\pi/6)=1/2\) for \(a=4\) and the wrong sign for \(-4\). The second branch then gives the angle \(5\pi/6\) as required.`,
+    solution: String.raw`In one full turn, the angles with sine \(1/2\) are \(\pi/6\) and \(5\pi/6\). Each family repeats when \(ax\) changes by \(2\pi\). Match that spacing to the coefficient of \(k\) in the proposed families.
+Each branch repeats after \(2\pi/|a|=\pi/2\), so \(|a|=4\). Substituting \(x=\pi/24\) gives \(\sin(\pi/6)=1/2\) for \(a=4\) and the wrong sign for \(-4\). The second branch then gives the angle \(5\pi/6\) as required.`,
   },
   {
     id: 20595,
@@ -327,7 +351,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`What is the exact value of \(\frac{1+\tan(342^\circ)\tan(27^\circ)}{\tan(162^\circ)-\tan(207^\circ)}\)?`,
     choices: [String.raw`\(-\sqrt3\)`, String.raw`\(-1\)`, String.raw`\(0\)`, String.raw`\(1\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`By periodicity \(\tan342^\circ=\tan162^\circ\) and \(\tan27^\circ=\tan207^\circ\). The quotient is the reciprocal of the tangent difference formula, namely \(\cot(162^\circ-207^\circ)=\cot(-45^\circ)=-1\).`,
+    solution: String.raw`Tangent repeats every \(180^\circ\). Match the two angles in the numerator with those in the denominator, then use \(\tan(A-B)=(\tan A-\tan B)/(1+\tan A\tan B)\).
+By periodicity \(\tan342^\circ=\tan162^\circ\) and \(\tan27^\circ=\tan207^\circ\). The quotient is the reciprocal of the tangent difference formula, namely \(\cot(162^\circ-207^\circ)=\cot(-45^\circ)=-1\).`,
   },
   {
     id: 20596,
@@ -340,7 +365,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`If \(\cos\left(\frac{5\pi}{8}\right)=-\frac{\sqrt{2-\sqrt a}}{b}\) for integers \(a\) and \(b\), what is the value of \(a+b\)?`,
     choices: [String.raw`\(0\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(5\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The angle is in quadrant II. By the half-angle identity its cosine is \(-\sqrt{(1+\cos(5\pi/4))/2}=-\sqrt{2-\sqrt2}/2\). Squaring the given form gives \(\sqrt a=2-b^2/2+(b^2/4)\sqrt2\). Its square is an integer only if the rational part vanishes, so \(b=2\) by the sign and \(a=2\). Thus \(a+b=4\).`,
+    solution: String.raw`The angle is in quadrant II. By the half-angle identity its cosine is \(-\sqrt{(1+\cos(5\pi/4))/2}=-\sqrt{2-\sqrt2}/2\). Squaring the given form gives \(\sqrt a=2-b^2/2+(b^2/4)\sqrt2\). Its square is an integer only if the rational part vanishes, so \(b=2\) by the sign and \(a=2\). Thus \(a+b=4\).
+In detail, squaring \(u+v\sqrt2\) produces the irrational term \(2uv\sqrt2\). Here \(v=b^2/4\) is nonzero, so \(u=2-b^2/2\) must be zero for the square to be an integer.`,
   },
   {
     id: 20597,
@@ -353,7 +379,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Let \(p(x)=6x-23+\frac5{x-1}\). Which statement is false about the graph of \(p\)?`,
     choices: ["It has no horizontal asymptotes.", "It has two positive real roots.", "It has one vertical asymptote.", "It passes through all four quadrants.", "NOTA"],
     answer: "D",
-    solution: String.raw`The slant asymptote is \(y=6x-23\) and the only vertical asymptote is \(x=1\). The numerator \(6x^2-29x+28=(3x-4)(2x-7)\) has two positive roots. For \(x<0\) both \(6x-23\) and \(5/(x-1)\) are negative. The graph misses quadrant II, making D false.`,
+    solution: String.raw`The slant asymptote is \(y=6x-23\) and the only vertical asymptote is \(x=1\). The numerator \(6x^2-29x+28=(3x-4)(2x-7)\) has two positive roots. For \(x<0\) both \(6x-23\) and \(5/(x-1)\) are negative. The graph misses quadrant II, making D false.
+The term \(5/(x-1)\) tends to zero at either end and is unbounded near \(1\), explaining the asymptotes. Quadrant II would require a positive output at a negative input, impossible by the sign check.`,
   },
   {
     id: 20598,
@@ -366,7 +393,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`A hyperbola with a horizontal transverse axis has asymptotes with equations \(3x-4y=2\) and \(3x+4y=10\). If one focus of the hyperbola is \((7,1)\), which is a vertex of the hyperbola?`,
     choices: [String.raw`\((-2,1)\)`, String.raw`\((-1,1)\)`, String.raw`\((1,-2)\)`, String.raw`\((2,5)\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The asymptotes meet at \((2,1)\), so the focal distance is \(c=5\). Their slopes give \(b/a=3/4\). Write \(a=4t,b=3t\). Then \(25=c^2=a^2+b^2=25t^2\), giving \(a=4\). The vertices are \((2\pm4,1)\), of which only \((-2,1)\) is listed.`,
+    solution: String.raw`The asymptotes meet at \((2,1)\), so the focal distance is \(c=5\). Their slopes give \(b/a=3/4\). Write \(a=4t,b=3t\). Then \(25=c^2=a^2+b^2=25t^2\), giving \(a=4\). The vertices are \((2\pm4,1)\), of which only \((-2,1)\) is listed.
+In centered coordinates the equation is \(X^2/a^2-Y^2/b^2=1\). This gives asymptote slopes \(\pm b/a\) and vertices \(a\) units horizontally from the center. The focal distance \(c\) instead measures the distance from center to focus.`,
   },
   {
     id: 20599,
@@ -379,7 +407,8 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Function \(f(x)=a\csc(bx)+c\) has range \((-\infty,-\frac92]\cup[\frac{19}2,\infty)\) and least positive period \(8\pi\). If \(a,b,\) and \(c\) are positive rational numbers, what is the value of \(a+b+c\)?`,
     choices: [String.raw`\(\frac{19}4\)`, String.raw`\(\frac{25}4\)`, String.raw`\(\frac{35}4\)`, String.raw`\(\frac{39}4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The two boundary values are \(c-a=-9/2\) and \(c+a=19/2\). Add and subtract to obtain \(c=5/2\) and \(a=7\). The period condition \(2\pi/b=8\pi\) gives \(b=1/4\). Their sum is \(39/4\).`,
+    solution: String.raw`The unscaled cosecant has range \((-\infty,-1]\cup[1,\infty)\). For positive \(a\), scaling by \(a\) and shifting by \(c\) moves the two endpoints to \(c-a\) and \(c+a\). The midpoint of the gap therefore determines \(c\).
+The two boundary values are \(c-a=-9/2\) and \(c+a=19/2\). Add and subtract to obtain \(c=5/2\) and \(a=7\). The period condition \(2\pi/b=8\pi\) gives \(b=1/4\). Their sum is \(39/4\).`,
   },
   {
     id: 20600,
@@ -392,6 +421,7 @@ export const alphaJan2024Questions: Question[] = [
     question: String.raw`Which expression below is equivalent to \(\frac{\cos^2(x)}{1-\cos(x)}\), wherever both expressions are defined?`,
     choices: [String.raw`\(\frac{\cos(x)+1}{\cot^2(x)}\)`, String.raw`\(\frac{\sin(x)+1}{\cot^2(x)}\)`, String.raw`\(\frac{\cos(x)+1}{\tan^2(x)}\)`, String.raw`\(\frac{\cos(x)-1}{\tan^2(x)}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Multiply numerator and denominator by \(1+\cos x\). The denominator becomes \(1-\cos^2 x=\sin^2 x\). Thus the quotient is \((1+\cos x)\cos^2 x/\sin^2 x=(1+\cos x)/\tan^2 x\) wherever both are defined.`,
+    solution: String.raw`Multiply numerator and denominator by \(1+\cos x\). The denominator becomes \(1-\cos^2 x=\sin^2 x\). Thus the quotient is \((1+\cos x)\cos^2 x/\sin^2 x=(1+\cos x)/\tan^2 x\) wherever both are defined.
+The final step uses \(\cos^2 x/\sin^2 x=\cot^2 x=1/\tan^2 x\). Thus the tangent squared goes in the denominator, which selects C.`,
   },
 ];

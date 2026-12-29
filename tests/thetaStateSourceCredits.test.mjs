@@ -33,16 +33,16 @@ test("the credit-only change preserves every question, answer, solution, label, 
     return copy;
   });
   assert.equal(reviewedCatalog.length,447);
-  assert.equal(hash(content),"90451032bb1f641a16bd7e2c35fee5fcd983561d8ca3605b30ad880ded23f39a");
+  assert.equal(hash(content),"aa25dc51af421598a44fd4ae48c2dd33759b1fee2fdec5cafc7516a9c9d20a0f");
   assert.equal(hash(reviewedCatalog.filter(q=>q.id<30180||q.id>30419).map(q=>[q.id,q.source??null])),
     "5c7335c60ff3857db0035d4eddd41aa1f1248506d6a56dcb38a5b4d16687884f");
   assert.equal(reviewedCatalog.some(q=>q.source?.competition==="2025 January Regional"),false,
     "the user explicitly asked to leave the missing January Regional 2025 test out");
 });
 
-test("all nine existing States SVG files stay byte-for-byte unchanged",()=>{
+test("all nine States diagrams match the reviewed set including the five-segment 9",()=>{
   const files=[...new Set(states.flatMap(q=>q.illustration?[q.illustration.src]:[]))].sort();
   assert.equal(files.length,9);
   const digests=files.map(file=>[file,createHash("sha256").update(readFileSync(new URL("../public"+file,import.meta.url))).digest("hex")]);
-  assert.equal(hash(digests),"72dcc2c5226abf8cc699033f62bbd616363917c6e5061f01ed8a1ab9de9c49a6");
+  assert.equal(hash(digests),"3c5e39990aeb95b9145553d7db87bfdcd54652ac89bfd765590ef9b6b01e4fe5");
 });

@@ -27,6 +27,10 @@
     "theta-29-balloons.svg": {
       "before": "d4000bfcfb43e528321a2c137c4f709cd248175917403866aa812047dc852710",
       "after": "3d152bc1e70a5c9142e404eee1d0432260fc396e0fe3ec1aa015ca7eab57a65d"
+    },
+    "theta-206-seven-segment.svg": {
+      "before": "8791163aaba8770f543eae5703d46cf5fb89583ba4d1e0885fa3d27e597922a8",
+      "after": "5a6c2cf94fd2e2aa528e4759ddd9be83e2d5791eab9424850a827bef0fafdd23"
     }
   },
   "restoredQuestions": [
@@ -1013,9 +1017,9 @@
     "All pre-existing source credits are preserved. There are no duplicate competition/event/original-number source identities."
   ],
   "fingerprints": {
-    "unchangedAlphaContent": "58432486ac41dd54186ca3f6c8894a24be6b3b0d688bee53cb361d9e1ab17e0c",
-    "unchangedThetaContent": "90451032bb1f641a16bd7e2c35fee5fcd983561d8ca3605b30ad880ded23f39a",
-    "pre2023ImportMuRecords": "2ed6322a8e1f7f493a0087d9136b78ab07fcdfc64589b7de5a0ee63dde5f8add",
+    "unchangedAlphaContent": "12f464a79d1a217d3a647657da315236d51d97056d9c4f555bb7df949a9ac084",
+    "unchangedThetaContent": "aa25dc51af421598a44fd4ae48c2dd33759b1fee2fdec5cafc7516a9c9d20a0f",
+    "pre2023ImportMuRecords": "5423f3a359cb6559921fc9c891a37682973c19a389ff8abd3c5efd3bacb11dcb",
     "unchangedMuFile": "c44c28c37a223ed2236a616ce51aa363a304fb2ab192561efb0d1e24e4fd44c3",
     "preExistingCredits": "953c37b9f3fc0add0af82cb44573ed900cc6741301921ab662aaec909bf838ee",
     "unchangedSVGs": "357a1b784aab8e74dbe093af5749b1b6259869a0514b1a054b8d29328df443d0"

@@ -12,7 +12,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`If \(f(x)\) is such a function that \(f(x-1)=x^2-2x\) and \(f(a)=3\), where \(a\in\mathbb R\), then \(a=\)`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(\pm\sqrt2\)`, String.raw`\(-1,3\)`, String.raw`\(\pm2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(x-1=t\). Then \(x=t+1\) and \(f(t)=(1+t)^2-2(1+t)=t^2-1\). Since \(f(a)=a^2-1=3\), we have \(a^2=4\) and hence \(a=\pm2\).`,
+    solution: String.raw`To get \(f(a)\), the argument \(x-1\) must equal \(a\), so the input on the right must be \(x=a+1\). This shift matters because substituting \(x=a\) directly would give \(f(a-1)\) instead.
+Let \(x-1=t\). Then \(x=t+1\) and \(f(t)=(1+t)^2-2(1+t)=t^2-1\). Since \(f(a)=a^2-1=3\), we have \(a^2=4\) and hence \(a=\pm2\).`,
   },
   {
     id: 20542,
@@ -25,7 +26,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(a\in\mathbb R\). Suppose that the equation \(x^2-2ax+a+2=0\) has two distinct solutions \(x\) in the interval \((-2,1)\). Which of the following sets gives all possible values of \(a\)?`,
     choices: [String.raw`\((-1,0)\cup(0,2)\)`, String.raw`\((-\frac65,-1)\cup(2,3)\)`, String.raw`\((-\frac65,3)\)`, String.raw`\((-\frac65,-1)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The solutions are \(a\pm\sqrt{a^2-a-2}\). For two distinct real roots, \((a-2)(a+1)>0\), giving \(a<-1\) or \(a>2\). Their midpoint \(a\) must also lie in \((-2,1)\), leaving \(-2<a<-1\). The smaller root exceeds \(-2\) exactly when \(\sqrt{a^2-a-2}<a+2\). Both sides are nonnegative, so squaring gives \(a^2-a-2<a^2+4a+4\), or \(a>-6/5\). For the larger root we need \(\sqrt{a^2-a-2}<1-a\), which similarly reduces to \(a<3\) and is automatic here. Thus \(a\in(-6/5,-1)\). At the left endpoint a root equals \(-2\), and at the right endpoint the roots coincide.`,
+    solution: String.raw`Complete the square to get \((x-a)^2=a^2-a-2\). The roots sit equally far to either side of \(a\). They are distinct exactly when that squared distance is positive. To keep both inside the interval, the distance must also be smaller than the distances from \(a\) to both endpoints.
+The solutions are \(a\pm\sqrt{a^2-a-2}\). For two distinct real roots, \((a-2)(a+1)>0\), giving \(a<-1\) or \(a>2\). Their midpoint \(a\) must also lie in \((-2,1)\), leaving \(-2<a<-1\). The smaller root exceeds \(-2\) exactly when \(\sqrt{a^2-a-2}<a+2\). Both sides are nonnegative, so squaring gives \(a^2-a-2<a^2+4a+4\), or \(a>-6/5\). For the larger root we need \(\sqrt{a^2-a-2}<1-a\), which similarly reduces to \(a<3\) and is automatic here. Thus \(a\in(-6/5,-1)\). At the left endpoint a root equals \(-2\), and at the right endpoint the roots coincide.`,
   },
   {
     id: 20543,
@@ -38,7 +40,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: "Determine which of the following is NOT correct. Angles are in radians.",
     choices: [String.raw`\(\sin 3>\sin 4\)`, String.raw`\(\tan\frac{2\pi}5<\tan\frac{23\pi}{10}\)`, String.raw`\(\sin(-\frac\pi5)<\cos\frac{3\pi}5\)`, String.raw`\(\lvert1-\sin3\rvert>1-\lvert\sin4\rvert\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Tangent has period \(\pi\) and increases on \((-\pi/2,\pi/2)\). Thus \(\tan(23\pi/10)=\tan(3\pi/10)<\tan(4\pi/10)=\tan(2\pi/5)\), reversing B. For A, \(\sin3>0>\sin4\). For C, \(\cos(3\pi/5)=\sin(-\pi/10)>\sin(-\pi/5)\). For D, \(0<\pi-3<4-\pi<\pi/2\), so \(\sin3=\sin(\pi-3)<\sin(4-\pi)=|\sin4|\). Subtracting from \(1\) proves D.`,
+    solution: String.raw`The comparisons depend on where the angles fall on the unit circle. In radians, \(3\) lies just below \(\pi\) and \(4\) lies between \(\pi\) and \(3\pi/2\). For tangent, remove whole periods before comparing values so that both remaining angles lie on the same increasing branch.
+Tangent has period \(\pi\) and increases on \((-\pi/2,\pi/2)\). Thus \(\tan(23\pi/10)=\tan(3\pi/10)<\tan(4\pi/10)=\tan(2\pi/5)\), reversing B. For A, \(\sin3>0>\sin4\). For C, \(\cos(3\pi/5)=\sin(-\pi/10)>\sin(-\pi/5)\). For D, \(0<\pi-3<4-\pi<\pi/2\), so \(\sin3=\sin(\pi-3)<\sin(4-\pi)=|\sin4|\). Subtracting from \(1\) proves D.`,
   },
   {
     id: 20544,
@@ -51,7 +54,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Evaluate \(\frac{\cos70^\circ-\cos20^\circ}{\cos65^\circ}\).`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(-1\)`, String.raw`\(-\sqrt3\)`, String.raw`\(-\frac12\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Write \(\cos70^\circ=\sin20^\circ\) and use the addition formula to get \(\cos65^\circ=\cos(45^\circ+20^\circ)=\frac{\sqrt2}{2}(\cos20^\circ-\sin20^\circ)\). The numerator is the negative of the factor in parentheses. Cancelling it leaves \(-\sqrt2\), which is not among A through D.`,
+    solution: String.raw`Write \(\cos70^\circ=\sin20^\circ\) and use the addition formula to get \(\cos65^\circ=\cos(45^\circ+20^\circ)=\frac{\sqrt2}{2}(\cos20^\circ-\sin20^\circ)\). The numerator is the negative of the factor in parentheses. Cancelling it leaves \(-\sqrt2\), which is not among A through D.
+In the cancellation, \(\sin20^\circ-\cos20^\circ\) is the opposite of \(\cos20^\circ-\sin20^\circ\). This difference is nonzero since \(20^\circ<45^\circ\), leaving the factor \(-2/\sqrt2\).`,
   },
   {
     id: 20545,
@@ -64,7 +68,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Which of the following vectors is orthogonal to both \(\mathbf u=\frac1{\sqrt{14}}(3\mathbf i-2\mathbf j+\mathbf k)\) and \(\mathbf v=\frac1{\sqrt{11}}(-\mathbf i+3\mathbf j-\mathbf k)\)?`,
     choices: [String.raw`\(-\mathbf i+2\mathbf j+7\mathbf k\)`, String.raw`\(\mathbf j+2\mathbf k\)`, String.raw`\(\mathbf i+\mathbf j-\mathbf k\)`, String.raw`\(-\mathbf i-2\mathbf j-5\mathbf k\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The positive scale factors change only the lengths. The cross product of the unscaled vectors is \(\langle2-3,-1+3,9-2\rangle=\langle-1,2,7\rangle\). Its dot products with the two unscaled vectors are \(-3-4+7=0\) and \(1+6-7=0\). Since the original vectors are not parallel, every common perpendicular is a multiple of this cross product. Only A qualifies.`,
+    solution: String.raw`For a candidate vector \((x,y,z)\), the two dot products must vanish. Dropping the nonzero scale factors gives \(3x-2y+z=0\) and \(-x+3y-z=0\). Adding yields \(y=-2x\), and substitution gives \(z=-7x\). Taking \(x=-1\) supplies one convenient direction.
+The positive scale factors change only the lengths. The cross product of the unscaled vectors is \(\langle2-3,-1+3,9-2\rangle=\langle-1,2,7\rangle\). Its dot products with the two unscaled vectors are \(-3-4+7=0\) and \(1+6-7=0\). Since the original vectors are not parallel, every common perpendicular is a multiple of this cross product. Only A qualifies.`,
   },
   {
     id: 20546,
@@ -77,7 +82,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=x^\alpha\), where \(\alpha\in\mathbb R\) is a constant. If the graph of \(f(x)\) contains the point \((16,\frac14)\), then \(f(\log_{16}4)=\)`,
     choices: [String.raw`\(2\)`, String.raw`\(\frac12\)`, String.raw`\(\sqrt2\)`, String.raw`\(\frac{\sqrt2}2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(16^\alpha=\frac14\) implies \(2^{4\alpha}=2^{-2}\), so \(\alpha=-\frac12\). Since \(16^{1/2}=4\), we have \(\log_{16}4=\frac12\). Then \(f(\log_{16}4)=(\frac12)^{-1/2}=\sqrt2\).`,
+    solution: String.raw`\(16^\alpha=\frac14\) implies \(2^{4\alpha}=2^{-2}\), so \(\alpha=-\frac12\). Since \(16^{1/2}=4\), we have \(\log_{16}4=\frac12\). Then \(f(\log_{16}4)=(\frac12)^{-1/2}=\sqrt2\).
+The negative exponent first takes a reciprocal and the exponent \(1/2\) takes a square root. Thus \((1/2)^{-1/2}=\sqrt{1/(1/2)}\).`,
   },
   {
     id: 20547,
@@ -90,7 +96,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(a=\log_5 2\), \(b=\log_8 3\), and \(c=\frac12\). Which of the following is correct?`,
     choices: [String.raw`\(c<b<a\)`, String.raw`\(b<c<a\)`, String.raw`\(a<c<b\)`, String.raw`\(a<b<c\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Write \(c=\frac12=\log_5\sqrt5=\log_8\sqrt8\). A logarithm with base greater than \(1\) is increasing. Since \(2<\sqrt5\) and \(\sqrt8<3\), we have \(a=\log_5 2<\log_5\sqrt5=c=\log_8\sqrt8<\log_8 3=b\).`,
+    solution: String.raw`Compare each logarithm to \(1/2\) by raising its own base to that exponent. The comparisons need no estimates since \(2^2=4<5\) and \(3^2=9>8\).
+Write \(c=\frac12=\log_5\sqrt5=\log_8\sqrt8\). A logarithm with base greater than \(1\) is increasing. Since \(2<\sqrt5\) and \(\sqrt8<3\), we have \(a=\log_5 2<\log_5\sqrt5=c=\log_8\sqrt8<\log_8 3=b\).`,
   },
   {
     id: 20548,
@@ -103,7 +110,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(a\) and \(b\) be real numbers such that \(12^a=3\) and \(12^b=4\). Which of the following is NOT correct?`,
     choices: [String.raw`\(\frac ba>1\)`, String.raw`\(ab\ge\frac14\)`, String.raw`\(a^2+b^2>\frac12\)`, String.raw`\(2^{a-b}>\frac12\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(12^{a+b}=3\cdot4=12\), we have \(a+b=1\). Also \(0<a<b<1\), so \(b/a>1\) and \(a-b>-1\), which proves A and D. By AM-GM, \(ab<((a+b)/2)^2=1/4\), with strict inequality because \(a\ne b\). Thus B is false. Finally, \(a^2+b^2=(a+b)^2-2ab>1-1/2=1/2\), verifying C.`,
+    solution: String.raw`The base \(12\) is greater than one, so larger outputs correspond to larger exponents. Both outputs lie between \(12^0\) and \(12^1\), and their product is exactly the base. These observations determine the order of the exponents and their sum.
+Since \(12^{a+b}=3\cdot4=12\), we have \(a+b=1\). Also \(0<a<b<1\), so \(b/a>1\) and \(a-b>-1\), which proves A and D. By AM-GM, \(ab<((a+b)/2)^2=1/4\), with strict inequality because \(a\ne b\). Thus B is false. Finally, \(a^2+b^2=(a+b)^2-2ab>1-1/2=1/2\), verifying C.`,
   },
   {
     id: 20549,
@@ -116,7 +124,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(\alpha\) and \(\beta\) be two angles such that \(\sin\alpha=\frac{\sqrt5}5\), \(\alpha\in(\frac\pi2,\pi)\), and \(\tan(\alpha-\beta)=\frac13\). Find \(\tan\beta\).`,
     choices: [String.raw`\(1\)`, String.raw`\(-1\)`, String.raw`\(2\)`, String.raw`\(-2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(\alpha\) is in quadrant II, \(\cos\alpha=-\sqrt{1-1/5}=-2\sqrt5/5\) and \(\tan\alpha=-1/2\). Write \(\beta=\alpha-(\alpha-\beta)\) and apply the tangent difference identity. Then \(\tan\beta=\frac{\tan\alpha-\tan(\alpha-\beta)}{1+\tan\alpha\tan(\alpha-\beta)}=\frac{-1/2-1/3}{1-1/6}=-1\).`,
+    solution: String.raw`The negative sign of the cosine is essential because the first angle is obtuse. Once \(\tan\alpha\) is known, the two angles with known tangents are \(\alpha\) and \(\alpha-\beta\). Subtracting them in that order leaves precisely the angle requested.
+Since \(\alpha\) is in quadrant II, \(\cos\alpha=-\sqrt{1-1/5}=-2\sqrt5/5\) and \(\tan\alpha=-1/2\). Write \(\beta=\alpha-(\alpha-\beta)\) and apply the tangent difference identity. Then \(\tan\beta=\frac{\tan\alpha-\tan(\alpha-\beta)}{1+\tan\alpha\tan(\alpha-\beta)}=\frac{-1/2-1/3}{1-1/6}=-1\).`,
   },
   {
     id: 20550,
@@ -129,7 +138,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Determine which of the following is correct. Use \(e=2.718\ldots\) and \(\pi=3.141\ldots\).`,
     choices: [String.raw`\(\frac{\sqrt5}{1+\sqrt5}<\frac\pi{1+\pi}<\frac e{1+e}\)`, String.raw`\(\frac e{1+e}<\frac{\sqrt5}{1+\sqrt5}<\frac\pi{1+\pi}\)`, String.raw`\(\frac{\sqrt5}{1+\sqrt5}<\frac e{1+e}<\frac\pi{1+\pi}\)`, String.raw`\(\frac e{1+e}<\frac\pi{1+\pi}<\frac{\sqrt5}{1+\sqrt5}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For \(x>0\), \(\frac{x}{1+x}=1-\frac1{1+x}\) is increasing because the subtracted fraction decreases. Applying this to \(\sqrt5<e<\pi\) preserves the order, giving \(\frac{\sqrt5}{1+\sqrt5}<\frac e{1+e}<\frac\pi{1+\pi}\).`,
+    solution: String.raw`All three quantities use the same function of a positive argument. To compare the inputs, note that \(\sqrt5<5/2\) since \(5<25/4\). The supplied estimates then give \(5/2<e<\pi\).
+For \(x>0\), \(\frac{x}{1+x}=1-\frac1{1+x}\) is increasing because the subtracted fraction decreases. Applying this to \(\sqrt5<e<\pi\) preserves the order, giving \(\frac{\sqrt5}{1+\sqrt5}<\frac e{1+e}<\frac\pi{1+\pi}\).`,
   },
   {
     id: 20551,
@@ -142,7 +152,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(a,b,c\) be the lengths of the three sides of \(\triangle ABC\). If \(2a\ge b+c\) and \(2b\ge a+c\), which of the following must be right?`,
     choices: [String.raw`\(a=b\)`, String.raw`\(3b=2a\)`, String.raw`\(\frac{a-b}3<c<\frac{a+b}3\)`, String.raw`\(\frac23<\frac ba<\frac32\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The strict triangle inequalities give \(c>a-b\) and \(c>b-a\). Thus \(2b\ge a+c>2a-b\), so \(3b>2a\). Similarly, \(2a\ge b+c>2b-a\), so \(3a>2b\). Dividing by positive quantities gives \(\frac23<\frac ba<\frac32\). Equalities in the hypotheses are allowed. For instance, \((a,b,c)=(4,5,3)\) rules out A and B and also makes \(c=(a+b)/3\), so C need not hold.`,
+    solution: String.raw`To eliminate \(c\) we need a lower bound on it, since it appears on the smaller side of both given inequalities. The triangle inequalities supply two such bounds by subtracting one of the other sides. They are strict because the triangle is nondegenerate.
+The strict triangle inequalities give \(c>a-b\) and \(c>b-a\). Thus \(2b\ge a+c>2a-b\), so \(3b>2a\). Similarly, \(2a\ge b+c>2b-a\), so \(3a>2b\). Dividing by positive quantities gives \(\frac23<\frac ba<\frac32\). Equalities in the hypotheses are allowed. For instance, \((a,b,c)=(4,5,3)\) rules out A and B and also makes \(c=(a+b)/3\), so C need not hold.`,
   },
   {
     id: 20552,
@@ -155,7 +166,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(g(x)\) be the inverse of \(f(x)=\frac1{\sqrt{x^2-4}}\), \(x\in(-\infty,-2)\). Let \(\{a_n\}\) be a sequence defined by \(a_{n+1}=-\frac1{g(a_n)}\), \(n=1,2,\ldots\), with \(a_1=1\). Then the general term \(a_n\) is expressed in terms of \(n\) as`,
     choices: [String.raw`\(1\)`, String.raw`\(\sqrt{4n-3}\)`, String.raw`\(\frac1{\sqrt{4n-3}}\)`, String.raw`\(\frac1{\sqrt{4n-3}}+(n-1)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`On \((-\infty,-2)\) the range of \(f\) is \((0,\infty)\). Solving \(y=1/\sqrt{x^2-4}\) gives \(x^2=1/y^2+4\). We must choose the negative root, so \(g(y)=-\sqrt{1/y^2+4}\). Since \(a_1=1\) and \(g\) is negative, all terms are positive. The recurrence gives \(1/a_{n+1}^2=1/a_n^2+4\). Thus \(1/a_n^2\) is an arithmetic sequence starting at \(1\) with common difference \(4\). It follows that \(1/a_n^2=1+4(n-1)=4n-3\), so \(a_n=1/\sqrt{4n-3}\).`,
+    solution: String.raw`On \((-\infty,-2)\) the range of \(f\) is \((0,\infty)\). Solving \(y=1/\sqrt{x^2-4}\) gives \(x^2=1/y^2+4\). We must choose the negative root, so \(g(y)=-\sqrt{1/y^2+4}\). Since \(a_1=1\) and \(g\) is negative, all terms are positive. The recurrence gives \(1/a_{n+1}^2=1/a_n^2+4\). Thus \(1/a_n^2\) is an arithmetic sequence starting at \(1\) with common difference \(4\). It follows that \(1/a_n^2=1+4(n-1)=4n-3\), so \(a_n=1/\sqrt{4n-3}\).
+For instance, \(g(1)=-\sqrt5\) gives \(a_2=1/\sqrt5\). The next reciprocal square is \(5+4=9\), so \(a_3=1/3\). These agree with the formula and illustrate why the starting index contributes \(n-1\) increments.`,
   },
   {
     id: 20553,
@@ -168,7 +180,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(a_1=\sqrt[3]3\), \(a_2=a_1^{\sqrt[3]3}=(\sqrt[3]3)^{\sqrt[3]3},\ldots\), \(a_{n+1}=a_n^{\sqrt[3]3}\), \(n=1,2,\ldots\). What is the smallest \(k\) for which \(a_k\) is an integer?`,
     choices: [String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(9\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Put \(r=\sqrt[3]3\). Each step multiplies the exponent of \(r\) by \(r\), so \(a_k=r^{r^{k-1}}=3^{3^{(k-4)/3}}\). Thus \(a_4=3\). To check minimality, the terms increase since \(r>1\) and \(a_1>1\). We have \(1<a_1<a_2<2\) because \(r<3/2\) and \(a_2=r^r<(3/2)^{3/2}<2\). Also \(a_3=3^{1/r}>3^{2/3}>2\) and \(a_3<a_4=3\). None of the first three terms is an integer.`,
+    solution: String.raw`Put \(r=\sqrt[3]3\). Each step multiplies the exponent of \(r\) by \(r\), so \(a_k=r^{r^{k-1}}=3^{3^{(k-4)/3}}\). Thus \(a_4=3\). To check minimality, the terms increase since \(r>1\) and \(a_1>1\). We have \(1<a_1<a_2<2\) because \(r<3/2\) and \(a_2=r^r<(3/2)^{3/2}<2\). Also \(a_3=3^{1/r}>3^{2/3}>2\) and \(a_3<a_4=3\). None of the first three terms is an integer.
+To verify the bounds without decimal approximations, cube \(3/2\) to get \(27/8>3\). This gives \(r<3/2\) and \(1/r>2/3\). Also \((3/2)^3=27/8<4\) and \(3^2=9>8\), so \((3/2)^{3/2}<2<3^{2/3}\).`,
   },
   {
     id: 20554,
@@ -181,7 +194,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`The graphs of the equations \(x^2+y^2-4x-6y+9=0\) and \(x^2+y^2+12x+6y-19=0\) intersect at`,
     choices: ["no point", "one point", "two points", "four points", "NOTA"],
     answer: "B",
-    solution: String.raw`Completing the squares gives \((x-2)^2+(y-3)^2=4\) and \((x+6)^2+(y+3)^2=64\). Circle I has center \((2,3)\) and radius \(2\). Circle II has center \((-6,-3)\) and radius \(8\). The distance between their centers is \(\sqrt{8^2+6^2}=10=2+8\). Thus the circles are externally tangent and have one intersection point.`,
+    solution: String.raw`Completing the squares gives \((x-2)^2+(y-3)^2=4\) and \((x+6)^2+(y+3)^2=64\). Circle I has center \((2,3)\) and radius \(2\). Circle II has center \((-6,-3)\) and radius \(8\). The distance between their centers is \(\sqrt{8^2+6^2}=10=2+8\). Thus the circles are externally tangent and have one intersection point.
+The equality between the center separation and the sum of radii means the centers and the common point are collinear. Starting from \((2,3)\), move \(2/10\) of the way toward \((-6,-3)\). This gives the single contact point \((2/5,9/5)\).`,
   },
   {
     id: 20555,
@@ -194,7 +208,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\frac{4x^2}{x^2+2x+1}\). Which of the following statements is correct?`,
     choices: [String.raw`The graph of \(f(x)\) is symmetric with respect to the \(y\)-axis.`, String.raw`The graph of \(f(x)\) is symmetric with respect to the \(x\)-axis.`, String.raw`The graph of \(f(x)\) is symmetric with respect to the origin.`, String.raw`The graph of \(f(x)\) is symmetric with respect to \(x=-1\).`, "NOTA"],
     answer: "E",
-    solution: String.raw`The graph contains \((1,1)\), but \(f(-1)\) is undefined. Thus neither \((-1,1)\) nor \((-1,-1)\) belongs to the graph, ruling out the \(y\)-axis and the origin. The point \((1,-1)\) is also absent, ruling out the \(x\)-axis. Finally, reflection across \(x=-1\) sends \((0,0)\) to \((-2,0)\), yet \(f(-2)=16\). None of the listed symmetries holds.`,
+    solution: String.raw`A symmetry must send every point of the graph to another point of the graph. One failed reflection is enough to reject a proposed axis. The denominator factors as \((x+1)^2\), so a point whose reflection has first coordinate \(-1\) is especially useful.
+The graph contains \((1,1)\), but \(f(-1)\) is undefined. Thus neither \((-1,1)\) nor \((-1,-1)\) belongs to the graph, ruling out the \(y\)-axis and the origin. The point \((1,-1)\) is also absent, ruling out the \(x\)-axis. Finally, reflection across \(x=-1\) sends \((0,0)\) to \((-2,0)\), yet \(f(-2)=16\). None of the listed symmetries holds.`,
   },
   {
     id: 20556,
@@ -207,7 +222,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(m\in\mathbb R\). If the straight line \(y=mx-3\) is tangent to the parabola \(y=x^2-6x+1\), then \(m=\)`,
     choices: [String.raw`\(\pm2\)`, String.raw`\(-2,-10\)`, String.raw`\(\pm4\sqrt3\)`, String.raw`\(\pm2\sqrt3\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`If the line is tangent to the parabola, \(x^2-6x+1=mx-3\) has exactly one solution for \(x\). Rewrite the equation in standard form as \(x^2-(6+m)x+4=0\). A repeated root requires a zero discriminant, so \((6+m)^2-16=0\). Thus \(6+m=\pm4\), giving \(m=-2\) or \(m=-10\).`,
+    solution: String.raw`If the line is tangent to the parabola, \(x^2-6x+1=mx-3\) has exactly one solution for \(x\). Rewrite the equation in standard form as \(x^2-(6+m)x+4=0\). A repeated root requires a zero discriminant, so \((6+m)^2-16=0\). Thus \(6+m=\pm4\), giving \(m=-2\) or \(m=-10\).
+The two slopes touch the parabola at different places. With \(m=-2\) the quadratic becomes \((x-2)^2=0\), and with \(m=-10\) it becomes \((x+2)^2=0\). Both give exactly one point of contact.`,
   },
   {
     id: 20557,
@@ -220,7 +236,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`For an integer \(n\ge4\), find the sum in terms of \(n\) of \(3^{n-1}+\cdots+27+9+3-2-4-8-\cdots-2^{n-1}\), where each power with exponent \(1\) through \(n-1\) occurs once for each base.`,
     choices: [String.raw`\(0\)`, String.raw`\(\frac{3^n}2-2^n+\frac12\)`, String.raw`\(3^n-2^n-1\)`, String.raw`\(\frac12(3^n-2^n)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Add \(1\) to both geometric sums so that each starts with exponent zero. The two added terms cancel in the difference. Using the finite geometric sum formula gives \(\sum_{j=0}^{n-1}3^j-\sum_{j=0}^{n-1}2^j=\frac{3^n-1}{3-1}-\frac{2^n-1}{2-1}\). Simplifying gives \(\frac{3^n}{2}-2^n+\frac12\).`,
+    solution: String.raw`Add \(1\) to both geometric sums so that each starts with exponent zero. The two added terms cancel in the difference. Using the finite geometric sum formula gives \(\sum_{j=0}^{n-1}3^j-\sum_{j=0}^{n-1}2^j=\frac{3^n-1}{3-1}-\frac{2^n-1}{2-1}\). Simplifying gives \(\frac{3^n}{2}-2^n+\frac12\).
+The finite sum formula comes from multiplying \(S=1+r+\cdots+r^{n-1}\) by \(r\) and subtracting \(S\). The middle powers cancel, leaving \((r-1)S=r^n-1\).`,
   },
   {
     id: 20558,
@@ -233,7 +250,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=x^3\) and \(g(x)=\sin x\). Which of the following is equal to \(C(x)=\sin^3(\sin x)\) as a function of \(x\)?`,
     choices: [String.raw`\(f\circ g\circ g\)`, String.raw`\(g\circ f\circ g\)`, String.raw`\(g\circ g\circ f\)`, String.raw`\(fg\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Evaluate the composition from right to left. First \(g(x)=\sin x\), then \(g(g(x))=\sin(\sin x)\). Applying \(f\) last cubes the entire result, so \((f\circ g\circ g)(x)=(\sin(\sin x))^3=\sin^3(\sin x)\).`,
+    solution: String.raw`Work from the outside of the target expression to identify the required functions. The superscript \(3\) cubes the final sine value, so the outermost operation must be \(f\). The argument inside that cube calls for two nested sines.
+Evaluate the composition from right to left. First \(g(x)=\sin x\), then \(g(g(x))=\sin(\sin x)\). Applying \(f\) last cubes the entire result, so \((f\circ g\circ g)(x)=(\sin(\sin x))^3=\sin^3(\sin x)\).`,
   },
   {
     id: 20559,
@@ -246,7 +264,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(p\) be a positive number. If the line \(x-2y+1=0\) and the parabola \(y^2=2px\) intersect at points \(A\) and \(B\) with the distance \(|AB|=4\sqrt{15}\), then \(p=\)`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Since \(x=2y-1\) and \(y^2=2px\), we have \(y^2-4py+2p=0\). By the quadratic formula the two ordinates are \(y_{1,2}=2p\pm\sqrt{4p^2-2p}\). Thus \(|y_1-y_2|=2\sqrt{4p^2-2p}\) and \(|x_1-x_2|=2|y_1-y_2|\). The distance formula gives \(|AB|=\sqrt5|y_1-y_2|=4\sqrt{15}\). Squaring yields \(20(4p^2-2p)=240\), so \(2p^2-p-6=(2p+3)(p-2)=0\). Only \(p=2\) is positive.`,
+    solution: String.raw`Use the line to eliminate \(x\) so that the roots of a single quadratic give the two heights. On this line a change in height of \(\Delta y\) produces a change in horizontal position of \(2\Delta y\). The distance is therefore \(\sqrt{(2\Delta y)^2+(\Delta y)^2}=\sqrt5\,|\Delta y|\).
+Since \(x=2y-1\) and \(y^2=2px\), we have \(y^2-4py+2p=0\). By the quadratic formula the two ordinates are \(y_{1,2}=2p\pm\sqrt{4p^2-2p}\). Thus \(|y_1-y_2|=2\sqrt{4p^2-2p}\) and \(|x_1-x_2|=2|y_1-y_2|\). The distance formula gives \(|AB|=\sqrt5|y_1-y_2|=4\sqrt{15}\). Squaring yields \(20(4p^2-2p)=240\), so \(2p^2-p-6=(2p+3)(p-2)=0\). Only \(p=2\) is positive.`,
   },
   {
     id: 20560,
@@ -259,7 +278,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(k\in\mathbb R\). If the ellipse \(\frac{x^2}{4}+\frac{y^2}{k^2}=1\) and the hyperbola \(\frac{x^2}{k^2}-\frac{y^2}{2}=1\) have the same foci, then \(k=\)`,
     choices: [String.raw`\(4\)`, String.raw`\(\pm\sqrt3\)`, String.raw`\(\pm1\)`, String.raw`\(\pm2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The hyperbola has foci on the \(x\)-axis, so the ellipse must have a horizontal major axis. In particular, \(0<k^2<4\). For the ellipse, the squared distance from the center to either focus is the difference of the squared semiaxes, \(4-k^2\). For the hyperbola it is their sum, \(k^2+2\). Equating gives \(4-k^2=k^2+2\), so \(k^2=1\) and both \(k=1\) and \(k=-1\) work.`,
+    solution: String.raw`The hyperbola has foci on the \(x\)-axis, so the ellipse must have a horizontal major axis. In particular, \(0<k^2<4\). For the ellipse, the squared distance from the center to either focus is the difference of the squared semiaxes, \(4-k^2\). For the hyperbola it is their sum, \(k^2+2\). Equating gives \(4-k^2=k^2+2\), so \(k^2=1\) and both \(k=1\) and \(k=-1\) work.
+Substituting either sign gives an ellipse with squared semiaxes \(4\) and \(1\) and a hyperbola with squared parameters \(1\) and \(2\). Both yield focal distance \(\sqrt3\), so the two shared foci are \((\pm\sqrt3,0)\) as required.`,
   },
   {
     id: 20561,
@@ -272,7 +292,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Consider the graphs of the following functions. Which one intersects each of the lines \(y=1\) and \(y=-1\) infinitely many times for \(x\in(0,\frac{\pi}{100})\)?`,
     choices: [String.raw`\(x^2\sin\frac1x\)`, String.raw`\(x\sin\frac1x\)`, String.raw`\(\sin\frac1x\)`, String.raw`\(\frac1x\sin x\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Set \(x_n=1/(2n\pi+\pi/2)\) and \(y_n=1/(2n\pi-\pi/2)\). Both sequences are positive and tend to zero, so all sufficiently late terms lie in the given interval. We have \(\sin(1/x_n)=1\) and \(\sin(1/y_n)=-1\), giving infinitely many points on each line. The absolute values in A and B are bounded by \(x^2\) and \(x\), respectively, both less than \(1\). In D, \(\sin x/x\) is positive throughout the interval and cannot equal \(-1\).`,
+    solution: String.raw`Near zero the reciprocal \(1/x\) grows without bound. To locate exact intersections, choose the reciprocal inputs where the sine wave hits a peak or trough and solve for \(x\). These inputs keep changing by a full turn while their reciprocals approach zero.
+Set \(x_n=1/(2n\pi+\pi/2)\) and \(y_n=1/(2n\pi-\pi/2)\). Both sequences are positive and tend to zero, so all sufficiently late terms lie in the given interval. We have \(\sin(1/x_n)=1\) and \(\sin(1/y_n)=-1\), giving infinitely many points on each line. The absolute values in A and B are bounded by \(x^2\) and \(x\), respectively, both less than \(1\). In D, \(\sin x/x\) is positive throughout the interval and cannot equal \(-1\).`,
   },
   {
     id: 20562,
@@ -285,7 +306,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Evaluate the determinant as an expression in \(a\) and \(b\). \(\begin{vmatrix}1&a&a^2-10b\\1&b&b^2-10a\\1&10&100-ab\end{vmatrix}\)`,
     choices: [String.raw`\(a+b+10\)`, String.raw`\(0\)`, String.raw`\(a+b-20\)`, String.raw`\(a^2+b^2-200\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Subtract row one from rows two and three. Expanding along the first column leaves a two-by-two determinant. Its first row is \((b-a,(b-a)(a+b+10))\) because \(b^2-10a-a^2+10b=(b-a)(b+a+10)\). Its second row is \((10-a,(10-a)(a+b+10))\) because \(100-ab-a^2+10b=(10-a)(10+a+b)\). The second column is \(a+b+10\) times the first, so the determinant is always zero.`,
+    solution: String.raw`Subtract row one from rows two and three. Expanding along the first column leaves a two-by-two determinant. Its first row is \((b-a,(b-a)(a+b+10))\) because \(b^2-10a-a^2+10b=(b-a)(b+a+10)\). Its second row is \((10-a,(10-a)(a+b+10))\) because \(100-ab-a^2+10b=(10-a)(10+a+b)\). The second column is \(a+b+10\) times the first, so the determinant is always zero.
+There is also a direct column check. Write the three columns as \(C_1,C_2,C_3\). Then \(C_3=(a+b+10)C_2-(ab+10a+10b)C_1\). For instance, the bottom entry is \(10(a+b+10)-(ab+10a+10b)=100-ab\). This dependence holds even when two row entries coincide.`,
   },
   {
     id: 20563,
@@ -298,7 +320,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(z=\sqrt3-i\), where \(i=\sqrt{-1}\). Compute \(z^{12}\).`,
     choices: [String.raw`\(2^{12}\)`, String.raw`\(-2^{12}\)`, String.raw`\(3^6-1\)`, String.raw`\(2^{12}(\sqrt3-i)\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The modulus of \(z\) is \(\sqrt{3+1}=2\), and the point is in quadrant IV with argument \(11\pi/6\). Thus \(z=2(\cos(11\pi/6)+i\sin(11\pi/6))\). By De Moivre’s theorem, \(z^{12}=2^{12}(\cos22\pi+i\sin22\pi)=2^{12}\).`,
+    solution: String.raw`The modulus of \(z\) is \(\sqrt{3+1}=2\), and the point is in quadrant IV with argument \(11\pi/6\). Thus \(z=2(\cos(11\pi/6)+i\sin(11\pi/6))\). By De Moivre’s theorem, \(z^{12}=2^{12}(\cos22\pi+i\sin22\pi)=2^{12}\).
+The reference angle is \(\pi/6\) since the imaginary and real magnitudes have ratio \(1/\sqrt3\). The final angle \(22\pi\) is eleven complete turns, placing the result at the positive real number \(4096\).`,
   },
   {
     id: 20564,
@@ -311,7 +334,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`In the expansion of \((\frac12 x+2)^5\), the coefficient of \(x^3\) is`,
     choices: [String.raw`\(5\)`, String.raw`\(40\)`, String.raw`\(8\)`, String.raw`\(32\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Choose the \(x/2\) term from three of the five factors and the constant \(2\) from the other two. This gives \(\binom53(x/2)^3\,2^2=10\cdot\frac18\cdot4x^3=5x^3\). The coefficient is \(5\).`,
+    solution: String.raw`Choose the \(x/2\) term from three of the five factors and the constant \(2\) from the other two. This gives \(\binom53(x/2)^3\,2^2=10\cdot\frac18\cdot4x^3=5x^3\). The coefficient is \(5\).
+The binomial factor is \(5!/(3!2!)=10\). It counts only the positions of the three variable terms, since every other position is forced to supply the constant.`,
   },
   {
     id: 20565,
@@ -324,7 +348,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(f(x)\) be a function with domain \([0,1]\). Let \(g(x)=f(x+a)+f(x-a)\), where \(a\in(0,0.5]\). The domain of \(g(x)\) is`,
     choices: [String.raw`\([0,1]\cup[-a,a]\)`, String.raw`\([a,1-a]\)`, String.raw`\([-0.5,0.5]\)`, String.raw`\([-a,1+a]\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`As \(f(x)\) has domain \([0,1]\), both \(0\le x+a\le1\) and \(0\le x-a\le1\) must hold. Thus \(-a\le x\le1-a\) and \(a\le x\le1+a\). Since \(a>0\), the intersection is \([a,1-a]\). The condition \(a\le1/2\) ensures \(a\le1-a\), with just the single point \(1/2\) when \(a=1/2\).`,
+    solution: String.raw`Both shifted arguments must be valid for the same input. Shifting one domain left by \(a\) and the other right by \(a\) leaves an overlap whose left endpoint is the larger lower bound and whose right endpoint is the smaller upper bound.
+As \(f(x)\) has domain \([0,1]\), both \(0\le x+a\le1\) and \(0\le x-a\le1\) must hold. Thus \(-a\le x\le1-a\) and \(a\le x\le1+a\). Since \(a>0\), the intersection is \([a,1-a]\). The condition \(a\le1/2\) ensures \(a\le1-a\), with just the single point \(1/2\) when \(a=1/2\).`,
   },
   {
     id: 20566,
@@ -337,7 +362,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(A\) be a \(2\times2\) matrix. Suppose that \(Au=\lambda_1u\) and \(Av=\lambda_2v\) for some nonzero vectors \(u\) and \(v\) and for some complex numbers \(\lambda_1\) and \(\lambda_2\). If \(\lambda_1\ne\lambda_2\), which of the following statements must be true?`,
     choices: [String.raw`\(\lambda_1u\ne\mathbf0\)`, String.raw`There are nonzero numbers \(a\) and \(b\) such that \(au+bv=0\).`, String.raw`If \(cu+dv=0\) for some numbers \(c\) and \(d\), then \(c=d=0\).`, String.raw`\(\lambda_1u=\lambda_2v\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`If \(cu+dv=0\), then applying \(A\) gives \(c\lambda_1u+d\lambda_2v=0\). On the other hand, multiplying \(cu+dv=0\) by \(\lambda_1\) gives \(c\lambda_1u+d\lambda_1v=0\). Subtracting yields \(d(\lambda_1-\lambda_2)v=0\). Because \(\lambda_1\ne\lambda_2\) and \(v\) is nonzero, \(d=0\). Consequently \(c=0\) since \(u\) is nonzero. This proves C and rules out B. For A and D, take a diagonal matrix with entries \(0,1\) and the two coordinate vectors in order. Then \(\lambda_1u=0\) while \(\lambda_2v=v\ne0\).`,
+    solution: String.raw`To test linear independence, start with an arbitrary linear combination of the two eigenvectors equal to zero. Applying the matrix rescales the two vectors by different numbers. Subtracting a scaled copy of the original relation then isolates one coefficient at a time.
+If \(cu+dv=0\), then applying \(A\) gives \(c\lambda_1u+d\lambda_2v=0\). On the other hand, multiplying \(cu+dv=0\) by \(\lambda_1\) gives \(c\lambda_1u+d\lambda_1v=0\). Subtracting yields \(d(\lambda_1-\lambda_2)v=0\). Because \(\lambda_1\ne\lambda_2\) and \(v\) is nonzero, \(d=0\). Consequently \(c=0\) since \(u\) is nonzero. This proves C and rules out B. For A and D, take a diagonal matrix with entries \(0,1\) and the two coordinate vectors in order. Then \(\lambda_1u=0\) while \(\lambda_2v=v\ne0\).`,
   },
   {
     id: 20567,
@@ -350,7 +376,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: "When 100 fair coins are tossed independently, what is the probability, to the nearest hundredth, that exactly 50 are heads?",
     choices: [String.raw`\(1\)`, String.raw`\(0.5\)`, String.raw`\(0.1\)`, String.raw`\(0.08\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Use the binomial distribution formula. There are \(\binom{100}{50}\) ways to choose which coins show heads. Each specific pattern of heads and tails has probability \((1/2)^{100}\). Thus \(P(\text{even split})=\binom{100}{50}(1/2)^{100}=\frac{100!}{50!50!}(0.5)^{100}\approx0.079589\). To the nearest hundredth this is \(0.08\).`,
+    solution: String.raw`Label the coins so that two different sets of fifty heads count as different outcomes. Independence and fairness give \(2^{100}\) equally likely patterns. Once the positions of the heads are chosen, every other coin has to be a tail, so there is no extra factor for arranging tails.
+Use the binomial distribution formula. There are \(\binom{100}{50}\) ways to choose which coins show heads. Each specific pattern of heads and tails has probability \((1/2)^{100}\). Thus \(P(\text{even split})=\binom{100}{50}(1/2)^{100}=\frac{100!}{50!50!}(0.5)^{100}\approx0.079589\). To the nearest hundredth this is \(0.08\).`,
   },
   {
     id: 20568,
@@ -363,7 +390,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Consider the two graphs in the \(xy\)-plane represented by the polar equations \(r=\theta\) \((\theta\ge0)\) and \(r=a\cos2\theta\) \((a\ge0)\). What is the least value of \(a\) for which the graphs intersect at a point on the positive \(x\)-axis?`,
     choices: [String.raw`\(3\pi\)`, String.raw`\(\frac\pi2\)`, String.raw`\(2\pi\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`On the spiral \(r=\theta\), a point on the positive \(x\)-axis has \(\theta=2n\pi\) for a positive integer \(n\). The case \(\theta=0\) gives the origin, which is excluded. The first such point is therefore \((2\pi,0)\) in Cartesian coordinates. The other curve has \(|r|\le a\), so reaching even this first point requires \(a\ge2\pi\). Taking \(a=2\pi\) and \(\theta=2\pi\) gives \(r=2\pi\cos4\pi=2\pi\) on the second curve too. Thus the minimum is \(2\pi\).`,
+    solution: String.raw`The two polar curves can reach the same point at different angles. Use the spiral to find the smallest positive distance to an eligible point, then compare that distance with the largest possible magnitude of the rose's radius. This also accounts for negative radii on the rose.
+On the spiral \(r=\theta\), a point on the positive \(x\)-axis has \(\theta=2n\pi\) for a positive integer \(n\). The case \(\theta=0\) gives the origin, which is excluded. The first such point is therefore \((2\pi,0)\) in Cartesian coordinates. The other curve has \(|r|\le a\), so reaching even this first point requires \(a\ge2\pi\). Taking \(a=2\pi\) and \(\theta=2\pi\) gives \(r=2\pi\cos4\pi=2\pi\) on the second curve too. Thus the minimum is \(2\pi\).`,
   },
   {
     id: 20569,
@@ -376,7 +404,8 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\sqrt{1-x}\). Evaluate \(f(\sin2\theta)-f(-\sin2\theta)\), where \(\theta\in(\frac{5\pi}4,\frac{3\pi}2)\).`,
     choices: [String.raw`\(2\sin\theta\)`, String.raw`\(2\cos\theta\)`, String.raw`\(-2\sin\theta\)`, String.raw`\(-2\cos\theta\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Using \(\sin^2\theta+\cos^2\theta=1\) and \(\sin2\theta=2\sin\theta\cos\theta\), the two radicands \(1\mp\sin2\theta\) become \((\sin\theta\mp\cos\theta)^2\). The expression is therefore \(|\sin\theta-\cos\theta|-|\sin\theta+\cos\theta|\). On the given interval \(\sin\theta<\cos\theta<0\), so both quantities inside the absolute values are negative. This gives \((\cos\theta-\sin\theta)+(\sin\theta+\cos\theta)=2\cos\theta\).`,
+    solution: String.raw`The square root of a square gives an absolute value. Between \(225^\circ\) and \(270^\circ\), the point on the unit circle moves down toward the negative vertical axis. The sine and cosine are both negative and the sine has the greater magnitude, determining the signs inside both absolute values.
+Using \(\sin^2\theta+\cos^2\theta=1\) and \(\sin2\theta=2\sin\theta\cos\theta\), the two radicands \(1\mp\sin2\theta\) become \((\sin\theta\mp\cos\theta)^2\). The expression is therefore \(|\sin\theta-\cos\theta|-|\sin\theta+\cos\theta|\). On the given interval \(\sin\theta<\cos\theta<0\), so both quantities inside the absolute values are negative. This gives \((\cos\theta-\sin\theta)+(\sin\theta+\cos\theta)=2\cos\theta\).`,
   },
   {
     id: 20570,
@@ -389,6 +418,7 @@ export const alphaNsu2025Questions: Question[] = [
     question: String.raw`Find the domain of \(f(x)=\frac{e^{1/x^2}\ln|2x+1|}{(x^2+1)\sqrt{1-x^2}}\).`,
     choices: [String.raw`\((-1,1)\)`, String.raw`\((-1,0)\cup(0,1)\)`, String.raw`\((-\infty,-1)\cup(1,\infty)\)`, String.raw`\((-1,-\frac12)\cup(-\frac12,0)\cup(0,1)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The exponent \(1/x^2\) requires \(x\ne0\). The logarithm requires \(|2x+1|>0\), excluding \(x=-1/2\). In the denominator \(x^2+1\) is always positive, but \(\sqrt{1-x^2}\) must be real and nonzero, so \(1-x^2>0\), or \(-1<x<1\). Removing the two excluded values gives \((-1,-\frac12)\cup(-\frac12,0)\cup(0,1)\).`,
+    solution: String.raw`Check every operation separately before combining the conditions. The absolute value protects a logarithm from negative inputs but it can still equal zero. Also a square root in the denominator must be strictly positive to prevent division by zero.
+The exponent \(1/x^2\) requires \(x\ne0\). The logarithm requires \(|2x+1|>0\), excluding \(x=-1/2\). In the denominator \(x^2+1\) is always positive, but \(\sqrt{1-x^2}\) must be real and nonzero, so \(1-x^2>0\), or \(-1<x<1\). Removing the two excluded values gives \((-1,-\frac12)\cup(-\frac12,0)\cup(0,1)\).`,
   },
 ];

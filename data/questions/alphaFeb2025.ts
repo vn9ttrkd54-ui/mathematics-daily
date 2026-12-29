@@ -12,7 +12,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`Find the arithmetic mean of \(\frac{x^2-4}{x}\) and \(\frac{x^2+4}{x}\), for \(x\ne0\).`,
     choices: [String.raw`\(2x\)`, String.raw`\(x\)`, String.raw`\(\frac2x\)`, String.raw`\(1\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Add to get \(2x^2/x=2x\). Divide by 2 to get \(x\).`,
+    solution: String.raw`By definition the arithmetic mean of two numbers is half their sum. Both fractions have the same nonzero denominator, so add their numerators directly. The \(-4\) and \(+4\) cancel, and the condition \(x\ne0\) permits canceling one factor of \(x\).
+Add to get \(2x^2/x=2x\). Divide by 2 to get \(x\).`,
   },
   {
     id: 20420,
@@ -25,7 +26,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The equation \(\sqrt{6-x}=x\sqrt{6-x}\) has how many real solutions?`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`, "infinitely many", "NOTA"],
     answer: "C",
-    solution: String.raw`\(\sqrt{6-x}=x\sqrt{6-x}\). \(x=6\) is a solution. For \(x<6\), divide by \(\sqrt{6-x}\) on both sides to get \(1=x\). Two solutions.`,
+    solution: String.raw`The radical is real only for \(x\le6\). Moving everything to one side gives \((1-x)\sqrt{6-x}=0\). Check the zero of the radical separately so that dividing by it cannot discard a solution.
+\(\sqrt{6-x}=x\sqrt{6-x}\). \(x=6\) is a solution. For \(x<6\), divide by \(\sqrt{6-x}\) on both sides to get \(1=x\). Two solutions.`,
   },
   {
     id: 20421,
@@ -38,7 +40,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For \(\sin\theta=\frac{2\sqrt6}{5}\), find \(|\sec\theta|\).`,
     choices: [String.raw`\(\frac15\)`, String.raw`\(\frac{\sqrt7}5\)`, String.raw`\(\frac{5\sqrt7}7\)`, String.raw`\(5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Use the Pythagorean Theorem to get the missing leg \(\sqrt{25-24}=1\). So \(\cos\theta=\pm\frac15\) and the secant is then \(\pm5\). \(|\sec\theta|=5\).
+    solution: String.raw`In a reference triangle, sine gives the ratio of the opposite side to the hypotenuse. Use lengths \(2\sqrt6\) and \(5\), respectively. The remaining length determines the magnitude of cosine, and taking an absolute value removes the quadrant ambiguity.
+Use the Pythagorean Theorem to get the missing leg \(\sqrt{25-24}=1\). So \(\cos\theta=\pm\frac15\) and the secant is then \(\pm5\). \(|\sec\theta|=5\).
 [[solution-diagram:alpha-2025-feb-3]]`,
   },
   {
@@ -52,7 +55,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`A parabola has vertex \((4,6)\) and focus \((0,6)\). Find the greater y-coordinate of the two y-intercepts.`,
     choices: [String.raw`\(16\)`, String.raw`\(15\)`, String.raw`\(14\)`, String.raw`\(2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The distance from the vertex to the focus is 4, and the graph opens to the left. An equation is \((x-4)=-\frac1{16}(y-6)^2\). To get the y-intercepts, we let \(x=0\) to get \(-4=-\frac1{16}(y-6)^2\). \(64=(y-6)^2\). \(y=\pm8+6\) which gives 14 and \(-2\). The greatest is 14.`,
+    solution: String.raw`The focus and vertex have the same height, giving a horizontal axis of symmetry. In \((y-k)^2=4p(x-h)\), the signed distance \(p\) is the focus's horizontal coordinate minus the vertex's, here \(0-4=-4\). Thus the coefficient \(4p\) is \(-16\).
+The distance from the vertex to the focus is 4, and the graph opens to the left. An equation is \((x-4)=-\frac1{16}(y-6)^2\). To get the y-intercepts, we let \(x=0\) to get \(-4=-\frac1{16}(y-6)^2\). \(64=(y-6)^2\). \(y=\pm8+6\) which gives 14 and \(-2\). The greatest is 14.`,
   },
   {
     id: 20423,
@@ -65,7 +69,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`What is the solution set of \(2\sin(2x)-2\cos(x)+2\sin(x)-1\le0\) over the interval \(0\le x\le2\pi\)?`,
     choices: [String.raw`\([0,\frac\pi6]\cup[\frac{2\pi}3,\frac{5\pi}6]\cup[\frac{4\pi}3,2\pi]\)`, String.raw`\([0,\frac{2\pi}3]\cup[\frac{5\pi}6,\frac{4\pi}3]\)`, String.raw`\([\frac\pi6,\frac{5\pi}6]\cup[\frac{7\pi}6,\frac{4\pi}3]\)`, String.raw`\([0,\frac\pi6]\cup[\frac{4\pi}3,2\pi]\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Use the double-angle identity to get \(4\sin x\cos x-2\cos x+2\sin x-1\le0\). Factor the first two terms, to get \(2\cos x(2\sin x-1)+(2\sin x-1)\le0\). Thus \((2\sin x-1)(2\cos x+1)\le0\). On \([0,2\pi]\), the first factor vanishes at \(\frac\pi6,\frac{5\pi}6\) and the second at \(\frac{2\pi}3,\frac{4\pi}3\). Try \(x=0,\frac\pi4,\frac{3\pi}4,\pi\) and \(\frac{3\pi}2\) for the representative numbers in the intervals. The product has signs \(-,+,-,+,-\). Include equality at all four zeros. So, the intervals in the solution set are \([0,\frac\pi6]\cup[\frac{2\pi}3,\frac{5\pi}6]\cup[\frac{4\pi}3,2\pi]\).
+    solution: String.raw`The goal is to separate the expression into factors whose signs can be read from the unit circle. A product is negative when exactly one factor is negative. Between consecutive zeros neither continuous factor can switch sign, so one test point per interval suffices.
+Use the double-angle identity to get \(4\sin x\cos x-2\cos x+2\sin x-1\le0\). Factor the first two terms, to get \(2\cos x(2\sin x-1)+(2\sin x-1)\le0\). Thus \((2\sin x-1)(2\cos x+1)\le0\). On \([0,2\pi]\), the first factor vanishes at \(\frac\pi6,\frac{5\pi}6\) and the second at \(\frac{2\pi}3,\frac{4\pi}3\). Try \(x=0,\frac\pi4,\frac{3\pi}4,\pi\) and \(\frac{3\pi}2\) for the representative numbers in the intervals. The product has signs \(-,+,-,+,-\). Include equality at all four zeros. So, the intervals in the solution set are \([0,\frac\pi6]\cup[\frac{2\pi}3,\frac{5\pi}6]\cup[\frac{4\pi}3,2\pi]\).
 [[solution-diagram:alpha-2025-feb-5]]`,
   },
   {
@@ -79,7 +84,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`A set of 40 numbers has a sum of \(X\). Each number in the set is increased by 10, then multiplied by 2, then decreased by 10. What is the sum of the numbers in the new set?`,
     choices: [String.raw`\(X+40\)`, String.raw`\(X+400\)`, String.raw`\(2X+40\)`, String.raw`\(2X+400\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Each number \(t\) becomes \(2(t+10)-10=2t+10\). Adding over all 40 numbers gives \(2X+40(10)=2X+400\).`,
+    solution: String.raw`Each number \(t\) becomes \(2(t+10)-10=2t+10\). Adding over all 40 numbers gives \(2X+40(10)=2X+400\).
+Adding \(10\) before doubling contributes \(20\) per number. Subtracting \(10\) afterward leaves a net increase of \(10\) beyond twice the original value. That fixed increase occurs separately for each of the \(40\) numbers.`,
   },
   {
     id: 20425,
@@ -92,7 +98,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`Which of the following is NOT a solution of the equation \(x^6=i\), for \(i=\sqrt{-1}\), over the complex numbers?`,
     choices: [String.raw`\(\frac{\sqrt6+\sqrt2}4+\frac{-\sqrt6+\sqrt2}4i\)`, String.raw`\(-\frac{\sqrt2}2+\frac{\sqrt2}2i\)`, String.raw`\(\frac{\sqrt6+\sqrt2}4+\frac{\sqrt6-\sqrt2}4i\)`, String.raw`\(\frac{\sqrt6-\sqrt2}4+\frac{\sqrt6+\sqrt2}4i\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The roots have magnitude 1 and angles \((90^\circ+360^\circ k)/6=15^\circ+60^\circ k\). Choices C, D and B are the roots at \(15^\circ,75^\circ,135^\circ\), respectively, using the angle addition formulas. A has angle \(-15^\circ\) and its sixth power has angle \(-90^\circ\), giving \(-i\).`,
+    solution: String.raw`Write \(i\) as a unit vector at \(90^\circ\). If a root has angle \(\theta\), its sixth power has angle \(6\theta\), which must differ from \(90^\circ\) by an integer multiple of \(360^\circ\).
+The roots have magnitude 1 and angles \((90^\circ+360^\circ k)/6=15^\circ+60^\circ k\). Choices C, D and B are the roots at \(15^\circ,75^\circ,135^\circ\), respectively, using the angle addition formulas. A has angle \(-15^\circ\) and its sixth power has angle \(-90^\circ\), giving \(-i\).`,
   },
   {
     id: 20426,
@@ -105,7 +112,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`A square with area 80 is inscribed in a semicircle as shown. The midpoint of the bottom side of the square is the center of the circle. What is the radius of the semicircle?`,
     choices: [String.raw`\(6\sqrt5\)`, String.raw`\(6\sqrt7\)`, String.raw`\(4\sqrt6\)`, String.raw`\(10\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Draw from the center to the top right vertex of the square as shown. One side of the square is \(4\sqrt5\) since area is 80. The horizontal leg is half a side, or \(2\sqrt5\). \((2\sqrt5)^2+(4\sqrt5)^2=r^2\). \(r=10\).
+    solution: String.raw`The two top corners are equally far from the center of the semicircle. Their perpendicular bisector therefore passes through that center, placing it at the midpoint of the bottom edge. This explains why only half the width is used.
+Draw from the center to the top right vertex of the square as shown. One side of the square is \(4\sqrt5\) since area is 80. The horizontal leg is half a side, or \(2\sqrt5\). \((2\sqrt5)^2+(4\sqrt5)^2=r^2\). \(r=10\).
 [[solution-diagram:alpha-2025-feb-8]]`,
     illustration: { src: "/questions/alpha-2025-feb-8.svg", alt: "Square centered on the diameter of a semicircle, with both upper corners on the arc.", width: 320, height: 175 },
   },
@@ -120,7 +128,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(x^2+10y^2-20x=0\) has a focus at which of the following?`,
     choices: [String.raw`\((10-10\sqrt3,0)\)`, String.raw`\((10-\sqrt{110},0)\)`, String.raw`\((5,0)\)`, String.raw`\((10+3\sqrt{10},0)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`\(x^2+10y^2-20x=0\). \((x-10)^2+10y^2=100\). \(\frac{(x-10)^2}{100}+\frac{y^2}{10}=1\). The ellipse’s center is \((10,0)\) and the foci are on the x-axis, a distance of \(\sqrt{100-10}=3\sqrt{10}\) from the center. Foci are at \((10\pm3\sqrt{10},0)\). So, the answer is \((10+3\sqrt{10},0)\).`,
+    solution: String.raw`To complete the square, add \(100\) on both sides because half of \(-20\) is \(-10\). After dividing by \(100\), the larger denominator belongs to the horizontal coordinate. The focal distance follows from \(c^2=a^2-b^2\) and is measured from the shifted center.
+\(x^2+10y^2-20x=0\). \((x-10)^2+10y^2=100\). \(\frac{(x-10)^2}{100}+\frac{y^2}{10}=1\). The ellipse’s center is \((10,0)\) and the foci are on the x-axis, a distance of \(\sqrt{100-10}=3\sqrt{10}\) from the center. Foci are at \((10\pm3\sqrt{10},0)\). So, the answer is \((10+3\sqrt{10},0)\).`,
   },
   {
     id: 20428,
@@ -133,7 +142,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`When solved over the real numbers, \(\log(x-21)+\log(x)=2\) has what category for the solution(s)? Use base 10.`,
     choices: ["2 integers", "2 irrational numbers", "1 integer", "1 irrational number", "NOTA"],
     answer: "C",
-    solution: String.raw`\(\log(x-21)+\log(x)=2\). \(\log(x(x-21))=2\). \(x(x-21)=10^2\). \(x^2-21x-100=0\). \((x-25)(x+4)=0\). Since \(x=-4\) is not in the domain of the original log expression, \(x=25\) is the only real solution.`,
+    solution: String.raw`Check the original arguments before combining the logarithms. We need both \(x-21>0\) and \(x>0\), so \(x>21\). A positive product alone would allow two negative factors, which explains the extra algebraic root.
+\(\log(x-21)+\log(x)=2\). \(\log(x(x-21))=2\). \(x(x-21)=10^2\). \(x^2-21x-100=0\). \((x-25)(x+4)=0\). Since \(x=-4\) is not in the domain of the original log expression, \(x=25\) is the only real solution.`,
   },
   {
     id: 20429,
@@ -146,7 +156,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`When \(500^{250}\cdot500^{250}\) is written as an integer, with how many zeroes does it end?`,
     choices: [String.raw`\(499\)`, String.raw`\(500\)`, String.raw`\(1000\)`, String.raw`\(1500\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(500^{250}\cdot500^{250}=500^{250+250}=500^{500}=(5^3)^{500}(2^2)^{500}=5^{1500}\cdot2^{1000}\). Now, every 2 has a match of a factor of 5, to make \(10^{1000}\cdot5^{500}\). Every positive power of 5 ends in a 5. So, the integer representation ends in 1000 zeros.`,
+    solution: String.raw`A trailing zero is one factor of ten. Each ten consumes one factor of two and one factor of five, so count both primes in \(500=4\cdot125\). The smaller available count determines how many full pairs can be formed.
+\(500^{250}\cdot500^{250}=500^{250+250}=500^{500}=(5^3)^{500}(2^2)^{500}=5^{1500}\cdot2^{1000}\). Now, every 2 has a match of a factor of 5, to make \(10^{1000}\cdot5^{500}\). Every positive power of 5 ends in a 5. So, the integer representation ends in 1000 zeros.`,
   },
   {
     id: 20430,
@@ -159,7 +170,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`\(\triangle RST\) has \(RS=8\), \(ST=10\) and \(\sin(\angle S)=\frac35\). If \(\angle S\) is acute, find the length of \(\overline{RT}\).`,
     choices: [String.raw`\(2\sqrt{29}\)`, String.raw`\(6\)`, String.raw`\(2\sqrt{17}\)`, String.raw`\(4\sqrt2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(\sin(\angle S)=\frac35\), \(\cos(\angle S)=\frac45\). Cosine is positive since angle \(S\) is acute. Using the Law of Cosines, \(64+100-2(8)(10)(\frac45)=(RT)^2\). \(RT=6\).`,
+    solution: String.raw`The given angle is between the two known sides. Its cosine has magnitude \(\sqrt{1-9/25}=4/5\) by the Pythagorean identity. In the cosine rule the subtracted term is \(2(8)(10)(4/5)=128\), leaving \(36\) for the squared length.
+Since \(\sin(\angle S)=\frac35\), \(\cos(\angle S)=\frac45\). Cosine is positive since angle \(S\) is acute. Using the Law of Cosines, \(64+100-2(8)(10)(\frac45)=(RT)^2\). \(RT=6\).`,
   },
   {
     id: 20431,
@@ -172,7 +184,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`\(\sin\alpha=\frac35\) for \(\frac\pi2<\alpha<\pi\) and \(\cos\beta=\frac5{13}\) for \(0\le\beta\le\frac\pi2\). Find \(\sin(\alpha-\beta)\).`,
     choices: [String.raw`\(\frac{16}{65}\)`, String.raw`\(\frac{33}{65}\)`, String.raw`\(\frac{56}{65}\)`, String.raw`\(\frac{63}{65}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The quadrants give \(\cos\alpha=-4/5\) and \(\sin\beta=12/13\). Thus \(\sin\alpha\cos\beta-\cos\alpha\sin\beta=(15+48)/65=63/65\).`,
+    solution: String.raw`Use \(\sin^2u+\cos^2u=1\) to obtain the missing magnitudes from the \(3\)–\(4\)–\(5\) and \(5\)–\(12\)–\(13\) triangles. The cosine of the second-quadrant angle is negative, so the subtracted product in the difference formula contributes positively.
+The quadrants give \(\cos\alpha=-4/5\) and \(\sin\beta=12/13\). Thus \(\sin\alpha\cos\beta-\cos\alpha\sin\beta=(15+48)/65=63/65\).`,
   },
   {
     id: 20432,
@@ -185,7 +198,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The infinite sum \(\sum_{n=1}^{\infty}\cos^n(x)=\cos(x)+\cos^2(x)+\cos^3(x)+\cdots\) is equal to \(\frac12\) for a value of \(x\) such that \(0<x<\pi\). Find the value of \(\tan(x)\).`,
     choices: [String.raw`\(\frac{2\sqrt2}3\)`, String.raw`\(\frac{\sqrt3}3\)`, String.raw`\(\frac{\sqrt2}4\)`, String.raw`\(2\sqrt2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Since \(|\cos x|<1\), the sum is \(\cos x/(1-\cos x)=1/2\). Hence \(\cos x=1/3\). The given interval has positive sine, so \(\sin x=\sqrt8/3\) and \(\tan x=2\sqrt2\).`,
+    solution: String.raw`This geometric series starts at \(n=1\), so its first term and ratio are both \(\cos x\). Writing the sum as \(r/(1-r)=1/2\) gives \(2r=1-r\). The interval excludes both angles where the ratio would have magnitude one.
+Since \(|\cos x|<1\), the sum is \(\cos x/(1-\cos x)=1/2\). Hence \(\cos x=1/3\). The given interval has positive sine, so \(\sin x=\sqrt8/3\) and \(\tan x=2\sqrt2\).`,
   },
   {
     id: 20433,
@@ -198,7 +212,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For the value of \(x\) such that \(\sqrt3\cdot(\frac1{27})^x=(\frac19)^{x+1}\), what is \(4^x\)?`,
     choices: [String.raw`\(32\)`, String.raw`\(16\)`, String.raw`\(8\)`, String.raw`\(4\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(3^{1/2}(3^{-3})^x=(3^{-2})^{x+1}\). \(\frac12-3x=-2(x+1)\). \(1-6x=-4(x+1)\). \(-2x=-5\). \(x=\frac52\). \(4^x=4^{5/2}=2^5=32\).`,
+    solution: String.raw`Express every base as a power of \(3\) using \(\sqrt3=3^{1/2}\), \(1/27=3^{-3}\) and \(1/9=3^{-2}\). Multiply exponents for a power of a power, then add exponents for products before equating them.
+\(3^{1/2}(3^{-3})^x=(3^{-2})^{x+1}\). \(\frac12-3x=-2(x+1)\). \(1-6x=-4(x+1)\). \(-2x=-5\). \(x=\frac52\). \(4^x=4^{5/2}=2^5=32\).`,
   },
   {
     id: 20434,
@@ -211,7 +226,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`Bernard approximated the value of \(\sqrt[3]{8.1}\) by writing the first three terms (in descending powers of 8) of the binomial expansion of \((8+\frac1{10})^{1/3}\) and giving the sum. Which of these would be equal to Bernard’s sum, showing the terms for the approximation, if he made no errors?`,
     choices: [String.raw`\(2-\frac1{120}+\frac1{28800}\)`, String.raw`\(2+\frac1{120}-\frac1{28800}\)`, String.raw`\(2+\frac1{144}-\frac1{28800}\)`, String.raw`\(2+\frac1{144}-\frac1{14400}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`For exponent \(r=1/3\) the first three terms are \(8^r+r8^{r-1}(1/10)+r(r-1)8^{r-2}(1/10)^2/2\). Since \(8^{1/3}=2\), \(8^{-2/3}=1/4\), and \(8^{-5/3}=1/32\), these are \(2,1/120,-1/28800\).`,
+    solution: String.raw`Treat \(8\) as the main term and \(1/10\) as the increment. In the generalized binomial expansion the first three coefficients are \(1,r,r(r-1)/2!\). The third is negative because \(r-1=-2/3\).
+For exponent \(r=1/3\) the first three terms are \(8^r+r8^{r-1}(1/10)+r(r-1)8^{r-2}(1/10)^2/2\). Since \(8^{1/3}=2\), \(8^{-2/3}=1/4\), and \(8^{-5/3}=1/32\), these are \(2,1/120,-1/28800\).`,
   },
   {
     id: 20435,
@@ -224,7 +240,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For \(f(x)=8\sin x\cos x\), let \(P\) be the least positive period of the graph and \(Q\) be the amplitude of the graph. Find \(|P\cdot Q|\).`,
     choices: [String.raw`\(8\pi\)`, String.raw`\(4\pi\)`, String.raw`\(2\pi\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\(f(x)=8\sin x\cos x\), so \(f(x)=4\sin(2x)\). \(P=\) the period \(=\frac{2\pi}2=\pi\) and \(Q=4\). So \(|PQ|=4\pi\).`,
+    solution: String.raw`Use \(\sin(2x)=2\sin x\cos x\) to combine the factors. For \(A\sin(Bx)\) the amplitude is \(|A|\) and a full cycle requires the argument to advance by \(2\pi\), so the period is \(2\pi/|B|\).
+\(f(x)=8\sin x\cos x\), so \(f(x)=4\sin(2x)\). \(P=\) the period \(=\frac{2\pi}2=\pi\) and \(Q=4\). So \(|PQ|=4\pi\).`,
   },
   {
     id: 20436,
@@ -237,7 +254,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=6^x\). Which below is an expression equal to \(2\cdot f(x+1)-f(x)\)?`,
     choices: [String.raw`\(11f(x)\)`, String.raw`\(12f(x)\)`, String.raw`\(37f(x)\)`, String.raw`\(39f(x)\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(f(x)=6^x\). \(2f(x+1)-f(x)=2\cdot6^{x+1}-6^x=2\cdot6\cdot6^x-6^x=6^x(12-1)=11f(x)\).`,
+    solution: String.raw`Increasing the input by one multiplies this exponential by its base, since \(6^{x+1}=6^x\cdot6\). Thus twice the shifted value contains twelve copies of \(f(x)\), and subtracting one copy leaves eleven.
+\(f(x)=6^x\). \(2f(x+1)-f(x)=2\cdot6^{x+1}-6^x=2\cdot6\cdot6^x-6^x=6^x(12-1)=11f(x)\).`,
   },
   {
     id: 20437,
@@ -250,7 +268,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The value of \(\log_2(16x+5)-\log_2(2x+5)\) approaches what integer, as \(x\) increases without bound?`,
     choices: [String.raw`\(8\)`, String.raw`\(4\)`, String.raw`\(3\)`, String.raw`\(2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(\log_2(16x+5)-\log_2(2x+5)=\log_2(\frac{16x+5}{2x+5})\). As \(x\) increases without bound, the argument approaches 8 and \(\log_2 8=3\).`,
+    solution: String.raw`\(\log_2(16x+5)-\log_2(2x+5)=\log_2(\frac{16x+5}{2x+5})\). As \(x\) increases without bound, the argument approaches 8 and \(\log_2 8=3\).
+Divide the top and bottom inside the logarithm by \(x\) to get \((16+5/x)/(2+5/x)\). Both \(5/x\) terms tend to zero. The logarithm is continuous at the positive limit \(16/2=8\).`,
   },
   {
     id: 20438,
@@ -263,7 +282,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`\(\triangle RST\) has two sides with lengths 10 and 13, respectively, and the angle included in these two sides has a cosine of \(\frac5{13}\). Find the area of \(\triangle RST\).`,
     choices: [String.raw`\(60\)`, String.raw`\(25\)`, String.raw`\(24\)`, String.raw`\(\frac{60}{13}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Since cosine of the included angle is \(\frac5{13}\), the sine of that angle is \(\frac{12}{13}\). Area is \(\frac12(10)(13)(\frac{12}{13})=60\).`,
+    solution: String.raw`Let \(u\) be the included angle. Its sine is positive in a triangle, so \(\sin u=\sqrt{1-(5/13)^2}=12/13\). Using the side of length \(10\) as base, the altitude is \(13\sin u=12\).
+Since cosine of the included angle is \(\frac5{13}\), the sine of that angle is \(\frac{12}{13}\). Area is \(\frac12(10)(13)(\frac{12}{13})=60\).`,
   },
   {
     id: 20439,
@@ -276,7 +296,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(7x^2-6\sqrt3xy+13y^2-16=0\) is considered on the rotated coordinate axes (the \(x'\) and \(y'\) axes) which are used to eliminate the \(xy\) term. If the new equation \(Ax'^2+By'^2+Cx'+Dy'+E=0\) is graphed, what is the length of the major axis, on the rotated axes, of the conic?`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(2\)`, String.raw`\(2\sqrt3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`To eliminate the mixed term, choose a rotation with \(\tan(2\theta)=\frac{-6\sqrt3}{7-13}=\sqrt3\). Taking \(\theta=30^\circ\) gives the substitutions \(x=(\sqrt3x'-y')/2\), \(y=(x'+\sqrt3y')/2\). The resulting equation is \(4x'^2+16y'^2=16\), or \(x'^2/4+y'^2=1\). The major semiaxis is 2, giving full length 4.`,
+    solution: String.raw`To eliminate the mixed term, choose a rotation with \(\tan(2\theta)=\frac{-6\sqrt3}{7-13}=\sqrt3\). Taking \(\theta=30^\circ\) gives the substitutions \(x=(\sqrt3x'-y')/2\), \(y=(x'+\sqrt3y')/2\). The resulting equation is \(4x'^2+16y'^2=16\), or \(x'^2/4+y'^2=1\). The major semiaxis is 2, giving full length 4.
+To check the rotation, the coefficients of the mixed term from \(7x^2\), \(-6\sqrt3xy\) and \(13y^2\) are \(-7\sqrt3/2\), \(-3\sqrt3\) and \(13\sqrt3/2\). Their sum is zero. The denominators \(4\) and \(1\) of the normalized equation are squared lengths, so the longer radius is \(\sqrt4\).`,
   },
   {
     id: 20440,
@@ -289,7 +310,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`\(\triangle WAT\) has integer length sides and perimeter 8. Find the cosine of the angle of \(\triangle WAT\) which has the least measure.`,
     choices: [String.raw`\(\frac56\)`, String.raw`\(\frac79\)`, String.raw`\(\frac49\)`, String.raw`\(\frac29\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The longest side must be less than half the perimeter, hence at most 3. This forces side lengths \(2,3,3\). The smallest angle is opposite 2. The Law of Cosines gives \(\cos\theta=(9+9-4)/18=7/9\).`,
+    solution: String.raw`The longest side must be less than half the perimeter, hence at most 3. This forces side lengths \(2,3,3\). The smallest angle is opposite 2. The Law of Cosines gives \(\cos\theta=(9+9-4)/18=7/9\).
+For the side count, if the longest were at most \(2\), the total could be at most \(6\). With longest side \(3\) the other two sum to \(5\) and cannot exceed \(3\), forcing \(2\) and \(3\).`,
   },
   {
     id: 20441,
@@ -302,7 +324,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(y=2x^3+x^2-5x+2\) has roots \(a,b\) and \(c\) for \(a\le b\le c\). Give the value of \(b\).`,
     choices: [String.raw`\(2\)`, String.raw`\(1\)`, String.raw`\(\frac12\)`, String.raw`\(-1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The polynomial vanishes at 1. Dividing by \(x-1\) leaves \(2x^2+3x-2=(2x-1)(x+2)\). The ordered roots are \(-2,1/2,1\), so \(b=1/2\).`,
+    solution: String.raw`The middle root is determined by size, not by the order in which factors are found. Start with \(x=1\) because the coefficients sum to \(2+1-5+2=0\). The factor theorem then guarantees the factor \(x-1\).
+The polynomial vanishes at 1. Dividing by \(x-1\) leaves \(2x^2+3x-2=(2x-1)(x+2)\). The ordered roots are \(-2,1/2,1\), so \(b=1/2\).`,
   },
   {
     id: 20442,
@@ -315,7 +338,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of a parabola has a directrix with equation \(x+y=3\), and focus \((6,6)\). Find the width of the latus rectum of the parabola.`,
     choices: [String.raw`\(\frac94\sqrt2\)`, String.raw`\(\frac92\sqrt2\)`, String.raw`\(9\sqrt2\)`, String.raw`\(18\sqrt2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The distance from the focus to the directrix is \(|6+6-3|/\sqrt2=9/\sqrt2\). The vertex lies midway between them, so the focal length is \(p=9/(2\sqrt2)\). The latus rectum has length \(4p=9\sqrt2\).`,
+    solution: String.raw`The distance from the focus to the directrix is \(|6+6-3|/\sqrt2=9/\sqrt2\). The vertex lies midway between them, so the focal length is \(p=9/(2\sqrt2)\). The latus rectum has length \(4p=9\sqrt2\).
+In coordinates aligned with the parabola, the equation is \(Y^2=4pX\). The chord through the focus has \(X=p\), giving endpoints at \(Y=\pm2p\), hence total width \(4p\). Rotating the axes preserves that length.`,
   },
   {
     id: 20443,
@@ -328,7 +352,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For \(0<x<\frac\pi2\), \(\tan x=\frac12\). Find \(\cos(3x)\).`,
     choices: [String.raw`\(\frac{2\sqrt5}{25}\)`, String.raw`\(\frac{2\sqrt5}{15}\)`, String.raw`\(\frac{2\sqrt5}5\)`, String.raw`\(\frac25\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(\cos(3x)=\cos(x+2x)=\cos x\cos(2x)-\sin x\sin(2x)=\cos x(\cos^2 x-\sin^2 x)-\sin x(2\sin x\cos x)\). Now using \(0<x<\frac\pi2\) and \(\tan x=\frac12\), this is \(\frac2{\sqrt5}(\frac45-\frac15)-\frac1{\sqrt5}(2\cdot\frac1{\sqrt5}\cdot\frac2{\sqrt5})=\frac6{5\sqrt5}-\frac4{5\sqrt5}=\frac{2\sqrt5}{25}\).`,
+    solution: String.raw`Draw an acute right triangle with opposite side \(1\) and adjacent side \(2\). The hypotenuse is \(\sqrt5\), so \(\sin x=1/\sqrt5\) and \(\cos x=2/\sqrt5\). Split the triple angle into \(x+2x\) to express everything using those two ratios.
+\(\cos(3x)=\cos(x+2x)=\cos x\cos(2x)-\sin x\sin(2x)=\cos x(\cos^2 x-\sin^2 x)-\sin x(2\sin x\cos x)\). Now using \(0<x<\frac\pi2\) and \(\tan x=\frac12\), this is \(\frac2{\sqrt5}(\frac45-\frac15)-\frac1{\sqrt5}(2\cdot\frac1{\sqrt5}\cdot\frac2{\sqrt5})=\frac6{5\sqrt5}-\frac4{5\sqrt5}=\frac{2\sqrt5}{25}\).`,
   },
   {
     id: 20444,
@@ -341,7 +366,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(x^2+y^2=36\) and \(y^2=36\) intersect at how many distinct points?`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The graph of \(x^2+y^2=36\) is a circle with center at the origin and radius 6. It hits the y-axis at \((0,6)\) and \((0,-6)\). The graph of \(y^2=36\) is two lines: \(y=6\) and \(y=-6\). So the points of intersection of the graphs are the y-intercepts of the circle. Answer \(=2\).`,
+    solution: String.raw`The graph of \(x^2+y^2=36\) is a circle with center at the origin and radius 6. It hits the y-axis at \((0,6)\) and \((0,-6)\). The graph of \(y^2=36\) is two lines: \(y=6\) and \(y=-6\). So the points of intersection of the graphs are the y-intercepts of the circle. Answer \(=2\).
+Algebraically, substitute \(y^2=36\) into the circle equation. This forces \(x^2+36=36\), hence \(x=0\). There is one horizontal coordinate for each of the two possible heights, ruling out any additional intersections.`,
   },
   {
     id: 20445,
@@ -354,7 +380,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For the system of equations \((\frac13)^{x-y}=9\) and \(2^{y-3x}=\frac14\), find the value of \(y\).`,
     choices: [String.raw`\(6\)`, String.raw`\(4\)`, String.raw`\(3\)`, String.raw`\(2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\(3^{y-x}=3^2\) and \(2^{y-3x}=2^{-2}\). So, we look at the system \(y-x=2\) and \(y-3x=-2\). \(y-3(y-2)=-2\). \(-2y=-8\) and \(y=4\).`,
+    solution: String.raw`Because \(1/3=3^{-1}\), the first power becomes \(3^{-(x-y)}=3^{y-x}\). Rewrite \(9\) and \(1/4\) with the matching bases. Equal powers of the same base give equal exponents, converting the system into linear equations.
+\(3^{y-x}=3^2\) and \(2^{y-3x}=2^{-2}\). So, we look at the system \(y-x=2\) and \(y-3x=-2\). \(y-3(y-2)=-2\). \(-2y=-8\) and \(y=4\).`,
   },
   {
     id: 20446,
@@ -367,7 +394,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of the hyperbola with equation \(25y^2-9x^2+50y-36x-236=0\) has an asymptote that corresponds to which of the following equations?`,
     choices: [String.raw`\(3x+5y=-11\)`, String.raw`\(5x+3y=-13\)`, String.raw`\(3x-5y=11\)`, String.raw`\(5x-3y=-7\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(25(y^2+2y)-9(x^2+4x)=236\). \(25(y^2+2y+1)-9(x^2+4x+4)=236+25-36\). \(25(y+1)^2-9(x+2)^2=225\). \(\frac{(y+1)^2}{9}-\frac{(x+2)^2}{25}=1\). This graph has asymptote equations \((y+1)=\pm\frac35(x+2)\). This is \(3x-5y=-1\) and \(3x+5y=-11\).`,
+    solution: String.raw`Group the \(x\) and \(y\) terms separately and complete each square. Adding \(1\) inside the first parentheses adds \(25\) overall, while adding \(4\) inside the second subtracts \(36\). After centering, replace the right side of the normalized equation by zero to obtain the pair of asymptotes.
+\(25(y^2+2y)-9(x^2+4x)=236\). \(25(y^2+2y+1)-9(x^2+4x+4)=236+25-36\). \(25(y+1)^2-9(x+2)^2=225\). \(\frac{(y+1)^2}{9}-\frac{(x+2)^2}{25}=1\). This graph has asymptote equations \((y+1)=\pm\frac35(x+2)\). This is \(3x-5y=-1\) and \(3x+5y=-11\).`,
   },
   {
     id: 20447,
@@ -380,7 +408,8 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`The graph of \(r=6\sin\theta-1\) intersects the graph of \(r=\frac2{\sin\theta}\) at four distinct points over \(0\le\theta\le2\pi\). The graphs intersect twice on the “outer loop” of \(r=6\sin\theta-1\). Find the positive difference of the values of \(\theta\) for those two intersection points, using the parameter of the limaçon.`,
     choices: [String.raw`\(\frac\pi2\)`, String.raw`\(\frac{2\pi}3\)`, String.raw`\(\frac{5\pi}6\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Every point of the second graph has \(y=r\sin\theta=2\). Substituting the limaçon’s radius gives \(6\sin^2\theta-\sin\theta-2=0\). Factor to obtain \((3\sin\theta-2)(2\sin\theta+1)=0\). For \(\sin\theta=2/3\), \(r=3\) on the inner loop. For \(\sin\theta=-1/2\), \(r=-4\) on the outer loop. The outer angles are \(7\pi/6\) and \(11\pi/6\), a difference of \(2\pi/3\).`,
+    solution: String.raw`Every point of the second graph has \(y=r\sin\theta=2\). Substituting the limaçon’s radius gives \(6\sin^2\theta-\sin\theta-2=0\). Factor to obtain \((3\sin\theta-2)(2\sin\theta+1)=0\). For \(\sin\theta=2/3\), \(r=3\) on the inner loop. For \(\sin\theta=-1/2\), \(r=-4\) on the outer loop. The outer angles are \(7\pi/6\) and \(11\pi/6\), a difference of \(2\pi/3\).
+To distinguish the loops, follow the sign of the radius from one zero to the next. On the positive portion it reaches \(5\) at \(\pi/2\). On the negative portion it reaches \(-7\) at \(3\pi/2\), placing that loop farther out. Keep the original parameter angles when subtracting, even though the plotted direction reverses for a negative radius.`,
   },
   {
     id: 20448,
@@ -393,6 +422,7 @@ export const alphaFeb2025Questions: Question[] = [
     question: String.raw`For the two graphs with equations \(r=6\sin\theta-1\) and \(r=\frac2{\sin\theta}\), the intersections at four distinct points over \(0\le\theta\le2\pi\) are \(P,Q,R\) and \(S\). What is the greatest distance between any two of these points?`,
     choices: [String.raw`\(4\sqrt{15}\)`, String.raw`\(4\sqrt3\)`, String.raw`\(2\sqrt5\)`, String.raw`\(\sqrt5\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`All four points lie on \(y=r\sin\theta=2\). Substitution gives \(6\sin^2\theta-\sin\theta-2=0\), with roots \(2/3\) and \(-1/2\). These give \(r=3\) and \(r=-4\). From \(x^2=r^2-4\), the four x-coordinates are \(\pm\sqrt5,\pm2\sqrt3\). The distance between the outermost points is \(4\sqrt3\).`,
+    solution: String.raw`All four points lie on \(y=r\sin\theta=2\). Substitution gives \(6\sin^2\theta-\sin\theta-2=0\), with roots \(2/3\) and \(-1/2\). These give \(r=3\) and \(r=-4\). From \(x^2=r^2-4\), the four x-coordinates are \(\pm\sqrt5,\pm2\sqrt3\). The distance between the outermost points is \(4\sqrt3\).
+For points on the same horizontal line, distance is the absolute difference of their horizontal coordinates. Since \(12>5\), the points with \(x=\pm2\sqrt3\) are the leftmost and rightmost, even though their polar radii are negative.`,
   },
 ];

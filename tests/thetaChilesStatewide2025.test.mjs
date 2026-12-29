@@ -33,7 +33,7 @@ test("Chiles Statewide 2025 updates existing Theta records without duplicating o
     return content;
   });
   assert.equal(createHash("sha256").update(JSON.stringify(later)).digest("hex"),
-    "a9f278b180bb025e56f3bd8f9d43d878e6cce1ad2a2696e1fb6cd0c79f4f09ed", "unrelated later Theta records are untouched");
+    "dce6fff5bdb8e1027d0c018ba1a0bab50c5554885dd613128588d324bbc30b1e", "unrelated later Theta records are untouched");
 });
 
 test("source-sensitive details and corrections are retained", () => {

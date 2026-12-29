@@ -12,7 +12,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the domain of \(\frac{(x-8)\sqrt{3-x}}{-3-x}\)?`,
     choices: [String.raw`\((-\infty,-3)\cup(-3,8]\)`, String.raw`\((-\infty,-3)\cup(-3,3]\)`, String.raw`\((8,\infty)\cup(-3,3]\)`, String.raw`\((-\infty,3)\cup(3,8]\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The radicand must be nonnegative and the denominator cannot be zero. Thus \(x\le3\) and \(x\ne-3\), giving \((-\infty,-3)\cup(-3,3]\).`,
+    solution: String.raw`The radicand must be nonnegative and the denominator cannot be zero. Thus \(x\le3\) and \(x\ne-3\), giving \((-\infty,-3)\cup(-3,3]\).
+At \(x=3\) the radical is zero and the denominator is \(-6\), so the endpoint is included. At \(x=-3\) the radical exists but division by zero is forbidden. The factor \(x-8\) imposes no restriction.`,
   },
   {
     id: 20507,
@@ -25,7 +26,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Which of these is NOT an even function?`,
     choices: [String.raw`\(\cos x\)`, String.raw`\(-\lvert x\rvert\)`, String.raw`\(1\)`, String.raw`\(x^3-8x\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`An even function is one where \(f(x)=f(-x)\). The only one this does not hold true for is D, \(x^3-8x\): substituting \(-x\) gives \(-x^3+8x\), which differs, for example, at \(x=1\).`,
+    solution: String.raw`An even function is one where \(f(x)=f(-x)\). The only one this does not hold true for is D, \(x^3-8x\): substituting \(-x\) gives \(-x^3+8x\), which differs, for example, at \(x=1\).
+Cosine is unchanged by reflection across the vertical axis, \(|-x|=|x|\), and a constant has the same output everywhere. In contrast, D gives \(-7\) at \(1\) and \(7\) at \(-1\).`,
   },
   {
     id: 20508,
@@ -38,7 +40,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the solution of the inequality \(\big||2x-1|-1\big|>2\)?`,
     choices: [String.raw`\((-\infty,1)\cup[2,\infty)\)`, String.raw`\((-3,4)\)`, String.raw`\((-\infty,-1)\cup(2,\infty)\)`, String.raw`\((-\infty,1)\cup(2,\infty)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`We separate the cases for the inequality. The outer absolute value gives us the 2 cases \(|2x-1|-1>2\) and \(|2x-1|-1<-2\). The first case then gives us 2 specific cases, \(2x-1>3\) and \(1-2x>3\). Solving these gives us \(x>2\) and \(x<-1\), respectively. The case \(|2x-1|<-1\) never holds true as absolute value cannot be negative. Thus, the solution set is \((-\infty,-1)\cup(2,\infty)\).`,
+    solution: String.raw`Think of the inner absolute value as a nonnegative distance \(d=|2x-1|\). The outer inequality asks that \(d\) be more than two units away from \(1\). Among nonnegative numbers only \(d>3\) can do this. The strict inequality excludes both boundary inputs.
+We separate the cases for the inequality. The outer absolute value gives us the 2 cases \(|2x-1|-1>2\) and \(|2x-1|-1<-2\). The first case then gives us 2 specific cases, \(2x-1>3\) and \(1-2x>3\). Solving these gives us \(x>2\) and \(x<-1\), respectively. The case \(|2x-1|<-1\) never holds true as absolute value cannot be negative. Thus, the solution set is \((-\infty,-1)\cup(2,\infty)\).`,
   },
   {
     id: 20509,
@@ -51,7 +54,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`If \(\sin(\theta)=0.6\) and \(\tan(\theta)<0\), compute \(\sin(\pi+\theta)+\csc(\theta)-\tan(2\pi-\theta)\).`,
     choices: [String.raw`\(\frac13\)`, String.raw`\(1\)`, String.raw`\(\frac{19}{60}\)`, String.raw`\(\frac{17}{30}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Sine is \(3/5\) and tangent is negative, so cosine is \(-4/5\) and tangent is \(-3/4\). The expression equals \(-\sin\theta+1/\sin\theta+\tan\theta=-3/5+5/3-3/4=19/60\).`,
+    solution: String.raw`Use \(\sin(\pi+\theta)=-\sin\theta\), \(\csc\theta=1/\sin\theta\) and \(\tan(2\pi-\theta)=-\tan\theta\). The minus sign before the last term therefore turns into a plus.
+Sine is \(3/5\) and tangent is negative, so cosine is \(-4/5\) and tangent is \(-3/4\). The expression equals \(-\sin\theta+1/\sin\theta+\tan\theta=-3/5+5/3-3/4=19/60\).`,
   },
   {
     id: 20510,
@@ -64,7 +68,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Which of these is not equal to \(\cos(72^\circ)\)?`,
     choices: [String.raw`\(-\cos(972^\circ)\)`, String.raw`\(\sin(-108^\circ)\)`, String.raw`\(\cos(\frac{2\pi}5)\)`, String.raw`\(\cos(\frac{18\pi}5)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`In B, \(\sin(-108^\circ)=-\sin(108^\circ)=-\sin(72^\circ)=-\cos(18^\circ)\). This is not equal to \(\cos(72^\circ)\): the former is negative while the latter is positive. Choices A, C, and D reduce to \(\cos(72^\circ)\) by periodicity, symmetry, and conversion between degrees and radians.`,
+    solution: String.raw`In B, \(\sin(-108^\circ)=-\sin(108^\circ)=-\sin(72^\circ)=-\cos(18^\circ)\). This is not equal to \(\cos(72^\circ)\): the former is negative while the latter is positive. Choices A, C, and D reduce to \(\cos(72^\circ)\) by periodicity, symmetry, and conversion between degrees and radians.
+For A, \(972^\circ=720^\circ+180^\circ+72^\circ\), so the outside minus sign cancels the half-turn sign change. C uses \(2\pi/5=72^\circ\), and D uses \(18\pi/5=4\pi-2\pi/5\), giving the same cosine by evenness.`,
   },
   {
     id: 20511,
@@ -77,7 +82,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Find \(x\) if \(\frac{3^{2x}+3^{2x}+3^{2x}+3^{2x}+3^{2x}+3^{2x}+3^{2x}}{7^{2x}+7^{2x}+7^{2x}+7^x-7^x}=\frac{49}9\).`,
     choices: [String.raw`\(-0.5\)`, String.raw`\(-1\)`, String.raw`\(-1.5\)`, String.raw`\(-2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`By cancelling terms (denominator) and combining them, we have \(\frac{7\cdot3^{2x}}{3\cdot7^{2x}}=\frac{7^2}{3^2}\). Cross multiplying gives us \(7\cdot3^{2x+2}=3\cdot7^{2x+2}\). Dividing by 21 on both sides gives us \(3^{2x+1}=7^{2x+1}\). This holds true only when \(2x+1=0\), which is at \(x=-0.5\).`,
+    solution: String.raw`By cancelling terms (denominator) and combining them, we have \(\frac{7\cdot3^{2x}}{3\cdot7^{2x}}=\frac{7^2}{3^2}\). Cross multiplying gives us \(7\cdot3^{2x+2}=3\cdot7^{2x+2}\). Dividing by 21 on both sides gives us \(3^{2x+1}=7^{2x+1}\). This holds true only when \(2x+1=0\), which is at \(x=-0.5\).
+Dividing the equal powers by \(7^{2x+1}\) gives \((3/7)^{2x+1}=1\). The base lies strictly between zero and one, so this decreasing exponential takes the value one only at exponent zero.`,
   },
   {
     id: 20512,
@@ -90,7 +96,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What type of conic is the equation \((x-3)^2+\frac{(y-2)^2}{9}=1\)?`,
     choices: ["Circle", "Ellipse", "Hyperbola", "Parabola", "NOTA"],
     answer: "B",
-    solution: String.raw`The equation is that of an ellipse with center at \((3,2)\), major axis parallel to the y-axis and with length 6, and minor axis parallel to the x-axis and of length 2. The semiaxes are the square roots of the denominators 9 and 1.`,
+    solution: String.raw`The equation is a sum of two positive multiples of squared coordinate differences. Both coefficients have the same sign, and the unequal denominators rule out a circle. Read the shifts from \(x-3\) and \(y-2\).
+The equation is that of an ellipse with center at \((3,2)\), major axis parallel to the y-axis and with length 6, and minor axis parallel to the x-axis and of length 2. The semiaxes are the square roots of the denominators 9 and 1.`,
   },
   {
     id: 20513,
@@ -103,7 +110,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the length of the major axis of the conic \((x-3)^2+\frac{(y-2)^2}{9}=1\)?`,
     choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The larger denominator is \(9\), giving vertical semimajor axis \(\sqrt9=3\). The full major axis is twice as long, or 6.`,
+    solution: String.raw`The larger denominator is \(9\), giving vertical semimajor axis \(\sqrt9=3\). The full major axis is twice as long, or 6.
+For a direct check, set \(x=3\) on the vertical center line. Then \((y-2)^2=9\), giving endpoints at \(y=-1\) and \(y=5\). Their separation is \(5-(-1)=6\).`,
   },
   {
     id: 20514,
@@ -116,7 +124,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the eccentricity of the conic \((x-3)^2+\frac{(y-2)^2}{9}=1\)?`,
     choices: [String.raw`\(\frac{2\sqrt2}3\)`, String.raw`\(3\)`, String.raw`\(\frac{\sqrt{10}}3\)`, String.raw`\(\sqrt{10}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The eccentricity is \(\frac ca\). The value of \(a\) is half of the major axis, so 3. The value of \(c\) is given by \(a^2-b^2=c^2=3^2-1^2=8\). Thus, \(c=\sqrt8=2\sqrt2\). The eccentricity is thus \(\frac{2\sqrt2}3\).`,
+    solution: String.raw`In standard ellipse form the larger denominator is \(a^2=9\) and the unwritten one is \(b^2=1\). The distance from the center to a focus is \(c\). Eccentricity compares that distance to the semimajor axis.
+The eccentricity is \(\frac ca\). The value of \(a\) is half of the major axis, so 3. The value of \(c\) is given by \(a^2-b^2=c^2=3^2-1^2=8\). Thus, \(c=\sqrt8=2\sqrt2\). The eccentricity is thus \(\frac{2\sqrt2}3\).`,
   },
   {
     id: 20515,
@@ -129,7 +138,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Find the slope of the line if the line is defined by the parametric equations \(x=2t+2\) and \(y=\frac t2\).`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(4\)`, String.raw`\(\frac14\)`, String.raw`\(-2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`We can rewrite these as \(t=\frac12x-1\) and \(t=2y\). Equating these and dividing by 2 gives us \(y=\frac14x-\frac12\). Thus, the slope is \(\frac14\).`,
+    solution: String.raw`We can rewrite these as \(t=\frac12x-1\) and \(t=2y\). Equating these and dividing by 2 gives us \(y=\frac14x-\frac12\). Thus, the slope is \(\frac14\).
+Equivalently, increasing \(t\) by one moves the point two units to the right and half a unit up. The ratio of those changes is \((1/2)/2=1/4\).`,
   },
   {
     id: 20516,
@@ -142,7 +152,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the axis of symmetry of the parabola \(x=4y^2-18y+16\)?`,
     choices: [String.raw`\(x=-2.5\)`, String.raw`\(y=2.25\)`, String.raw`\(y=2.5\)`, String.raw`\(x=4.5\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Complete the square to get \(x=4(y-9/4)^2-17/4\). Reflected values of \(y\) about \(9/4\) have the same \(x\), giving the horizontal axis \(y=9/4=2.25\).`,
+    solution: String.raw`Treat \(y\) as the input because it is the variable being squared. Factor out \(4\) and halve the inside linear coefficient \(-9/2\). The shift \(-9/4\) in the square locates the symmetry line.
+Complete the square to get \(x=4(y-9/4)^2-17/4\). Reflected values of \(y\) about \(9/4\) have the same \(x\), giving the horizontal axis \(y=9/4=2.25\).`,
   },
   {
     id: 20517,
@@ -155,7 +166,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`If \(25^{\log_{16}(2x)}+64^{\log_4 5}=150\), what is the value of \(4x\)?`,
     choices: [String.raw`\(16\)`, String.raw`\(32\)`, String.raw`\(24\)`, String.raw`\(8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\(64^{\log_4 5}=4^{3\log_4 5}=4^{\log_4 125}=125\). Thus, we have \(25^{\log_{16}(2x)}+125=150\). This gives us \(25^{\log_{16}(2x)}=25\). This holds for \(\log_{16}(2x)=1\), which is equal when \(x=8\). However, we need to find \(4x\), which is \(4\cdot8=32\).`,
+    solution: String.raw`Start with the term independent of \(x\). Since \(64=4^3\), it becomes \((4^{\log_4 5})^3=5^3\). After subtracting this constant, compare the remaining power of \(25\) with \(25^1\). Equal powers of this base must have equal exponents.
+\(64^{\log_4 5}=4^{3\log_4 5}=4^{\log_4 125}=125\). Thus, we have \(25^{\log_{16}(2x)}+125=150\). This gives us \(25^{\log_{16}(2x)}=25\). This holds for \(\log_{16}(2x)=1\), which is equal when \(x=8\). However, we need to find \(4x\), which is \(4\cdot8=32\).`,
   },
   {
     id: 20518,
@@ -168,7 +180,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the value of \(\begin{pmatrix}1&2&3\\4&5&6\end{pmatrix}\cdot\begin{pmatrix}7&8&0\\9&0&4\\1&2&11\end{pmatrix}\)?`,
     choices: [String.raw`\(\begin{pmatrix}28&12&36\\67&39&54\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}28&14&41\\79&44&86\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}19&26&34\\44&52&67\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}28&26&36\\79&52&54\end{pmatrix}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Take row-by-column dot products. The first row is \((7+18+3,8+0+6,0+8+33)=(28,14,41)\). The second is \((28+45+6,32+0+12,0+20+66)=(79,44,86)\).`,
+    solution: String.raw`The first matrix has two rows and the second has three columns, giving a two-by-three result. Entry \((i,j)\) uses row \(i\) of the first and column \(j\) of the second. For example the top-left entry is \(1(7)+2(9)+3(1)\).
+Take row-by-column dot products. The first row is \((7+18+3,8+0+6,0+8+33)=(28,14,41)\). The second is \((28+45+6,32+0+12,0+20+66)=(79,44,86)\).`,
   },
   {
     id: 20519,
@@ -181,7 +194,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Which of these represents the graph of \(5x^2-4xy+5y^2=25\)?`,
     choices: ["a pair of lines", "an ellipse", "a dot", "a hyperbola", "NOTA"],
     answer: "B",
-    solution: String.raw`The conic discriminant is \((-4)^2-4(5)(5)=-84<0\). The quadratic form is \(3(x^2+y^2)+2(x-y)^2\), positive away from the origin. Its positive level 25 gives a nondegenerate ellipse.`,
+    solution: String.raw`The conic discriminant is \((-4)^2-4(5)(5)=-84<0\). The quadratic form is \(3(x^2+y^2)+2(x-y)^2\), positive away from the origin. Its positive level 25 gives a nondegenerate ellipse.
+Setting \(y=x\) gives \(6x^2=25\), while \(y=-x\) gives \(14x^2=25\). Thus the curve has points at different distances from the origin in these directions, ruling out a circle.`,
   },
   {
     id: 20520,
@@ -194,7 +208,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What type of polar graph is the equation \(r=2-9\sin\theta\)?`,
     choices: ["Cardioid", "Lemniscate", "Rose Curve", "Limaçon", "NOTA"],
     answer: "D",
-    solution: String.raw`The form \(r=a-b\sin\theta\) with \(0<a<b\) gives a limaçon with an inner loop. Here \(a=2,b=9\). A cardioid would require equal magnitudes.`,
+    solution: String.raw`The form \(r=a-b\sin\theta\) with \(0<a<b\) gives a limaçon with an inner loop. Here \(a=2,b=9\). A cardioid would require equal magnitudes.
+In fact \(r\) ranges from \(-7\) to \(11\). It vanishes twice per revolution when \(\sin\theta=2/9\). Between those crossings the negative radius traces points on the opposite ray, producing the inner loop.`,
   },
   {
     id: 20521,
@@ -207,7 +222,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Which of these is an equation of an asymptote for \(9x^2-16y^2+24x-32y-136=0\)?`,
     choices: [String.raw`\(y=-\frac34 x-2\)`, String.raw`\(y=-\frac34 x\)`, String.raw`\(y=\frac43 x+4\)`, String.raw`\(y=\frac43 x\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Complete the squares to get \(9(x+4/3)^2-16(y+1)^2=136\). The asymptotes satisfy \(y+1=\pm(3/4)(x+4/3)\). The negative slope gives \(y=-3x/4-2\).`,
+    solution: String.raw`Complete the squares to get \(9(x+4/3)^2-16(y+1)^2=136\). The asymptotes satisfy \(y+1=\pm(3/4)(x+4/3)\). The negative slope gives \(y=-3x/4-2\).
+In shifted coordinates the left side factors as a difference of squares. Setting either linear factor to zero gives \(3(x+4/3)=\pm4(y+1)\). On the negative branch the constant term is \(-1-1=-2\).`,
   },
   {
     id: 20522,
@@ -220,7 +236,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the equation of the line tangent to \(x^2+y^2+6x-8y=0\) when \(x=0\) and that does not go through the origin?`,
     choices: [String.raw`\(y=6-\frac25 x\)`, String.raw`\(y=6+\frac25 x\)`, String.raw`\(y=\frac34 x\)`, String.raw`\(y=8-\frac34 x\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The equation of the circle is \((x+3)^2+(y-4)^2=25\). The circle passes through the points \((0,0)\) and \((0,8)\), and we use the second point. The slope from the center of the circle to \((0,8)\) is \(\frac{8-4}{0-(-3)}=\frac43\). The tangent line thus has slope of \(-\frac34\) and a y-intercept of 8. Thus, the equation of the line is \(y=-\frac34x+8\).`,
+    solution: String.raw`First identify the point of tangency. Setting \(x=0\) leaves \(y(y-8)=0\). The tangent at the first point would contain the origin, so the condition selects the other point. Its radius and tangent meet at a right angle, making their slopes negative reciprocals.
+The equation of the circle is \((x+3)^2+(y-4)^2=25\). The circle passes through the points \((0,0)\) and \((0,8)\), and we use the second point. The slope from the center of the circle to \((0,8)\) is \(\frac{8-4}{0-(-3)}=\frac43\). The tangent line thus has slope of \(-\frac34\) and a y-intercept of 8. Thus, the equation of the line is \(y=-\frac34x+8\).`,
   },
   {
     id: 20523,
@@ -233,7 +250,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the least positive period of the graph of \(y=-6\cos(4x-\frac\pi4)\)?`,
     choices: [String.raw`\(\frac\pi2\)`, String.raw`\(\frac\pi4\)`, String.raw`\(\frac23\)`, String.raw`\(4\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`One cycle corresponds to an increase of \(2\pi\) in the argument. Thus \(4P=2\pi\) and \(P=\pi/2\).`,
+    solution: String.raw`The factor \(-6\) reflects the graph and changes its height. The constant \(-\pi/4\) shifts its phase. Neither affects the difference between the arguments at \(x+P\) and \(x\), which is \(4P\).
+One cycle corresponds to an increase of \(2\pi\) in the argument. Thus \(4P=2\pi\) and \(P=\pi/2\).`,
   },
   {
     id: 20524,
@@ -246,7 +264,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Given that \(\theta\) is acute and \(\sin\theta=\frac7{25}\), what is the value of \(\sin2\theta\)?`,
     choices: [String.raw`\(\frac{336}{625}\)`, String.raw`\(\frac{31}{50}\)`, String.raw`\(\frac{409}{625}\)`, String.raw`\(\frac{527}{625}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The acute-angle condition gives \(\cos\theta=\sqrt{1-(7/25)^2}=24/25\). Applying the formula gives \(\sin2\theta=2(7/25)(24/25)=336/625\).`,
+    solution: String.raw`Use \(\sin(2\theta)=2\sin\theta\cos\theta\). The missing leg in a right triangle with opposite side \(7\) and hypotenuse \(25\) has length \(\sqrt{625-49}=24\). Both legs represent positive lengths because the angle is acute.
+The acute-angle condition gives \(\cos\theta=\sqrt{1-(7/25)^2}=24/25\). Applying the formula gives \(\sin2\theta=2(7/25)(24/25)=336/625\).`,
   },
   {
     id: 20525,
@@ -259,7 +278,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Let \(a(x)=12x-14-\frac6{2x-3}\). Which of these statements is true?`,
     choices: ["The graph has a horizontal asymptote.", "The graph does not pass through all 4 quadrants.", "The graph does not have a vertical asymptote.", "The graph has exactly 1 real root.", "NOTA"],
     answer: "B",
-    solution: String.raw`For \(x<0\), \(0<-6/(2x-3)<2\), so \(a(x)<-12\) and the graph misses quadrant II. It has a vertical asymptote at \(x=3/2\) and a slant asymptote \(y=12x-14\). Setting the numerator \(24x^2-64x+36\) to zero gives two distinct real roots, neither \(3/2\). Only B is true.`,
+    solution: String.raw`For \(x<0\), \(0<-6/(2x-3)<2\), so \(a(x)<-12\) and the graph misses quadrant II. It has a vertical asymptote at \(x=3/2\) and a slant asymptote \(y=12x-14\). Setting the numerator \(24x^2-64x+36\) to zero gives two distinct real roots, neither \(3/2\). Only B is true.
+The quadrant check follows from \(2x-3<-3\) when \(x<0\). The fraction adds less than \(2\) to a number below \(-14\). For the intercepts the numerator has discriminant \(64^2-4(24)(36)=640>0\), confirming two roots.`,
   },
   {
     id: 20526,
@@ -272,7 +292,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`In triangle \(ABC\), the length of side \(AB=5\), \(BC=7\), and \(AC=8\). What is the measure of angle \(A\)?`,
     choices: [String.raw`\((\frac\pi3)^\circ\)`, String.raw`\(60^\circ\)`, String.raw`\(30^\circ\)`, String.raw`\((\frac{2\pi}3)^\circ\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Apply the law of cosines to get \(7^2=5^2+8^2-2\cdot5\cdot8\cdot\cos(A)\). This gives us \(\cos(A)=\frac12\). Since the angles in a triangle must be less than \(\pi\), \(A=60^\circ\). Choice A has a printed degree symbol: \((\pi/3)^\circ\) and \(\pi/3\) radians are different angles.`,
+    solution: String.raw`Side \(BC\) is opposite \(A\) and the other two sides enclose \(A\). Isolate the cosine by subtracting \(7^2\) from the sum of the squares of those adjacent sides and dividing by twice their product. Compare the choices in a single unit, using \(\pi\) radians \(=180^\circ\).
+Apply the law of cosines to get \(7^2=5^2+8^2-2\cdot5\cdot8\cdot\cos(A)\). This gives us \(\cos(A)=\frac12\). Since the angles in a triangle must be less than \(\pi\), \(A=60^\circ\). Choice A has a printed degree symbol: \((\pi/3)^\circ\) and \(\pi/3\) radians are different angles.`,
   },
   {
     id: 20527,
@@ -285,7 +306,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is \(\operatorname{Im}((\cos20^\circ+i\sin20^\circ+\cos40^\circ+i\sin40^\circ)^6)\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(\pi\)`, String.raw`\(0\)`, String.raw`\(\frac\pi2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(w=\cos20^\circ+i\sin20^\circ\) and \(z=\cos40^\circ+i\sin40^\circ\). These unit vectors and their sum form a rhombus. Its diagonal \(w+z\) bisects the angle between the vectors, giving argument \(30^\circ\). Raising to the sixth power multiplies the argument by six, giving \(180^\circ\). The result is real, with imaginary part zero.`,
+    solution: String.raw`Let \(w=\cos20^\circ+i\sin20^\circ\) and \(z=\cos40^\circ+i\sin40^\circ\). These unit vectors and their sum form a rhombus. Its diagonal \(w+z\) bisects the angle between the vectors, giving argument \(30^\circ\). Raising to the sixth power multiplies the argument by six, giving \(180^\circ\). The result is real, with imaginary part zero.
+Algebraically, factor out the unit complex number at \(30^\circ\). The two remaining angles are \(-10^\circ\) and \(10^\circ\), so their imaginary parts cancel and their sum is \(2\cos10^\circ>0\). The sixth power of the direction factor is \(-1\), confirming a purely real result.`,
   },
   {
     id: 20528,
@@ -298,7 +320,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Given that the monic quartic polynomial \(A(x)\) has roots \(e^{2\pi i/5},e^{4\pi i/5},e^{6\pi i/5}\), and \(e^{8\pi i/5}\), what is the value of \(A(3)+A(-2)\)?`,
     choices: [String.raw`\(110\)`, String.raw`\(126\)`, String.raw`\(132\)`, String.raw`\(154\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The roots are precisely the fifth roots of unity other than 1. The monic quartic is \((x^5-1)/(x-1)=x^4+x^3+x^2+x+1\) after cancellation. Hence \(A(3)=121\), \(A(-2)=11\), and the sum is 132.`,
+    solution: String.raw`The roots are precisely the fifth roots of unity other than 1. The monic quartic is \((x^5-1)/(x-1)=x^4+x^3+x^2+x+1\) after cancellation. Hence \(A(3)=121\), \(A(-2)=11\), and the sum is 132.
+The geometric identity \((x-1)(1+x+x^2+x^3+x^4)=x^5-1\) removes just the root \(1\). At \(-2\) the remaining terms alternate, giving \(16-8+4-2+1=11\).`,
   },
   {
     id: 20529,
@@ -311,7 +334,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`Which of these is equivalent to \(\cos150^\circ+i\sin150^\circ\)?`,
     choices: [String.raw`\(e^{-29i\pi/3}\)`, String.raw`\(e^{29i\pi/3}\)`, String.raw`\(e^{14i\pi/6}\)`, String.raw`\(e^{-17i\pi/6}\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Euler's formula gives \(e^{5\pi i/6}\). Expressing each offered angle in units of \(\pi/6\) and reducing modulo 12 gives \(2,10,2,7\), respectively. None equals 5, so the answer is NOTA.`,
+    solution: String.raw`Convert \(150^\circ\) to radians by multiplying by \(\pi/180\), giving \(5\pi/6\). A full turn is \(12\) units of \(\pi/6\). In those units the choices have coefficients \(-58,58,14,-17\) before removing whole turns.
+Euler's formula gives \(e^{5\pi i/6}\). Expressing each offered angle in units of \(\pi/6\) and reducing modulo 12 gives \(2,10,2,7\), respectively. None equals 5, so the answer is NOTA.`,
   },
   {
     id: 20530,
@@ -324,7 +348,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the value of \(i^{263}+i^{19}+(-i)^{93289}-i^4\)?`,
     choices: [String.raw`\(2i\)`, String.raw`\(162+87i\)`, String.raw`\(-4i\)`, String.raw`\(-1-3i\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Recognizing the patterns of the first 4 powers of \(i\), this expression becomes \(-i-i-i-1=-1-3i\). The exponents \(263,19,93289\) are congruent to \(3,3,1\) modulo 4, respectively.`,
+    solution: String.raw`Both \(i\) and \(-i\) have fourth power \(1\), so each block of four factors drops out. In particular \(i^3=-i\), while \((-i)^1=-i\) already carries its negative sign.
+Recognizing the patterns of the first 4 powers of \(i\), this expression becomes \(-i-i-i-1=-1-3i\). The exponents \(263,19,93289\) are congruent to \(3,3,1\) modulo 4, respectively.`,
   },
   {
     id: 20531,
@@ -337,7 +362,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the perfect equation (Euler’s identity)?`,
     choices: [String.raw`\(e^{i\pi}+1=0\)`, String.raw`\(a^2+b^2=c^2\)`, String.raw`\(e=mc^2\)`, String.raw`\(0.\overline9=1\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Euler’s formula gives \(e^{i\theta}=\cos\theta+i\sin\theta\). At \(\theta=\pi\) this is \(-1+0i=-1\), yielding \(e^{i\pi}+1=0\).`,
+    solution: String.raw`Euler’s formula gives \(e^{i\theta}=\cos\theta+i\sin\theta\). At \(\theta=\pi\) this is \(-1+0i=-1\), yielding \(e^{i\pi}+1=0\).
+The unit-circle point at angle \(\pi\) is \((-1,0)\), which supplies those cosine and sine values. Moving \(-1\) to the left gives the identity connecting \(e,i,\pi,1\) and \(0\).`,
   },
   {
     id: 20532,
@@ -350,7 +376,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the dot product of the vectors \(\begin{pmatrix}28\\54\\0\\14\end{pmatrix}\) and \(\begin{pmatrix}28\\67\\42\\12\end{pmatrix}\)?`,
     choices: [String.raw`\(3872\)`, String.raw`\(5210\)`, String.raw`\(3912\)`, String.raw`\(4570\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The dot product is \(28\cdot28+54\cdot67+0\cdot42+14\cdot12=4570\).`,
+    solution: String.raw`Pair entries in the same position, multiply each pair, and add the four products. These are \(784,3618,0,168\). The third coordinate contributes zero regardless of the other vector's third entry.
+The dot product is \(28\cdot28+54\cdot67+0\cdot42+14\cdot12=4570\).`,
   },
   {
     id: 20533,
@@ -363,7 +390,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the projection of the vector \(\begin{pmatrix}2\sqrt3\\2\end{pmatrix}\) onto \(\begin{pmatrix}1\\\sqrt3\end{pmatrix}\)?`,
     choices: [String.raw`\(\begin{pmatrix}1\\ \sqrt3\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}2\sqrt3\\\sqrt3\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}3\\2\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}\sqrt3\\3\end{pmatrix}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`For projection of \(u\) onto \(v\), multiply \(v\) by \((u\cdot v)/(v\cdot v)=(2\sqrt3+2\sqrt3)/(1+3)=\sqrt3\). The resulting column vector has entries \(\sqrt3,3\).`,
+    solution: String.raw`A projection onto \(v\) must have the form \(cv\). The leftover vector \(u-cv\) must be perpendicular to \(v\), so \((u-cv)\cdot v=0\). Solving this linear equation gives the required multiplier.
+For projection of \(u\) onto \(v\), multiply \(v\) by \((u\cdot v)/(v\cdot v)=(2\sqrt3+2\sqrt3)/(1+3)=\sqrt3\). The resulting column vector has entries \(\sqrt3,3\).`,
   },
   {
     id: 20534,
@@ -376,7 +404,8 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`What is the determinant of \(\begin{pmatrix}2&1&0&0\\0&2&1&0\\0&0&2&1\\0&0&0&2\end{pmatrix}\)?`,
     choices: [String.raw`\(9\)`, String.raw`\(16\)`, String.raw`\(8\)`, String.raw`\(11\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The matrix is upper triangular, so its determinant equals the product of its diagonal entries: \(2\cdot2\cdot2\cdot2=16\).`,
+    solution: String.raw`Expand down the first column. Only its top entry contributes, leaving a smaller upper triangular matrix with the same pattern. Repeating picks one \(2\) at each stage and never uses an entry above the diagonal.
+The matrix is upper triangular, so its determinant equals the product of its diagonal entries: \(2\cdot2\cdot2\cdot2=16\).`,
   },
   {
     id: 20535,
@@ -389,6 +418,7 @@ export const alphaChiles2025Questions: Question[] = [
     question: String.raw`The expression \(\frac{-7x+2}{x^2(x+2)}\) can be written as \(\frac Ax+\frac B{x^2}+\frac C{x+2}\). What is the value of \(A+B+C\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Multiplying everything by \(x^2(x+2)\) gives us \(-7x+2=A(x)(x+2)+B(x+2)+C(x^2)=(A+C)x^2+(2A+B)x+2B\). From this, we have \(0=A+C\), \(-7=2A+B\), and \(2=2B\). This gives us \(A=-4\), \(B=1\), and \(C=4\). Thus, \(A+B+C=1\).`,
+    solution: String.raw`Multiplying everything by \(x^2(x+2)\) gives us \(-7x+2=A(x)(x+2)+B(x+2)+C(x^2)=(A+C)x^2+(2A+B)x+2B\). From this, we have \(0=A+C\), \(-7=2A+B\), and \(2=2B\). This gives us \(A=-4\), \(B=1\), and \(C=4\). Thus, \(A+B+C=1\).
+The coefficient of \(x^2\) is zero on the left, so \(A\) and \(C\) must cancel. Thus the requested sum already equals \(B\), which is fixed by the constant term alone.`,
   },
 ];

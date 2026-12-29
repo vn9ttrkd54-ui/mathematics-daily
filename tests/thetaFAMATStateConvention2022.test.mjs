@@ -11,3 +11,26 @@ test("the alternating table and corrected placement are retained",()=>{const q=q
 test("the clock question is self-contained",()=>{const q=questions.find(q=>q.number===310);assert.match(q.question,/9:45/);assert.doesNotMatch(q.question,/previous question/i);});
 test("high-risk results agree independently",()=>{assert.equal(10*9*8*7*6*5*4*3*2/(6*2),302400);assert.equal(Math.ceil(Math.log2(2022)),11);assert.equal(2*3*4*5*6,720);assert.equal(2*(4*8-7*4+5*2+2),32);});
 test("all formulas compile with KaTeX",()=>{for(const q of questions)for(const text of[q.question,...q.choices,q.solution])for(const m of text.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g))assert.doesNotThrow(()=>katex.renderToString(m[1]??m[2],{throwOnError:true,displayMode:m[2]!==undefined}),`Theta ${q.number}`);});
+
+test("Theta 312 asks for a candidate from the inequalities alone", () => {
+  const q = questions.find(q => q.number === 312);
+  assert.match(q.question, /opposite ends.*only the strict triangle inequalities/);
+  const candidates = Array.from({ length: 81 }, (_, i) => i).filter(d =>
+    [22, 60].every(side => Math.abs(side - 20) < d && d < side + 20)
+  );
+  assert.deepEqual(candidates, [41]);
+  assert.equal(q.answer, "C");
+  assert.equal(q.choices[2], String(candidates[0]));
+});
+
+test("Theta 326 asks for coverage of at least one corner, counting overlaps once", () => {
+  const q = questions.find(q => q.number === 326);
+  assert.match(q.question, /uniformly distributed.*at least one/);
+  assert.equal(q.answer, "D");
+  assert.equal(q.choices[3], "\\(2\\sqrt2-2\\)");
+  assert.ok(q.solution.includes("\\boxed{2\\sqrt2-2}"));
+  // The uncovered central diamond has two diagonals of length 2 - sqrt(2).
+  const diagonal = 2 - Math.SQRT2;
+  const covered = 1 - diagonal ** 2 / 2;
+  assert.ok(Math.abs(covered - (2 * Math.SQRT2 - 2)) < 1e-12);
+});

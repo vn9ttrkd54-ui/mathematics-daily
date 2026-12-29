@@ -44,7 +44,7 @@ test("January Regional 2024 retains 30 credited questions, with source 26 and 27
 test("all 411 previously approved records are unchanged and the regional set does not duplicate the Invitational",()=>{
   const old=muQuestions.filter(q=>q.id<10535);
   assert.equal(old.length,411);
-  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"4e94acb64f3db4a1c3726c650835e6ba6acd3a0d520e177e389c3c23ed0f596a");
+  assert.equal(createHash("sha256").update(JSON.stringify(old)).digest("hex"),"000b1ea624f2451cc7d283b09d2eb76c9bd5f80db3a6057d3626afcb91b56495");
   const priorText=new Set(old.map(q=>q.question));
   for(const q of batch)assert.equal(priorText.has(q.question),false);
 });

@@ -55,15 +55,15 @@ test("existing retained IDs, numbering, topics, methods, difficulty, choices and
     delete content.source;
     return content;
   })),
-    "a9f278b180bb025e56f3bd8f9d43d878e6cce1ad2a2696e1fb6cd0c79f4f09ed");
+    "dce6fff5bdb8e1027d0c018ba1a0bab50c5554885dd613128588d324bbc30b1e");
   assert.equal(hash(muQuestions.filter(q=>q.id<=10681)),
-    "2ed6322a8e1f7f493a0087d9136b78ab07fcdfc64589b7de5a0ee63dde5f8add");
+    "5423f3a359cb6559921fc9c891a37682973c19a389ff8abd3c5efd3bacb11dcb");
   // Later authorized Alpha source credits must leave all reviewed content intact.
   assert.equal(hash(alphaQuestions.filter(q=>q.id<=20330).map(q=>{
     const content={...q};
     delete content.source;
     return content;
-  })),"58432486ac41dd54186ca3f6c8894a24be6b3b0d688bee53cb361d9e1ab17e0c");
+  })),"12f464a79d1a217d3a647657da315236d51d97056d9c4f555bb7df949a9ac084");
   assert.deepEqual(added.map(q=>q.difficulty),[1,1,1,1,2,2,2,2,2,1,2,2,1,2,3,3,2,2,2,3,3,2,1,1,3,3,1,2,3,1]);
 });
 

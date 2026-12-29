@@ -12,7 +12,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the coefficient of the \(x^5y^7\) term in the expansion \((x+y)^{12}\)?`,
     choices: [String.raw`\(\binom{13}6\)`, String.raw`\(\binom{13}8\)`, String.raw`\(\binom{12}6\)`, String.raw`\(\binom{12}7\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Expanding the product of twelve copies of \((x+y)\) gives one term for each way to select \(x\) or \(y\) from every factor. Choose the seven factors that supply \(y\). The other five must supply \(x\). This gives \(\binom{12}5=\binom{12}7\).`,
+    solution: String.raw`Expanding the product of twelve copies of \((x+y)\) gives one term for each way to select \(x\) or \(y\) from every factor. Choose the seven factors that supply \(y\). The other five must supply \(x\). This gives \(\binom{12}5=\binom{12}7\).
+Numerically, \(\binom{12}5=12\cdot11\cdot10\cdot9\cdot8/5!=792\). The division removes the ordering of the five positions, since only which factors supply \(x\) matters.`,
   },
   {
     id: 20602,
@@ -25,7 +26,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`The remainder when \(2^{30}\) is divided by \(7\) is`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Write \(30=3\cdot10\) to exploit the short cycle modulo \(7\). Since \(2^3=8\equiv1\pmod7\), we have \(2^{30}=(2^3)^{10}\equiv1^{10}=1\pmod7\).`,
+    solution: String.raw`Write \(30=3\cdot10\) to exploit the short cycle modulo \(7\). Since \(2^3=8\equiv1\pmod7\), we have \(2^{30}=(2^3)^{10}\equiv1^{10}=1\pmod7\).
+Equivalently, \(8=7+1\) and every term of \((7+1)^{10}\) contains a factor of \(7\) except the constant \(1\). This shows directly why the remainder stays \(1\) after ten blocks.`,
   },
   {
     id: 20603,
@@ -38,7 +40,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If \(\frac{\sin A}{\sin B}=\frac{\sqrt3}2\) and \(\frac{\cos A}{\cos B}=\frac{\sqrt5}2\) and \(0<A,B<\frac\pi2\), then \(\tan A+\tan B=\)`,
     choices: [String.raw`\(\frac{\sqrt{15}}5\)`, String.raw`\(\frac{\sqrt{15}}3\)`, String.raw`\(\frac{\sqrt{15}+5}5\)`, String.raw`\(\frac{\sqrt{15}+3}3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Divide the two ratios to get \(\tan A=\frac{\sqrt3}{\sqrt5}\tan B\). Also \(1=\frac34\sin^2B+\frac54\cos^2B\), so \(4=3+2\cos^2B\). Since \(B\) is acute, \(\cos^2 B=1/2\) gives \(\tan B=1\). Thus \(\tan A+\tan B=\sqrt{15}/5+1\).`,
+    solution: String.raw`Express \(\sin A\) and \(\cos A\) as multiples of \(\sin B\) and \(\cos B\). Squaring and adding removes \(A\). In the resulting equation, substitute \(\sin^2 B=1-\cos^2 B\) to solve for one unknown.
+Divide the two ratios to get \(\tan A=\frac{\sqrt3}{\sqrt5}\tan B\). Also \(1=\frac34\sin^2B+\frac54\cos^2B\), so \(4=3+2\cos^2B\). Since \(B\) is acute, \(\cos^2 B=1/2\) gives \(\tan B=1\). Thus \(\tan A+\tan B=\sqrt{15}/5+1\).`,
   },
   {
     id: 20604,
@@ -51,7 +54,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the maximum value of \(f(x)=\sin x+\cos x\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(\sqrt2\)`, String.raw`\(\sqrt3\)`, String.raw`\(2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The addition formula gives \(\sin(x+\pi/4)=(\sin x+\cos x)/\sqrt2\). Write \(\sin x+\cos x=\sqrt2\sin(x+\pi/4)\). The sine reaches \(1\) at \(x=\pi/4\), giving a maximum of \(\sqrt2\).`,
+    solution: String.raw`The addition formula gives \(\sin(x+\pi/4)=(\sin x+\cos x)/\sqrt2\). Write \(\sin x+\cos x=\sqrt2\sin(x+\pi/4)\). The sine reaches \(1\) at \(x=\pi/4\), giving a maximum of \(\sqrt2\).
+The phase shift \(\pi/4\) works because its sine and cosine are equal, giving identical coefficients on the original terms. At \(x=\pi/4\) both terms are \(\sqrt2/2\), confirming that the bound is reached.`,
   },
   {
     id: 20605,
@@ -64,7 +68,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the equation of the parabola with focus \((-2,0)\) and directrix \(x=6\)?`,
     choices: [String.raw`\(y=\frac1{16}(x-2)^2\)`, String.raw`\(y=-\frac1{16}(x-2)^2\)`, String.raw`\(y^2=16(x-2)\)`, String.raw`\(y^2=-16(x-2)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The vertex is the midpoint of \((-2,0)\) and \((6,0)\), namely \((2,0)\). The focus lies four units to its left, so \(p=-4\). Hence \(y^2=4p(x-2)=-16(x-2)\).`,
+    solution: String.raw`The vertex is the midpoint of \((-2,0)\) and \((6,0)\), namely \((2,0)\). The focus lies four units to its left, so \(p=-4\). Hence \(y^2=4p(x-2)=-16(x-2)\).
+As a direct check, a point on the graph must have equal distances from the focus and the vertical line. Squaring gives \((x+2)^2+y^2=(x-6)^2\). Canceling \(x^2\) leaves \(y^2=32-16x\).`,
   },
   {
     id: 20606,
@@ -77,7 +82,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If \(\sum_{k=1}^n t_k=\frac{n(n+1)(n+2)(n+3)}8\) for every positive integer \(n\), then \(\sum_{k=1}^{2024}\frac1{t_k}-\frac12=\)`,
     choices: [String.raw`\(-\frac1{2023\cdot2025}\)`, String.raw`\(-\frac1{2023\cdot2024}\)`, String.raw`\(-\frac1{2024\cdot2026}\)`, String.raw`\(-\frac1{2024\cdot2025}\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Subtract consecutive partial sums. Factoring gives \(t_k=k(k+1)(k+2)((k+3)-(k-1))/8=k(k+1)(k+2)/2\). Thus \(1/t_k=1/[k(k+1)]-1/[(k+1)(k+2)]\). All interior terms cancel. The sum through \(n\) is \(1/2-1/[(n+1)(n+2)]\). At \(n=2024\), subtracting \(1/2\) leaves \(-1/(2025\cdot2026)\), so the answer is NOTA.`,
+    solution: String.raw`Write \(S_k=t_1+\cdots+t_k\) with \(S_0=0\). In \(S_k-S_{k-1}\) every term except \(t_k\) cancels. The two products share the three middle factors \(k(k+1)(k+2)\).
+Subtract consecutive partial sums. Factoring gives \(t_k=k(k+1)(k+2)((k+3)-(k-1))/8=k(k+1)(k+2)/2\). Thus \(1/t_k=1/[k(k+1)]-1/[(k+1)(k+2)]\). All interior terms cancel. The sum through \(n\) is \(1/2-1/[(n+1)(n+2)]\). At \(n=2024\), subtracting \(1/2\) leaves \(-1/(2025\cdot2026)\), so the answer is NOTA.`,
   },
   {
     id: 20607,
@@ -90,7 +96,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the least positive period of \(f(x)=\sin(x)\cos(x)\tan(x)\)?`,
     choices: [String.raw`\(\frac\pi4\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\pi\)`, String.raw`\(2\pi\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Where defined, \(f(x)=\sin^2 x=(1-\cos2x)/2\). The omitted points \(\pi/2+k\pi\) are preserved by a shift of \(\pi\). Since the zeros are exactly the integer multiples of \(\pi\), no smaller positive shift works.`,
+    solution: String.raw`Where defined, \(f(x)=\sin^2 x=(1-\cos2x)/2\). The omitted points \(\pi/2+k\pi\) are preserved by a shift of \(\pi\). Since the zeros are exactly the integer multiples of \(\pi\), no smaller positive shift works.
+Canceling cosine in the formula cannot fill the original holes where tangent is undefined. A period must also send the zero at \(0\) to another zero, making \(\pi\) the first possible positive candidate.`,
   },
   {
     id: 20608,
@@ -103,7 +110,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the determinant of the inverse of \(\begin{pmatrix}\sin(\frac\pi4)&\cos^{-1}(1)\\-e^{\log_e(e)}&2^2\end{pmatrix}\)?`,
     choices: [String.raw`\(2\sqrt2\)`, String.raw`\(-2\sqrt2\)`, String.raw`\(\frac{\sqrt2}2\)`, String.raw`\(-\sqrt2\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`The upper right entry is \(\arccos1=0\), so the determinant of the original triangular matrix is \((\sqrt2/2)4=2\sqrt2\). The determinant of its inverse is the reciprocal \(1/(2\sqrt2)=\sqrt2/4\), which is not listed.`,
+    solution: String.raw`The upper right entry is \(\arccos1=0\), so the determinant of the original triangular matrix is \((\sqrt2/2)4=2\sqrt2\). The determinant of its inverse is the reciprocal \(1/(2\sqrt2)=\sqrt2/4\), which is not listed.
+The reciprocal rule follows by taking determinants of \(AA^{-1}=I\). Their product is \(1\). In the original determinant, the lower-left value multiplies zero, so it cannot change the result.`,
   },
   {
     id: 20609,
@@ -116,7 +124,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If \(|z-3+2i|=4\), \(z\in\mathbb C\), find the absolute value of the difference between the maximum and minimum values of \(|z|\).`,
     choices: [String.raw`\(2\sqrt{11}\)`, String.raw`\(3\sqrt{11}\)`, String.raw`\(2\sqrt{13}\)`, String.raw`\(3\sqrt{13}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Consider a circle centered at \((3,-2)\) with radius \(4\). The diameter through the origin gives the extreme distances. The center is \(\sqrt{3^2+(-2)^2}=\sqrt{13}\) from the origin, less than the radius. On the circumference the minimum is \(4-\sqrt{13}\) and the maximum is \(4+\sqrt{13}\). Subtracting gives \(2\sqrt{13}\).`,
+    solution: String.raw`Consider a circle centered at \((3,-2)\) with radius \(4\). The diameter through the origin gives the extreme distances. The center is \(\sqrt{3^2+(-2)^2}=\sqrt{13}\) from the origin, less than the radius. On the circumference the minimum is \(4-\sqrt{13}\) and the maximum is \(4+\sqrt{13}\). Subtracting gives \(2\sqrt{13}\).
+The origin lies inside the disk but off the circle. To reach the nearest boundary along the center line, the distance already covered from the center is \(\sqrt{13}\), leaving \(4-\sqrt{13}\) to go.`,
   },
   {
     id: 20610,
@@ -129,7 +138,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Given \(z=x+iy\) with \(x,y\) real, let \(\|z\|=|x|+|y|\), and \(z_1,z_2,z_3\in\mathbb C\). How many of the following statements are always true? \[\text{i. }\|z_1+z_2\|\le\|z_1\|+\|z_2\|\] \[\text{ii. }\|z_1-z_2\|\le\|z_1-z_3\|+\|z_3-z_2\|\] \[\text{iii. }\|z_1+z_2\|\ge\|z_1\|-\|z_2\|\] \[\text{iv. }\|z_1-z_2\|\ge|\|z_1\|-\|z_2\||\]`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The real triangle inequality applied separately to the two coordinates gives i. Write \(z_1-z_2=(z_1-z_3)+(z_3-z_2)\) to obtain ii. Apply i to \(z_1=(z_1+z_2)-z_2\) and rearrange for iii. Replacing \(z_2\) by \(-z_2\) in iii and interchanging the indices gives both bounds needed for iv. All four statements hold.`,
+    solution: String.raw`The real triangle inequality applied separately to the two coordinates gives i. Write \(z_1-z_2=(z_1-z_3)+(z_3-z_2)\) to obtain ii. Apply i to \(z_1=(z_1+z_2)-z_2\) and rearrange for iii. Replacing \(z_2\) by \(-z_2\) in iii and interchanging the indices gives both bounds needed for iv. All four statements hold.
+For iv the same left side bounds both \(\|z_1\|-\|z_2\|\) and its negative because reversing the subtraction preserves the norm. Taking the larger of the two gives the absolute value.`,
   },
   {
     id: 20611,
@@ -142,7 +152,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`An infinite geometric progression has first term \(x\) and sum \(5\). Which of the following does \(x\) satisfy?`,
     choices: [String.raw`\(x<-10\)`, String.raw`\(-10<x<0\)`, String.raw`\(0<x<10\)`, String.raw`\(x>10\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`For common ratio \(r\), \(x/(1-r)=5\), so \(r=1-x/5\). Convergence to a nonzero sum requires \(-1<1-x/5<1\), which gives \(0<x<10\).`,
+    solution: String.raw`For common ratio \(r\), \(x/(1-r)=5\), so \(r=1-x/5\). Convergence to a nonzero sum requires \(-1<1-x/5<1\), which gives \(0<x<10\).
+Subtract \(1\) throughout to get \(-2<-x/5<0\). Multiplication by \(-5\) reverses both inequalities. The endpoints would give ratios \(1\) and \(-1\), so neither can produce the specified sum.`,
   },
   {
     id: 20612,
@@ -155,7 +166,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If \(\left|1+\frac1n\right|<1\), determine the value of \(1+2(1+\frac1n)+3(1+\frac1n)^2+4(1+\frac1n)^3+\cdots\).`,
     choices: [String.raw`\(n^2+1\)`, String.raw`\((n-1)^2\)`, String.raw`\(n^2\)`, String.raw`\((n+1)^2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(r=1+1/n\) and \(S=1+2r+3r^2+\cdots\). Since \(|r|<1\), subtracting \(rS\) gives \((1-r)S=1+r+r^2+\cdots=1/(1-r)\). Hence \(S=1/(1-r)^2=n^2\).`,
+    solution: String.raw`Let \(r=1+1/n\) and \(S=1+2r+3r^2+\cdots\). Since \(|r|<1\), subtracting \(rS\) gives \((1-r)S=1+r+r^2+\cdots=1/(1-r)\). Hence \(S=1/(1-r)^2=n^2\).
+In the subtraction, the coefficient of \(r^k\) becomes \((k+1)-k=1\) for every \(k\ge1\). That explains the ordinary geometric series. Finally \(1-r=-1/n\), whose square is \(1/n^2\).`,
   },
   {
     id: 20613,
@@ -168,7 +180,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`The real solution set of \((x-2)(x+1)(x+4)(x+7)=19\) contains`,
     choices: ["4 elements", "3 elements", "2 elements", "1 element", "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(f\) be the product on the left. Its zeros are \(-7,-4,-1,2\), while \(f(-3)=40\). Continuity gives a root of \(f(x)=19\) on each of \((-4,-3)\) and \((-3,-1)\). Since \(f(x)\) tends to positive infinity at both ends, there is also one on each of \((-\infty,-7)\) and \((2,\infty)\). A quartic has at most four distinct roots.`,
+    solution: String.raw`To count solutions by crossing a horizontal line, compare the polynomial with \(19\) at several inputs. At every zero it lies below the line. The leading term is \(x^4\), so at both far ends it rises above the line. Each change of side forces a crossing by continuity.
+Let \(f\) be the product on the left. Its zeros are \(-7,-4,-1,2\), while \(f(-3)=40\). Continuity gives a root of \(f(x)=19\) on each of \((-4,-3)\) and \((-3,-1)\). Since \(f(x)\) tends to positive infinity at both ends, there is also one on each of \((-\infty,-7)\) and \((2,\infty)\). A quartic has at most four distinct roots.`,
   },
   {
     id: 20614,
@@ -181,7 +194,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`The greatest value of the expression \(\frac1{4x^2+2x+1}\) is`,
     choices: [String.raw`\(\frac43\)`, String.raw`\(\frac52\)`, String.raw`\(\frac{13}{14}\)`, String.raw`\(\frac{14}{13}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The denominator is \(4(x+1/4)^2+3/4\). Its minimum is \(3/4\) at \(x=-1/4\). Since it stays positive, the greatest reciprocal is \(4/3\).`,
+    solution: String.raw`The denominator is \(4(x+1/4)^2+3/4\). Its minimum is \(3/4\) at \(x=-1/4\). Since it stays positive, the greatest reciprocal is \(4/3\).
+Expanding \(4(x+1/4)^2\) gives \(4x^2+2x+1/4\), leaving \(3/4\) to add. The square cannot be negative and actually vanishes at \(-1/4\), so the upper bound is attainable.`,
   },
   {
     id: 20615,
@@ -194,7 +208,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If the eccentricity of an ellipse is \(\frac58\) and the distance between the foci is \(10\), then the length of the latus rectum of the ellipse is`,
     choices: [String.raw`\(\frac{39}7\)`, String.raw`\(\frac{39}4\)`, String.raw`\(\frac{39}5\)`, String.raw`\(\frac{39}8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The focal distance is \(c=10/2=5\). From \(c/a=5/8\) we get \(a=8\). Then \(b^2=a^2-c^2=64-25=39\). The full latus rectum has length \(2b^2/a=78/8=39/4\).`,
+    solution: String.raw`The focal distance is \(c=10/2=5\). From \(c/a=5/8\) we get \(a=8\). Then \(b^2=a^2-c^2=64-25=39\). The full latus rectum has length \(2b^2/a=78/8=39/4\).
+The latus rectum is the chord through a focus perpendicular to the major axis. Setting \(x=c\) in \(x^2/a^2+y^2/b^2=1\) gives \(|y|=b\sqrt{1-c^2/a^2}=b^2/a\). Double this half-length.`,
   },
   {
     id: 20616,
@@ -207,7 +222,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Given \(\theta\in[-\frac\pi2,\frac\pi2]\), the equation \(\log_{\sin\theta}(\cos2\theta)=2\) has`,
     choices: ["no solutions", "one solution", "two solutions", "three solutions", "NOTA"],
     answer: "B",
-    solution: String.raw`The base must be positive and different from \(1\), and the argument must be positive. This leaves \(0<\theta<\pi/4\). Exponentiation gives \(1-2\sin^2\theta=\sin^2\theta\), so \(\sin\theta=1/\sqrt3\). Sine increases from \(0\) to \(\sqrt2/2\) on this interval, giving exactly one solution.`,
+    solution: String.raw`On the given interval a positive base \(\sin\theta\) forces \(\theta>0\). Then the argument \(\cos(2\theta)\) remains positive only until \(2\theta=\pi/2\). The base is strictly below one throughout the resulting interval. Exponentiating with this valid base turns the logarithmic equation into a trigonometric one.
+The base must be positive and different from \(1\), and the argument must be positive. This leaves \(0<\theta<\pi/4\). Exponentiation gives \(1-2\sin^2\theta=\sin^2\theta\), so \(\sin\theta=1/\sqrt3\). Sine increases from \(0\) to \(\sqrt2/2\) on this interval, giving exactly one solution.`,
   },
   {
     id: 20617,
@@ -220,7 +236,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the maximum value of \(\cos x\cdot(\sin x+\cos x)\)?`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(2\)`, String.raw`\(\frac{\sqrt2+1}2\)`, String.raw`\(\sqrt2+1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Expand and use double angles to obtain \(\frac12\sin2x+\frac12(1+\cos2x)=\frac12+\frac{\sqrt2}2\sin(2x+\pi/4)\). Sine attains \(1\), so the maximum is \((1+\sqrt2)/2\).`,
+    solution: String.raw`Expand and use double angles to obtain \(\frac12\sin2x+\frac12(1+\cos2x)=\frac12+\frac{\sqrt2}2\sin(2x+\pi/4)\). Sine attains \(1\), so the maximum is \((1+\sqrt2)/2\).
+The two oscillating terms have equal coefficients, so a \(\pi/4\) phase shift combines them. At \(x=\pi/8\) the shifted angle is \(\pi/2\), showing the upper bound can actually be attained.`,
   },
   {
     id: 20618,
@@ -233,7 +250,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`The minimum length of a chord of the circle \(x^2+y^2+2x+2y-7=0\) passing through \((1,0)\) is`,
     choices: [String.raw`\(2\)`, String.raw`\(2\sqrt2\)`, String.raw`\(3\sqrt5\)`, String.raw`\(4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Complete the squares to get \((x+1)^2+(y+1)^2=9\). A chord at distance \(d\) from the center has length \(2\sqrt{9-d^2}\). Among lines through \((1,0)\) the largest \(d\) is the distance to the center, \(\sqrt{2^2+1^2}=\sqrt5\), attained by the perpendicular to the radius there. The minimum length is \(2\sqrt{9-5}=4\).`,
+    solution: String.raw`Complete the squares to get \((x+1)^2+(y+1)^2=9\). A chord at distance \(d\) from the center has length \(2\sqrt{9-d^2}\). Among lines through \((1,0)\) the largest \(d\) is the distance to the center, \(\sqrt{2^2+1^2}=\sqrt5\), attained by the perpendicular to the radius there. The minimum length is \(2\sqrt{9-5}=4\).
+The perpendicular from the center to a chord cuts it in half. Its foot is the nearest point on the chord's line to the center, so it can be no farther away than the required point \((1,0)\).`,
   },
   {
     id: 20619,
@@ -246,7 +264,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`The locus of midpoints of the chords of the circle \(x^2-2x+y^2-2y+1=0\) which are of unit length is`,
     choices: [String.raw`\((x-1)^2+(y-1)^2=\frac14\)`, String.raw`\((x-1)^2+(y-1)^2=\frac23\)`, String.raw`\((x-1)^2+(y-1)^2=\frac34\)`, String.raw`\((x-1)^2+(y-1)^2=\frac13\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The circle \((x-1)^2+(y-1)^2=1\) has radius \(1\). A perpendicular from the center bisects a chord. Its length \(r\) satisfies \(r^2=1^2-(1/2)^2=3/4\). By rotating the chord we obtain the entire circle of that radius about \((1,1)\).`,
+    solution: String.raw`The circle \((x-1)^2+(y-1)^2=1\) has radius \(1\). A perpendicular from the center bisects a chord. Its length \(r\) satisfies \(r^2=1^2-(1/2)^2=3/4\). By rotating the chord we obtain the entire circle of that radius about \((1,1)\).
+The two legs of the right triangle are the center-to-midpoint distance and half the unit chord. The radius to either endpoint is the hypotenuse. Thus the locus has equation \((x-1)^2+(y-1)^2=3/4\).`,
   },
   {
     id: 20620,
@@ -259,7 +278,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Evaluate \(\sum_{k=3}^\infty\left(\sin\frac\pi6\right)^k\).`,
     choices: [String.raw`\(-\frac12\)`, String.raw`\(\frac14\)`, String.raw`\(\frac12\)`, String.raw`\(\frac32\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The common ratio is \(\sin(\pi/6)=1/2\), and the first term is \((1/2)^3=1/8\). The sum is \((1/8)/(1-1/2)=1/4\).`,
+    solution: String.raw`The index starts at \(3\), so the first power included is the cube. Each new term adds one power of \(1/2\), making the remaining tail half of the whole sum. Hence \(S=1/8+S/2\).
+The common ratio is \(\sin(\pi/6)=1/2\), and the first term is \((1/2)^3=1/8\). The sum is \((1/8)/(1-1/2)=1/4\).`,
   },
   {
     id: 20621,
@@ -272,7 +292,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`If \(\cos(40^\circ)\cdot(1-2\sin10^\circ)=\frac ab\), where \(a\) and \(b\) are relatively prime positive integers, what is \(a^2+b^2\)?`,
     choices: [String.raw`\(5\)`, String.raw`\(25\)`, String.raw`\(45\)`, String.raw`\(169\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(c=\cos40^\circ\). Since \(\sin10^\circ=\cos80^\circ=2c^2-1\), the product equals \(3c-4c^3=-\cos120^\circ=1/2\) by the triple-angle identity. Thus \(a=1,b=2\) and \(a^2+b^2=5\).`,
+    solution: String.raw`Let \(c=\cos40^\circ\). Since \(\sin10^\circ=\cos80^\circ=2c^2-1\), the product equals \(3c-4c^3=-\cos120^\circ=1/2\) by the triple-angle identity. Thus \(a=1,b=2\) and \(a^2+b^2=5\).
+The triple-angle pattern appears because \(c[1-2(2c^2-1)]=3c-4c^3\). This is the negative of \(4c^3-3c=\cos(3\cdot40^\circ)\).`,
   },
   {
     id: 20622,
@@ -285,7 +306,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the sum of all the \(x\)- and \(y\)-coordinates of the points on the line \(x+y=4\) that are one unit from the line \(4x+3y=10\)?`,
     choices: [String.raw`\(-4\)`, String.raw`\(0\)`, String.raw`\(4\)`, String.raw`\(8\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Substitute \(y=4-x\) into the distance formula. Then \(1=|4x+3(4-x)-10|/5=|x+2|/5\). The solutions \(x=-7,3\) give \((-7,11)\) and \((3,1)\). Each coordinate pair sums to \(4\), so the total is \(8\).`,
+    solution: String.raw`For a point \((x,y)\) the perpendicular distance to \(4x+3y-10=0\) is \(|4x+3y-10|/\sqrt{4^2+3^2}\). Distance one allows either side of the line, so keep both signs.
+Substitute \(y=4-x\) into the distance formula. Then \(1=|4x+3(4-x)-10|/5=|x+2|/5\). The solutions \(x=-7,3\) give \((-7,11)\) and \((3,1)\). Each coordinate pair sums to \(4\), so the total is \(8\).`,
   },
   {
     id: 20623,
@@ -298,7 +320,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Given eight school days and three seniors, Daniel, Ethan, and Jesse, let \(n\) be the number of ways that the seniors can choose to attend school if Ethan and Jesse will only go to school if Daniel attends that day, while Jesse refuses to go to school if Ethan attends that day. What is the hundreds digit of \(n\)?`,
     choices: [String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`, String.raw`\(8\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Each day allows exactly four attendance sets. Nobody attends, Daniel attends alone, Daniel and Ethan attend, or Daniel and Jesse attend. These choices are independent across the eight days, giving \(4^8=65536\). The hundreds digit is \(5\).`,
+    solution: String.raw`On a day without Daniel, both others must stay home. On a day with Daniel, at most one of Ethan and Jesse may join him. This separates the count into one possibility without Daniel and three with him.
+Each day allows exactly four attendance sets. Nobody attends, Daniel attends alone, Daniel and Ethan attend, or Daniel and Jesse attend. These choices are independent across the eight days, giving \(4^8=65536\). The hundreds digit is \(5\).`,
   },
   {
     id: 20624,
@@ -311,7 +334,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Given eight school days remaining and three seniors, Daniel, Ethan, and Jesse, let \(n\) be the number of ways that the seniors can choose to attend school if they all must attend school at least one day, and Ethan and Jesse will only go to school if Daniel attends that day, while Jesse refuses to go to school if Ethan attends that day. What is the tens digit of \(n\)?`,
     choices: [String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(7\)`, String.raw`\(8\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Each day permits nobody, Daniel alone, Daniel with Ethan, or Daniel with Jesse. Of \(4^8\) schedules, \(3^8\) omit Ethan and \(3^8\) omit Jesse. The \(2^8\) omitting both were subtracted twice. If both attend at least once, Daniel necessarily does too. Thus \(n=4^8-2(3^8)+2^8=52670\), whose tens digit is \(7\).`,
+    solution: String.raw`A daily attendance group containing Ethan or Jesse must include Daniel, and those two cannot attend together. This leaves two possibilities involving neither of them and one for each attending with Daniel. Count the schedules that miss each required person using inclusion-exclusion.
+Each day permits nobody, Daniel alone, Daniel with Ethan, or Daniel with Jesse. Of \(4^8\) schedules, \(3^8\) omit Ethan and \(3^8\) omit Jesse. The \(2^8\) omitting both were subtracted twice. If both attend at least once, Daniel necessarily does too. Thus \(n=4^8-2(3^8)+2^8=52670\), whose tens digit is \(7\).`,
   },
   {
     id: 20625,
@@ -324,7 +348,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`Six couples arrange themselves in a line in a uniformly random order. Let the probability that each couple has an even number of people between the members of the respective couple be \(\frac ab\), in simplest form. What is \(b-a\)?`,
     choices: [String.raw`\(215\)`, String.raw`\(446\)`, String.raw`\(923\)`, String.raw`\(2077\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The partners must occupy positions of opposite parity. There are \(12\) positions for the first member of the first couple and \(6\) for the second. This leaves five odd and five even positions, so the next couple has \(10\cdot5\) choices. Continuing gives \(\frac{2^6(6!)^2}{12!}=\frac{16}{231}\). Thus \(231-16=215\).`,
+    solution: String.raw`If the partners occupy slots \(i<j\), then \(j-i-1\) people stand between them. This count is even precisely when \(j-i\) is odd. Hence every couple uses one odd slot and one even slot.
+The partners must occupy positions of opposite parity. There are \(12\) positions for the first member of the first couple and \(6\) for the second. This leaves five odd and five even positions, so the next couple has \(10\cdot5\) choices. Continuing gives \(\frac{2^6(6!)^2}{12!}=\frac{16}{231}\). Thus \(231-16=215\).`,
   },
   {
     id: 20626,
@@ -337,7 +362,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: String.raw`What is the maximum value of \(\sin^2 A+\sin^2 B+\sin^2 C\) if \(A,B,\) and \(C\) are the angles of a non-degenerate triangle?`,
     choices: [String.raw`\(2\)`, String.raw`\(\frac94\)`, String.raw`\(\frac{3\sqrt3}2\)`, String.raw`\(3\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(\cos C+\cos A\cos B=\sin A\sin B\), squaring gives \(\cos^2 A+\cos^2 B+\cos^2 C+2\cos A\cos B\cos C=1\). The desired sum is \(2+2\cos A\cos B\cos C\). For a right or obtuse triangle this is at most \(2\). Otherwise let \(p\) be the positive product of the cosines. AM-GM gives \(1-2p\ge3p^{2/3}\). The expression \(2p+3p^{2/3}\) increases and equals \(1\) at \(p=1/8\). Thus the sum is at most \(9/4\), attained for an equilateral triangle.`,
+    solution: String.raw`Use \(C=\pi-(A+B)\) to obtain \(\cos C=-\cos(A+B)\). Expanding this relation produces the identity below. To apply AM–GM in the acute case, take the three numbers \(\cos^2 A,\cos^2 B,\cos^2 C\). Their sum is \(1-2p\) and their geometric mean is \((p^2)^{1/3}\).
+Since \(\cos C+\cos A\cos B=\sin A\sin B\), squaring gives \(\cos^2 A+\cos^2 B+\cos^2 C+2\cos A\cos B\cos C=1\). The desired sum is \(2+2\cos A\cos B\cos C\). For a right or obtuse triangle this is at most \(2\). Otherwise let \(p\) be the positive product of the cosines. AM-GM gives \(1-2p\ge3p^{2/3}\). The expression \(2p+3p^{2/3}\) increases and equals \(1\) at \(p=1/8\). Thus the sum is at most \(9/4\), attained for an equilateral triangle.`,
   },
   {
     id: 20627,
@@ -350,7 +376,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: "What is the largest integer that divides every product of three consecutive positive integers?",
     choices: [String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(15\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`One of any three consecutive integers is a multiple of \(3\) and at least one is even. Thus \(6\) always divides their product. The smallest case is \(1\cdot2\cdot3=6\), so no larger integer always works.`,
+    solution: String.raw`A universal divisor must pass two tests. It has to divide every product, and its size cannot exceed the smallest positive product. In a block of three consecutive integers the remainders modulo three are \(0,1,2\) in some order. Even if the same number supplies both prime factors, their product divides the whole block since \(2\) and \(3\) are relatively prime.
+One of any three consecutive integers is a multiple of \(3\) and at least one is even. Thus \(6\) always divides their product. The smallest case is \(1\cdot2\cdot3=6\), so no larger integer always works.`,
   },
   {
     id: 20628,
@@ -363,7 +390,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: "Five standard fair six-sided dice are rolled independently. What is the probability that the sum of the numbers on the dice is no more than ten?",
     choices: [String.raw`\(\frac5{216}\)`, String.raw`\(\frac1{36}\)`, String.raw`\(\frac7{216}\)`, String.raw`\(\frac1{27}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Subtract one from each roll. The five nonnegative results sum to at most \(5\), so none can exceed the allowed maximum of \(5\). Add a sixth variable for the unused total. Stars and bars gives \(\binom{10}5=252\) possibilities, all equally likely among the \(6^5\) rolls. The probability is \(252/7776=7/216\).`,
+    solution: String.raw`Subtract one from each roll. The five nonnegative results sum to at most \(5\), so none can exceed the allowed maximum of \(5\). Add a sixth variable for the unused total. Stars and bars gives \(\binom{10}5=252\) possibilities, all equally likely among the \(6^5\) rolls. The probability is \(252/7776=7/216\).
+In the counting step, five stars represent the remaining units and five bars separate six variable values. Choosing the five bar positions among ten symbols records each ordered roll once, since the unused amount is determined by the rolls.`,
   },
   {
     id: 20629,
@@ -376,7 +404,8 @@ export const alphaInvitational2024Questions: Question[] = [
     question: "Five standard fair six-sided dice are rolled independently. What is the probability that the sum of the numbers on the dice is equal to ten? Given that the answer is a simplified fraction, what is the sum of the numerator and the denominator?",
     choices: [String.raw`\(201\)`, String.raw`\(223\)`, String.raw`\(331\)`, String.raw`\(439\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Subtract one from each roll. We need five nonnegative integers summing to \(5\), automatically at most \(5\) each. By stars and bars there are \(\binom94=126\) outcomes. The probability is \(126/6^5=7/432\), so the sum is \(7+432=439\).`,
+    solution: String.raw`Subtract one from each roll. We need five nonnegative integers summing to \(5\), automatically at most \(5\) each. By stars and bars there are \(\binom94=126\) outcomes. The probability is \(126/6^5=7/432\), so the sum is \(7+432=439\).
+The five shifted rolls are ordered. Represent their total with five stars and split them into five groups with four bars. Choosing the four bar positions among nine symbols gives every possible assignment, including empty groups.`,
   },
   {
     id: 20630,
@@ -389,6 +418,7 @@ export const alphaInvitational2024Questions: Question[] = [
     question: "Five standard fair six-sided dice are rolled independently. What is the probability that the sum of the numbers on the dice is less than or equal to twelve? Given that the answer is a simplified fraction, what is the sum of the numerator and the denominator?",
     choices: [String.raw`\(1338\)`, String.raw`\(1421\)`, String.raw`\(2717\)`, String.raw`\(2833\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Subtract one from each roll and add a slack variable. The six nonnegative integers sum to \(7\), giving \(\binom{12}5\) possibilities. A shifted die cannot reach \(6\). For each of five dice, reserving \(6\) leaves \(1\) to distribute in \(\binom65\) ways. No two can exceed the bound together. This leaves \(792-5(6)=762\) rolls, so the probability is \(762/7776=127/1296\). The requested sum is \(1423\), not listed. Equivalently the coefficients of \(x^5\) through \(x^{12}\) in \((x+x^2+\cdots+x^6)^5\) sum to \(1+5+15+35+70+126+205+305=762\).`,
+    solution: String.raw`Write each die as \(1+x_i\), where \(0\le x_i\le5\). This accounts for five points, leaving at most seven. Introduce a sixth number equal to the unused part of those seven. Each ordered roll gives exactly one such number. Before imposing the upper bounds, arranging seven identical marks and five dividers counts these six-part sums.
+Subtract one from each roll and add a slack variable. The six nonnegative integers sum to \(7\), giving \(\binom{12}5\) possibilities. A shifted die cannot reach \(6\). For each of five dice, reserving \(6\) leaves \(1\) to distribute in \(\binom65\) ways. No two can exceed the bound together. This leaves \(792-5(6)=762\) rolls, so the probability is \(762/7776=127/1296\). The requested sum is \(1423\), not listed. Equivalently the coefficients of \(x^5\) through \(x^{12}\) in \((x+x^2+\cdots+x^6)^5\) sum to \(1+5+15+35+70+126+205+305=762\).`,
   },
 ];

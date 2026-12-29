@@ -12,7 +12,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`For \(0<\theta<\frac\pi2\), \(\sin\theta=\frac47\). Find \(\cos(2\theta)\).`,
     choices: [String.raw`\(\frac{2\sqrt{33}}{13}\)`, String.raw`\(\frac{\sqrt{33}}7\)`, String.raw`\(\frac{17}{49}\)`, String.raw`\(\frac{8\sqrt{33}}{49}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Use the double-angle identity \(\cos(2\theta)=1-2\sin^2\theta\). Substituting gives \(1-2(4/7)^2=(49-32)/49=17/49\).`,
+    solution: String.raw`Start with \(\cos(2\theta)=\cos^2\theta-\sin^2\theta\). Since only the sine is given, replace \(\cos^2\theta\) by \(1-\sin^2\theta\). This avoids computing a square root or choosing its sign.
+Use the double-angle identity \(\cos(2\theta)=1-2\sin^2\theta\). Substituting gives \(1-2(4/7)^2=(49-32)/49=17/49\).`,
   },
   {
     id: 20632,
@@ -25,7 +26,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`For the graph of \(r=\frac6{2\sin\theta-3\cos\theta}\), what is its equation in rectangular form?`,
     choices: [String.raw`\(2x-3y=6\)`, String.raw`\(3x-2y=-6\)`, String.raw`\(2x+3y=6\)`, String.raw`\(3x+2y=-6\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Multiply through to get \(2r\sin\theta-3r\cos\theta=6\). Using \(x=r\cos\theta\) and \(y=r\sin\theta\), this becomes \(2y-3x=6\), or \(3x-2y=-6\).`,
+    solution: String.raw`Multiply through to get \(2r\sin\theta-3r\cos\theta=6\). Using \(x=r\cos\theta\) and \(y=r\sin\theta\), this becomes \(2y-3x=6\), or \(3x-2y=-6\).
+The polar denominator cannot vanish at a point on the resulting line. Its product with \(r\) has to equal \(6\). Thus clearing the denominator does not add any points to the graph.`,
   },
   {
     id: 20633,
@@ -38,7 +40,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`The repeating decimal \(0.38181\ldots\) (the digits \(81\) repeat) is written in simplest fraction form, \(\frac pq\), with \(q>0\). Find the value of \(q-p\).`,
     choices: [String.raw`\(32\)`, String.raw`\(34\)`, String.raw`\(36\)`, String.raw`\(55\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(x=0.3\overline{81}\). Then \(10x=3.\overline{81}\) and \(1000x=381.\overline{81}\). Subtract the two equations to get \(990x=378\). Thus \(x=378/990=21/55\), so \(q-p=55-21=34\).`,
+    solution: String.raw`Move the nonrepeating digit \(3\) to the left of the decimal point first. The block \(81\) has length two, so multiplying again by \(100\) aligns identical infinite tails for subtraction.
+Let \(x=0.3\overline{81}\). Then \(10x=3.\overline{81}\) and \(1000x=381.\overline{81}\). Subtract the two equations to get \(990x=378\). Thus \(x=378/990=21/55\), so \(q-p=55-21=34\).`,
   },
   {
     id: 20634,
@@ -51,7 +54,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`For how many real values of \(x\) is the equation \(|x-3|+|x-4|=1\) true?`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`For \(3\le x\le4\) the left side is \((x-3)+(4-x)=1\). Outside that interval the sum of distances to \(3\) and \(4\) exceeds \(1\). Every point in \([3,4]\) works, so there are infinitely many solutions.`,
+    solution: String.raw`For \(3\le x\le4\) the left side is \((x-3)+(4-x)=1\). Outside that interval the sum of distances to \(3\) and \(4\) exceeds \(1\). Every point in \([3,4]\) works, so there are infinitely many solutions.
+For example, if \(x<3\), the sum is \(1+2(3-x)\). If \(x>4\), it is \(1+2(x-4)\). In each case the extra distance is positive, so neither outside interval adds a solution.`,
   },
   {
     id: 20635,
@@ -64,7 +68,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`For which complex values of \(x\) are \(\frac{(x\sqrt x/4)}2\) and \(\frac4{(\sqrt x/2)}\) equal? Use the same principal square root in both expressions.`,
     choices: [String.raw`\(64\)`, String.raw`\(\pm8\)`, String.raw`\(\pm4i\sqrt2\)`, String.raw`\(8\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(x=0\) is excluded, multiply \(x\sqrt x/8=8/\sqrt x\) by \(8\sqrt x\) to get \(x^2=64\). This step is reversible because \((\sqrt x)^2=x\) even for negative \(x\). Both \(8\) and \(-8\) work.`,
+    solution: String.raw`Dividing the first fraction by \(2\) doubles its denominator. Dividing \(4\) by \(\sqrt{x}/2\) multiplies it by \(2/\sqrt{x}\). The same square root occurs on both sides, so its product with itself is unambiguous.
+Since \(x=0\) is excluded, multiply \(x\sqrt x/8=8/\sqrt x\) by \(8\sqrt x\) to get \(x^2=64\). This step is reversible because \((\sqrt x)^2=x\) even for negative \(x\). Both \(8\) and \(-8\) work.`,
   },
   {
     id: 20636,
@@ -77,7 +82,8 @@ export const alphaKing2024Questions: Question[] = [
     question: String.raw`How many positive integers less than \(100\) have an odd number of positive integral divisors?`,
     choices: [String.raw`\(28\)`, String.raw`\(15\)`, String.raw`\(12\)`, String.raw`\(9\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Divisors of \(n\) pair as \(d\) and \(n/d\). A divisor pairs with itself only when \(d^2=n\), so the only positive integers with an odd number of divisors are perfect squares. These are \(1^2,2^2,\ldots,9^2\), or nine integers.`,
+    solution: String.raw`Divisors of \(n\) pair as \(d\) and \(n/d\). A divisor pairs with itself only when \(d^2=n\), so the only positive integers with an odd number of divisors are perfect squares. These are \(1^2,2^2,\ldots,9^2\), or nine integers.
+For example, \(36\) has the pair \((4,9)\) and the unpaired divisor \(6\). The largest square allowed here is \(81\), because \(10^2=100\) is excluded by the strict bound.`,
   },
   {
     id: 20637,
@@ -91,7 +97,8 @@ export const alphaKing2024Questions: Question[] = [
     choices: [String.raw`\(\frac{1-x^2}x\)`, String.raw`\(\frac{x}{1-x^2}\)`, String.raw`\(\frac{\sqrt{1-x^2}}x\)`, String.raw`\(1\)`, "NOTA"],
     answer: "A",
     solution: String.raw`[[solution-diagram:alpha-2024-king-7]]
-For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse \(1\) and opposite leg \(x\), the other leg is \(\sqrt{1-x^2}\). So \(\cos\theta\cot\theta=\sqrt{1-x^2}\cdot\frac{\sqrt{1-x^2}}x=\frac{1-x^2}x\). For example, at \(x=1/2\) the expression is \(3/2\), while the other choices give \(2/3\), \(\sqrt3\), and \(1\).`,
+For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse \(1\) and opposite leg \(x\), the other leg is \(\sqrt{1-x^2}\). So \(\cos\theta\cot\theta=\sqrt{1-x^2}\cdot\frac{\sqrt{1-x^2}}x=\frac{1-x^2}x\). For example, at \(x=1/2\) the expression is \(3/2\), while the other choices give \(2/3\), \(\sqrt3\), and \(1\).
+The interval \(0<x<1\) is important for this construction. It ensures both legs are positive and the inverse sine selects the acute angle. This permits taking the positive square root when solving for the adjacent leg, with no extra sign case.`,
   },
   {
     id: 20638,
@@ -104,7 +111,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`For \(0<\theta<\frac\pi2\) and \(\sin\theta=\frac45\), \(\pi<\delta<\frac{3\pi}2\) and \(\cos\delta=-\frac7{25}\), find the value of \(\cos(\delta-\theta)\).`,
     choices: [String.raw`\(-\frac35\)`, String.raw`\(-\frac{117}{125}\)`, String.raw`\(\frac{25}{27}\)`, String.raw`\(\frac{28}{125}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The quadrant restrictions give \(\cos\theta=3/5\) and \(\sin\delta=-24/25\). Then \(\cos(\delta-\theta)=\cos\delta\cos\theta+\sin\delta\sin\theta=(-21-96)/125=-117/125\).`,
+    solution: String.raw`From \(\sin^2u+\cos^2u=1\), the missing magnitudes are \(\sqrt{1-16/25}=3/5\) and \(\sqrt{1-49/625}=24/25\). Cosine is positive in Quadrant I and sine is negative in Quadrant III.
+The quadrant restrictions give \(\cos\theta=3/5\) and \(\sin\delta=-24/25\). Then \(\cos(\delta-\theta)=\cos\delta\cos\theta+\sin\delta\sin\theta=(-21-96)/125=-117/125\).`,
   },
   {
     id: 20639,
@@ -117,7 +125,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`The graph of \(4y^2-9x^2-36x+8y-68=0\) has asymptotes whose graphs have \(y\)-intercepts \(y_1\) and \(y_2\), respectively. If \(y_1>y_2\) then find the value of \(y_1\).`,
     choices: [String.raw`\(-\frac72\)`, String.raw`\(-\frac12\)`, String.raw`\(\frac73\)`, String.raw`\(2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Complete the squares in \(4(y^2+2y)-9(x^2+4x)=68\) to get \(4(y+1)^2-9(x+2)^2=36\). Setting the left side to zero gives asymptotes \(y+1=\pm\frac32(x+2)\). The intercepts are \(\pm3-1\), or \(2\) and \(-4\). The largest is \(2\).`,
+    solution: String.raw`Complete the squares in \(4(y^2+2y)-9(x^2+4x)=68\) to get \(4(y+1)^2-9(x+2)^2=36\). Setting the left side to zero gives asymptotes \(y+1=\pm\frac32(x+2)\). The intercepts are \(\pm3-1\), or \(2\) and \(-4\). The largest is \(2\).
+The centered equation is a difference of squares. Its two linear factors are \(2(y+1)\pm3(x+2)\), so setting each to zero gives an asymptote. Use \(x=0\) for the vertical-axis intercepts.`,
   },
   {
     id: 20640,
@@ -130,7 +139,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`For \(f(x)=\sqrt{\frac{x^2-3x}{x-1}}\) and \(g(x)=1-x\), find the domain of the function \(f(g(x))\) over the reals.`,
     choices: [String.raw`\((-\infty,-2]\cup(0,1]\)`, String.raw`\([1,\infty)\cup\{-2\}\)`, String.raw`\([-3,\infty)\)`, String.raw`\([-3,-1)\cup(-1,\infty)\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The domain of \(g\) is all real numbers. The radicand of the composite is \((1-x)(-2-x)/(-x)=(1-x)(2+x)/x\). The critical points are \(-2,0,1\). Its signs from left to right are \(+,-,+,-\). Include the zeros but exclude the denominator zero. The domain is \((-\infty,-2]\cup(0,1]\).`,
+    solution: String.raw`The domain of \(g\) is all real numbers. The radicand of the composite is \((1-x)(-2-x)/(-x)=(1-x)(2+x)/x\). The critical points are \(-2,0,1\). Its signs from left to right are \(+,-,+,-\). Include the zeros but exclude the denominator zero. The domain is \((-\infty,-2]\cup(0,1]\).
+For the sign chart, test \(-3,-1,1/2,2\) in that order. At \(-2\) and \(1\) the square root equals zero, which is allowed. At \(0\) the inner function gives \(1\), where the original denominator vanishes.`,
   },
   {
     id: 20641,
@@ -143,7 +153,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`Which is NOT a solution of \(x^5=-32i\)? Here \(\operatorname{cis}\theta=\cos\theta+i\sin\theta\).`,
     choices: [String.raw`\(2\operatorname{cis}(342^\circ)\)`, String.raw`\(2\operatorname{cis}(270^\circ)\)`, String.raw`\(2\operatorname{cis}(124^\circ)\)`, String.raw`\(2\operatorname{cis}(54^\circ)\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Write \(-32i=32\operatorname{cis}(270^\circ)\). The fifth roots have magnitude \(2\) and arguments \((270^\circ+360^\circ k)/5\). These are \(54^\circ,126^\circ,198^\circ,270^\circ,342^\circ\). The listed angle \(124^\circ\) is absent.`,
+    solution: String.raw`Write \(-32i=32\operatorname{cis}(270^\circ)\). The fifth roots have magnitude \(2\) and arguments \((270^\circ+360^\circ k)/5\). These are \(54^\circ,126^\circ,198^\circ,270^\circ,342^\circ\). The listed angle \(124^\circ\) is absent.
+Raising a root to the fifth power multiplies its angle by five. The possible angles therefore differ by \(360^\circ/5=72^\circ\). At \(124^\circ\) the fifth power has angle \(620^\circ\), equivalent to \(260^\circ\), missing the required ray.`,
   },
   {
     id: 20642,
@@ -156,7 +167,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`The function \(f(x)=x^3-kx^2+47x-5k\) has roots which are consecutive integers. Find the positive real value of \(k\).`,
     choices: [String.raw`\(30\)`, String.raw`\(20\)`, String.raw`\(12\)`, String.raw`\(3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Using roots \(r-1,r,r+1\), the coefficient of \(x\) is \(r(r-1)+r(r+1)+(r-1)(r+1)=3r^2-1=47\). Thus \(r=\pm4\). Their sum is \(k=3r\) and \(k>0\), so \(k=12\). The product \(3\cdot4\cdot5=60=5k\) checks.`,
+    solution: String.raw`Consecutive roots are easiest to express relative to the middle one. In a monic cubic, the coefficient of \(x\) is the sum of pairwise products of the roots, while the coefficient of \(x^2\) is the negative of their sum.
+Using roots \(r-1,r,r+1\), the coefficient of \(x\) is \(r(r-1)+r(r+1)+(r-1)(r+1)=3r^2-1=47\). Thus \(r=\pm4\). Their sum is \(k=3r\) and \(k>0\), so \(k=12\). The product \(3\cdot4\cdot5=60=5k\) checks.`,
   },
   {
     id: 20643,
@@ -169,7 +181,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`The solution(s) to \(\sqrt{5x-1}+\sqrt{x-2}=3\) over the reals have a product of ...`,
     choices: [String.raw`\(34\)`, String.raw`\(8.5\)`, String.raw`\(4\)`, String.raw`\(2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The second radical requires \(x\ge2\). At \(x=2\) the sum is \(\sqrt9+0=3\). Both radicals increase strictly as \(x\) increases, so no larger value works. The product of the solutions is therefore \(2\). Squaring twice would also produce \(17/4\), but its two radicals are \(9/2\) and \(3/2\). Their sum is \(6\), so this candidate is extraneous.`,
+    solution: String.raw`The lower endpoint of the common domain is worth testing before squaring. Each radicand is a strictly increasing linear function, and the square root preserves that ordering. If the target is reached at the very first allowable input, there can be no second solution.
+The second radical requires \(x\ge2\). At \(x=2\) the sum is \(\sqrt9+0=3\). Both radicals increase strictly as \(x\) increases, so no larger value works. The product of the solutions is therefore \(2\). Squaring twice would also produce \(17/4\), but its two radicals are \(9/2\) and \(3/2\). Their sum is \(6\), so this candidate is extraneous.`,
   },
   {
     id: 20644,
@@ -182,7 +195,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     question: String.raw`For \(10\sin^2x-11\sin x+3=0\) and \(0<x<2\pi\), find the sum of the absolute values of all possible distinct values of \(\tan x\).`,
     choices: [String.raw`\(\frac{4\sqrt3+9}6\)`, String.raw`\(\frac{4\sqrt3+9}3\)`, String.raw`\(\frac{4+3\sqrt3}3\)`, String.raw`\(\frac{13}{12}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Factor as \((5\sin x-3)(2\sin x-1)=0\). For \(\sin x=3/5\), the angle is in Quadrant I or II, so \(\tan x=\pm3/4\). For \(\sin x=1/2\), \(\tan x=\pm\sqrt3/3\). These are four distinct values. Their absolute values sum to \(3/2+2\sqrt3/3=(9+4\sqrt3)/6\).`,
+    solution: String.raw`Factor as \((5\sin x-3)(2\sin x-1)=0\). For \(\sin x=3/5\), the angle is in Quadrant I or II, so \(\tan x=\pm3/4\). For \(\sin x=1/2\), \(\tan x=\pm\sqrt3/3\). These are four distinct values. Their absolute values sum to \(3/2+2\sqrt3/3=(9+4\sqrt3)/6\).
+Both sine values are positive and below \(1\), so each corresponds to two angles with opposite cosine signs. The cosine magnitudes are \(4/5\) and \(\sqrt3/2\). Dividing sine by cosine explains both pairs of tangent values.`,
   },
   {
     id: 20645,
@@ -197,7 +211,8 @@ For \(\theta=\arcsin x\) the angle is acute. In a right triangle with hypotenuse
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(6\)`, String.raw`\(9\)`, "NOTA"],
     answer: "A",
     solution: String.raw`[[solution-diagram:alpha-2024-king-15]]
-Since \(ST=x+3\), \(\tan(\angle SRT)=(x+3)/4=9/(10-x)\). Cross-multiplication gives \(-x^2+7x+30=36\), or \((x-6)(x-1)=0\). Both values give positive lengths and valid denominators. The least is \(1\).`,
+Since \(ST=x+3\), \(\tan(\angle SRT)=(x+3)/4=9/(10-x)\). Cross-multiplication gives \(-x^2+7x+30=36\), or \((x-6)(x-1)=0\). Both values give positive lengths and valid denominators. The least is \(1\).
+Relative to the angle at \(R\), \(ST\) is opposite and \(TR\) is adjacent. The candidates give \(ST=4\) or \(9\), producing tangents \(1\) and \(9/4\) respectively. Both agree with \(9/(10-x)\).`,
   },
   {
     id: 20646,
@@ -212,7 +227,8 @@ Since \(ST=x+3\), \(\tan(\angle SRT)=(x+3)/4=9/(10-x)\). Cross-multiplication gi
     choices: [String.raw`\(\sqrt{61}\)`, String.raw`\(2\sqrt{17}\)`, String.raw`\(\sqrt{97}\)`, String.raw`\(3+2\sqrt{13}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`[[solution-diagram:alpha-2024-king-16]]
-Unfold the ceiling and the front wall into a plane. The straight path has perpendicular components \(3+6=9\) and \(4\), giving \(\sqrt{97}\). To check minimality, take the point where the spider first leaves the ceiling. From there the remaining path is at least the straight distance to \(P\). For either adjoining wall, unfolding gives lower bounds \(\sqrt{9^2+4^2}\) and \(\sqrt{10^2+3^2}\). For the opposite walls the bounds are at least \(3+\sqrt{6^2+6^2}\) or \(4+\sqrt{8^2+6^2}\). The first bound is attained.`,
+Unfold the ceiling and the front wall into a plane. The straight path has perpendicular components \(3+6=9\) and \(4\), giving \(\sqrt{97}\). To check minimality, take the point where the spider first leaves the ceiling. From there the remaining path is at least the straight distance to \(P\). For either adjoining wall, unfolding gives lower bounds \(\sqrt{9^2+4^2}\) and \(\sqrt{10^2+3^2}\). For the opposite walls the bounds are at least \(3+\sqrt{6^2+6^2}\) or \(4+\sqrt{8^2+6^2}\). The first bound is attained.
+The unfolding preserves distance along each surface. In the first layout the ceiling edge is three of the nine forward feet from the start. The straight segment reaches it one third of the way across the four-foot sideways displacement, still on the shared edge. Thus the straight path in the drawing really can be folded back onto the room.`,
   },
   {
     id: 20647,
@@ -226,7 +242,8 @@ Unfold the ceiling and the front wall into a plane. The straight path has perpen
     choices: [String.raw`\(3\sqrt3\)`, String.raw`\(2\sqrt3\)`, String.raw`\(1.5\sqrt3\)`, String.raw`\(3\sqrt5\)`, "NOTA"],
     answer: "B",
     solution: String.raw`[[solution-diagram:alpha-2024-king-17]]
-The interior angle at the turn is \(180^\circ-150^\circ=30^\circ\). Using the Law of Cosines, \(9+m^2-2(3m)\cos30^\circ=3\). Thus \(m^2-3\sqrt3m+6=0\), or \((m-\sqrt3)(m-2\sqrt3)=0\). Since \(m>\sqrt3\), \(m=2\sqrt3\).`,
+The \(150^\circ\) turn is measured from the forward direction. The triangle uses the ray pointing back toward the start, so its interior angle is \(180^\circ-150^\circ=30^\circ\). The opposite side is the final straight-line distance \(\sqrt3\) to the start.
+Apply the Law of Cosines to the two walks of lengths \(m\) and \(3\).\[3=m^2+9-6m\cos30^\circ.\]Substitute \(\cos30^\circ=\sqrt3/2\) and move all terms to one side.\[m^2-3\sqrt3m+6=(m-\sqrt3)(m-2\sqrt3)=0.\]The condition \(m>\sqrt3\) rules out the smaller root. The first walk was \(\boxed{2\sqrt3}\) miles.`,
   },
   {
     id: 20648,
@@ -241,7 +258,8 @@ The interior angle at the turn is \(180^\circ-150^\circ=30^\circ\). Using the La
     choices: [String.raw`\(12\)`, String.raw`\(\sqrt{57}+6\)`, String.raw`\(6+\sqrt{85}\)`, String.raw`\(2\sqrt{85}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`[[solution-diagram:alpha-2024-king-18]]
-Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=3/5\), \(UR=10(3/5)=6\). That gives \(SU=\sqrt{100-36}=8\). Then \(TU=\sqrt{121-64}=\sqrt{57}\). The largest possible length is the sum \(RT=\sqrt{57}+6\), attained with \(U\) between \(T\) and \(R\).`,
+Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=3/5\), \(UR=10(3/5)=6\). That gives \(SU=\sqrt{100-36}=8\). Then \(TU=\sqrt{121-64}=\sqrt{57}\). The largest possible length is the sum \(RT=\sqrt{57}+6\), attained with \(U\) between \(T\) and \(R\).
+The altitude creates two right triangles sharing the leg of length \(8\). On the base line, points at distances \(6\) and \(\sqrt{57}\) from \(U\) are farthest apart when they lie on opposite sides of \(U\).`,
   },
   {
     id: 20649,
@@ -254,7 +272,8 @@ Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=
     question: String.raw`Consider the two equations when solved over complex numbers using principal square roots. \((2x-1)^2=(x-2)^2\) and \(\sqrt{x^2-7}=\sqrt{x-1}\). Which is true of the solutions?`,
     choices: ["All solutions are integers.", "Some solutions are non-real.", String.raw`No solution is less than \(-1\).`, "The two equations have one solution in common.", "NOTA"],
     answer: "A",
-    solution: String.raw`For the first equation the expressions are either equal or opposites. If equal, \(2x-1=x-2\) gives \(x=-1\). If opposites, \(2x-1=-x+2\) gives \(x=1\). For the second equation, equal square roots require equal radicands, so \(x^2-x-6=(x-3)(x+2)=0\). Both \(3\) and \(-2\) work, since at \(-2\) both sides equal \(i\sqrt3\). All four solutions are integers.`,
+    solution: String.raw`For the squared equation, use \(u^2-v^2=(u-v)(u+v)\), which is valid over the complex numbers. For the radical equation, a principal square root chooses one value for each input, so identical radicands give identical roots even if both radicands are negative.
+For the first equation the expressions are either equal or opposites. If equal, \(2x-1=x-2\) gives \(x=-1\). If opposites, \(2x-1=-x+2\) gives \(x=1\). For the second equation, equal square roots require equal radicands, so \(x^2-x-6=(x-3)(x+2)=0\). Both \(3\) and \(-2\) work, since at \(-2\) both sides equal \(i\sqrt3\). All four solutions are integers.`,
   },
   {
     id: 20650,
@@ -267,7 +286,8 @@ Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=
     question: String.raw`Conic \(C\) has the property that each point on \(C\) is equidistant from the line \(x=12\) and the point \((0,6)\). Which equation below could represent \(C\)?`,
     choices: [String.raw`\((y-6)^2=-6(x-6)\)`, String.raw`\((y-6)^2=6(x-6)\)`, String.raw`\((y-6)^2=24(x-6)\)`, String.raw`\((y-6)^2=-24(x-6)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`This describes a parabola with directrix \(x=12\) and focus \((0,6)\). The vertex is \((6,6)\) and the graph opens to the left. The signed focal distance is \(p=-6\), so \((y-6)^2=4p(x-6)=-24(x-6)\).`,
+    solution: String.raw`This describes a parabola with directrix \(x=12\) and focus \((0,6)\). The vertex is \((6,6)\) and the graph opens to the left. The signed focal distance is \(p=-6\), so \((y-6)^2=4p(x-6)=-24(x-6)\).
+The axis is the horizontal line through the focus, perpendicular to the directrix. Halfway from the focus to \((12,6)\) lies the vertex. Moving six units left from there reaches the focus, explaining the negative sign of \(p\).`,
   },
   {
     id: 20651,
@@ -280,7 +300,8 @@ Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=
     question: String.raw`The sum of the distances of any point on the graph of \(G\) to the points \((10,4)\) and \((10,6)\) is \(12\). If \(G\) is the full planar locus, find the length of the minor axis of the graph of \(G\).`,
     choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(\sqrt{35}\)`, String.raw`\(2\sqrt{35}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The given points are foci and the sum of the distances is \(2a\). The foci are \(2\) units apart, so \(c=1\) and \(a=6\). For an ellipse, \(a^2-b^2=c^2\). Thus \(36-b^2=1\), \(b=\sqrt{35}\) and the length of the minor axis is \(2\sqrt{35}\).`,
+    solution: String.raw`The given points are foci and the sum of the distances is \(2a\). The foci are \(2\) units apart, so \(c=1\) and \(a=6\). For an ellipse, \(a^2-b^2=c^2\). Thus \(36-b^2=1\), \(b=\sqrt{35}\) and the length of the minor axis is \(2\sqrt{35}\).
+At an endpoint of the minor axis the two focal distances are equal, so each has length \(a\). The center, one focus and that endpoint form a right triangle with legs \(b,c\) and hypotenuse \(a\).`,
   },
   {
     id: 20652,
@@ -293,7 +314,8 @@ Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=
     question: String.raw`Using principal values with \(\operatorname{arcsec}\) in \([0,\pi]\setminus\{\pi/2\}\), evaluate \(\operatorname{arcsec}(-2)+\arctan(-1)+\arcsin(-1)\).`,
     choices: [String.raw`\(-\frac{5\pi}{12}\)`, String.raw`\(-\frac{\pi}{12}\)`, String.raw`\(\frac{23\pi}{12}\)`, String.raw`\(\frac{35\pi}{12}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The first angle is \(\arccos(-1/2)=2\pi/3\). The other two are \(-\pi/4\) and \(-\pi/2\). Adding in twelfths gives \((8-3-6)\pi/12=-\pi/12\).`,
+    solution: String.raw`Secant is reciprocal cosine, so an output of \(-2\) requires cosine \(-1/2\). The principal arctangent and arcsine both allow negative angles. Choose the angles in their ranges with tangent \(-1\) and sine \(-1\), respectively.
+The first angle is \(\arccos(-1/2)=2\pi/3\). The other two are \(-\pi/4\) and \(-\pi/2\). Adding in twelfths gives \((8-3-6)\pi/12=-\pi/12\).`,
   },
   {
     id: 20653,
@@ -307,7 +329,8 @@ Let \(U\) be the foot of the altitude from \(S\) to line \(RT\). Since \(\cos R=
     choices: [String.raw`\(0.32\)`, String.raw`\(0.28\)`, String.raw`\(-0.28\)`, String.raw`\(-0.32\)`, "NOTA"],
     answer: "B",
     solution: String.raw`[[solution-diagram:alpha-2024-king-23]]
-The segment lengths are unnecessary. Since the angles form a linear pair, \(\angle RST=\pi-\angle TSU\) in radians. Supplementary angles have equal sines, so \(\sin(\angle RST)=\sin(\angle TSU)=0.28\).`,
+The segment lengths are unnecessary. Since the angles form a linear pair, \(\angle RST=\pi-\angle TSU\) in radians. Supplementary angles have equal sines, so \(\sin(\angle RST)=\sin(\angle TSU)=0.28\).
+This follows directly from \(\sin(\pi-u)=\sin\pi\cos u-\cos\pi\sin u\). The first term vanishes and \(\cos\pi=-1\), leaving \(\sin u\) for either angle.`,
   },
   {
     id: 20654,
@@ -321,7 +344,8 @@ The segment lengths are unnecessary. Since the angles form a linear pair, \(\ang
     choices: [String.raw`\(0\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, "NOTA"],
     answer: "D",
     solution: String.raw`[[solution-diagram:alpha-2024-king-24]]
-Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-4x+4=(x^2-4)(x-1)\). Hence \(f(x)=(x-1)^2(x^2-4)\). The square cannot change sign, so positivity requires \(|x|>2\). This gives \(-5,-4,-3,3,4,5\), six values.`,
+Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-4x+4=(x^2-4)(x-1)\). Hence \(f(x)=(x-1)^2(x^2-4)\). The square cannot change sign, so positivity requires \(|x|>2\). This gives \(-5,-4,-3,3,4,5\), six values.
+The factor \((x-1)^2\) has a double zero at \(1\), where the graph touches the axis without changing sign. At \(-2\) and \(2\) the other factor vanishes. All three zeros must be excluded from the count because the inequality is strict.`,
   },
   {
     id: 20655,
@@ -334,7 +358,8 @@ Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-
     question: String.raw`\(\sin(15^\circ)+\cos(75^\circ)=\)`,
     choices: [String.raw`\(\frac{\sqrt6}4\)`, String.raw`\(\frac{\sqrt6}2\)`, String.raw`\(\frac{\sqrt6+\sqrt2}2\)`, String.raw`\(\frac{\sqrt6-\sqrt2}2\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The two terms are equal by complementary angles. Use \(\sin(45^\circ-30^\circ)=\frac{\sqrt2}2\frac{\sqrt3}2-\frac{\sqrt2}2\frac12\). Doubling this gives \((\sqrt6-\sqrt2)/2\).`,
+    solution: String.raw`Since \(75^\circ=90^\circ-15^\circ\), the sum is \(2\sin15^\circ\). The difference formula \(\sin(a-b)=\sin a\cos b-\cos a\sin b\) lets us use the exact values for \(45^\circ\) and \(30^\circ\).
+The two terms are equal by complementary angles. Use \(\sin(45^\circ-30^\circ)=\frac{\sqrt2}2\frac{\sqrt3}2-\frac{\sqrt2}2\frac12\). Doubling this gives \((\sqrt6-\sqrt2)/2\).`,
   },
   {
     id: 20656,
@@ -347,7 +372,8 @@ Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-
     question: String.raw`The graph of \(y=x^2-4x+12\) is translated so that its vertex is at \(P(-1,10)\) and its new \(y\)-intercept is at point \(Q\). Give the coordinates of \(Q\).`,
     choices: [String.raw`\((-3,14)\)`, String.raw`\((2,8)\)`, String.raw`\((15,4)\)`, String.raw`\((0,12)\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Complete the square to get \(y=(x-2)^2+8\). The translated parabola is \(y=(x+1)^2+10\). At \(x=0\) this gives \(Q=(0,11)\), so the answer is NOTA. Translating the old intercept gives \((-3,14)\), which is no longer on the \(y\)-axis.`,
+    solution: String.raw`Complete the square to get \(y=(x-2)^2+8\). The translated parabola is \(y=(x+1)^2+10\). At \(x=0\) this gives \(Q=(0,11)\), so the answer is NOTA. Translating the old intercept gives \((-3,14)\), which is no longer on the \(y\)-axis.
+The original vertex \((2,8)\) moves left \(3\) and up \(2\) to \((-1,10)\). The curvature stays the same, so vertex form gives the new equation. The new \(y\)-intercept must still have first coordinate zero.`,
   },
   {
     id: 20657,
@@ -360,7 +386,8 @@ Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-
     question: String.raw`\(f(3x-6)=\frac{x+1}{x-2}\). Which is the equation of an asymptote of \(y=f(x)\)?`,
     choices: [String.raw`\(x=\frac83\)`, String.raw`\(x=\frac{13}6\)`, String.raw`\(x=2\)`, String.raw`\(x=0\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Set \(u=3x-6\), so \(x=(u+6)/3\). Thus \(f(u)=((u+6)/3+1)/((u+6)/3-2)=(u+9)/u\). The asymptotes are \(y=1\) and \(x=0\). Only \(x=0\) is listed.`,
+    solution: String.raw`Set \(u=3x-6\), so \(x=(u+6)/3\). Thus \(f(u)=((u+6)/3+1)/((u+6)/3-2)=(u+9)/u\). The asymptotes are \(y=1\) and \(x=0\). Only \(x=0\) is listed.
+Split \((u+9)/u\) into \(1+9/u\). The fraction tends to zero as \(|u|\) grows and becomes unbounded near zero. The numerator at zero is nonzero, so there is no cancellation or hole.`,
   },
   {
     id: 20658,
@@ -373,7 +400,8 @@ Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-
     question: String.raw`For \(0<\theta<\frac\pi2\) and \(\cos\theta=\frac{0.5}{\sin\theta}\), find the value of \(\theta\).`,
     choices: [String.raw`\(\frac\pi6\)`, String.raw`\(\frac\pi5\)`, String.raw`\(\frac\pi4\)`, String.raw`\(\frac\pi3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Multiply by \(\sin\theta\) to get \(\sin\theta\cos\theta=1/2\). Thus \(\sin(2\theta)=1\). Since \(0<2\theta<\pi\), \(2\theta=\pi/2\) and \(\theta=\pi/4\).`,
+    solution: String.raw`Multiply by \(\sin\theta\) to get \(\sin\theta\cos\theta=1/2\). Thus \(\sin(2\theta)=1\). Since \(0<2\theta<\pi\), \(2\theta=\pi/2\) and \(\theta=\pi/4\).
+The acute-angle restriction ensures \(\sin\theta>0\), so multiplication is reversible. The double-angle formula turns twice the product into a single sine, which reaches \(1\) only at the midpoint of \((0,\pi)\).`,
   },
   {
     id: 20659,
@@ -388,7 +416,8 @@ Testing \(x=1\) gives zero. Dividing the polynomial by \(x-1\) yields \(x^3-x^2-
     choices: [String.raw`\(30+12\sqrt7\)`, String.raw`\(50+20\sqrt7\)`, String.raw`\(30+6\sqrt{17}\)`, String.raw`\(68\)`, "NOTA"],
     answer: "A",
     solution: String.raw`[[solution-diagram:alpha-2024-king-29]]
-Drop two altitudes and label them \(RP\) and \(SQ\). Since \(\sin(\angle U)=3/4=h/8\), the height is \(6\). Each overhang is \(UP=QT=\sqrt{64-36}=2\sqrt7\). The longer base is \(5+4\sqrt7\). Area \(=\frac12(6)(5+5+4\sqrt7)=30+12\sqrt7\).`,
+Drop two altitudes and label them \(RP\) and \(SQ\). Since \(\sin(\angle U)=3/4=h/8\), the height is \(6\). Each overhang is \(UP=QT=\sqrt{64-36}=2\sqrt7\). The longer base is \(5+4\sqrt7\). Area \(=\frac12(6)(5+5+4\sqrt7)=30+12\sqrt7\).
+The two right triangles at the ends are congruent because the trapezoid is isosceles. The rectangle between the altitudes has width \(5\), so add both overhangs to that width and multiply the average of the two base lengths by the height.`,
   },
   {
     id: 20660,
@@ -401,6 +430,7 @@ Drop two altitudes and label them \(RP\) and \(SQ\). Since \(\sin(\angle U)=3/4=
     question: String.raw`Which of the equations below have graphs with more than two distinct straight-line asymptotes? I. \(y=\ln|x|\). II. \(y=\frac{2x}{(1+e^x)(x-2)}\). III. \(y=\frac{x^2-5x+6}{x^2+3x-10}\). IV. \(y=\left|\ln|x|\right|\). V. \(y=\frac{x^2-4x-5}{x^2+4x-5}\). VI. \(y=\frac{x+1/x}{x+1}\).`,
     choices: ["III, V only", "II, V, VI only", "III, IV, V, VI only", "I, II, IV, V only", "NOTA"],
     answer: "B",
-    solution: String.raw`I and IV have only \(x=0\). II has \(x=2\) and approaches \(2\) at negative infinity and \(0\) at positive infinity. III reduces to \((x-3)/(x+5)\) with a hole at \(2\), so only \(x=-5\) and \(y=1\) remain. V has denominator \((x+5)(x-1)\) with neither factor canceled and horizontal asymptote \(y=1\). VI is \((x^2+1)/(x(x+1))\) with \(x=0,x=-1,y=1\). Thus II, V and VI qualify.`,
+    solution: String.raw`For II, write the function as \([2x/(x-2)]/[1+e^x]\). The first fraction tends to \(2\) at either end, while \(1+e^x\) tends to \(1\) on the left and grows without bound on the right. Count the two horizontal lines separately.
+I and IV have only \(x=0\). II has \(x=2\) and approaches \(2\) at negative infinity and \(0\) at positive infinity. III reduces to \((x-3)/(x+5)\) with a hole at \(2\), so only \(x=-5\) and \(y=1\) remain. V has denominator \((x+5)(x-1)\) with neither factor canceled and horizontal asymptote \(y=1\). VI is \((x^2+1)/(x(x+1))\) with \(x=0,x=-1,y=1\). Thus II, V and VI qualify.`,
   },
 ];

@@ -162,8 +162,10 @@ export const muQuestions: Question[] = [
 \[\left.\frac{d}{dx}\left(\frac{\sin^2x-\cos^2x}{\cos^2x+\sin^2x}\right)\right|_{x=1}.\]`,
     choices: ["0", String.raw`\(2\sin2\)`, String.raw`\(-2\sin2\)`, String.raw`\(\sin2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(\sin^2x+\cos^2x=1\) and \(\cos^2x-\sin^2x=\cos(2x)\), the expression is \(-\cos(2x)\). Therefore
-\[\left.\frac d{dx}[-\cos(2x)]\right|_{x=1}=2\sin2.\]`,
+    solution: String.raw`Simplify before differentiating. The denominator is always \(1\), so the quotient rule is unnecessary. The numerator reverses the order in the cosine double-angle identity, which introduces a minus sign.
+Since \(\sin^2x+\cos^2x=1\) and \(\cos^2x-\sin^2x=\cos(2x)\), the expression is \(-\cos(2x)\). Therefore
+\[\left.\frac d{dx}[-\cos(2x)]\right|_{x=1}=2\sin2.\]
+The two minus signs cancel when differentiating \(-\cos(2x)\), and the inner derivative of \(2x\) supplies the factor \(2\). Only then do we set \(x=1\).`,
   },
   {
     id: 10120,
@@ -176,9 +178,11 @@ export const muQuestions: Question[] = [
     question: String.raw`The equation of the line tangent to the graph of \(y=\frac1x\) at the point \(x=1\) is of the form \(Ax+By=C\), where \(A,B,C\) are integers and the greatest common divisor of \(A\) and \(B\) is 1. Find \(AB+BC\).`,
     choices: ["−1", "1", "3", "2", "NOTA"],
     answer: "C",
-    solution: String.raw`Since \(y'=-1/x^2\), the slope at \(x=1\) is \(-1\). The tangent line is
+    solution: String.raw`The point of tangency is \((1,1)\) because \(1/1=1\). Writing \(y=x^{-1}\) lets us use the power rule. Once the slope \(m\) is known, use the point-slope equation \(y-1=m(x-1)\).
+Since \(y'=-1/x^2\), the slope at \(x=1\) is \(-1\). The tangent line is
 \[y-1=-(x-1),\qquad x+y=2.\]
-Thus \(A=B=1\), \(C=2\), and \(AB+BC=1+2=3\).`,
+Thus \(A=B=1\), \(C=2\), and \(AB+BC=1+2=3\).
+The coefficients are already relatively prime. Multiplying the whole equation by \(-1\) changes both signs in each product, so the result is independent of that choice.`,
   },
   {
     id: 10121,
@@ -216,7 +220,8 @@ At each such point, the sign of \(\cos x\) changes, so the two formulas above me
     question: String.raw`Let \(f(x)=(-2+x)(1-x^3)(1+x^6)\). Find \(f'(0)\).`,
     choices: ["−2", "−1", "0", "1", "NOTA"],
     answer: "D",
-    solution: String.raw`The value \(f'(0)\) is the coefficient of \(x\) in the Maclaurin expansion of \(f(x)\). The factors \(1-x^3\) and \(1+x^6\) have constant term 1 and contain no linear term. Therefore the only linear term in
+    solution: String.raw`To see why a single coefficient suffices, write the product as \(a_0+a_1x+a_2x^2+\cdots\). Differentiating kills the constant and leaves \(a_1+2a_2x+\cdots\). Setting \(x=0\) removes all terms except \(a_1\).
+The value \(f'(0)\) is the coefficient of \(x\) in the Maclaurin expansion of \(f(x)\). The factors \(1-x^3\) and \(1+x^6\) have constant term 1 and contain no linear term. Therefore the only linear term in
 \[(-2+x)(1-x^3)(1+x^6)\]
 comes from choosing \(x\) from the first factor and the constant term from each of the other two factors. Its coefficient is \(1\), so \(f'(0)=1\).`,
   },
@@ -232,11 +237,14 @@ comes from choosing \(x\) from the first factor and the constant term from each 
 \[\lim_{x\to\pi/4}\frac{1}{x^2-\pi^2/16}\int_2^{\sec^2x}\cos(t^2)\,dt.\]`,
     choices: [String.raw`\(\frac8\pi\cos4\)`, String.raw`\(\frac2\pi\cos4\)`, String.raw`\(\frac2\pi\cos\left(\frac14\right)\)`, String.raw`\(4\cos4\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Both numerator and denominator approach 0. By the Fundamental Theorem of Calculus and the chain rule,
+    solution: String.raw`At \(x=\pi/4\) we have \(\sec^2x=2\) and \(\tan x=1\). The integral then spans an interval of zero length, and \(x^2=\pi^2/16\). In differentiating the integral, evaluate \(\cos(t^2)\) at \(t=\sec^2x\) and multiply by the derivative \(2\sec^2x\tan x\) of that endpoint.
+Both numerator and denominator approach 0. By the Fundamental Theorem of Calculus and the chain rule,
 \[\frac d{dx}\int_2^{\sec^2x}\cos(t^2)dt=2\sec^2x\tan x\cos(\sec^4x).\]
 L'Hopital's Rule gives
-\[\lim_{x\to\pi/4}\frac{2\sec^2x\tan x\cos(\sec^4x)}{2x}
-=\frac{4\cos4}{\pi/2}=\frac8\pi\cos4.\]`,
+\[\begin{aligned}
+&\lim_{x\to\pi/4}\frac{2\sec^2x\tan x\cos(\sec^4x)}{2x}\\
+&=\frac{4\cos4}{\pi/2}=\frac8\pi\cos4.
+\end{aligned}\]`,
   },
   {
     id: 10124,
@@ -252,7 +260,8 @@ for all \(x\in\mathbb R\). Compute
 \[\sum_{n=0}^{\infty}\frac{(-1)^na_n}{2^{2n}}.\]`,
     choices: [String.raw`\(-\frac14e^{1/16}\)`, String.raw`\(-\frac14e^{-1/16}\)`, String.raw`\(-\frac12e^{1/4}\)`, String.raw`\(-\frac12e^{-1/4}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The requested series is obtained by substituting \(x=-1/4\):
+    solution: String.raw`Match the multiplier of \(a_n\) to one power \(x^n\). Since \(2^{2n}=4^n\), the factor \((-1)^n/2^{2n}\) equals \((-1/4)^n\) for every \(n\). The identity is given for all real inputs, so this substitution is valid for the full sum.
+The requested series is obtained by substituting \(x=-1/4\):
 \[\sum_{n=0}^{\infty}a_n\left(-\frac14\right)^n
 =\left(-\frac14\right)e^{-(-1/4)^2}
 =-\frac14e^{-1/16}.\]`,
@@ -289,7 +298,8 @@ Compute
 \[\int_{-1}^{5}\left(\chi_{[0,2]}(x)-0.5\chi_{[1,3]}(x)+\chi_{[2,4]}(x)\right)dx.\]`,
     choices: ["−1", "3", "2", "0", "NOTA"],
     answer: "B",
-    solution: String.raw`The integral of a characteristic function over a domain containing its interval is the interval's length. Therefore the value is
+    solution: String.raw`Each characteristic function contributes a rectangle of height one on its own interval and zero elsewhere. All three intervals lie inside \([-1,5]\). Linearity lets us add their signed contributions separately even where they overlap. A single shared endpoint adds no area.
+The integral of a characteristic function over a domain containing its interval is the interval's length. Therefore the value is
 \[(2-0)-\frac12(3-1)+(4-2)=2-1+2=3.\]`,
   },
   {
@@ -304,7 +314,8 @@ Compute
 \[\lim_{x\to0}\frac{1-\cos(3x)}{2x}.\]`,
     choices: [String.raw`\(\frac32\)`, String.raw`\(\frac94\)`, String.raw`\(\frac92\)`, "DNE", "NOTA"],
     answer: "E",
-    solution: String.raw`Applying L'Hopital's Rule,
+    solution: String.raw`Direct substitution gives \((1-\cos0)/0=0/0\). Both functions are differentiable near zero and the denominator has nonzero derivative \(2\). On top the constant drops out, and the chain rule gives \(-(-\sin(3x))\cdot3\).
+Applying L'Hopital's Rule,
 \[\lim_{x\to0}\frac{1-\cos(3x)}{2x}
 =\lim_{x\to0}\frac{3\sin(3x)}2=0.\]
 Since 0 is not listed, the answer is NOTA.`,
@@ -367,10 +378,12 @@ Thus the absolute maximum is \(e^{-4}\).`,
     question: String.raw`Luster is pouring salt into a glass jar that has the shape of a solid with height \(h\) cm and whose volume is given by \(V(h)=\frac5{18}\pi h^{3/2}\) cm\(^3\). Luster's rate of pouring salt is not constant, as he sometimes gets distracted, as is modeled by the volume rate \(r(t)=e^{-t}\) cm\(^3\) per minute, where \(t\) is measured in minutes. After two minutes, the height of the salt in the glass jar is 4 cm. How rapidly is the height increasing at that moment?`,
     choices: [String.raw`\(\frac5{6\pi e}\)`, String.raw`\(\frac5{6\pi e^2}\)`, String.raw`\(\frac6{5\pi e}\)`, String.raw`\(\frac6{5\pi e^2}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Differentiate volume with respect to time:
+    solution: String.raw`The pouring rate measures volume per minute, while the question asks for height per minute. The chain rule connects them by \(dV/dt=(dV/dh)(dh/dt)\). The power rule gives \((5\pi/18)(3/2)h^{1/2}\) for \(dV/dh\).
+Differentiate volume with respect to time:
 \[\frac{dV}{dt}=\frac5{12}\pi\sqrt h\,\frac{dh}{dt}.\]
 At \(t=2\), \(dV/dt=e^{-2}\) and \(h=4\), so
-\[e^{-2}=\frac{5\pi}{6}\frac{dh}{dt},\qquad \frac{dh}{dt}=\frac6{5\pi e^2}.\]`,
+\[e^{-2}=\frac{5\pi}{6}\frac{dh}{dt},\qquad \frac{dh}{dt}=\frac6{5\pi e^2}.\]
+Here \(\sqrt4=2\), so each additional centimeter corresponds locally to \(5\pi/6\) cubic centimeters. Dividing the incoming volume rate by this quantity gives the height rate in cm/min.`,
   },
   {
     id: 10131,
@@ -393,8 +406,11 @@ The product \(\sin3x\cos4x\) is odd, so its integral over this symmetric interva
 \[\int_{-\pi}^{\pi}\sin^2(4x)\,dx
 =\frac12\int_{-\pi}^{\pi}(1-\cos8x)\,dx=\pi.\]
 Therefore,
-\[\langle\sin2x,\sin3x\rangle+\langle\sin3x,\cos4x\rangle-\langle\sin4x,\sin4x\rangle
-=0+0-\pi=-\pi.\]`,
+\[\begin{aligned}
+&\langle\sin2x,\sin3x\rangle+\langle\sin3x,\cos4x\rangle\\
+&-\langle\sin4x,\sin4x\rangle
+=0+0-\pi=-\pi.
+\end{aligned}\]`,
   },
   {
     id: 10132,
@@ -409,9 +425,11 @@ Therefore,
 The interval where \(f(x)\) is both concave up and increasing is \([N,M]\) for integers \(N\) and \(M\). Find \(N+M\).`,
     choices: ["−1", "1", "0", "2", "NOTA"],
     answer: "B",
-    solution: String.raw`The function is increasing where \(f'(x)\ge0\), namely \([0,\infty)\). Also
+    solution: String.raw`The denominator \(1+x^2\) is positive, so the sign of \(f'\) is the sign of \(x\). To check concavity, differentiate once more. The quotient rule gives numerator \((1+x^2)-x(2x)=1-x^2\), again with a positive denominator.
+The function is increasing where \(f'(x)\ge0\), namely \([0,\infty)\). Also
 \[f''(x)=\frac{1-x^2}{(1+x^2)^2},\]
-so it is concave up on \([-1,1]\). The common interval is \([0,1]\), giving \(N+M=1\).`,
+so it is concave up on \([-1,1]\). The common interval is \([0,1]\), giving \(N+M=1\).
+On the interior \(0<x<1\) both derivatives are strictly positive. At \(0\) the slope vanishes, and at \(1\) the concavity changes, which explains the two boundaries.`,
   },
   {
     id: 10133,
@@ -424,7 +442,8 @@ so it is concave up on \([-1,1]\). The common interval is \([0,1]\), giving \(N+
     question: String.raw`Suppose \(f(x)=x^3-x^2+x\). Compute \(\frac d{dx}(f^{-1}(x))\) at \(x=6\).`,
     choices: [String.raw`\(\frac19\)`, String.raw`\(\frac15\)`, String.raw`\(\frac1{11}\)`, String.raw`\(-\frac19\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Since \(f(2)=8-4+2=6\), we have \(f^{-1}(6)=2\). By the inverse-function derivative formula,
+    solution: String.raw`Let \(g=f^{-1}\). Differentiating \(f(g(x))=x\) gives \(f'(g(x))g'(x)=1\). Thus \(6\) is the output to look for in the original function. Its derivative \(3x^2-2x+1=3(x-1/3)^2+2/3\) is everywhere positive, so that output comes from a unique input.
+Since \(f(2)=8-4+2=6\), we have \(f^{-1}(6)=2\). By the inverse-function derivative formula,
 \[(f^{-1})'(6)=\frac1{f'(2)}=\frac1{3(2)^2-2(2)+1}=\frac19.\]`,
   },
   {
@@ -444,8 +463,11 @@ Compute
     solution: String.raw`Each integral is the length of the interval on which \(f_n=1\):
 \[\int_0^1f_n(x)dx=\frac1{2n-1}-\frac1{2n}.\]
 Therefore
-\[\sum_{n=1}^{\infty}\left(\frac1{2n-1}-\frac1{2n}\right)
-=1-\frac12+\frac13-\frac14+\cdots=\ln2.\]`,
+\[\begin{aligned}
+&\sum_{n=1}^{\infty}\left(\frac1{2n-1}-\frac1{2n}\right)\\
+&=1-\frac12+\frac13-\frac14+\cdots=\ln2.
+\end{aligned}\]
+The first \(N\) rectangles give exactly the first \(2N\) terms of the alternating harmonic series in their original order. To see its value, integrate the finite geometric sum \(1-x+\cdots-x^{2N-1}=(1-x^{2N})/(1+x)\) from \(0\) to \(1\). The omitted integral of \(x^{2N}/(1+x)\) is at most \(1/(2N+1)\), tending to zero. The remaining integral is \([\ln(1+x)]_0^1=\ln2\).`,
   },
   {
     id: 10135,
@@ -464,7 +486,8 @@ Find \(n^m+m^n+n^s\).`,
 \[f'(x)=\frac{4x}{(3+2x^2)^2},\qquad
 f''(x)=\frac{12(1-2x^2)}{(3+2x^2)^3}.\]
 Thus there is one critical point, no discontinuity, and two inflection points: \(n=1,m=0,s=2\). Hence
-\[n^m+m^n+n^s=1^0+0^1+1^2=2.\]`,
+\[n^m+m^n+n^s=1^0+0^1+1^2=2.\]
+The denominator \(3+2x^2\) is at least \(3\), so the function and both derivatives exist everywhere. Only \(x=0\) makes \(f'\) zero. For \(f''\), the sign of \(1-2x^2\) is positive between \(-1/\sqrt2\) and \(1/\sqrt2\) and negative outside. Both roots therefore give genuine changes of concavity.`,
   },
   {
     id: 10136,
@@ -478,8 +501,10 @@ Thus there is one critical point, no discontinuity, and two inflection points: \
 \[\int_0^1\frac{d(x^2)}{1+x^2}.\]`,
     choices: [String.raw`\(\frac\pi4\)`, String.raw`\(\ln2\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\infty\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(u=x^2\), so \(du=d(x^2)\). Then
-\[\int_0^1\frac{d(x^2)}{1+x^2}=\int_0^1\frac{du}{1+u}=\ln(1+u)\bigg|_0^1=\ln2.\]`,
+    solution: String.raw`The numerator is the differential of \(x^2\), meaning \(2x\,dx\). It already contains the factor needed for substitution. When \(x\) goes from \(0\) to \(1\), its square also goes from \(0\) to \(1\).
+Let \(u=x^2\), so \(du=d(x^2)\). Then
+\[\int_0^1\frac{d(x^2)}{1+x^2}=\int_0^1\frac{du}{1+u}=\ln(1+u)\bigg|_0^1=\ln2.\]
+The logarithm arises because \((1+u)'=1\). At the lower endpoint the term \(\ln1\) vanishes.`,
   },
   {
     id: 10137,
@@ -539,9 +564,11 @@ and hence
 There is no need to solve for \(a\) explicitly. To verify that such a minimum exists, note that \(D^2(x)\to\infty\) as \(x\to0^+\) or \(x\to\infty\), so the continuous function attains an interior global minimum. To check the second derivative there,
 \[(D^2)''(x)=2+\frac{2(1-\ln x)}{x^2},\]
 and the critical-point equation gives \(\ln a=2a-a^2\). Substituting,
-\[(D^2)''(a)=2+\frac{2(1-2a+a^2)}{a^2}
-=4+\frac2{a^2}-\frac4a
-=2+2\left(\frac1a-1\right)^2>0.\]
+\[\begin{aligned}
+&(D^2)''(a)=2+\frac{2(1-2a+a^2)}{a^2}\\
+&=4+\frac2{a^2}-\frac4a
+=2+2\left(\frac1a-1\right)^2>0.
+\end{aligned}\]
 Thus every critical point is a strict local minimum, and in particular the closest point must satisfy the equation already derived. Therefore the requested value is 2. Notice that \(a=1\) is not a solution: \(1+\ln(1)/1=1\), not 2.`,
   },
   {
@@ -556,7 +583,8 @@ Thus every critical point is a strict local minimum, and in particular the close
 \[\left.\frac d{dx}\left(x\lfloor x\rfloor\{x\}\right)\right|_{x=26/25}.\]`,
     choices: [String.raw`\(\frac{24}{25}\)`, "1", String.raw`\(\frac{26}{25}\)`, String.raw`\(\frac{27}{25}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`On \((1,2)\), \(\lfloor x\rfloor=1\) and \(\{x\}=x-1\). Thus
+    solution: String.raw`Differentiation at a point only depends on nearby values. Here \(26/25=1+1/25\) lies strictly between consecutive integers, so we can work on an interval where the floor is constant. The jumps at the integers lie outside this neighborhood.
+On \((1,2)\), \(\lfloor x\rfloor=1\) and \(\{x\}=x-1\). Thus
 \[x\lfloor x\rfloor\{x\}=x(x-1)=x^2-x,\]
 whose derivative at \(x=26/25\) is
 \[2\left(\frac{26}{25}\right)-1=\frac{27}{25}.\]`,
@@ -572,7 +600,8 @@ whose derivative at \(x=26/25\) is
     question: String.raw`Compute the arc length of the polar curve \(r=\max(\sin\theta,\cos\theta)\) on the interval \(0\le\theta\le\pi\).`,
     choices: [String.raw`\(\pi\)`, String.raw`\(\frac{7\pi}{8}\)`, String.raw`\(2\pi\)`, String.raw`\(\frac\pi2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`First determine which expression is larger. Since \(\cos\theta\ge\sin\theta\) on \([0,\pi/4]\), and \(\sin\theta\ge\cos\theta\) on \([\pi/4,\pi]\),
+    solution: String.raw`The maximum switches formulas where \(\sin\theta=\cos\theta\). On the given interval this happens only at \(\theta=\pi/4\). Checking the values at \(0\) and \(\pi/2\) tells us which function wins on either side. The curve joins continuously at the switch, so the total length is the sum of the lengths of the two smooth pieces.
+First determine which expression is larger. Since \(\cos\theta\ge\sin\theta\) on \([0,\pi/4]\), and \(\sin\theta\ge\cos\theta\) on \([\pi/4,\pi]\),
 \[r=\begin{cases}
 \cos\theta,&0\le\theta\le\pi/4,\\
 \sin\theta,&\pi/4\le\theta\le\pi.
@@ -603,7 +632,8 @@ Therefore
 At the given point, \(y'=2\sqrt6\), so the tangent line is
 \[y=2\sqrt6x-\frac52.\]
 Hence \(B=-5/2\), while setting \(y=0\) gives \(A=5\sqrt6/24\). Therefore
-\[\frac BA=\frac{-5/2}{5\sqrt6/24}=-2\sqrt6.\]`,
+\[\frac BA=\frac{-5/2}{5\sqrt6/24}=-2\sqrt6.\]
+As a sign check, the slope between \((A,0)\) and \((0,B)\) is \((B-0)/(0-A)=-B/A\). At the specified point \(1-3y^2=1/4\) and \(2x=\sqrt6/2\), so the slope is \(2\sqrt6\). The requested ratio must be its negative.`,
   },
   {
     id: 10142,
@@ -617,17 +647,19 @@ Hence \(B=-5/2\), while setting \(y=0\) gives \(A=5\sqrt6/24\). Therefore
 \[\int_0^1\lfloor\log_2x\rfloor\,dx.\]`,
     choices: ["−2", String.raw`\(-\frac1{\ln2}\)`, "2", "divergent", "NOTA"],
     answer: "A",
-    solution: String.raw`The integral is improper because \(\log_2x\to-\infty\) as \(x\to0^+\). Partition \((0,1]\) into the intervals
+    solution: String.raw`The integral is improper because \(\log_2x\to-\infty\) as \(x\to0^+\). The endpoint \(x=1\) contributes zero area. On \((0,1)\) the floor changes exactly when the logarithm passes an integer. The breakpoints are therefore powers of \(1/2\). Partition \((0,1)\) into the intervals
 \[\left[2^{-(n+1)},2^{-n}\right),\qquad n=0,1,2,\ldots.\]
 On each such interval,
 \[-(n+1)\le\log_2x<-n,\]
 so \(\lfloor\log_2x\rfloor=-(n+1)\). The interval has length
 \[2^{-n}-2^{-(n+1)}=2^{-(n+1)}.\]
 Therefore
-\[\int_0^1\lfloor\log_2x\rfloor\,dx
-=-\sum_{n=0}^{\infty}(n+1)\left(2^{-n}-2^{-(n+1)}\right)
-=-\sum_{n=0}^{\infty}\frac{n+1}{2^{n+1}}.\]
-Using \(\sum_{n=0}^{\infty}(n+1)r^n=1/(1-r)^2\) with \(r=1/2\),
+\[\begin{aligned}
+&\int_0^1\lfloor\log_2x\rfloor\,dx
+=-\sum_{n=0}^{\infty}(n+1)\left(2^{-n}-2^{-(n+1)}\right)\\
+&=-\sum_{n=0}^{\infty}\frac{n+1}{2^{n+1}}.
+\end{aligned}\]
+To get the sum formula, differentiate \(\sum_{n=0}^{\infty}r^{n+1}=r/(1-r)\) for \(|r|<1\). Using \(\sum_{n=0}^{\infty}(n+1)r^n=1/(1-r)^2\) with \(r=1/2\),
 \[\sum_{n=0}^{\infty}\frac{n+1}{2^{n+1}}
 =\frac12\cdot\frac1{(1-1/2)^2}=2.\]
 Hence the improper integral converges to \(-2\).`,
@@ -661,7 +693,8 @@ The height rate has units inches per hour, not cubic inches per hour; the latter
 \[\sum_{n=1}^{\infty}\frac{(n+1)(-1)^n}{n!2^n}.\]`,
     choices: [String.raw`\(\frac1{2\sqrt e}\)`, String.raw`\(\frac1{2\sqrt e}-1\)`, String.raw`\(1-\frac1{2\sqrt e}\)`, String.raw`\(-\frac1{2\sqrt e}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Differentiate the series \(xe^{-x}=\sum_{n=0}^{\infty}(-1)^nx^{n+1}/n!\):
+    solution: String.raw`The factorial suggests the exponential series \(e^{-x}=\sum_{n\ge0}(-1)^nx^n/n!\). Multiplying by \(x\) before differentiating turns \(x^n\) into \(x^{n+1}\), so its derivative supplies precisely the missing factor \(n+1\). This power series converges everywhere and may be differentiated term by term.
+Differentiate the series \(xe^{-x}=\sum_{n=0}^{\infty}(-1)^nx^{n+1}/n!\):
 \[(1-x)e^{-x}=\sum_{n=0}^{\infty}\frac{(n+1)(-1)^nx^n}{n!}.\]
 At \(x=1/2\), the full series equals \(1/(2\sqrt e)\). Removing its \(n=0\) term gives
 \[\sum_{n=1}^{\infty}\frac{(n+1)(-1)^n}{n!2^n}=\frac1{2\sqrt e}-1.\]`,
@@ -682,7 +715,10 @@ At \(x=1/2\), the full series equals \(1/(2\sqrt e)\). Removing its \(n=0\) term
 while the line through \((-2,0)\) and \((0,1)\) is
 \[x=2y-2.\]
 Thus the right and left boundaries at height \(y\) are \(g(y)=3-3y\) and \(f(y)=2y-2\), respectively, so
-\[\ell(y)=g(y)-f(y)=(3-3y)-(2y-2)=5(1-y).\]
+\[\begin{aligned}
+&\ell(y)=g(y)-f(y)\\
+&=(3-3y)-(2y-2)=5(1-y).
+\end{aligned}\]
 Each cross-section is a rectangle whose height is twice its width. Its height is therefore \(2\ell(y)=10(1-y)\), and its area is
 \[A(y)=\ell(y)\cdot2\ell(y)=2[5(1-y)]^2=50(1-y)^2.\]
 Integrating from the base \(y=0\) to the top \(y=1\) gives
@@ -703,7 +739,10 @@ Integrating from the base \(y=0\) to the top \(y=1\) gives
     choices: [String.raw`\(\frac{\sqrt2}{2}\)`, String.raw`\(-\frac{\sqrt2}{2}\)`, String.raw`\(\sqrt2\)`, "1", "NOTA"],
     answer: "C",
     solution: String.raw`Let \(t=\tan\theta\). From the left and right triangles,
-\[x=at,\qquad y=\frac bt,\qquad c=a\sqrt{1+t^2},\qquad d=\frac b{t}\sqrt{1+t^2}.\]
+\[\begin{aligned}
+&x=at,\qquad y=\frac bt,\qquad c=a\sqrt{1+t^2},\\
+&\qquad d=\frac b{t}\sqrt{1+t^2}.
+\end{aligned}\]
 
 The line containing \(c\) makes direction angle \(\theta-\pi/2\) with the positive horizontal axis. Because the angle between \(c\) and the upper segment is also \(\theta\), the upper segment has direction angle \(2\theta-\pi/2\). Its slope can therefore be written in two ways:
 \[\frac{b-a}{x+y}=\tan\left(2\theta-\frac\pi2\right)=\frac{t^2-1}{2t}.\]
@@ -715,8 +754,11 @@ After cross-multiplying and factoring,
 Since \(t^2+1\ne0\), we obtain
 \[t^2=\frac ba.\]
 Consequently,
-\[c=a\sqrt{1+\frac ba}=\sqrt{a(a+b)},\qquad
-d=\frac b{\sqrt{b/a}}\sqrt{1+\frac ba}=\sqrt{b(a+b)}.\]
+\[\begin{aligned}
+&c=a\sqrt{1+\frac ba}=\sqrt{a(a+b)},\\
+&\qquad
+d=\frac b{\sqrt{b/a}}\sqrt{1+\frac ba}=\sqrt{b(a+b)}.
+\end{aligned}\]
 Thus
 \[\frac{a-b}{c-d}
 =\frac{(\sqrt a-\sqrt b)(\sqrt a+\sqrt b)}{\sqrt{a+b}(\sqrt a-\sqrt b)}
@@ -745,7 +787,8 @@ The lengths \(x\) and \(y\) vary with \(a\); they cannot be held fixed while rep
     answer: "B",
     solution: String.raw`Each term \(|x-n|\) has a corner at \(x=n\). At that point all other terms are differentiable, so their sum cannot remove the jump in slope. The distinct corner locations are
 \[0,1,2,\ldots,2026,\]
-for a total of \(2027\) non-differentiable points.`,
+for a total of \(2027\) non-differentiable points.
+More explicitly, the slope of \(|x-n|\) is \(-1\) just to the left of \(n\) and \(+1\) just to the right. The total slope therefore jumps by \(2\). Between consecutive integers all terms are linear, so there are no further corners. Counting both ends gives \(2026-0+1=2027\).`,
   },
   // 2025 FAMAT State Convention Calculus Individual Test (source confirmed by owner).
   // Public Mu 30-58; established IDs 10148-10176 remain unchanged.
@@ -763,8 +806,7 @@ for a total of \(2027\) non-differentiable points.`,
 \[\lim_{x\to\sqrt{2025}}\sqrt{25}.\]`,
     choices: ["5", "25", "45", "2025", "NOTA"],
     answer: "A",
-    solution: String.raw`The expression \(\sqrt{25}\) is the constant 5, so
-\[\lim_{x\to\sqrt{2025}}\sqrt{25}=\lim_{x\to45}5=5.\]`,
+    solution: String.raw`The number under \(x\to\) tells us which input we approach. It is \(\sqrt{2025}=45\), but the expression whose limit we take contains no \(x\). For every input on either side of \(45\) its value is the same principal square root, \(\sqrt{25}=5\). Both one-sided limits are therefore \(5\).`,
   },
   {
     id: 10149,
@@ -781,13 +823,17 @@ in that range for some positive constant \(k\).
 Find the value of \(k\). Hint: The area under a probability density function must be one.`,
     choices: [String.raw`\(\frac1\pi\)`, String.raw`\(\frac2\pi\)`, String.raw`\(\frac\pi4\)`, String.raw`\(\frac\pi2\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Using the substitution \(u=x-27\),
-\[\int_{26}^{28}\frac{k}{1+(x-27)^2}\,dx
-=k\int_{-1}^{1}\frac{du}{1+u^2}
-=k\,[\arctan u]_{-1}^{1}
-=\frac{k\pi}{2}.\]
+    solution: String.raw`All the probability lies in \([26,28]\), so integrate over that entire interval. Subtracting the center \(27\) changes the endpoints to \(-1\) and \(1\) with \(du=dx\). The new integrand matches the derivative of \(\arctan u\).
+Using the substitution \(u=x-27\),
+\[\begin{aligned}
+&\int_{26}^{28}\frac{k}{1+(x-27)^2}\,dx
+=k\int_{-1}^{1}\frac{du}{1+u^2}\\
+&=k\,[\arctan u]_{-1}^{1}
+=\frac{k\pi}{2}.
+\end{aligned}\]
 The area under a probability distribution is 1, so \(k\pi/2=1\), and therefore
-\[k=\frac2\pi.\]`,
+\[k=\frac2\pi.\]
+In the endpoint subtraction \(\arctan1-\arctan(-1)=\pi/4-(-\pi/4)=\pi/2\).`,
   },
   {
     id: 10150,
@@ -804,7 +850,7 @@ in that range for some positive constant \(k\).
 Find the probability (rounded to the nearest tenth) that, according to the model, Bob's jump will be 29.2 feet or longer. Hint: The area under a range of values of a probability density function is the probability of an outcome in that range occurring.`,
     choices: ["0.1", "0.2", "0.3", "0.4", "NOTA"],
     answer: "E",
-    solution: String.raw`The model states that \(x\) must be between 26 and 28. Therefore a jump of 29.2 feet or longer is outside the support of the probability density function and is impossible according to the model. Its probability is 0, which is not among choices A–D, so the answer is NOTA.`,
+    solution: String.raw`The displayed formula specifies the density only in the given range. Outside that interval the density is zero. The event \(x\ge29.2\) has no overlap with \([26,28]\), so the area of the density over the event is \(\int_{29.2}^{\infty}0\,dx=0\). This is independent of \(k\). Rounded to the nearest tenth it is still \(0.0\), so the choice is NOTA.`,
   },
   {
     id: 10151,
@@ -817,7 +863,8 @@ Find the probability (rounded to the nearest tenth) that, according to the model
     question: String.raw`Find the slope of the tangent line to \(y=x^{20}+25x\) at \(x=-1\).`,
     choices: ["−20", "5", "20", "45", "NOTA"],
     answer: "B",
-    solution: String.raw`Differentiate:
+    solution: String.raw`The tangent slope is the derivative evaluated at the given input. By the power rule, \(x^{20}\) contributes \(20x^{19}\) and the linear term \(25x\) contributes the constant \(25\). The exponent after differentiation is odd, so the first contribution is negative at \(-1\).
+Differentiate:
 \[\frac{dy}{dx}=20x^{19}+25.\]
 At \(x=-1\), this is
 \[20(-1)^{19}+25=-20+25=5.\]`,
@@ -844,7 +891,11 @@ and the local minimum at \(x=2\) gives
 Finally,
 \[f''(x)=6x+2b,\]
 and the inflection point at \(x=1\) gives \(6+2b=0\), so \(b=-3\). Working backward yields \(c=0\) and \(d=13\). Thus
-\[f(x)=x^3-3x^2+13,\qquad f(3)=27-27+13=13.\]`,
+\[\begin{aligned}
+&f(x)=x^3-3x^2+13,\\
+&\qquad f(3)=27-27+13=13.
+\end{aligned}\]
+In the slope equation \(12+4(-3)+c=0\) gives \(c=0\). Then the height equation \(8-12+d=9\) gives \(d=13\). The signs also check out, since \(f''(x)=6(x-1)\) changes sign at \(1\) and \(f''(2)=6>0\) confirms the local minimum.`,
   },
   {
     id: 10153,
@@ -898,12 +949,15 @@ Equating the two expressions and using \(r\ne0\) again gives \(r(2-r)=1-2r\), or
     solution: String.raw`By the Chain Rule,
 \[f'(x)=\frac{\sin x}{2+\cos x}.\]
 Using the Quotient Rule,
-\[f''(x)=\frac{\cos x(2+\cos x)+\sin^2x}{(2+\cos x)^2}
-=\frac{2\cos x+1}{(2+\cos x)^2}.\]
+\[\begin{aligned}
+&f''(x)=\frac{\cos x(2+\cos x)+\sin^2x}{(2+\cos x)^2}\\
+&=\frac{2\cos x+1}{(2+\cos x)^2}.
+\end{aligned}\]
 This equals 0 when \(\cos x=-1/2\), so the inflection point in \([0,\pi]\) occurs at \(x=2\pi/3\). Therefore
 \[f'\left(\frac{2\pi}{3}\right)
 =\frac{\sqrt3/2}{2-1/2}
-=\frac{\sqrt3}{3}.\]`,
+=\frac{\sqrt3}{3}.\]
+The zero of \(f''\) gives an actual inflection because \(2+\cos x\ge1\) and the numerator \(2\cos x+1\) decreases from \(3\) to \(-1\) on \([0,\pi]\). Thus concavity switches from up to down. The slope at that point comes from the first derivative.`,
   },
   {
     id: 10155,
@@ -918,11 +972,14 @@ This equals 0 when \(\cos x=-1/2\), so the inflection point in \([0,\pi]\) occur
 where \(\exp(x)=e^x\).`,
     choices: ["2025", "2026", "2115", "2116", "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(u=\sqrt x\). Then \(x=u^2\) and \(dx=2u\,du\). The upper bound becomes \(u=45\), so
-\[\int_0^{2025}\frac{dx}{x+\sqrt x}
-=\int_0^{45}\frac{2u}{u^2+u}\,du
-=2\int_0^{45}\frac{du}{u+1}
-=2\ln46.\]
+    solution: String.raw`The integrand is undefined at zero, so first use a positive lower bound \(\varepsilon\) and let it decrease to zero. Factoring \(x+\sqrt x=\sqrt x(\sqrt x+1)\) suggests changing variables. The positive lower bound allows us to cancel the factor \(u\), and the resulting function \(2/(u+1)\) extends continuously to zero.
+Let \(u=\sqrt x\). Then \(x=u^2\) and \(dx=2u\,du\). The upper bound becomes \(u=45\), so
+\[\begin{aligned}
+&\int_0^{2025}\frac{dx}{x+\sqrt x}
+=\int_0^{45}\frac{2u}{u^2+u}\,du\\
+&=2\int_0^{45}\frac{du}{u+1}
+=2\ln46.
+\end{aligned}\]
 Therefore
 \[\exp(2\ln46)=46^2=2116.\]`,
   },
@@ -1027,14 +1084,20 @@ find the value of \(RY-TM\), using the coefficients and indices obtained by dire
     choices: ["−12", "−3", "0", "6", "NOTA"],
     answer: "C",
     solution: String.raw`Write \(2025=45^2\). More generally, with \(a=45\),
-\[\frac{4a^2}{n^3-a^2n}=\frac{4a^2}{n(n-a)(n+a)}
-=-\frac4n+\frac2{n-a}+\frac2{n+a}.\]
+\[\begin{aligned}
+&\frac{4a^2}{n^3-a^2n}=\frac{4a^2}{n(n-a)(n+a)}\\
+&=-\frac4n+\frac2{n-a}+\frac2{n+a}.
+\end{aligned}\]
 Thus
-\[\sum_{n=a+1}^{\infty}\frac{4a^2}{n^3-a^2n}
-=\sum_{n=a+1}^{\infty}\left(-\frac4n+\frac2{n-a}+\frac2{n+a}\right).\]
+\[\begin{aligned}
+&\sum_{n=a+1}^{\infty}\frac{4a^2}{n^3-a^2n}\\
+&=\sum_{n=a+1}^{\infty}\left(-\frac4n+\frac2{n-a}+\frac2{n+a}\right).
+\end{aligned}\]
 To avoid subtracting divergent series separately, first sum only through \(N\):
-\[\sum_{n=a+1}^N\left(-\frac4n+\frac2{n-a}+\frac2{n+a}\right)
-=-4(H_N-H_a)+2H_{N-a}+2(H_{N+a}-H_{2a}).\]
+\[\begin{aligned}
+&\sum_{n=a+1}^N\left(-\frac4n+\frac2{n-a}+\frac2{n+a}\right)\\
+&=-4(H_N-H_a)+2H_{N-a}+2(H_{N+a}-H_{2a}).
+\end{aligned}\]
 This equals
 \[4H_a-2H_{2a}+2(H_{N-a}+H_{N+a}-2H_N).\]
 The last parentheses tend to 0: they are a difference of two sums of \(a\) terms near \(1/N\), each bounded in magnitude by \(a/(N-a+1)\). Therefore the convergent sum is
@@ -1073,7 +1136,7 @@ To attain the maximum, choose \(f''(x)=\prod_{j=1}^{2023}(x-j)\) and integrate t
     question: String.raw`Which of the following incorrectly matches a derivative of the position vector \(\vec{x}\) with respect to time with its name?`,
     choices: [String.raw`\(\dfrac{d^3\vec{x}}{dt^3}\): Jounce`, String.raw`\(\dfrac{d^4\vec{x}}{dt^4}\): Snap`, String.raw`\(\dfrac{d^5\vec{x}}{dt^5}\): Crackle`, String.raw`\(\dfrac{d^6\vec{x}}{dt^6}\): Pop`, "NOTA"],
     answer: "A",
-    solution: String.raw`The third derivative of position is called jerk. Jounce, also called snap, is the fourth derivative of position. Therefore choice A is the incorrect match.`,
+    solution: String.raw`Start with position and differentiate once at a time. The first derivative is velocity, the second is acceleration, and the third is the rate of change of acceleration, called jerk. Differentiating jerk once more gives jounce, also called snap. Thus jounce corresponds to \(d^4\vec{x}/dt^4\), one order higher than the derivative in A. Since the question asks for the incorrect pairing, choose A.`,
   },
   {
     id: 10162,
@@ -1116,7 +1179,8 @@ and dividing again gives \(c/a=b/(1+b)\).`,
 \[\left.\frac{d^{2025}}{dx^{2025}}[\arctan x]\right|_{x=0}.\]`,
     choices: ["−2024!", String.raw`\(-\frac1{2025}\)`, String.raw`\(\frac1{2025}\)`, "2024!", "NOTA"],
     answer: "D",
-    solution: String.raw`The Maclaurin series for arctangent is
+    solution: String.raw`The power series lets us isolate the term that survives \(2025\) differentiations at zero. Lower powers disappear before that many derivatives and higher powers retain a factor of \(x\). In the general term \((-1)^k x^{2k+1}/(2k+1)\), setting \(2k+1=2025\) gives the even index \(k=1012\).
+The Maclaurin series for arctangent is
 \[\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}-\frac{x^7}{7}+\cdots.\]
 Since 2025 is one more than a multiple of 4, the coefficient of \(x^{2025}\) is \(1/2025\). In a Maclaurin series, that coefficient is
 \[\frac{f^{(2025)}(0)}{2025!}.\]
@@ -1137,15 +1201,20 @@ and
 \[\int_0^1(1-2x)^4x^2\,dx.\]`,
     choices: [String.raw`\(\frac1{70}\)`, String.raw`\(\frac3{35}\)`, String.raw`\(\frac{107}{840}\)`, String.raw`\(\frac{71}{420}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(u=2x-1\), so \(du=2\,dx\), \(x=(u+1)/2\), and the bounds become \(-1\) and 1. Then
-\[\int_0^1(1-2x)^4x^2\,dx
-=\frac18\int_{-1}^{1}u^4(u+1)^2\,du
-=\frac18\int_{-1}^{1}(u^6+2u^5+u^4)\,du.\]
+    solution: String.raw`The substitution centers the interval at zero, where symmetry will remove the odd part. In particular, \(1-2x=-u\) gives \((-u)^4=u^4\), while the factor \(1/8\) combines \(1/4\) from \(x^2\) and \(1/2\) from \(dx\).
+Let \(u=2x-1\), so \(du=2\,dx\), \(x=(u+1)/2\), and the bounds become \(-1\) and 1. Then
+\[\begin{aligned}
+&\int_0^1(1-2x)^4x^2\,dx
+=\frac18\int_{-1}^{1}u^4(u+1)^2\,du\\
+&=\frac18\int_{-1}^{1}(u^6+2u^5+u^4)\,du.
+\end{aligned}\]
 The odd term integrates to 0 over \([-1,1]\), so
-\[\frac18\int_{-1}^{1}(u^6+u^4)\,du
-=\frac14\int_0^1(u^6+u^4)\,du
-=\frac14\left(\frac17+\frac15\right)
-=\frac3{35}.\]`,
+\[\begin{aligned}
+&\frac18\int_{-1}^{1}(u^6+u^4)\,du
+=\frac14\int_0^1(u^6+u^4)\,du\\
+&=\frac14\left(\frac17+\frac15\right)
+=\frac3{35}.
+\end{aligned}\]`,
   },
   {
     id: 10165,
@@ -1280,16 +1349,21 @@ in the first quadrant. \(\mathcal G\) is a closed loop and can be separated into
 Let the area of the portion of \(\mathcal G\) above the line \(y=x\) equal \(\frac AB\), where \(A\) and \(B\) are relatively prime positive integers. Find \(A+B\).`,
     choices: ["176", "209", "253", "281", "NOTA"],
     answer: "D",
-    solution: String.raw`Convert the curve to polar coordinates with \(x=r\cos\theta\) and \(y=r\sin\theta\):
+    solution: String.raw`In the first quadrant \(y=x\) is the ray at angle \(\pi/4\), and the positive \(y\)-axis has angle \(\pi/2\). A thin sector between the origin and the outer radius contributes \(\frac12 r^2\,d\theta\). On this angular range \(0\le\cot\theta\le1\), so the nonzero-radius formula is nonnegative and covers each ray once.
+Convert the curve to polar coordinates with \(x=r\cos\theta\) and \(y=r\sin\theta\):
 \[2r^3\cos\theta\sin^2\theta-r^3\cos^3\theta=r^4\sin^4\theta.\]
 For \(r\ne0\),
-\[r=2\cot\theta\csc\theta-\cot^3\theta\csc\theta
-=\cot\theta\csc\theta(2-\cot^2\theta).\]
+\[\begin{aligned}
+&r=2\cot\theta\csc\theta-\cot^3\theta\csc\theta\\
+&=\cot\theta\csc\theta(2-\cot^2\theta).
+\end{aligned}\]
 The portion above \(y=x\) corresponds to \(\pi/4\le\theta\le\pi/2\). Its area is
 \[\frac12\int_{\pi/4}^{\pi/2}\cot^2\theta\csc^2\theta(2-\cot^2\theta)^2\,d\theta.\]
 Let \(u=\cot\theta\), so \(du=-\csc^2\theta\,d\theta\). The bounds become 1 and 0, giving
-\[\frac12\int_0^1u^2(2-u^2)^2\,du
-=\frac12\int_0^1(4u^2-4u^4+u^6)\,du.\]
+\[\begin{aligned}
+&\frac12\int_0^1u^2(2-u^2)^2\,du\\
+&=\frac12\int_0^1(4u^2-4u^4+u^6)\,du.
+\end{aligned}\]
 Thus the area is
 \[\frac12\left(\frac43-\frac45+\frac17\right)=\frac{71}{210}.\]
 Therefore
@@ -1312,7 +1386,8 @@ Therefore
 =\frac17\int_0^{\pi/3}\sec u\,du.\]
 Using \(\int\sec u\,du=\ln|\sec u+\tan u|+C\),
 \[\frac17\left[\ln(\sec u+\tan u)\right]_0^{\pi/3}
-=\frac{\ln(2+\sqrt3)}7.\]`,
+=\frac{\ln(2+\sqrt3)}7.\]
+For the logarithm formula, the derivative of \(\sec u+\tan u\) factors as \(\sec u(\tan u+\sec u)\). Dividing by the original sum leaves \(\sec u\). At the upper endpoint \(\sec(\pi/3)=2\) and \(\tan(\pi/3)=\sqrt3\), while the lower endpoint gives \(\ln(1+0)=0\).`,
   },
   {
     id: 10171,
@@ -1326,16 +1401,19 @@ Using \(\int\sec u\,du=\ln|\sec u+\tan u|+C\),
 \[\int_0^{\pi/21}\frac{d\theta}{\cos(7\theta)+1}.\]`,
     choices: [String.raw`\(\frac1{21}\)`, String.raw`\(\frac{\sqrt3}{21}\)`, String.raw`\(\frac13\)`, String.raw`\(\frac{\sqrt3}{3}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(u=7\theta\), so
+    solution: String.raw`The half-angle identity is useful because the derivative of \(\tan(u/2)\) is exactly \(\frac12\sec^2(u/2)\). The \(1/2\) from the chain rule already matches the coefficient produced by rewriting the denominator.
+Let \(u=7\theta\), so
 \[\int_0^{\pi/21}\frac{d\theta}{1+\cos(7\theta)}
 =\frac17\int_0^{\pi/3}\frac{du}{1+\cos u}.\]
 Using \(1+\cos u=2\cos^2(u/2)\),
 \[\frac1{1+\cos u}=\frac12\sec^2\left(\frac u2\right).\]
 Therefore
-\[\frac17\int_0^{\pi/3}\frac12\sec^2\left(\frac u2\right)du
-=\frac17\left[\tan\left(\frac u2\right)\right]_0^{\pi/3}
+\[\begin{aligned}
+&\frac17\int_0^{\pi/3}\frac12\sec^2\left(\frac u2\right)du\\
+&=\frac17\left[\tan\left(\frac u2\right)\right]_0^{\pi/3}
 =\frac1{7\sqrt3}
-=\frac{\sqrt3}{21}.\]`,
+=\frac{\sqrt3}{21}.
+\end{aligned}\]`,
   },
   {
     id: 10172,
@@ -1358,7 +1436,10 @@ As \(n\to\infty\), when \(|x|<1\), \(x^n\to0\) and the graph approaches \(y=1\).
 
 Near \(x=1\), the increasingly sharp transition from \(y=1\) to \(y=-1\) contributes a vertical segment in the limiting arc. Thus, on \([-3,3]\), the limiting arc follows
 
-\[(-3,3)\to(-1,1)\to(1,1)\to(1,-1)\to(3,-3).\]
+\[\begin{aligned}
+&(-3,3)\to(-1,1)\to(1,1)\\
+&\to(1,-1)\to(3,-3).
+\end{aligned}\]
 The two diagonal segments each have length \(2\sqrt2\), the horizontal segment has length 2, and the vertical segment has length 2. Therefore the limiting arc length is
 \[2\sqrt2+2+2+2\sqrt2=4\sqrt2+4.\]
 It is important not to discard the vertical segment merely because it occurs over a shrinking x-interval. For fixed small \(\delta>0\), the heights at \(x=1-\delta\) and \(x=1+\delta\) tend to 1 and \(-(1+\delta)\), respectively. The graph is decreasing, so the length in this interval is at least the vertical drop and at most that drop plus the horizontal width \(2\delta\). As \(n\to\infty\), these bounds are \(2+\delta\) and \(2+3\delta\); letting \(\delta\to0\) gives a limiting contribution of 2. Away from the transitions at \(x=\pm1\), both the graphs and their slopes converge to the indicated line segments. The transition near \(-1\) has horizontal and vertical variations tending to 0 with \(\delta\), so it contributes no additional length.`,
@@ -1399,8 +1480,12 @@ On the other hand, fix any \(0<q<1\). For sufficiently large even \(n\), \(2q^n\
 \[f(x)=(x+1)^3(x+2)^2\sqrt{x+4}.\]`,
     choices: ["33", "34", "36", "40", "NOTA"],
     answer: "A",
-    solution: String.raw`Using logarithmic differentiation,
-\[\ln f(x)=3\ln(x+1)+2\ln(x+2)+\frac12\ln(x+4),\]
+    solution: String.raw`Near zero all three factors are positive. Taking a logarithm changes their product into a sum and brings the exponents down as coefficients. The chain rule on the left gives \(f'(x)/f(x)\), so we must multiply by \(f(0)\) at the end.
+Using logarithmic differentiation,
+\[\begin{aligned}
+&\ln f(x)=3\ln(x+1)\\
+&+2\ln(x+2)+\frac12\ln(x+4),
+\end{aligned}\]
 so
 \[\frac{f'(x)}{f(x)}=\frac3{x+1}+\frac2{x+2}+\frac1{2(x+4)}.\]
 Now \(f(0)=1^3\cdot2^2\cdot2=8\), and
@@ -1462,7 +1547,10 @@ whose difference is divisible by 6. The pair \(N-3p=18\), \(N+3p=30\) gives
 Indeed, the sequence
 \[-10,-7,-4,-1,2,5,8,11,14\]
 satisfies
-\[(-10)^2+(-7)^2+(-4)^2+(-1)^2+2^2+5^2+8^2+11^2+14^2=24^2.\]
+\[\begin{aligned}
+&(-10)^2+(-7)^2+(-4)^2+(-1)^2\\
+&+2^2+5^2+8^2+11^2+14^2=24^2.
+\end{aligned}\]
 Hence the smallest possible value is \(24\).`,
   },
   // 2024 FAMAT State Convention — Calculus Individual Test.
@@ -1492,7 +1580,8 @@ Hence the smallest possible value is \(24\).`,
 question: String.raw`Legosi asks Louis to find the value of \(c_1\) satisfying the mean value theorem for derivatives for the function \(f(x)=x^2\) on the interval \([0,1]\), but Louis mishears him and instead finds the value \(c_2\) satisfying the mean value theorem for integrals for the same function and interval. Find \(c_1c_2\).`,
     choices: [String.raw`\(\frac{\sqrt3}{6}\)`, String.raw`\(\frac14\)`, String.raw`\(\frac16\)`, String.raw`\(\frac{\sqrt3}{3}\)`, "NOTA"],
     answer: "A",
-solution: String.raw`For the mean value theorem for derivatives, we want the value \(c_1\) such that \(f'(c_1)=\frac{f(1)-f(0)}{1-0}\), or \(2c_1=1\Rightarrow c_1=\frac12\). For the mean value theorem for integrals, we want the value \(c_2\) such that \(c_2^2=f(c_2)=\frac1{1-0}\int_0^1x^2\,dx=\frac13\), so \(c_2=\frac{\sqrt3}{3}\). Thus \(c_1c_2=\boxed{\frac{\sqrt3}{6}}\).`,
+solution: String.raw`These theorems average two different quantities. The derivative version matches the secant slope to a tangent slope. The integral version matches the rectangle height to the mean height of the graph. Here the area is \([x^3/3]_0^1=1/3\), and only the positive square root of that height belongs to \([0,1]\).
+For the mean value theorem for derivatives, we want the value \(c_1\) such that \(f'(c_1)=\frac{f(1)-f(0)}{1-0}\), or \(2c_1=1\Rightarrow c_1=\frac12\). For the mean value theorem for integrals, we want the value \(c_2\) such that \(c_2^2=f(c_2)=\frac1{1-0}\int_0^1x^2\,dx=\frac13\), so \(c_2=\frac{\sqrt3}{3}\). Thus \(c_1c_2=\boxed{\frac{\sqrt3}{6}}\).`,
   },
   {
     id: 10178,
@@ -1522,7 +1611,9 @@ The added continuity assumption is necessary: the two limits in the original pap
 question: String.raw`If \(f(x)=x^2+2x-\frac1x\), compute \(f'(2)\).`,
     choices: [String.raw`\(\frac{23}{4}\)`, String.raw`\(\frac{13}{2}\)`, String.raw`\(\frac{25}{4}\)`, String.raw`\(\frac{11}{2}\)`, "NOTA"],
     answer: "C",
-solution: String.raw`We compute \(f'(x)=2x+2+\frac1{x^2}\), and plugging in \(x=2\) gives \(2(2)+2+\frac1{2^2}=\boxed{\frac{25}{4}}\).`,
+solution: String.raw`Rewrite \(-1/x\) as \(-x^{-1}\). The power rule brings down a factor of \(-1\), so the two negatives cancel and the exponent becomes \(-2\). The other two derivatives are \(2x\) and \(2\).
+We compute \(f'(x)=2x+2+\frac1{x^2}\), and plugging in \(x=2\) gives \(2(2)+2+\frac1{2^2}=\boxed{\frac{25}{4}}\).
+Equivalently, the three contributions at \(2\) are \(4\), \(2\), and \(1/4\), whose sum is \(6+1/4\).`,
   },
   {
     id: 10180,
@@ -1535,7 +1626,9 @@ solution: String.raw`We compute \(f'(x)=2x+2+\frac1{x^2}\), and plugging in \(x=
 question: String.raw`If \(f(1)=2\), \(f'(1)=3\), \(g(1)=-1\), and \(g'(1)=-2\), compute \(\frac{d}{dx}[f(x)g(x)]\) at \(x=1\).`,
     choices: ["9", "−7", "6", "−8", "NOTA"],
     answer: "B",
-solution: String.raw`By the product rule, \(\frac{d}{dx}[f(x)g(x)]=f'(x)g(x)+f(x)g'(x)\), and plugging in \(x=1\) gives \(3(-1)+2(-2)=\boxed{-7}\).`,
+solution: String.raw`Both factors change with \(x\). Differentiate the first while keeping the second at its original value, then add the contribution obtained by interchanging their roles. The first term uses \(f'(1)\) with \(g(1)\) and the second uses \(f(1)\) with \(g'(1)\).
+By the product rule, \(\frac{d}{dx}[f(x)g(x)]=f'(x)g(x)+f(x)g'(x)\), and plugging in \(x=1\) gives \(3(-1)+2(-2)=\boxed{-7}\).
+Thus the two contributions are \(-3\) and \(-4\).`,
   },
   {
     id: 10181,
@@ -1548,7 +1641,8 @@ solution: String.raw`By the product rule, \(\frac{d}{dx}[f(x)g(x)]=f'(x)g(x)+f(x
 question: String.raw`If \(f(2)=1\), \(f(4)=2\), \(f'(2)=-1\), and \(f'(4)=-2\), compute \(\frac{d}{dx}[(f(x^2))^2]\) at \(x=2\).`,
     choices: ["−32", "−16", "−8", "−4", "NOTA"],
     answer: "A",
-solution: String.raw`By the chain rule, \(\frac{d}{dx}[(f(x^2))^2]=2f(x^2)f'(x^2)(2x)\), and plugging in \(x=2\) gives \(2(2)(-2)(4)=\boxed{-32}\).`,
+solution: String.raw`There are two squaring operations. Differentiating the outer square gives \(2f(x^2)\) times the derivative of \(f(x^2)\). That derivative in turn requires \(f'(x^2)\) multiplied by \(2x\). At \(x=2\) both table lookups use the input \(4\).
+By the chain rule, \(\frac{d}{dx}[(f(x^2))^2]=2f(x^2)f'(x^2)(2x)\), and plugging in \(x=2\) gives \(2(2)(-2)(4)=\boxed{-32}\).`,
   },
   {
     id: 10182,
@@ -1561,7 +1655,8 @@ solution: String.raw`By the chain rule, \(\frac{d}{dx}[(f(x^2))^2]=2f(x^2)f'(x^2
 question: String.raw`If \(\int_0^1f(x)\,dx=4\), compute \(\displaystyle\int_0^1xf(x^2)\,dx\).`,
     choices: ["16", "4", "8", "2", "NOTA"],
     answer: "D",
-solution: String.raw`Substituting \(u=x^2\), \(du=2x\,dx\) gives \(\frac12\int_0^1f(u)\,du=\frac12\int_0^1f(x)\,dx=\frac12(4)=\boxed{2}\).`,
+solution: String.raw`The argument of \(f\) is \(x^2\), whose derivative is twice the factor \(x\) outside. Thus \(x\,dx=du/2\) for \(u=x^2\). The endpoints stay \(0\) and \(1\) after squaring, so we can use the given area directly. The name of the variable inside a definite integral is immaterial.
+Substituting \(u=x^2\), \(du=2x\,dx\) gives \(\frac12\int_0^1f(u)\,du=\frac12\int_0^1f(x)\,dx=\frac12(4)=\boxed{2}\).`,
   },
   {
     id: 10183,
@@ -1574,7 +1669,8 @@ solution: String.raw`Substituting \(u=x^2\), \(du=2x\,dx\) gives \(\frac12\int_0
 question: String.raw`If \(\int_0^1f(x)\,dx=2\) and \(\int_0^1f(2x)\,dx=3\), compute \(\displaystyle\int_1^2f(x)\,dx\).`,
     choices: ["4", "1", "5", "8", "NOTA"],
     answer: "A",
-solution: String.raw`Substituting \(u=2x\) into the second integral gives \(\frac12\int_0^2f(u)\,du=3\Rightarrow\int_0^2f(x)\,dx=6\), so \(\int_1^2f(x)\,dx=\int_0^2f(x)\,dx-\int_0^1f(x)\,dx=6-2=\boxed{4}\).`,
+solution: String.raw`In the integral with \(f(2x)\), the argument runs from \(0\) to \(2\) while \(x\) travels only from \(0\) to \(1\). With \(u=2x\), we have \(dx=du/2\), so the measured area is half of the integral over \([0,2]\). Split that full interval at \(1\) to isolate the requested part.
+Substituting \(u=2x\) into the second integral gives \(\frac12\int_0^2f(u)\,du=3\Rightarrow\int_0^2f(x)\,dx=6\), so \(\int_1^2f(x)\,dx=\int_0^2f(x)\,dx-\int_0^1f(x)\,dx=6-2=\boxed{4}\).`,
   },
   {
     id: 10184,
@@ -1590,8 +1686,10 @@ question: String.raw`Find the total area of all finite regions bounded by the gr
 solution: String.raw`Factoring \(x-x^3=x(1+x)(1-x)\), we have roots at \(x=-1,0,1\), thus the finite regions are for \(-1\le x\le0\) and \(0\le x\le1\). We can compute \(\int_{-1}^0(x-x^3)\,dx=\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_{-1}^0=-\frac14\) and \(\int_0^1(x-x^3)\,dx=\left[\frac{x^2}{2}-\frac{x^4}{4}\right]_0^1=\frac14\), so each region has an area of \(\frac14\), for a total area of \(\boxed{\frac12}\).
 
 The source computes with \(x-x^3\), the negative of the curve in the question. Reflecting a curve across the \(x\)-axis preserves its bounded areas. Equivalently, use the original function directly:
-\[\text{Area}=\int_{-1}^0(x^3-x)\,dx-\int_0^1(x^3-x)\,dx
-=\frac14+\frac14=\frac12.\]
+\[\begin{aligned}
+&\text{Area}=\int_{-1}^0(x^3-x)\,dx-\int_0^1(x^3-x)\,dx\\
+&=\frac14+\frac14=\frac12.
+\end{aligned}\]
 The minus sign on the second integral is essential because that part of the original curve is below the axis.`,
   },
   {
@@ -1605,7 +1703,9 @@ The minus sign on the second integral is essential because that part of the orig
 question: String.raw`Find the \(y\)-intercept of the tangent line to the graph of \(x^3+y^3=9\) at the point \((1,2)\).`,
     choices: [String.raw`\(\frac94\)`, String.raw`\(-\frac14\)`, String.raw`\(\frac14\)`, String.raw`\(\frac74\)`, "NOTA"],
     answer: "A",
-solution: String.raw`Implicit differentiation gives \(3x^2+3y^2y'=0\Rightarrow y'=-\frac{x^2}{y^2}\). Plugging in \((1,2)\) gives \(y'=-\frac14\), so the tangent line takes the form \(x+4y=9\). Plugging in \(x=0\) gives \(\boxed{\frac94}\) as the \(y\)-intercept.`,
+solution: String.raw`When differentiating \(y^3\), the chain rule introduces \(dy/dx\) because \(y\) changes along the curve.
+Implicit differentiation gives \(3x^2+3y^2y'=0\Rightarrow y'=-\frac{x^2}{y^2}\). Plugging in \((1,2)\) gives \(y'=-\frac14\), so the tangent line takes the form \(x+4y=9\). Plugging in \(x=0\) gives \(\boxed{\frac94}\) as the \(y\)-intercept.
+To get the line from the slope, use \(y-2=-\frac14(x-1)\). Multiplying by \(4\) and gathering terms gives \(4y-8=-x+1\), hence \(x+4y=9\).`,
   },
   {
     id: 10186,
@@ -1618,8 +1718,12 @@ solution: String.raw`Implicit differentiation gives \(3x^2+3y^2y'=0\Rightarrow y
 question: String.raw`Jack is taking a calculus test, and one of the problems is asking him to compute \(\displaystyle\lim_{x\to3}\frac{x^2+2x-\square}{x-3}\)... oh no! The problem is smudged, and he can’t read it! Given that the smudged value “\(\square\)” is such that the limit exists (which, in particular, means it is finite), what is the correct answer to the problem?`,
     choices: ["8", "−2", "0", "15", "NOTA"],
     answer: "A",
-solution: String.raw`We want the numerator, when factored, to have an \(x-3\) term to cancel out of the denominator. Thus 3 is a root of \(x^2+2x-\square\), so \(3^2+2(3)-\square=0\Rightarrow\square=15\). Thus we want
-\[\lim_{x\to3}\frac{x^2+2x-15}{x-3}=\lim_{x\to3}\frac{(x+5)(x-3)}{x-3}=\lim_{x\to3}x+5=\boxed{8}.\]`,
+solution: String.raw`As \(x\) approaches \(3\), the denominator goes to zero. A nonzero limiting numerator would make the quotient unbounded. Since the numerator is a continuous polynomial, its value at \(3\) must therefore be zero. This determines the missing constant before we evaluate the limit.
+We want the numerator, when factored, to have an \(x-3\) term to cancel out of the denominator. Thus 3 is a root of \(x^2+2x-\square\), so \(3^2+2(3)-\square=0\Rightarrow\square=15\). Thus we want
+\[\begin{aligned}
+&\lim_{x\to3}\frac{x^2+2x-15}{x-3}=\lim_{x\to3}\frac{(x+5)(x-3)}{x-3}\\
+&=\lim_{x\to3}x+5=\boxed{8}.
+\end{aligned}\]`,
   },
   {
     id: 10187,
@@ -1647,7 +1751,8 @@ To verify the global maximum, revenue is nonnegative on \([0,36]\), so squaring 
 question: String.raw`If \(S\) is a set of real numbers, the supremum of \(S\), denoted \(\sup(S)\), is the “least upper bound” of \(S\); that is, the smallest value of \(y\) such that for all \(x\) in \(S\), \(x\le y\). The infimum of \(S\), denoted \(\inf(S)\), is the “greatest lower bound” of \(S\); that is, the largest value of \(y\) such that for all \(x\) in \(S\), \(y\le x\). If \(S\) is the set of all real \(x\) such that \(2<x^2<3\), compute \(\sup(S)\cdot\inf(S)\).`,
     choices: [String.raw`\(\sqrt6\)`, "3", "2", String.raw`\(-\sqrt6\)`, "NOTA"],
     answer: "E",
-solution: String.raw`\(S\) is the set of all \(x\) such that \(-\sqrt3<x<-\sqrt2\) or \(\sqrt2<x<\sqrt3\). The smallest upper bound (supremum) of this set is \(\sqrt3\), and the greatest lower bound (infimum) of this set is \(-\sqrt3\), the product of which is \(\boxed{-3}\). Thus the answer is NOTA.`,
+solution: String.raw`Taking roots first gives \(\sqrt2<|x|<\sqrt3\). Both signs of \(x\) are allowed. Although the endpoints are excluded, points in the set can come arbitrarily close to the two outer endpoints, so neither bound can be moved inward.
+\(S\) is the set of all \(x\) such that \(-\sqrt3<x<-\sqrt2\) or \(\sqrt2<x<\sqrt3\). The smallest upper bound (supremum) of this set is \(\sqrt3\), and the greatest lower bound (infimum) of this set is \(-\sqrt3\), the product of which is \(\boxed{-3}\). Thus the answer is NOTA.`,
   },
   {
     id: 10189,
@@ -1663,15 +1768,22 @@ question: String.raw`Compute \(\displaystyle\lim_{x\to0}\frac{\sin(x)-\tan(x)}{x
 solution: String.raw`The limit takes the form \(\frac00\), so we apply L’Hôpital’s rule to get
 \[\lim_{x\to0}\frac{\sin(x)-\tan(x)}{x^3}=\lim_{x\to0}\frac{\cos(x)-\sec^2(x)}{3x^2}.\]
 This also takes the form \(\frac00\), so we apply L’Hôpital’s rule again to get
-\[\lim_{x\to0}\frac{\cos(x)-\sec^2(x)}{3x^2}=\lim_{x\to0}\frac{-\sin(x)-2\sec^2(x)\tan(x)}{6x}.\]
+\[\begin{aligned}
+&\lim_{x\to0}\frac{\cos(x)-\sec^2(x)}{3x^2}\\
+&=\lim_{x\to0}\frac{-\sin(x)-2\sec^2(x)\tan(x)}{6x}.
+\end{aligned}\]
 This once again takes the form \(\frac00\), so we apply L’Hôpital’s rule one last time to get
-\[\lim_{x\to0}\frac{-\sin(x)-2\sec^2(x)\tan(x)}{6x}
-=\lim_{x\to0}\frac{-\cos(x)-2\sec^4(x)-4\sec^2(x)\tan^2(x)}6
-=-\frac36=\boxed{-\frac12}.\]
+\[\begin{aligned}
+&\lim_{x\to0}\frac{-\sin(x)-2\sec^2(x)\tan(x)}{6x}\\
+&=\lim_{x\to0}\frac{-\cos(x)-2\sec^4(x)-4\sec^2(x)\tan^2(x)}6\\
+&=-\frac36=\boxed{-\frac12}.
+\end{aligned}\]
 Alternatively, if you know the series expansions of sin and tan, you can compute
-\[\lim_{x\to0}\frac{\sin(x)-\tan(x)}{x^3}
-=\lim_{x\to0}\frac{(x-\frac{x^3}6+O(x^5))-(x+\frac{x^3}3+O(x^5))}{x^3}
-=\lim_{x\to0}\frac{-\frac12x^3+O(x^5)}{x^3}=\boxed{-\frac12}.\]`,
+\[\begin{aligned}
+&\lim_{x\to0}\frac{\sin(x)-\tan(x)}{x^3}\\
+&=\lim_{x\to0}\frac{(x-\frac{x^3}6+O(x^5))-(x+\frac{x^3}3+O(x^5))}{x^3}\\
+&=\lim_{x\to0}\frac{-\frac12x^3+O(x^5)}{x^3}=\boxed{-\frac12}.
+\end{aligned}\]`,
   },
   {
     id: 10190,
@@ -1684,7 +1796,8 @@ Alternatively, if you know the series expansions of sin and tan, you can compute
 question: String.raw`Collot thinks of a positive integer \(n\) and wants to approximate \(\sqrt n\). To do this, he uses a tangent line approximation to the graph of \(y=\sqrt x\) at the point \((25,5)\). If the value of his approximation is \(\frac{28}5\), what is \(n\)?`,
     choices: ["29", "30", "31", "28", "NOTA"],
     answer: "C",
-solution: String.raw`The slope of the tangent line to \(y=\sqrt x\) at \(x=25\) is \(\frac1{2\sqrt{25}}=\frac1{10}\). Thus the equation of the tangent line in question is \(y-5=\frac1{10}(x-25)\). We are interested in the value of \(x\) that gives \(y=\frac{28}5\). Plugging in \(y=\frac{28}5\) gives \(x=\boxed{31}\).`,
+solution: String.raw`The slope of the tangent line to \(y=\sqrt x\) at \(x=25\) is \(\frac1{2\sqrt{25}}=\frac1{10}\). Thus the equation of the tangent line in question is \(y-5=\frac1{10}(x-25)\). We are interested in the value of \(x\) that gives \(y=\frac{28}5\). Plugging in \(y=\frac{28}5\) gives \(x=\boxed{31}\).
+Explicitly, the required vertical change from the point of tangency is \(28/5-5=3/5\). At a slope of \(1/10\) this takes a horizontal change of \((3/5)/(1/10)=6\). Hence \(n=25+6\). Squaring the given height would use the exact curve instead of its tangent approximation.`,
   },
   {
     id: 10191,
@@ -1697,9 +1810,14 @@ solution: String.raw`The slope of the tangent line to \(y=\sqrt x\) at \(x=25\) 
 question: String.raw`Evaluate \(\displaystyle\int_1^9\frac1{(8x+27)\sqrt{2x+7}}\,dx\).`,
     choices: [String.raw`\(\frac12\ln\frac{63}{55}\)`, String.raw`\(\frac12\ln\frac{51}{19}\)`, String.raw`\(\frac14\ln\frac{63}{55}\)`, String.raw`\(\frac14\ln\frac{51}{19}\)`, "NOTA"],
     answer: "C",
-solution: String.raw`Substitute \(u=\sqrt{2x+7}\), \(du=\frac1{\sqrt{2x+7}}\,dx\) to get \(\int_3^5\frac1{4u^2-1}\,du\). Factoring \(4u^2-1=(2u+1)(2u-1)\), partial fraction decomposition gives \(\frac1{4u^2-1}=\frac{1/2}{2u-1}-\frac{1/2}{2u+1}\). Integrating gives
-\[\left[\frac14\ln(2u-1)-\frac14\ln(2u+1)\right]_3^5
-=\frac14(\ln(9)-\ln(5)-\ln(11)+\ln(7))=\boxed{\frac14\ln\left(\frac{63}{55}\right)}.\]`,
+solution: String.raw`The radical suggests the substitution because \(8x+27=4(2x+7)-1\). With \(u=\sqrt{2x+7}\) this becomes \(4u^2-1\), and the radical in the denominator is absorbed by \(du\). The endpoint values are \(\sqrt9=3\) and \(\sqrt{25}=5\).
+Substitute \(u=\sqrt{2x+7}\), \(du=\frac1{\sqrt{2x+7}}\,dx\) to get \(\int_3^5\frac1{4u^2-1}\,du\). Factoring \(4u^2-1=(2u+1)(2u-1)\), partial fraction decomposition gives \(\frac1{4u^2-1}=\frac{1/2}{2u-1}-\frac{1/2}{2u+1}\). Integrating gives
+\[\begin{aligned}
+&\left[\frac14\ln(2u-1)-\frac14\ln(2u+1)\right]_3^5\\
+&=\frac14(\ln(9)-\ln(5)-\ln(11)+\ln(7))\\
+&=\boxed{\frac14\ln\left(\frac{63}{55}\right)}.
+\end{aligned}\]
+Each logarithm has an extra factor \(1/2\) from integrating a reciprocal with inner slope \(2\).`,
   },
   {
     id: 10192,
@@ -1713,8 +1831,10 @@ question: String.raw`Let \(f(n)=\sqrt{2\pi n}\left(\frac ne\right)^n\). Stirling
     choices: [String.raw`\(\frac1e\)`, "0", "1", String.raw`\(\frac12\)`, "NOTA"],
     answer: "A",
 solution: String.raw`Using Stirling’s approximation, the limit becomes
-\[\lim_{n\to\infty}\frac{(\sqrt{2\pi n}(n/e)^n)^{1/n}}n
-=\lim_{n\to\infty}(2\pi)^{1/(2n)}(n)^{1/(2n)}\cdot\left(\frac1e\right).\]
+\[\begin{aligned}
+&\lim_{n\to\infty}\frac{(\sqrt{2\pi n}(n/e)^n)^{1/n}}n\\
+&=\lim_{n\to\infty}(2\pi)^{1/(2n)}(n)^{1/(2n)}\cdot\left(\frac1e\right).
+\end{aligned}\]
 The first term clearly goes to 1 and the third is constant \(\frac1e\), so it suffices to look at the second. Let \(L=\lim_{n\to\infty}n^{1/(2n)}\Rightarrow\ln(L)=\lim_{n\to\infty}\frac{\ln(n)}{2n}=0\Rightarrow L=1\).
 So the original limit is \(1\cdot1\cdot\frac1e=\boxed{\frac1e}\).
 
@@ -1745,7 +1865,10 @@ III: By the root test and \(\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n=\frac1e<1\) (f
 
 IV: By the inequality \(e^x\ge1+x\), we have \(e^{1/n}-1\ge\frac1n\), so \(\sum_{n=1}^{\infty}(e^{1/n}-1)\ge\sum_{n=1}^{\infty}\frac1n\), which diverges, so the original series diverges as well.
 
-Therefore, the series that converge are \(\boxed{\text{I and III only}}\).`,
+Therefore, the series that converge are \(\boxed{\text{I and III only}}\).
+For II, \(\ln n/n\to0\) by L’Hôpital’s rule on the corresponding real function, so \(n/\ln n\) grows without bound. For III there is also a direct check without Stirling’s formula. If \(a_n=n!/n^n\), then
+\[\frac{a_{n+1}}{a_n}=\left(\frac{n}{n+1}\right)^n=(1+1/n)^{-n}\to e^{-1}<1.\]
+Thus the ratio test confirms convergence.`,
   },
   {
     id: 10194,
@@ -1777,21 +1900,26 @@ Each zero at a multiple of \(2\pi\) creates an improper integral, not a divergen
 question: String.raw`Evaluate \(\displaystyle\int_0^{1/2024}\sqrt{\frac1x-2024}\,dx\).`,
     choices: [String.raw`\(\frac{\pi\sqrt{506}}{506}\)`, String.raw`\(\frac{\pi\sqrt{506}}{4048}\)`, String.raw`\(\frac{\pi\sqrt{506}}{2024}\)`, String.raw`\(\frac{\pi\sqrt{506}}{1012}\)`, "NOTA"],
     answer: "C",
-solution: String.raw`Substitute \(x=\frac u{2024}\) to get
-\[\int_0^{1/2024}\sqrt{\frac1x-2024}\,dx
-=\frac1{2024}\int_0^1\sqrt{\frac{2024}u-2024}\,du
-=\frac1{\sqrt{2024}}\int_0^1\sqrt{\frac1u-1}\,du
-=\frac1{\sqrt{2024}}\int_0^1\frac{\sqrt{1-u}}{\sqrt u}\,du.\]
+solution: String.raw`The endpoint \(0\) is improper. On the given interval the integrand lies between zero and \(1/\sqrt x\), whose integral from \(0\) to \(b\) equals \(2\sqrt b\). Comparison proves convergence, so we can substitute first with a positive lower endpoint and then let it approach zero. The first substitution scales the interval to unit length. In the second, \(u=v^2\) gives \(du=2v\,dv\), canceling the factor \(\sqrt u\) in the denominator.
+Substitute \(x=\frac u{2024}\) to get
+\[\begin{aligned}
+&\int_0^{1/2024}\sqrt{\frac1x-2024}\,dx\\
+&=\frac1{2024}\int_0^1\sqrt{\frac{2024}u-2024}\,du\\
+&=\frac1{\sqrt{2024}}\int_0^1\sqrt{\frac1u-1}\,du\\
+&=\frac1{\sqrt{2024}}\int_0^1\frac{\sqrt{1-u}}{\sqrt u}\,du.
+\end{aligned}\]
 Then substitute \(v=u^{1/2}\) to get
 \[\frac1{\sqrt{2024}}\int_0^1 2\sqrt{1-v^2}\,dv
 =\frac{2(\pi/4)}{\sqrt{2024}}=\boxed{\frac{\pi\sqrt{506}}{2024}},\]
 where the \(\frac\pi4\) comes from \(y=\sqrt{1-x^2}\) being a quarter circle between \(x=0\) and \(x=1\).
 Alternatively, if you’re familiar with the Gamma and Beta functions, then
-\[\frac1{\sqrt{2024}}\int_0^1\frac{\sqrt{1-u}}{\sqrt u}\,du
-=\frac1{\sqrt{2024}}B\left(\frac32,\frac12\right)
-=\frac1{\sqrt{2024}}\frac{\Gamma(3/2)\Gamma(1/2)}{\Gamma(2)}
-=\frac1{\sqrt{2024}}\frac{(\frac12\sqrt\pi)(\sqrt\pi)}1
-=\boxed{\frac{\pi\sqrt{506}}{2024}}.\]`,
+\[\begin{aligned}
+&\frac1{\sqrt{2024}}\int_0^1\frac{\sqrt{1-u}}{\sqrt u}\,du
+=\frac1{\sqrt{2024}}B\left(\frac32,\frac12\right)\\
+&=\frac1{\sqrt{2024}}\frac{\Gamma(3/2)\Gamma(1/2)}{\Gamma(2)}\\
+&=\frac1{\sqrt{2024}}\frac{(\frac12\sqrt\pi)(\sqrt\pi)}1
+=\boxed{\frac{\pi\sqrt{506}}{2024}}.
+\end{aligned}\]`,
   },
   {
     id: 10196,
@@ -1828,11 +1956,16 @@ question: String.raw`Given that \(\ln(2)\approx0.693\), \(\ln(3)\approx1.099\), 
     choices: ["0.000287", "0.000119", "0.000283", "0.000104", "NOTA"],
     answer: "B",
 solution: String.raw`Letting \(1000=n\), the sum in question is equivalent to \(\sum_{i=2n}^{3n-1}\frac1{i^2+in}\), noticing the resemblance to a Riemann sum, we manipulate to get
-\[\sum_{i=2n}^{3n-1}\frac1{i^2+in}
-=\frac1{n^2}\sum_{i=2n}^{3n-1}\frac1{(i/n)^2+(i/n)}
-=\frac1n\left(\frac1n\sum_{i=2n}^{3n-1}\frac1{(i/n)^2+(i/n)}\right).\]
+\[\begin{aligned}
+&\sum_{i=2n}^{3n-1}\frac1{i^2+in}
+=\frac1{n^2}\sum_{i=2n}^{3n-1}\frac1{(i/n)^2+(i/n)}\\
+&=\frac1n\left(\frac1n\sum_{i=2n}^{3n-1}\frac1{(i/n)^2+(i/n)}\right).
+\end{aligned}\]
 This latter term is a left-hand Riemann sum of the function \(\frac1{x^2+x}\) on the interval \((2,3)\) with \(n\) equal subintervals. As \(n\) grows large, the latter term approaches \(\int_2^3\frac1{x^2+x}\,dx\). Partial fraction decomposition yields \(\frac1{x^2+x}=\frac1x-\frac1{x+1}\), and integrating yields
-\[[\ln(x)-\ln(x+1)]_2^3=\ln\left(\frac98\right)=2\ln(3)-3\ln(2)\approx0.119\]
+\[\begin{aligned}
+&[\ln(x)-\ln(x+1)]_2^3=\ln\left(\frac98\right)\\
+&=2\ln(3)-3\ln(2)\approx0.119
+\end{aligned}\]
 using the given approximation. But we will need to account for the leading \(\frac1n\), which is \(\frac1{1000}\) in the actual sum. Multiplying it in gives \(\boxed{0.000119}\).
 
 For reference, the actual value of the sum is approximately \(0.00011782\ldots\).
@@ -1858,13 +1991,22 @@ question: String.raw`Consider the differential equation \(y'+\frac y{x^2}=\frac1
     choices: [String.raw`\(\frac32+\sqrt e\)`, String.raw`\(\frac12+\frac3{\sqrt e}\)`, String.raw`\(\frac12+3\sqrt e\)`, String.raw`\(\frac32+\frac1{\sqrt e}\)`, "NOTA"],
     answer: "D",
 solution: String.raw`Considering the hint, we want a function \(I(x)\) such that
-\[y'I(x)+\frac{yI(x)}{x^2}=y'I(x)+yI'(x)\Rightarrow\frac{I(x)}{x^2}=I'(x).\]
+\[\begin{aligned}
+&y'I(x)+\frac{yI(x)}{x^2}=y'I(x)+yI'(x)\\
+&\Rightarrow\frac{I(x)}{x^2}=I'(x).
+\end{aligned}\]
 This is a separable differential equation, and we can get
-\[\frac{I'(x)}{I(x)}=\frac1{x^2}\Rightarrow\ln(I(x))=-\frac1x+C\Rightarrow I(x)=Ce^{-1/x}.\]
+\[\begin{aligned}
+&\frac{I'(x)}{I(x)}=\frac1{x^2}\Rightarrow\ln(I(x))\\
+&=-\frac1x+C\Rightarrow I(x)=Ce^{-1/x}.
+\end{aligned}\]
 Multiplying the original equation through by \(I(x)\) (letting \(C=1\) because it doesn’t matter), we get
 \[y'e^{-1/x}+\frac{ye^{-1/x}}{x^2}=\frac{e^{-1/x}}{x^3}.\]
 By construction, the LHS is \([ye^{-1/x}]'\), which integrates to \(ye^{-1/x}\). The RHS then becomes \(\int\frac{e^{-1/x}}{x^3}\,dx\). Letting \(u=-\frac1x\), we get \(\int-ue^u\,du\), which integrates by parts to \(-ue^u+e^u+C\), so plugging back in gives
-\[ye^{-1/x}=\frac1xe^{-1/x}+e^{-1/x}+C\Rightarrow y=\frac1x+1+Ce^{1/x}.\]
+\[\begin{aligned}
+&ye^{-1/x}=\frac1xe^{-1/x}+e^{-1/x}+C\\
+&\Rightarrow y=\frac1x+1+Ce^{1/x}.
+\end{aligned}\]
 \(y(1)=3\) gives \(C=\frac1e\), so \(y(2)=\frac12+1+(e^{-1})(e^{1/2})=\boxed{\frac32+\frac1{\sqrt e}}\).`,
   },
   {
@@ -1879,14 +2021,18 @@ question: String.raw`One of Legom’s eggs can be modeled by the equation \(x^2+
     choices: [String.raw`\(\frac{4\pi}{35}\)`, String.raw`\(\frac{8\pi}{15}\)`, String.raw`\(\frac{4\pi}{15}\)`, String.raw`\(\frac{8\pi}{35}\)`, "NOTA"],
     answer: "A",
 solution: String.raw`The \(x^2+y^2\) implies circular symmetry, so we can express the egg as a solid of revolution about the \(z\) axis. In particular, we can revolve the graph of \(x^2=z(1-z)^{3/2}\) about the \(z\)-axis to get the desired solid. Using the disk/washer method, the desired volume is \(\pi\int_0^1x^2\,dz=\pi\int_0^1z(1-z)^{3/2}\,dz\). Substitute \(u=1-z\) to get
-\[\pi\int_0^1(1-u)u^{3/2}\,du=\pi\int_0^1(u^{3/2}-u^{5/2})\,du
-=\pi\left[\frac25u^{5/2}-\frac27u^{7/2}\right]_0^1=\boxed{\frac{4\pi}{35}}.\]
+\[\begin{aligned}
+&\pi\int_0^1(1-u)u^{3/2}\,du=\pi\int_0^1(u^{3/2}-u^{5/2})\,du\\
+&=\pi\left[\frac25u^{5/2}-\frac27u^{7/2}\right]_0^1=\boxed{\frac{4\pi}{35}}.
+\end{aligned}\]
 Alternatively, if you’re familiar with the Gamma and Beta functions, you can compute
-\[\pi\int_0^1z(1-z)^{3/2}\,dz
-=\pi B\left(2,\frac52\right)
-=\pi\frac{\Gamma(2)\Gamma(5/2)}{\Gamma(9/2)}
+\[\begin{aligned}
+&\pi\int_0^1z(1-z)^{3/2}\,dz
+=\pi B\left(2,\frac52\right)\\
+&=\pi\frac{\Gamma(2)\Gamma(5/2)}{\Gamma(9/2)}
 =\pi\frac{(1)(\frac32)(\frac12)\sqrt\pi}{(\frac72)(\frac52)(\frac32)(\frac12)\sqrt\pi}
-=\boxed{\frac{4\pi}{35}}.\]`,
+=\boxed{\frac{4\pi}{35}}.
+\end{aligned}\]`,
   },
   {
     id: 10200,
@@ -1902,7 +2048,8 @@ question: String.raw`For \(0<a<1\), consider the triangle formed by the tangent 
 solution: String.raw`The derivative of \(y=\sqrt[3]x\) at \((a,\sqrt[3]a)\) is \(\frac13a^{-2/3}\), so the tangent line can be written in standard form as
 \[x-3a^{2/3}y=-2a,\]
 the intercepts of which are \((-2a,0)\) and \((0,\frac23a^{1/3})\). The third vertex of the triangle is \((0,0)\), so the area of the triangle is \(\frac12(2a)(\frac23a^{1/3})=\frac23a^{4/3}\). To find the average value over \(0<a<1\) we compute
-\[\frac1{1-0}\int_0^1\frac23a^{4/3}\,da=\boxed{\frac27}.\]`,
+\[\frac1{1-0}\int_0^1\frac23a^{4/3}\,da=\boxed{\frac27}.\]
+The negative intercept contributes a positive base length \(|-2a|=2a\). For the average, the power rule gives \(\frac23[a^{7/3}/(7/3)]_0^1=(2/3)(3/7)=2/7\).`,
   },
   {
     id: 10201,
@@ -1918,7 +2065,10 @@ question: String.raw`The base of a 7 meter long ladder is fixed to the ground at
 solution: String.raw`Consider the labeling as shown in the diagram.
 [[solution-diagram:mu-201]]
 The law of cosines gives \(a^2=b^2+c^2-2bc\cos(A)\), and we can plug in \(a=7\), \(b=5\), \(A=\frac{2\pi}3\) to get \(24=c^2+5c\Rightarrow c=3,-8\), of which only \(c=3\) makes sense. Differentiation gives
-\[2aa'=2bb'+2cc'-2bc'\cos(A)-2b'c\cos(A)+2bc\sin(A)A'.\]
+\[\begin{aligned}
+&2aa'=2bb'+2cc'-2bc'\cos(A)\\
+&-2b'c\cos(A)+2bc\sin(A)A'.
+\end{aligned}\]
 Plugging in \(a=7\), \(b=5\), \(c=3\), \(A=\frac{2\pi}3\), \(a'=b'=0\), and \(A'=2\) gives \(0=0+6c'+5c'+30\sqrt3\), so \(c'=-\frac{30\sqrt3}{11}\). The desired speed is precisely \(|c'|=\boxed{\frac{30\sqrt3}{11}}\).
 
 The quantity \(c\) is the distance measured along the tree from its fixed base to the ladder's contact point. Thus \(c'<0\) means the ladder slides toward the tree's base. This is the along-tree sliding speed; it is not the magnitude of the contact point's full ground-frame velocity, which also includes motion from the tree's rotation. Since the problem asks for speed rather than signed velocity, take the absolute value.`,
@@ -1937,18 +2087,25 @@ question: String.raw`Suppose \(\sum_{n=0}^{\infty}a_nx^n\) is the Maclaurin seri
 solution: String.raw`Recalling that \(1-x^3=(1-x)(x^2+x+1)\), we can write \(\frac1{x^2+x+1}=\frac{1-x}{1-x^3}=\frac1{1-x^3}-\frac{x}{1-x^3}\). Expanding the power series for \(\frac1{1-u}\) gives
 \[\frac1{x^2+x+1}=1-x+x^3-x^4+x^6-x^7+\cdots,\]
 so \(a_{3n}=1\), \(a_{3n+1}=-1\), and \(a_{3n+2}=0\). The desired sum is thus
-\[1-\frac1{2^2}+\frac1{2^3}-\frac1{2^5}+\frac1{2^6}-\frac1{2^8}+\cdots
-=\left(1-\frac14\right)\left(1+\frac18+\frac1{64}+\cdots\right)=\frac34\left(\frac1{1-1/8}\right)=\boxed{\frac67}.\]
+\[\begin{aligned}
+&1-\frac1{2^2}+\frac1{2^3}-\frac1{2^5}+\frac1{2^6}-\frac1{2^8}+\cdots\\
+&=\left(1-\frac14\right)\left(1+\frac18+\frac1{64}+\cdots\right)\\
+&=\frac34\left(\frac1{1-1/8}\right)=\boxed{\frac67}.
+\end{aligned}\]
 Alternatively, note that plugging in \(x=\frac1{\sqrt2}\) to our power series gives
 \[\sum_{n=0}^{\infty}\frac{a_{2n}}{2^n}+\sum_{n=0}^{\infty}\frac{a_{2n+1}}{2^n\sqrt2},\]
 while plugging in \(x=-\frac1{\sqrt2}\) gives
 \[\sum_{n=0}^{\infty}\frac{a_{2n}}{2^n}-\sum_{n=0}^{\infty}\frac{a_{2n+1}}{2^n\sqrt2}.\]
 Adding these and dividing by 2 gives our desired sum. But we could also plug these values into \(\frac1{x^2+x+1}\) to get
-\[\frac12\left(\frac1{\frac12+\frac1{\sqrt2}+1}+\frac1{\frac12-\frac1{\sqrt2}+1}\right)
-=\frac12\left(\frac2{3+\sqrt2}+\frac2{3-\sqrt2}\right)=\boxed{\frac67}.\]
+\[\begin{aligned}
+&\frac12\left(\frac1{\frac12+\frac1{\sqrt2}+1}+\frac1{\frac12-\frac1{\sqrt2}+1}\right)\\
+&=\frac12\left(\frac2{3+\sqrt2}+\frac2{3-\sqrt2}\right)=\boxed{\frac67}.
+\end{aligned}\]
 Both substitutions are valid because the geometric expansion converges absolutely for \(|x|<1\), and \(1/\sqrt2<1\). Absolute convergence also permits separating the even and odd terms. In the last simplification,
-\[\frac1{3+\sqrt2}+\frac1{3-\sqrt2}
-=\frac{(3-\sqrt2)+(3+\sqrt2)}{9-2}=\frac67.\]`,
+\[\begin{aligned}
+&\frac1{3+\sqrt2}+\frac1{3-\sqrt2}\\
+&=\frac{(3-\sqrt2)+(3+\sqrt2)}{9-2}=\frac67.
+\end{aligned}\]`,
   },
   {
     id: 10203,
@@ -1977,9 +2134,9 @@ The paper approaches \(7\) with a piecewise linear \(F\), but its corner would m
 \[f_\varepsilon(x)=
 \begin{cases}
 0,&0\le x\le3-\varepsilon,\\
-\dfrac{16(x-3+\varepsilon)}{\varepsilon^2},
+\frac{16(x-3+\varepsilon)}{\varepsilon^2},
 &3-\varepsilon\le x\le3-\varepsilon/2,\\
-\dfrac{16(3-x)}{\varepsilon^2},
+\frac{16(3-x)}{\varepsilon^2},
 &3-\varepsilon/2\le x\le3.
 \end{cases}\]
 It is nonnegative and continuous, and its triangular area is
@@ -2001,7 +2158,8 @@ In fact \(S=[5,7)\): interpolate between \(4/3\) and a spike by \(f_t=(1-t)(4/3)
 question: String.raw`Evaluate \(\displaystyle\int_0^{2\pi}\frac1{1+e^{\sin^3(x)}}\,dx\).`,
     choices: [String.raw`\(\frac{2\pi}{3}\)`, String.raw`\(2\pi\)`, String.raw`\(\pi\)`, String.raw`\(\frac{4\pi}{3}\)`, "NOTA"],
     answer: "C",
-solution: String.raw`Note that
+solution: String.raw`Look for a second angle whose integrand complements the first. Shifting by \(\pi\) reverses the sign of sine and hence also of its cube. The exponential therefore changes from a positive value \(a\) to its reciprocal \(1/a\). The resulting fractions add to \(1/(1+a)+a/(1+a)=1\).
+Note that
 \[\frac1{1+e^{\sin^3(x+\pi)}}=\frac1{1+e^{-\sin^3(x)}}=\frac{e^{\sin^3(x)}}{1+e^{\sin^3(x)}}.\]
 This motivates us to split up the given integral into
 \[\int_0^\pi\frac1{1+e^{\sin^3(x)}}\,dx+\int_\pi^{2\pi}\frac1{1+e^{\sin^3(x)}}\,dx.\]
@@ -2022,8 +2180,10 @@ You may use Stirling’s approximation \(n!\sim\sqrt{2\pi n}(n/e)^n\).`,
     choices: [String.raw`\(\left(\frac{2n}e\right)^n\)`, String.raw`\(\left(\frac ne\right)^n\)`, String.raw`\(\left(\frac ne\right)^n\sqrt n\)`, String.raw`\(\left(\frac{2n}e\right)^n\sqrt n\)`, "NOTA"],
     answer: "B",
 solution: String.raw`Rewrite \(I_{n+1}=\int_{-\infty}^{\infty}x^{2n+1}(xe^{-x^2})\,dx\). Integration by parts yields
-\[I_{n+1}=\left[x^{2n+1}\left(-\frac12e^{-x^2}\right)\right]_{-\infty}^{\infty}
-+\frac{2n+1}{2}\int_{-\infty}^{\infty}x^{2n}e^{-x^2}\,dx.\]
+\[\begin{aligned}
+&I_{n+1}=\left[x^{2n+1}\left(-\frac12e^{-x^2}\right)\right]_{-\infty}^{\infty}\\
+&+\frac{2n+1}{2}\int_{-\infty}^{\infty}x^{2n}e^{-x^2}\,dx.
+\end{aligned}\]
 The boundary term vanishes at both \(-\infty\) and \(+\infty\): exponential decay beats every fixed power of \(x\). All these improper integrals converge for the same reason. Applying integration by parts first on finite intervals and then taking limits is therefore valid. The remaining integral is \(I_n\), so we can simplify to \(I_{n+1}=\frac{2n+1}{2}I_n\). Iterating this yields \(I_n=\frac{(2n-1)(2n-3)\cdots(3)(1)}{2^n}I_0\). The numerator can be written as \(\frac{(2n)!}{2^n(n!)}\) (the denominator removes the even terms), so \(I_n=\frac{(2n)!}{4^n(n!)}I_0\). By Stirling’s approximation, this is approximately
 \[\frac{\sqrt{2\pi(2n)}(2n/e)^{2n}}{4^n\sqrt{2\pi n}(n/e)^n}I_0
 =\frac{\sqrt2\,n^n}{e^n}I_0\]
@@ -2052,7 +2212,8 @@ For this standalone question, the preceding result is
 f(n)=(n/e)^n,\qquad L=\sqrt2 I_0.\]`,
     choices: [String.raw`\(\pi\sqrt2\)`, String.raw`\(\frac{\pi\sqrt2}{2}\)`, String.raw`\(\frac{\sqrt{2\pi}}2\)`, String.raw`\(\sqrt{2\pi}\)`, "NOTA"],
     answer: "D",
-solution: String.raw`Using the work from the previous problem, \(L=\sqrt2 I_0\). From the given integral \(I_0=\sqrt\pi\), so \(L=\sqrt2\sqrt\pi=\boxed{\sqrt{2\pi}}\).
+solution: String.raw`The square roots in Stirling’s formula contribute \(\sqrt{4\pi n}/\sqrt{2\pi n}=\sqrt2\). In the power terms, \((2n/e)^{2n}=4^n(n/e)^{2n}\). Canceling \(4^n\) and one factor of \((n/e)^n\) leaves precisely the scale \(f(n)\) specified in the question.
+Using the work from the previous problem, \(L=\sqrt2 I_0\). From the given integral \(I_0=\sqrt\pi\), so \(L=\sqrt2\sqrt\pi=\boxed{\sqrt{2\pi}}\).
 
 To see the cancellation directly, apply Stirling's approximation to the given formula:
 \[I_n\sim\frac{\sqrt{4\pi n}(2n/e)^{2n}}{4^n\sqrt{2\pi n}(n/e)^n}\sqrt\pi
@@ -2108,11 +2269,15 @@ Determine \(\displaystyle\lim_{x\to-1}[f(x)g(x)]\). Select DNE if you believe th
     },
     choices: ["0", "3", "4", "DNE", "NOTA"],
     answer: "A",
-    solution: String.raw`The limit exists as long as
+    solution: String.raw`A two-sided limit for \(f\) alone fails at the jump, so multiplying two whole limits directly would be invalid. Instead, approach \(-1\) from one direction at a time. In both directions \(g\) tends to zero and \(f\) approaches a finite height.
+The limit exists as long as
 \[\lim_{x\to-1^-}[f(x)g(x)]=\lim_{x\to-1^+}[f(x)g(x)].\]
 From the graphs,
-\[\lim_{x\to-1^-}[f(x)g(x)]=(4)(0)=0,\qquad
-\lim_{x\to-1^+}[f(x)g(x)]=(3)(0)=0.\]
+\[\begin{aligned}
+&\lim_{x\to-1^-}[f(x)g(x)]=(4)(0)=0,\\
+&\qquad
+\lim_{x\to-1^+}[f(x)g(x)]=(3)(0)=0.
+\end{aligned}\]
 Therefore, \(\displaystyle\lim_{x\to-1}[f(x)g(x)]=0\).`,
   },
   {
@@ -2134,7 +2299,8 @@ Determine \(\displaystyle\lim_{x\to0^-}f(g(x))\). Select DNE if you believe the 
     },
     choices: ["1", "3", "4", "DNE", "NOTA"],
     answer: "B",
-    solution: String.raw`\(\displaystyle\lim_{x\to0^-}g(x)=-1\). As this value is approached from above, the outer limit of \(f(x)\) is approached from the right. Thus,
+    solution: String.raw`With a composition, the side from which \(x\) approaches \(0\) determines which branch of \(g\) to read. Follow that branch toward \(0\) from the left. Its heights remain slightly greater than \(-1\), so those heights become inputs just to the right of \(-1\) on the graph of \(f\).
+\(\displaystyle\lim_{x\to0^-}g(x)=-1\). As this value is approached from above, the outer limit of \(f(x)\) is approached from the right. Thus,
 \[\lim_{x\to0^-}f(g(x))=\lim_{x\to-1^+}f(x)=3.\]`,
   },
   {
@@ -2156,7 +2322,8 @@ Determine the product of \(f(-1)\) and \(g(-3)\).`,
     },
     choices: ["−2", "−1", "1", "DNE", "NOTA"],
     answer: "E",
-    solution: String.raw`From the filled points on the graphs, \(f(-1)=1\) and \(g(-3)=3\). Thus \(f(-1)g(-3)=3\), which is not an answer choice.`,
+    solution: String.raw`These are function values at specified inputs. Locate \(-1\) on the horizontal axis of the left graph and \(-3\) on the right graph. At each input a filled point gives the actual value. Open circles indicate excluded heights, even if a nearby curve approaches them.
+From the filled points on the graphs, \(f(-1)=1\) and \(g(-3)=3\). Thus \(f(-1)g(-3)=3\), which is not an answer choice.`,
   },
   {
     id: 10211,
@@ -2169,7 +2336,8 @@ Determine the product of \(f(-1)\) and \(g(-3)\).`,
     question: String.raw`Evaluate \(\displaystyle\lim_{n\to\infty}\left(\frac{n+3}{n-2}\right)^n\).`,
     choices: [String.raw`\(e^{-2}\)`, String.raw`\(e^2\)`, String.raw`\(e^3\)`, String.raw`\(e^5\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Rewrite
+    solution: String.raw`The numerator and denominator differ by the constant \(5\). That makes the base slightly larger than \(1\). To recognize an exponential limit, the denominator of this small increment must match the exponent, so we separate the two extra factors coming from \(n=(n-2)+2\).
+Rewrite
 \[\left(\frac{n+3}{n-2}\right)^n
 =\left(\frac{n-2+5}{n-2}\right)^n
 =\left(1+\frac5{n-2}\right)^n.\]
@@ -2196,9 +2364,11 @@ Rearranging,
 At \(y=1/\sqrt3\), this gives \(y'=1/(3/4-1/2)=4\). Building the equation of the tangent line, we have
 \[L(x)=\frac1{\sqrt3}+4\left(x-\frac{\pi-\sqrt3}{6}\right).\]
 The requested tangent-line estimate is therefore
-\[L\!\left(\frac35\right)=\frac1{\sqrt3}+4\left(\frac35-\frac{\pi-\sqrt3}{6}\right)
-=\frac{\sqrt3}{3}+\frac{36-10\pi+10\sqrt3}{15}
-=\sqrt3+\frac{36-10\pi}{15}.\]
+\[\begin{aligned}
+&L\!\left(\frac35\right)=\frac1{\sqrt3}+4\left(\frac35-\frac{\pi-\sqrt3}{6}\right)\\
+&=\frac{\sqrt3}{3}+\frac{36-10\pi+10\sqrt3}{15}
+=\sqrt3+\frac{36-10\pi}{15}.
+\end{aligned}\]
 This is a formal extrapolation of the tangent line, not a guaranteed accurate value on the curve. In fact, on the positive-y branch, \(x=\arctan y-y/2\) has maximum \(\pi/4-1/2<3/5\), attained at \(y=1\). Thus the positive branch through the given point does not reach the requested x-coordinate; the tangent-line estimate itself is nevertheless well-defined.`,
   },
   {
@@ -2235,10 +2405,12 @@ Indeed, \(f(2/\pi)=2/\pi\), so the secant slope is 1. The MVT guarantees at leas
 \[\lim_{x\to\infty}\left(\sqrt{3x^2-5x+4}-\sqrt{3x^2+7x+9}\right).\]`,
     choices: ["−2", String.raw`\(-2\sqrt3\)`, "0", String.raw`\(-\frac{4\sqrt3}{3}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Multiply by the conjugate:
+    solution: String.raw`Both roots grow like \(\sqrt3\,x\), so subtracting their separate limits would give \(\infty-\infty\). Multiplying by the sum of the roots over itself turns the numerator into a difference of squares. The quadratic terms cancel and \((-5-7)x+(4-9)=-12x-5\) remains.
+Multiply by the conjugate:
 \[\frac{-12x-5}{\sqrt{3x^2-5x+4}+\sqrt{3x^2+7x+9}}.\]
 Dividing the numerator and denominator by \(x\) and taking the limit gives
-\[\frac{-12}{2\sqrt3}=-2\sqrt3.\]`,
+\[\frac{-12}{2\sqrt3}=-2\sqrt3.\]
+Since \(x\) is eventually positive, dividing a root by \(x\) divides its radicand by \(x^2\). Each resulting root tends to \(\sqrt3\).`,
   },
   {
     id: 10215,
@@ -2251,7 +2423,8 @@ Dividing the numerator and denominator by \(x\) and taking the limit gives
     question: String.raw`Given that \(f(x)=x^6+6x^5+15x^4+20x^3+15x^2+6x+1\), determine \(f'(1)\).`,
     choices: ["64", "182", "192", "193", "NOTA"],
     answer: "C",
-    solution: String.raw`Notice that \(f(x)=(x+1)^6\). Thus \(f'(x)=6(x+1)^5\), so \(f'(1)=6(2)^5=192\).`,
+    solution: String.raw`The coefficients \(1,6,15,20,15,6,1\) are the binomial coefficients \(\binom6k\). They give the expansion of \((x+1)^6\). Differentiate the sixth power by bringing down \(6\) and lowering the exponent to \(5\). The inner derivative of \(x+1\) is \(1\).
+Notice that \(f(x)=(x+1)^6\). Thus \(f'(x)=6(x+1)^5\), so \(f'(1)=6(2)^5=192\).`,
   },
   {
     id: 10216,
@@ -2264,7 +2437,8 @@ Dividing the numerator and denominator by \(x\) and taking the limit gives
     question: String.raw`Evaluate \(\displaystyle\lim_{x\to0}\frac{\sin^2(2x)\tan^2(3x)\sec^2(4x)}{x^4}\). If you believe the limit does not exist, select DNE.`,
     choices: ["0", "9", "18", "DNE", "NOTA"],
     answer: "E",
-    solution: String.raw`Reorganize the expression as
+    solution: String.raw`Two powers of \(x\) go with the squared sine and two with the squared tangent. In radians \(\sin u/u\to1\) and \(\tan u/u\to1\) as \(u\to0\). Thus \(\sin(2x)/x=2\sin(2x)/(2x)\to2\), and the corresponding tangent ratio tends to \(3\). Also \(\sec(4x)\to1/\cos0=1\).
+Reorganize the expression as
 \[\left(\frac{\sin(2x)}x\right)^2
 \left(\frac{\tan(3x)}x\right)^2\sec^2(4x).\]
 The limit is \((2^2)(3^2)(1^2)=36\), which is not an answer choice.`,
@@ -2305,9 +2479,14 @@ Therefore, at \(s=6\),
     question: String.raw`Determine the x-coordinate of the point corresponding to the absolute maximum value of \(f(x)=x^3-3x^2+2\) over the domain \([-1,4]\).`,
     choices: ["−1", "0", "2", "4", "NOTA"],
     answer: "D",
-    solution: String.raw`Differentiate to get \(f'(x)=3x^2-6x=3x(x-2)\), so the critical points are \(x=0\) and \(x=2\). Checking these and the endpoints gives
-\[f(-1)=-2,\quad f(0)=2,\quad f(2)=-2,\quad f(4)=18.\]
-Therefore, the absolute maximum occurs at \(x=4\).`,
+    solution: String.raw`The polynomial is continuous on a closed interval, so it attains a maximum. An interior maximum would require zero derivative, but an endpoint can be largest even with nonzero slope. Compare both kinds of candidate.
+Differentiate to get \(f'(x)=3x^2-6x=3x(x-2)\), so the critical points are \(x=0\) and \(x=2\). Checking these and the endpoints gives
+\[\begin{aligned}
+&f(-1)=-2,\quad f(0)=2,\\
+&\quad f(2)=-2,\quad f(4)=18.
+\end{aligned}\]
+Therefore, the absolute maximum occurs at \(x=4\).
+The largest height is \(18\). The question asks for the input that produces it, namely \(4\).`,
   },
   {
     id: 10219,
@@ -2320,7 +2499,8 @@ Therefore, the absolute maximum occurs at \(x=4\).`,
     question: String.raw`Given that \(f(x)=x^3-2x+2\), and given that \(g(x)\) is the local inverse of \(f(x)\) near \(x=2\), with \(g(6)=2\), determine the value of \((g'(6))^3\).`,
     choices: [String.raw`\(\frac1{1000}\)`, String.raw`\(\frac1{100}\)`, String.raw`\(\frac1{27}\)`, String.raw`\(\frac1{12}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Since \(f(2)=6\), the inverse-function derivative formula gives
+    solution: String.raw`On the chosen branch, \(f(g(x))=x\). Differentiating and setting \(x=6\) gives \(f'(g(6))g'(6)=1\). The supplied value \(g(6)=2\) tells us precisely where to evaluate the original derivative.
+Since \(f(2)=6\), the inverse-function derivative formula gives
 \[g'(6)=\frac1{f'(2)}.\]
 Because \(f'(x)=3x^2-2\), we have \(f'(2)=10\ne0\), so the inverse function theorem ensures this local inverse exists. The cubic is not one-to-one on the whole real line, which is why the branch is specified. Therefore,
 \[(g'(6))^3=\left(\frac1{10}\right)^3=\frac1{1000}.\]`,
@@ -2337,7 +2517,8 @@ Because \(f'(x)=3x^2-2\), we have \(f'(2)=10\ne0\), so the inverse function theo
 \[\lim_{n\to\infty}\sum_{k=1}^n\frac{e^{2k/n}(n^2+kn+k^2)}{n^3}.\]`,
     choices: [String.raw`\(\frac{3e^2}{2}\)`, String.raw`\(\frac{e^2-1}{2}\)`, String.raw`\(\frac{2e^2-1}{2}\)`, String.raw`\(\frac{3e^2-1}{4}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Rewrite the sum as
+    solution: String.raw`To identify a Riemann sum, reserve one factor \(1/n\) for the subinterval width and divide the polynomial by the remaining \(n^2\). The sample points \(k/n\) are the right endpoints of \(n\) equal parts of \([0,1]\). The resulting integrand is continuous there, so the limit equals its integral.
+Rewrite the sum as
 \[\sum_{k=1}^n e^{2k/n}\left(1+\frac kn+\frac{k^2}{n^2}\right)\frac1n.\]
 This is a Riemann sum for
 \[\int_0^1e^{2x}(1+x+x^2)\,dx.\]
@@ -2346,9 +2527,11 @@ Integrate each term separately using integration by parts for the second and thi
 \[\int xe^{2x}\,dx=\frac12xe^{2x}-\frac14e^{2x},\]
 \[\int x^2e^{2x}\,dx=\frac12x^2e^{2x}-\frac12xe^{2x}+\frac14e^{2x}.\]
 Adding these cancels the linear terms and the extra constants, leaving \(\frac12e^{2x}(1+x^2)\) as an antiderivative. Now plug in the limits of the integral:
-\[\int_0^1e^{2x}(1+x+x^2)\,dx
-=\left[\frac12e^{2x}(1+x^2)\right]_0^1
-=e^2-\frac12=\frac{2e^2-1}{2}.\]`,
+\[\begin{aligned}
+&\int_0^1e^{2x}(1+x+x^2)\,dx\\
+&=\left[\frac12e^{2x}(1+x^2)\right]_0^1
+=e^2-\frac12=\frac{2e^2-1}{2}.
+\end{aligned}\]`,
   },
   {
     id: 10221,
@@ -2362,11 +2545,17 @@ Adding these cancels the linear terms and the extra constants, leaving \(\frac12
 \[x^2y^3+e^{xy}=\ln(xy)+xy^2.\]`,
     choices: [String.raw`\(\frac{-2x^2y^4+xy^2e^{xy}-xy^3}{3x^3y^3+x^2ye^{xy}-x-2x^2y^2}\)`, String.raw`\(\frac{2x^2y^4+xy^2e^{xy}-y-xy^3}{3x^3y^3+x^2ye^{xy}-x-2x^2y^2}\)`, String.raw`\(\frac{2x^2y^4-xy^2e^{xy}-y-xy^3}{3x^3y^3+x^2ye^{xy}-x-2x^2y^2}\)`, String.raw`\(\frac{-2x^2y^4-xy^2e^{xy}+y+xy^3}{3x^3y^3+x^2ye^{xy}-x-2x^2y^2}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Differentiate implicitly:
-\[2xy^3+3x^2y^2y'+e^{xy}(y+xy')=\frac1x+\frac{y'}y+y^2+2xyy'.\]
+    solution: String.raw`The product \(xy\) occurs both inside the exponential and inside the logarithm. Its derivative is \(y+xy'\). Thus the logarithm contributes \((y+xy')/(xy)=1/x+y'/y\), while the exponential contributes \(e^{xy}(y+xy')\). Differentiate the two remaining products separately.
+Differentiate implicitly:
+\[\begin{aligned}
+&2xy^3+3x^2y^2y'+e^{xy}(y+xy')\\
+&=\frac1x+\frac{y'}y+y^2+2xyy'.
+\end{aligned}\]
 Here \(xy>0\) is required by \(\ln(xy)\), so neither \(x\) nor \(y\) is zero. Collecting the \(y'\) terms gives
-\[\left(3x^2y^2+xe^{xy}-\frac1y-2xy\right)y'
-=\frac1x+y^2-2xy^3-ye^{xy}.\]
+\[\begin{aligned}
+&\left(3x^2y^2+xe^{xy}-\frac1y-2xy\right)y'\\
+&=\frac1x+y^2-2xy^3-ye^{xy}.
+\end{aligned}\]
 Factoring out \(y'\), dividing by its coefficient where nonzero, and multiplying the numerator and denominator by \(xy\) gives
 \[\frac{dy}{dx}=\frac{-2x^2y^4-xy^2e^{xy}+y+xy^3}{3x^3y^3+x^2ye^{xy}-x-2x^2y^2}.\]`,
   },
@@ -2384,8 +2573,11 @@ If the limit does not approach a finite real number, then select DNE.`,
     choices: ["1", String.raw`\(e^{1/3}\)`, String.raw`\(e^{1/2}\)`, "DNE", "NOTA"],
     answer: "D",
     solution: String.raw`Make
-\[L(x)=\left(1+\frac{\ln(1+x^2)}{\sin^2x}\right)^{1/\tan^2x},\qquad
-E(x)=\ln L(x)=\frac{\ln\left(1+\frac{\ln(1+x^2)}{\sin^2x}\right)}{\tan^2x}.\]
+\[\begin{aligned}
+&L(x)=\left(1+\frac{\ln(1+x^2)}{\sin^2x}\right)^{1/\tan^2x},\\
+&\qquad
+E(x)=\ln L(x)=\frac{\ln\left(1+\frac{\ln(1+x^2)}{\sin^2x}\right)}{\tan^2x}.
+\end{aligned}\]
 Therefore \(L(x)=e^{E(x)}\). First evaluate the inner ratio. One may apply L'Hopital's rule twice, or use standard limits directly:
 \[\frac{\ln(1+x^2)}{\sin^2x}
 =\frac{\ln(1+x^2)}{x^2}\left(\frac{x}{\sin x}\right)^2\longrightarrow1\cdot1=1.\]
@@ -2409,11 +2601,15 @@ This does not approach a finite real number, so the instruction requires DNE, ch
 The given line is \(2x-y-1=0\). The distance between these parallel lines is
 \[\frac{|2-(-1)|}{\sqrt{2^2+(-1)^2}}=\frac3{\sqrt5}.\]
 To verify this is the global minimum rather than just a stationary candidate, the distance from an arbitrary point \((x,x^2+3)\) on the parabola to the given line is
-\[d(x)=\frac{|2x-(x^2+3)-1|}{\sqrt5}
-=\frac{(x-1)^2+3}{\sqrt5}\ge\frac3{\sqrt5}.\]
+\[\begin{aligned}
+&d(x)=\frac{|2x-(x^2+3)-1|}{\sqrt5}\\
+&=\frac{(x-1)^2+3}{\sqrt5}\ge\frac3{\sqrt5}.
+\end{aligned}\]
 Equality occurs at \(x=1\). Alternatively, the normal line at \((1,4)\) is \(y-4=-\frac12(x-1)\), or \(y=-x/2+9/2\). Its intersection with \(y=2x-1\) is \((11/5,17/5)\), and the distance from \((1,4)\) to this perpendicular foot is
-\[\sqrt{\left(\frac{11}5-1\right)^2+\left(\frac{17}5-4\right)^2}
-=\sqrt{\frac{36}{25}+\frac9{25}}=\frac3{\sqrt5}.\]`,
+\[\begin{aligned}
+&\sqrt{\left(\frac{11}5-1\right)^2+\left(\frac{17}5-4\right)^2}\\
+&=\sqrt{\frac{36}{25}+\frac9{25}}=\frac3{\sqrt5}.
+\end{aligned}\]`,
   },
   {
     id: 10224,
@@ -2426,7 +2622,8 @@ Equality occurs at \(x=1\). Alternatively, the normal line at \((1,4)\) is \(y-4
     question: String.raw`If \(f(a)=b\), which of the following could be \(f'(a)\) given \(f(x)=x^2+(1-2a)x+b\)?`,
     choices: ["−1", "0", "1", "2", "NOTA"],
     answer: "C",
-    solution: String.raw`The condition \(f(a)=b\) gives
+    solution: String.raw`Treat \(a\) and \(b\) as fixed parameters while differentiating with respect to \(x\). Only afterward do we set \(x=a\). In particular the coefficient \(1-2a\) of \(x\) contributes the constant \(1-2a\), which cancels the variable part of \(2a\) when evaluated.
+The condition \(f(a)=b\) gives
 \[a^2+(1-2a)a+b=b,\]
 so \(a^2-a=0\) and \(a=0\) or \(a=1\). Since
 \[f'(x)=2x+1-2a,\]
@@ -2443,7 +2640,8 @@ we have \(f'(a)=1\) for either possible value of \(a\).`,
     question: String.raw`Given that \(y^y=x^{x^2}\), determine \(\frac{d^2y}{dx^2}\) at \(x=1\).`,
     choices: ["0", String.raw`\(-\frac12\)`, "1", "2", "NOTA"],
     answer: "D",
-    solution: String.raw`Take the natural logarithm of both sides:
+    solution: String.raw`The variable exponents become factors after taking logs on the positive branch through \((1,1)\). In the second differentiation, remember that both factors of \(y'(\ln y+1)\) vary. The derivative of the logarithmic factor is \(y'/y\), so its product with \(y'\) gives \((y')^2/y\).
+Take the natural logarithm of both sides:
 \[y\ln y=x^2\ln x.\]
 Differentiate implicitly:
 \[y'(\ln y+1)=2x\ln x+x.\]
@@ -2462,7 +2660,8 @@ At \(x=1\), this becomes \(y''+1=3\), so \(y''=2\).`,
     question: String.raw`Use the composite Simpson's rule with \(n=4\) subintervals to approximate \(\displaystyle\int_{-1}^3e^x\,dx\).`,
     choices: [String.raw`\(\frac14(e^{-1}+e^3)+\frac12(e^0+e^1+e^2)\)`, String.raw`\(\frac13(e^{-1}+4e^0+2e^1+4e^2+e^3)\)`, String.raw`\(\frac13(e^{-1}+2e^0+2e^1+2e^2+e^3)\)`, String.raw`\(\frac12(e^{-1/2}+e^{1/2}+e^{3/2}+e^{5/2})\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The interval has width \(4\), so with \(n=4\), the step size is \(h=1\). Composite Simpson's rule gives
+    solution: String.raw`Four subintervals require five equally spaced sample points, \(-1,0,1,2,3\). Apply Simpson’s weights \(1,4,1\) first on \([-1,1]\) and then on \([1,3]\). The shared endpoint \(1\) receives weight \(1+1=2\). Thus the five weights are \(1,4,2,4,1\), all multiplied by \(h/3\).
+The interval has width \(4\), so with \(n=4\), the step size is \(h=1\). Composite Simpson's rule gives
 \[\int_{-1}^3e^x\,dx\approx\frac13\left(e^{-1}+4e^0+2e^1+4e^2+e^3\right).\]`,
   },
   {
@@ -2506,8 +2705,10 @@ Changing the sign of \(x-2\) while keeping \(y+1\) fixed reverses the slope \(-3
 For completeness, take \(u=x^2\) and \(dv=\cos x\,dx\). Then
 \[\int x^2\cos x\,dx=x^2\sin x-2\int x\sin x\,dx.\]
 A second integration by parts gives \(\int x\sin x\,dx=-x\cos x+\sin x\). Substituting back and evaluating the even integral gives
-\[2\left[x^2\sin x+2x\cos x-2\sin x\right]_0^{\pi/2}
-=\frac{\pi^2}{2}-4=\frac{\pi^2-8}{2}.\]`,
+\[\begin{aligned}
+&2\left[x^2\sin x+2x\cos x-2\sin x\right]_0^{\pi/2}\\
+&=\frac{\pi^2}{2}-4=\frac{\pi^2-8}{2}.
+\end{aligned}\]`,
   },
   {
     id: 10229,
@@ -2522,10 +2723,17 @@ A second integration by parts gives \(\int x\sin x\,dx=-x\cos x+\sin x\). Substi
 determine \(\frac{dy}{dx}\) at \(x=0\).`,
     choices: [String.raw`\(-\frac79\)`, String.raw`\(\frac19\)`, String.raw`\(\frac79\)`, String.raw`\(\frac{11}{9}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Take the natural logarithm of the absolute value of both sides:
-\[\ln|y|=x\ln(1+x^2)+3\ln|x-1|-\cos x\ln(2x+3).\]
+    solution: String.raw`At \(x=0\) the cubic factor \((x-1)^3\) is negative. Using \(\ln|y|\) keeps the logarithm defined near zero and still gives derivative \(y'/y\). The two variable exponents produce products of functions when brought down from their powers.
+Take the natural logarithm of the absolute value of both sides:
+\[\begin{aligned}
+&\ln|y|=x\ln(1+x^2)\\
+&+3\ln|x-1|-\cos x\ln(2x+3).
+\end{aligned}\]
 Differentiate implicitly:
-\[\frac{y'}y=\ln(1+x^2)+\frac{2x^2}{1+x^2}+\frac3{x-1}+\sin x\ln(2x+3)-\frac{2\cos x}{2x+3}.\]
+\[\begin{aligned}
+&\frac{y'}y=\ln(1+x^2)+\frac{2x^2}{1+x^2}+\frac3{x-1}\\
+&+\sin x\ln(2x+3)-\frac{2\cos x}{2x+3}.
+\end{aligned}\]
 Since \(y(0)=-1/3\), substitution gives
 \[y'(0)=-\frac13\left(-3-\frac23\right)=\frac{11}{9}.\]`,
   },
@@ -2541,9 +2749,14 @@ Since \(y(0)=-1/3\), substitution gives
 \[\left.\frac{d}{d\sqrt{2x+3}}(4x^3+15x^2+7x+10)\right|_{x=1}.\]`,
     choices: [String.raw`\(49\sqrt5\)`, String.raw`\(\frac{49}{2\sqrt5}\)`, String.raw`\(\frac{49}{\sqrt5}\)`, "49", "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(u=\sqrt{2x+3}\). Then \(du/dx=1/\sqrt{2x+3}\), so \(dx/du=\sqrt{2x+3}\). Therefore,
-\[\frac d{du}(4x^3+15x^2+7x+10)=(12x^2+30x+7)\sqrt{2x+3}.\]
-At \(x=1\), this equals \(49\sqrt5\).`,
+    solution: String.raw`The variable of differentiation is the radical. Write the polynomial as \(P(x)\). The chain rule gives \(dP/dx=(dP/du)(du/dx)\), so we divide the usual polynomial derivative by the rate of change of the radical.
+Let \(u=\sqrt{2x+3}\). Then \(du/dx=1/\sqrt{2x+3}\), so \(dx/du=\sqrt{2x+3}\). Therefore,
+\[\begin{aligned}
+&\frac d{du}(4x^3+15x^2+7x+10)\\
+&=(12x^2+30x+7)\sqrt{2x+3}.
+\end{aligned}\]
+At \(x=1\), this equals \(49\sqrt5\).
+The two numerical factors are \(12+30+7=49\) and \(\sqrt{2(1)+3}=\sqrt5\).`,
   },
   {
     id: 10231,
@@ -2557,16 +2770,21 @@ At \(x=1\), this equals \(49\sqrt5\).`,
 \[\int_0^1\sqrt{1-\sqrt{1-\sqrt x}}\,dx.\]`,
     choices: [String.raw`\(\frac{32}{315}\)`, String.raw`\(\frac{48}{315}\)`, String.raw`\(\frac{144}{315}\)`, String.raw`\(\frac{208}{315}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(u=\sqrt x\), so \(x=u^2\) and \(dx=2u\,du\). Then let \(v=\sqrt{1-u}\), so \(u=1-v^2\) and \(du=-2v\,dv\). The integral becomes
+    solution: String.raw`Remove the radicals from the inside out. The first change of variable turns \(dx\) into \(2u\,du\). In the second change, \(u=1-v^2\) gives \(2u\,du=-4v(1-v^2)\,dv\). As \(u\) goes from \(0\) to \(1\), \(v\) goes from \(1\) to \(0\), so reversing the bounds absorbs the minus sign.
+Let \(u=\sqrt x\), so \(x=u^2\) and \(dx=2u\,du\). Then let \(v=\sqrt{1-u}\), so \(u=1-v^2\) and \(du=-2v\,dv\). The integral becomes
 \[4\int_0^1v\sqrt{1-v}(1-v^2)\,dv.\]
 Finally let \(w=1-v\), so \(dw=-dv\), and reverse the new limits back to 0 and 1. The transformed polynomial factor is
-\[(1-w)\sqrt w\bigl(1-(1-w)^2\bigr)
-=2w^{3/2}-3w^{5/2}+w^{7/2}.\]
+\[\begin{aligned}
+&(1-w)\sqrt w\bigl(1-(1-w)^2\bigr)\\
+&=2w^{3/2}-3w^{5/2}+w^{7/2}.
+\end{aligned}\]
 Thus
-\[4\int_0^1\left(2w^{3/2}-3w^{5/2}+w^{7/2}\right)dw
-=4\left[\frac45w^{5/2}-\frac67w^{7/2}+\frac29w^{9/2}\right]_0^1
-=4\left(\frac45-\frac67+\frac29\right)
-=\frac{208}{315}.\]`,
+\[\begin{aligned}
+&4\int_0^1\left(2w^{3/2}-3w^{5/2}+w^{7/2}\right)dw\\
+&=4\left[\frac45w^{5/2}-\frac67w^{7/2}+\frac29w^{9/2}\right]_0^1\\
+&=4\left(\frac45-\frac67+\frac29\right)
+=\frac{208}{315}.
+\end{aligned}\]`,
   },
   {
     id: 10233,
@@ -2582,15 +2800,22 @@ where \(a=n^2+2n\) and \(b=n^2+4n+3\).`,
     choices: [String.raw`\(2^{7/3}\)`, String.raw`\(2^{11/3}\)`, String.raw`\(2^{11/9}\)`, String.raw`\(2^{28/6}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`Take the natural logarithm of the product:
-\[\ln P=(\ln64)\sum_{n=1}^{\infty}\frac1{n^2+2n}-(\ln4)\sum_{n=1}^{\infty}\frac1{n^2+4n+3}.\]
+\[\begin{aligned}
+&\ln P=(\ln64)\sum_{n=1}^{\infty}\frac1{n^2+2n}\\
+&-(\ln4)\sum_{n=1}^{\infty}\frac1{n^2+4n+3}.
+\end{aligned}\]
 Using partial fraction decomposition, the first sum has finite partial sums
-\[\sum_{n=1}^N\frac1{n(n+2)}
-=\frac12\sum_{n=1}^N\left(\frac1n-\frac1{n+2}\right)
-=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right).\]
+\[\begin{aligned}
+&\sum_{n=1}^N\frac1{n(n+2)}
+=\frac12\sum_{n=1}^N\left(\frac1n-\frac1{n+2}\right)\\
+&=\frac12\left(1+\frac12-\frac1{N+1}-\frac1{N+2}\right).
+\end{aligned}\]
 All the middle terms cancel, so its limit is \(\frac12(1+1/2)=3/4\). Likewise,
-\[\sum_{n=1}^N\frac1{(n+1)(n+3)}
-=\frac12\sum_{n=1}^N\left(\frac1{n+1}-\frac1{n+3}\right)
-=\frac12\left(\frac12+\frac13-\frac1{N+2}-\frac1{N+3}\right).\]
+\[\begin{aligned}
+&\sum_{n=1}^N\frac1{(n+1)(n+3)}
+=\frac12\sum_{n=1}^N\left(\frac1{n+1}-\frac1{n+3}\right)\\
+&=\frac12\left(\frac12+\frac13-\frac1{N+2}-\frac1{N+3}\right).
+\end{aligned}\]
 This tends to \(\frac12(1/2+1/3)=5/12\). Both series converge absolutely because their terms are bounded by constant multiples of \(1/n^2\), so the finite logarithmic partial sums converge and exponentiation gives a well-defined positive infinite product.
 Therefore,
 \[\ln P=6\ln2\left(\frac34\right)-2\ln2\left(\frac5{12}\right)
@@ -2609,7 +2834,8 @@ so \(P=2^{11/3}\).`,
 \[\lim_{x\to\infty}\frac1{1+\frac1{1+\frac1{e^x}}}.\]`,
     choices: ["0", String.raw`\(\frac12\)`, String.raw`\(\frac1e\)`, String.raw`\(e\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`As \(x\to\infty\), \(e^x\to\infty\), so \(1/e^x=e^{-x}\to0\). Evaluate the nested expression from the inside outward:
+    solution: String.raw`The innermost reciprocal is the only part that approaches zero. Each surrounding fraction depends on the previous value, so keep the two added ones separate. In particular, the outer denominator will approach \(1+1\).
+As \(x\to\infty\), \(e^x\to\infty\), so \(1/e^x=e^{-x}\to0\). Evaluate the nested expression from the inside outward:
 \[\frac1{1+\frac1{e^x}}\longrightarrow\frac1{1+0}=1,\]
 \[\frac1{1+\frac1{1+\frac1{e^x}}}\longrightarrow\frac1{1+1}=\frac12.\]
 All denominators remain positive, so the reciprocal operations are continuous and valid.`,
@@ -2630,8 +2856,10 @@ All denominators remain positive, so the reciprocal operations are continuous an
 \[\int\frac{x^2-6x+10}{\sqrt{x^2-6x+18}}\,dx
 =\int\frac{u^2+1}{\sqrt{u^2+9}}\,du.\]
 Using \(u=3\tan\theta\), the integral becomes
-\[\int\frac{9\tan^2\theta+1}{3\sec\theta}\,3\sec^2\theta\,d\theta
-=\int(9\tan^2\theta+1)\sec\theta\,d\theta.\]
+\[\begin{aligned}
+&\int\frac{9\tan^2\theta+1}{3\sec\theta}\,3\sec^2\theta\,d\theta\\
+&=\int(9\tan^2\theta+1)\sec\theta\,d\theta.
+\end{aligned}\]
 Choose \(-\pi/2<\theta<\pi/2\) so \(\sec\theta>0\) and the square root is \(3\sec\theta\). Using \(\tan^2\theta=\sec^2\theta-1\), the integral is
 \[9\int\sec^3\theta\,d\theta-8\int\sec\theta\,d\theta.\]
 For the integral \(K=\int\sec^3\theta\,d\theta\), use integration by parts with \(a=\sec\theta\), \(db=\sec^2\theta\,d\theta\), \(da=\sec\theta\tan\theta\,d\theta\), and \(b=\tan\theta\):
@@ -2643,8 +2871,10 @@ Adding \(K\) to both sides and using \(\int\sec\theta\,d\theta=\ln|\sec\theta+\t
 Substituting this into the original integral and collecting logarithms gives
 \[\frac92\sec\theta\tan\theta-\frac72\ln|\sec\theta+\tan\theta|+C.\]
 Given that \(x-3=3\tan\theta\), substitute \(\tan\theta=(x-3)/3\) and \(\sec\theta=\sqrt{x^2-6x+18}/3\) into the solution to obtain
-\[\frac{x-3}{2}\sqrt{x^2-6x+18}
--\frac72\ln\left|\frac{\sqrt{x^2-6x+18}+x-3}{3}\right|+C.\]`,
+\[\begin{aligned}
+&\frac{x-3}{2}\sqrt{x^2-6x+18}\\
+&-\frac72\ln\left|\frac{\sqrt{x^2-6x+18}+x-3}{3}\right|+C.
+\end{aligned}\]`,
   },
   // 2026 FAMAT January Regional Calculus Individual Test.
   // Retained source questions map to public Mu 117-145 (IDs 10236-10265).
@@ -2775,7 +3005,8 @@ There the graph approaches the hole at \((1,0)\) from both sides, so \(\lim_{x\t
     choices: [String.raw`\(\displaystyle\lim_{x\to\infty}\left(1+\frac1x\right)^x\)`, String.raw`\(\displaystyle\lim_{x\to0}\left(1+\frac1x\right)^x\)`, String.raw`\(\displaystyle\lim_{x\to0}(1-x)^{1/x}\)`, String.raw`\(\displaystyle\lim_{x\to\infty}(1+x)^{1/x}\)`, "NOTA"],
     answer: "A",
     solution: String.raw`The limit definition of \(e\) is
-\[e=\lim_{x\to\infty}\left(1+\frac1x\right)^x.\]`,
+\[e=\lim_{x\to\infty}\left(1+\frac1x\right)^x.\]
+The base approaches \(1\) while the exponent grows, so direct substitution alone cannot determine the limit. Taking logs gives \(x\ln(1+1/x)\). Set \(u=1/x\). This becomes \(\ln(1+u)/u\), which tends to \(1\) as \(u\to0^+\) by the derivative of \(\ln\) at \(1\). Exponentiating gives \(e^1=e\), confirming A.`,
   },
   {
     id: 10242,
@@ -2788,9 +3019,11 @@ There the graph approaches the hole at \((1,0)\) from both sides, so \(\lim_{x\t
     question: String.raw`What is the x-coordinate of the x-intercept of the tangent line to \(f(x)=\frac{e^x}{e^x+1}\) at \(x=0\)?`,
     choices: ["−4", "−2", String.raw`\(\frac12\)`, "2", "NOTA"],
     answer: "B",
-    solution: String.raw`We have \(f(0)=1/2\). By the quotient rule,
+    solution: String.raw`At \(x=0\) we have \(e^0=1\). To construct the line, use the function value for its starting height and the derivative for its slope. In the quotient rule the two terms containing \(e^{2x}\) cancel, leaving just \(e^x\) on top.
+We have \(f(0)=1/2\). By the quotient rule,
 \[f'(x)=\frac{e^x(e^x+1)-e^x(e^x)}{(e^x+1)^2},\]
-so \(f'(0)=1/4\). The tangent line is \(y-1/2=\frac14x\). Setting \(y=0\) gives \(x=-2\).`,
+so \(f'(0)=1/4\). The tangent line is \(y-1/2=\frac14x\). Setting \(y=0\) gives \(x=-2\).
+The intercept requires a drop of \(1/2\). At slope \(1/4\) that means moving \((-1/2)/(1/4)=-2\) units horizontally.`,
   },
   {
     id: 10243,
@@ -2805,7 +3038,10 @@ so \(f'(0)=1/4\). The tangent line is \(y-1/2=\frac14x\). Setting \(y=0\) gives 
     answer: "C",
     solution: String.raw`Compute the first few derivatives using the Chain Rule:
 \[y=2^{-2}\sin(2x),\qquad y'=2^{-1}\cos(2x),\]
-\[y''=-2^0\sin(2x),\qquad y'''=-2^1\cos(2x),\qquad y^{(4)}=2^2\sin(2x).\]
+\[\begin{aligned}
+&y''=-2^0\sin(2x),\qquad y'''=-2^1\cos(2x),\\
+&\qquad y^{(4)}=2^2\sin(2x).
+\end{aligned}\]
 Each derivative multiplies the coefficient by 2. Generally, the \(n\)th derivative has coefficient \(2^{n-2}\). Also, the derivatives of sine have a period of 4: cosine, negative sine, negative cosine, and sine. Since \(99=4(24)+3\), the 99th derivative has the same trigonometric form as the third derivative, namely negative cosine. Therefore,
 \[\frac{d^{99}y}{dx^{99}}=-2^{97}\cos(2x).\]`,
   },
@@ -2835,7 +3071,8 @@ This means that \(f\) decreases on \((-\infty,-2)\) and \((1,\infty)\) and incre
     question: String.raw`Which represents \(f''(x)\) if \(f(x)=\arctan(2x)\)?`,
     choices: [String.raw`\(\frac{2(1-4x^2)}{(1+4x^2)^2}\)`, String.raw`\(\frac2{(1+4x^2)}\)`, String.raw`\(\frac{2(1-4x^2)}{(1+2x^2)^2}\)`, String.raw`\(\frac{2(1+4x^2)}{(1-4x^2)^2}\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Using the chain rule,
+    solution: String.raw`The first derivative of \(\arctan u\) is \(u'/(1+u^2)\), with \(u=2x\) here. For the second derivative write \(f'(x)=2(1+4x^2)^{-1}\). The outer power gives \(-2(1+4x^2)^{-2}\) and the inner derivative contributes \(8x\).
+Using the chain rule,
 \[f'(x)=\frac2{1+(2x)^2}=\frac2{1+4x^2},\]
 so
 \[f''(x)=-\frac{16x}{(1+4x^2)^2}.\]
@@ -2852,7 +3089,8 @@ This is not listed, so the answer is NOTA.`,
     question: String.raw`A right circular cylinder is inscribed in a sphere of radius \(6\). What is the maximum volume of the cylinder?`,
     choices: [String.raw`\(48\pi\sqrt3\)`, String.raw`\(64\pi\sqrt3\)`, String.raw`\(96\pi\sqrt3\)`, String.raw`\(108\pi\sqrt3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(r\) be the cylinder's radius and \(h\) half its height. Then \(r^2+h^2=36\), so
+    solution: String.raw`Cut the sphere through the axis of the cylinder. The rectangle in that cross section has half-width \(r\) and half-height \(h\). A segment from the sphere’s center to a corner has length \(6\), forming the hypotenuse of a right triangle with legs \(r,h\). The full cylinder height is \(2h\).
+Let \(r\) be the cylinder's radius and \(h\) half its height. Then \(r^2+h^2=36\), so
 \[V=\pi r^2(2h)=2\pi(36-h^2)h=72\pi h-2\pi h^3.\]
 The possible half-heights satisfy \(0\le h\le6\). The derivative \(V'(h)=72\pi-6\pi h^2\) is zero when \(h=\sqrt{12}=2\sqrt3\). This choice of \(h\) maximizes \(V\) since \(V''(h)=-12\pi h<0\) for \(h>0\); the degenerate endpoint volumes are both 0. Thus the maximum volume is
 \[V=72\pi(2\sqrt3)-2\pi(2\sqrt3)^3=96\pi\sqrt3.\]`,
@@ -2868,13 +3106,16 @@ The possible half-heights satisfy \(0\le h\le6\). The derivative \(V'(h)=72\pi-6
     question: String.raw`Let \(a_1=1\) and define \(a_{n+1}=a_n+\frac1{2a_n+1}\) for \(n\ge1\). Evaluate \(\displaystyle\lim_{n\to\infty}\frac{a_n}{\sqrt n}\).`,
     choices: [String.raw`\(\frac{\sqrt3}{2}\)`, String.raw`\(\frac34\)`, String.raw`\(\frac43\)`, String.raw`\(\frac{2\sqrt3}{3}\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Let \(x_n=2a_n+1\), so \(x_1=3\) and
+    solution: String.raw`The target normalization \(\sqrt n\) suggests tracking the squares of the terms. First use the denominator \(2a_n+1\) as a new variable. Its increase is proportional to its reciprocal, so squaring the recurrence produces a constant cross term \(2x_n(2/x_n)=4\). The remaining squared increment is small enough to bound in the sum.
+Let \(x_n=2a_n+1\), so \(x_1=3\) and
 \[x_{n+1}=x_n+\frac2{x_n}.\]
 Therefore,
 \[x_{n+1}^2-x_n^2=4+\frac4{x_n^2}.\]
 Summing from \(k=1\) to \(n-1\) gives the exact identity
-\[x_n^2=9+4(n-1)+4\sum_{k=1}^{n-1}\frac1{x_k^2}
-=4n+5+4\sum_{k=1}^{n-1}\frac1{x_k^2}.\]
+\[\begin{aligned}
+&x_n^2=9+4(n-1)+4\sum_{k=1}^{n-1}\frac1{x_k^2}\\
+&=4n+5+4\sum_{k=1}^{n-1}\frac1{x_k^2}.
+\end{aligned}\]
 Also \(x_{k+1}^2-x_k^2>4\), so \(x_k^2\ge4k+5\). Therefore
 \[0\le\sum_{k=1}^{n-1}\frac1{x_k^2}
 \le\sum_{k=1}^{n-1}\frac1{4k+5}
@@ -2898,7 +3139,8 @@ which is NOTA.`,
     question: String.raw`A rectangle has a constant area of \(40\) square inches. Its base increases at a rate of \(2\) inches per second. Which best describes the rate of change of the rectangle's height when the height is \(10\) inches?`,
     choices: ["The height is decreasing at a rate of 5 inches per second.", "The height is decreasing at a rate of 2 inches per second.", "The height is decreasing at a rate of 0.5 inches per second.", "The height is increasing at a rate of 2 inches per second.", "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(40=bh\), where \(b\) is the base and \(h\) is the height. When \(h=10\), \(b=4\). Differentiating gives
+    solution: String.raw`The area is fixed throughout the motion, so its time derivative is zero. Both dimensions vary, and the product rule gives one contribution from each. The growing base adds area at \(2(10)=20\) square inches per second, which the shrinking height must offset.
+Let \(40=bh\), where \(b\) is the base and \(h\) is the height. When \(h=10\), \(b=4\). Differentiating gives
 \[0=b'h+bh'=2(10)+4h',\]
 so \(h'=-5\). The height is decreasing at \(5\) inches per second.`,
   },
@@ -2940,7 +3182,8 @@ II. \(f(x)\) is differentiable at \(x=2\).
 III. \(f'(5)=2\).`,
     choices: ["I only", "I and II only", "I and III only", "I, II, and III", "NOTA"],
     answer: "B",
-    solution: String.raw`The given limit is the definition of \(f'(2)\), so \(f\) is differentiable at \(x=2\). Differentiability implies continuity there. Nothing is given about \(f'(5)\), so only I and II must be true.`,
+    solution: String.raw`The given limit is the definition of \(f'(2)\), so \(f\) is differentiable at \(x=2\). Differentiability implies continuity there. Nothing is given about \(f'(5)\), so only I and II must be true.
+For I, write \(f(x)-f(2)\) as the given quotient times \(x-2\). The factors tend to \(5\) and \(0\), so the difference tends to zero. For III a counterexample is \(f(x)=5x\). Its slope is \(5\) at every input, including \(2\) and \(5\), so the hypothesis holds while III fails.`,
   },
   {
     id: 10252,
@@ -2953,10 +3196,14 @@ III. \(f'(5)=2\).`,
     question: String.raw`What is the slope of the normal line to the equation \(x^2y-xy^2=6\) at the point \((3,1)\)?`,
     choices: [String.raw`\(-\frac53\)`, String.raw`\(-\frac35\)`, String.raw`\(\frac35\)`, String.raw`\(\frac53\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Implicit differentiation gives
-\[2xy+x^2y'-y^2-2xyy'=0,
-\qquad y'=\frac{y^2-2xy}{x^2-2xy}.\]
-At \((3,1)\), the tangent slope is \(-5/3\). The normal slope is its opposite reciprocal, \(3/5\).`,
+    solution: String.raw`Apply the product rule to each term, remembering that the derivative of \(y^2\) with respect to \(x\) is \(2yy'\). Collect the terms containing \(y'\) on the same side.
+Implicit differentiation gives
+\[\begin{aligned}
+&2xy+x^2y'-y^2-2xyy'=0,\\
+&\qquad y'=\frac{y^2-2xy}{x^2-2xy}.
+\end{aligned}\]
+At \((3,1)\), the tangent slope is \(-5/3\). The normal slope is its opposite reciprocal, \(3/5\).
+The substitution gives numerator \(1-6=-5\) and denominator \(9-6=3\). Perpendicular nonvertical lines have slopes whose product is \(-1\), so \((-5/3)m=-1\) gives the required \(m=3/5\).`,
   },
   {
     id: 10253,
@@ -2969,7 +3216,8 @@ At \((3,1)\), the tangent slope is \(-5/3\). The normal slope is its opposite re
     question: String.raw`Which of the following best describes the local linear approximation of \(\sqrt{105}\) using \(f(x)=\sqrt x\) at \(x=100\)?`,
     choices: [String.raw`\(\sqrt{105}\approx10.25\) and it is an underestimate.`, String.raw`\(\sqrt{105}\approx10.25\) and it is an overestimate.`, String.raw`\(\sqrt{105}\approx10.5\) and it is an underestimate.`, String.raw`\(\sqrt{105}\approx10.5\) and it is an overestimate.`, "NOTA"],
     answer: "B",
-    solution: String.raw`We have \(f(100)=10\) and \(f'(100)=1/20\), so the local linear approximation gives
+    solution: String.raw`Use the tangent formula \(L(x)=f(a)+f'(a)(x-a)\) with \(a=100\). The input increases by \(105-100=5\). Differentiating the square root gives \(f'(x)=1/(2\sqrt x)\) and \(f''(x)=-1/(4x^{3/2})<0\) throughout this interval.
+We have \(f(100)=10\) and \(f'(100)=1/20\), so the local linear approximation gives
 \[\sqrt{105}\approx10+\frac1{20}(5)=10.25.\]
 Since \(f\) is concave down, its tangent line lies above the curve, making this an overestimate.`,
   },
@@ -2994,8 +3242,10 @@ g'(x)&1&2&-2&1&3
 What is \(h'(-2)\)?`,
     choices: ["−2", String.raw`\(-\frac12\)`, String.raw`\(-\frac14\)`, String.raw`\(\frac12\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Since \(f(2)=-2\), we have \(h(-2)=2\). Derivatives of inverse functions are reciprocal at corresponding points, so
-\[h'(-2)=\frac1{f'(2)}=-\frac12.\]`,
+    solution: String.raw`Start in the \(f(x)\) row to locate the output \(-2\). The column header gives its input, which is the point at which we need \(f'\). In fact, differentiating \(f(h(x))=x\) gives \(f'(h(x))h'(x)=1\).
+Since \(f(2)=-2\), we have \(h(-2)=2\). Derivatives of inverse functions are reciprocal at corresponding points, so
+\[h'(-2)=\frac1{f'(2)}=-\frac12.\]
+The \(g\) rows play no role because \(h\) is the inverse of \(f\).`,
   },
   {
     id: 10255,
@@ -3018,7 +3268,8 @@ g'(x)&1&2&-2&1&3
 If \(r(x)=f(g(2x))\), what is \(r'(1)\)?`,
     choices: ["−12", "−6", "−3", "3", "NOTA"],
     answer: "E",
-    solution: String.raw`By the chain rule,
+    solution: String.raw`Trace the inputs before looking up derivatives. Starting at \(x=1\) gives \(2x=2\), so the middle layer needs \(g'(2)\). The outer layer needs \(f'\) at the output of \(g(2)\), which is \(-1\). The inner layer \(2x\) contributes one more factor of \(2\).
+By the chain rule,
 \[r'(x)=2f'(g(2x))g'(2x).\]
 Using \(g(2)=-1\), \(f'(-1)=-3\), and \(g'(2)=3\),
 \[r'(1)=2(-3)(3)=-18,\]
@@ -3040,16 +3291,22 @@ which is NOTA.`,
 We will show that \(I_n\) is rational exactly when \(n=4k-1\), where \(k\) is a positive integer, and then count those exponents.
 
 Step 1: Use integration by parts. Take \(u=\tan^{-1}x\), \(dv=x^n\,dx\), so \(du=dx/(1+x^2)\) and \(v=x^{n+1}/(n+1)\). At \(x=1\), \(\tan^{-1}1=\pi/4\); at \(x=0\), the boundary term is 0. Thus
-\[I_n=\frac1{n+1}\left(\frac\pi4-J_{n+1}\right),\qquad
-J_m=\int_0^1\frac{x^m}{1+x^2}\,dx.\]
+\[\begin{aligned}
+&I_n=\frac1{n+1}\left(\frac\pi4-J_{n+1}\right),\\
+&\qquad
+J_m=\int_0^1\frac{x^m}{1+x^2}\,dx.
+\end{aligned}\]
 
 Step 2: Reduce the exponent in \(J_m\). For \(m\ge2\), polynomial division gives
 \[\frac{x^m}{1+x^2}=x^{m-2}-\frac{x^{m-2}}{1+x^2}.\]
 Integrating from 0 to 1,
 \[J_m=\frac1{m-1}-J_{m-2}.\]
 The two starting values are
-\[J_0=\left[\tan^{-1}x\right]_0^1=\frac\pi4,\qquad
-J_1=\left[\frac12\ln(1+x^2)\right]_0^1=\frac12\ln2.\]
+\[\begin{aligned}
+&J_0=\left[\tan^{-1}x\right]_0^1=\frac\pi4,\\
+&\qquad
+J_1=\left[\frac12\ln(1+x^2)\right]_0^1=\frac12\ln2.
+\end{aligned}\]
 Each recurrence step contributes a rational number and reverses the sign of the remaining \(J\)-term.
 
 Step 3: Handle odd \(n\). Write \(n=2k-1\), so \(n+1=2k\). After \(k\) recurrence steps,
@@ -3060,12 +3317,18 @@ Every summand in \(R_k\) is rational. Therefore
 If \(k\) is even, the coefficient of \(\pi\) is 0 and the answer is rational. These are precisely \(n=4r-1\), or \(n\equiv3\pmod4\). If \(k\) is odd, the coefficient of \(\pi\) is nonzero; a nonzero rational multiple of \(\pi\) plus a rational number is irrational. These are \(n\equiv1\pmod4\).
 
 For example, \(J_2=1-\pi/4\) and \(J_4=1/3-J_2=\pi/4-2/3\). Hence
-\[I_1=\frac\pi4-\frac12\quad\hbox{is irrational},\qquad
-I_3=\frac14\left(\frac\pi4-J_4\right)=\frac16\quad\hbox{is rational}.\]
+\[\begin{aligned}
+&I_1=\frac\pi4-\frac12\quad\hbox{is irrational},\\
+&\qquad
+I_3=\frac14\left(\frac\pi4-J_4\right)=\frac16\quad\hbox{is rational}.
+\end{aligned}\]
 
 Step 4: Rule out even \(n\). Write \(n=2k\), where \(k\ge1\). The same recurrence now ends at \(J_1\), giving
-\[J_{2k+1}=S_k+(-1)^k\frac12\ln2,\qquad
-S_k=\sum_{j=1}^k\frac{(-1)^{k-j}}{2j}.\]
+\[\begin{aligned}
+&J_{2k+1}=S_k+(-1)^k\frac12\ln2,\\
+&\qquad
+S_k=\sum_{j=1}^k\frac{(-1)^{k-j}}{2j}.
+\end{aligned}\]
 Thus
 \[I_{2k}=\frac1{2k+1}\left(\frac\pi4-(-1)^k\frac12\ln2-S_k\right).\]
 This contains both \(\pi\) and \(\ln2\). Merely saying that both constants are irrational is not enough to prove their combination irrational.
@@ -3073,8 +3336,10 @@ This contains both \(\pi\) and \(\ln2\). Merely saying that both constants are i
 A rigorous justification uses the following advanced theorem of Baker: a nonzero linear combination, with algebraic coefficients, of logarithms of nonzero algebraic numbers is transcendental. An algebraic number is a root of a nonzero polynomial with integer coefficients; a transcendental number is not algebraic and in particular is not rational.
 
 Choose \(\log(-1)=i\pi\), where \(i^2=-1\). Then
-\[L=\frac\pi4-(-1)^k\frac12\ln2
-=-\frac i4\log(-1)-\frac{(-1)^k}{2}\log2.\]
+\[\begin{aligned}
+&L=\frac\pi4-(-1)^k\frac12\ln2\\
+&=-\frac i4\log(-1)-\frac{(-1)^k}{2}\log2.
+\end{aligned}\]
 Here \(-1\) and 2 are nonzero algebraic numbers, and both coefficients are algebraic. Also \(L\ne0\): even the smaller possible value is \(\pi/4-\ln2/2>0\), since \(\pi>2\) and \(\ln2<1\). Baker's theorem therefore makes \(L\) transcendental. Subtracting the rational number \(S_k\) and dividing by the nonzero integer \(2k+1\) cannot make it rational. Thus no positive even \(n\) qualifies. The integration and recurrence are elementary; this final irrationality justification is the advanced part.
 
 Step 5: Count the qualifying integers. They are exactly
@@ -3129,9 +3394,11 @@ Both bounding expressions tend to 0, so the squeeze theorem gives a limit of 0. 
 What is the value of \(\displaystyle\int_1^9f(x)\,dx\)?`,
     choices: ["4", "8", "12", "16", "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(u=x^2\), so \(du=2x\,dx\). The bounds become \(u=1\) and \(u=9\), giving
+    solution: String.raw`The bounds \(1\) and \(9\) in the target integral are the squares of the original bounds. Choosing the inner argument of \(f\) as the new variable also absorbs the factor \(x\), since \(x\,dx=du/2\).
+Let \(u=x^2\), so \(du=2x\,dx\). The bounds become \(u=1\) and \(u=9\), giving
 \[\frac12\int_1^9f(u)\,du=8.\]
-Therefore, \(\int_1^9f(x)\,dx=16\).`,
+Therefore, \(\int_1^9f(x)\,dx=16\).
+The \(1/2\) multiplies the whole transformed integral, so we multiply both sides by \(2\). Renaming the integration variable leaves the value unchanged.`,
   },
   {
     id: 10259,
@@ -3146,8 +3413,11 @@ Therefore, \(\int_1^9f(x)\,dx=16\).`,
     choices: [String.raw`\(\frac{\pi\ln2}{6}\)`, String.raw`\(\ln\sqrt2\)`, String.raw`\(\frac\pi8\)`, String.raw`\(\frac\pi4\)`, "NOTA"],
     answer: "B",
     solution: String.raw`Let \(I\) denote the requested integral. On \([0,1]\), the expression \(x^2-x+1\) is positive. The inverse-tangent addition formula gives
-\[\tan^{-1}x+\tan^{-1}(1-x)=\tan^{-1}\left(\frac1{x^2-x+1}\right)
-=\frac\pi2-\tan^{-1}(x^2-x+1),\]
+\[\begin{aligned}
+&\tan^{-1}x+\tan^{-1}(1-x)\\
+&=\tan^{-1}\left(\frac1{x^2-x+1}\right)\\
+&=\frac\pi2-\tan^{-1}(x^2-x+1),
+\end{aligned}\]
 because \(1-x(1-x)=x^2-x+1>0\) and the sum of the two nonnegative angles lies in \((0,\pi/2)\), so no extra \(\pi\) adjustment is needed.
 
 The polynomial \(x^2-x+1\) is unchanged by replacing \(x\) with \(1-x\). Thus the integrand is symmetric about \(x=1/2\), and
@@ -3173,9 +3443,11 @@ Interpret the integral at 0 as an improper integral.`,
     choices: [String.raw`\(\frac{\pi^2}{16}\)`, String.raw`\(\frac{\pi^2}{8}\)`, String.raw`\(\frac{\pi^2}{6}\)`, String.raw`\(\frac{\pi^2}{12}\)`, "NOTA"],
     answer: "E",
     solution: String.raw`For \(x\in(1/(k+1),1/k]\), \(g(x)=k\), where \(k=1,2,\ldots\). Indeed, \(k\le1/x<k+1\) on that interval. Hence \(1/g(x)=1/k\) is constant there, and its integral is the height \(1/k\) times the interval width \(1/k-1/(k+1)\). Therefore,
-\[\int_0^1\frac1{g(x)}\,dx
-=\sum_{k=1}^{\infty}\frac1k\left(\frac1k-\frac1{k+1}\right)
-=\sum_{k=1}^{\infty}\frac1{k^2(k+1)}.\]
+\[\begin{aligned}
+&\int_0^1\frac1{g(x)}\,dx
+=\sum_{k=1}^{\infty}\frac1k\left(\frac1k-\frac1{k+1}\right)\\
+&=\sum_{k=1}^{\infty}\frac1{k^2(k+1)}.
+\end{aligned}\]
 Since
 \[\frac1{k^2(k+1)}=\frac1{k^2}-\frac1k+\frac1{k+1},\]
 the partial sums are
@@ -3195,9 +3467,11 @@ Using \(\sum_{k=1}^{\infty}1/k^2=\pi^2/6\) and letting \(N\to\infty\), the sum i
 \[\frac1{3-1}\int_1^3f(t)\,dt=0.5?\]`,
     choices: ["At 3 pm, 0.5 inches of rain was accumulated.", "An accumulation of 0.5 inches of rain occurred from 1 pm to 3 pm.", "An average of 0.5 inches of rain per hour fell from 1 pm to 3 pm.", "An average of 0.5 inches of rain per hour was accumulated at 3 pm.", "NOTA"],
     answer: "C",
-    solution: String.raw`The average value of a function \(f\) on \([a,b]\) is
+    solution: String.raw`Multiplying a rate in inches per hour by a time in hours gives an amount in inches. The integral adds those amounts from one to three hours after noon. Dividing by the elapsed \(3-1=2\) hours converts the total back to a rate.
+The average value of a function \(f\) on \([a,b]\) is
 \[\frac1{b-a}\int_a^bf(x)\,dx.\]
-Thus the expression represents an average rainfall rate of \(0.5\) inches per hour from 1 p.m. to 3 p.m.`,
+Thus the expression represents an average rainfall rate of \(0.5\) inches per hour from 1 p.m. to 3 p.m.
+As a check, the total rainfall is \(2(0.5)=1\) inch, even if the rate varied during those hours.`,
   },
   {
     id: 10262,
@@ -3212,7 +3486,8 @@ Thus the expression represents an average rainfall rate of \(0.5\) inches per ho
 This tangent line, together with the coordinate axes, encloses a triangular region in the first quadrant. What is the minimum possible area of the interior of this triangle?`,
     choices: ["16", String.raw`\(\frac{16\sqrt3}{3}\)`, "8", String.raw`\(4\sqrt3\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \((a,b)\) be the point of tangency, so \(a^2+4b^2=16\). The tangent line to the ellipse at \((a,b)\) is
+    solution: String.raw`To derive the tangent equation, multiply the ellipse equation by \(16\) and differentiate \(x^2+4y^2=16\). This gives \(2x+8yy'=0\). At \((a,b)\) the slope is \(-a/(4b)\), so \(4b(y-b)=-a(x-a)\). Rearrangement gives \(ax+4by=a^2+4b^2=16\).
+Let \((a,b)\) be the point of tangency, so \(a^2+4b^2=16\). The tangent line to the ellipse at \((a,b)\) is
 \[\frac{ax}{16}+\frac{by}{4}=1.\]
 Its intercepts are \(16/a\) and \(4/b\), so the enclosed triangle has area
 \[A(b)=\frac12\left(\frac{16}{a}\right)\left(\frac4b\right)
@@ -3233,11 +3508,13 @@ The denominator is positive, so \(A'\) is negative for \(0<b<\sqrt2\) and positi
     question: String.raw`If \(\frac{dy}{dx}=x^2y\) with \(y(0)=2\), what is \(y(3)\)?`,
     choices: [String.raw`\(2e^3\)`, String.raw`\(e^9\)`, String.raw`\(2e^9\)`, String.raw`\(2e^{27}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Separate variables:
+    solution: String.raw`The derivative is a product of a function of \(x\) and a factor of \(y\). Because \(y(0)=2\) we can divide by \(y\) near the initial point. The integral of \(1/y\) gives a logarithm, and the integral of \(x^2\) gives \(x^3/3\).
+Separate variables:
 \[\frac{dy}{y}=x^2\,dx.\]
 Integration gives \(\ln|y|=x^3/3+C\). Since \(y(0)=2\), \(C=\ln2\), so
 \[y=2e^{x^3/3}.\]
-Thus \(y(3)=2e^9\).`,
+Thus \(y(3)=2e^9\).
+Exponentiating gives \(|y|=e^{\ln2}e^{x^3/3}\). The initial condition selects the positive branch. At \(x=3\), the exponent is \(27/3=9\).`,
   },
   {
     id: 10264,
@@ -3282,10 +3559,17 @@ At \((2,1)\), the denominator of \(y'\) is zero while the numerator is 3. More f
 Which of the following is \(f'(\pi/48)\)?`,
     choices: [String.raw`\(-\frac{32\sqrt3}{9}\)`, String.raw`\(-\frac{16\sqrt3}{9}\)`, String.raw`\(\frac{32\sqrt3}{9}\)`, String.raw`\(\frac{16\sqrt3}{9}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Using the Pythagorean and double-angle identities,
-\[\sec^2(2x)-\tan^2(2x)=1,\qquad\csc^2(2x)-\cot^2(2x)=1.\]
+    solution: String.raw`Before applying the quotient rule, pair the terms with the same angle in the numerator. Each pair has constant difference, so only the denominator varies. After simplifying, differentiate the reciprocal power \((1+\sin(8x))^{-1}\) using the inner derivative \(8\cos(8x)\). The angle at the requested point is \(8(\pi/48)=\pi/6\).
+Using the Pythagorean and double-angle identities,
+\[\begin{aligned}
+&\sec^2(2x)-\tan^2(2x)=1,\\
+&\qquad\csc^2(2x)-\cot^2(2x)=1.
+\end{aligned}\]
 Thus the numerator is 2. For the denominator,
-\[(\cos4x+\sin4x)^2=\cos^2(4x)+\sin^2(4x)+2\sin(4x)\cos(4x)=1+\sin8x.\]
+\[\begin{aligned}
+&(\cos4x+\sin4x)^2=\cos^2(4x)+\sin^2(4x)\\
+&+2\sin(4x)\cos(4x)=1+\sin8x.
+\end{aligned}\]
 Hence, wherever the original expression is defined (in particular near \(x=\pi/48\)),
 \[f(x)=\frac2{1+\sin(8x)}.\]
 Therefore,
@@ -3308,10 +3592,9 @@ At \(x=\pi/48\), this is
     question: String.raw`If \(f(x)=2x^3+4x^2+x+\pi\), find \(f'(1)\).`,
     choices: ["15", "16", "17", "18", "NOTA"],
     answer: "A",
-    solution: String.raw`\[f(x)=2x^3+4x^2+x+\pi\]
-Differentiate term by term using the power rule. The derivative of the constant \(\pi\) is 0:
+    solution: String.raw`For a power \(ax^n\), multiply the coefficient by \(n\) and lower the exponent by one. Thus \(2x^3\) contributes \(2\cdot3x^2\), \(4x^2\) contributes \(4\cdot2x\), and \(x\) contributes \(1\). The constant \(\pi\) has zero slope. This gives
 \[f'(x)=6x^2+8x+1.\]
-\[f'(1)=6(1)^2+8(1)+1=15.\]`,
+Evaluating after differentiation gives \(f'(1)=6+8+1=15\).`,
   },
   {
     id: 10267,
@@ -3324,9 +3607,12 @@ Differentiate term by term using the power rule. The derivative of the constant 
     question: String.raw`If \(f(x)=3\cos(2x)-6\sin(3x)\), find \(\displaystyle\int_0^\pi f(x)\,dx\).`,
     choices: ["−12", "−4", "4", "12", "NOTA"],
     answer: "B",
-    solution: String.raw`\[\int_0^\pi\bigl(3\cos(2x)-6\sin(3x)\bigr)\,dx
-=\left[\frac32\sin(2x)+2\cos(3x)\right]_0^\pi
-=0-2-0-2=-4.\]
+    solution: String.raw`The cosine term has antiderivative \(\frac32\sin(2x)\), while the sine term has antiderivative \(2\cos(3x)\) because differentiating that cosine supplies \(-3\). At both endpoints the sine vanishes. The cosine is \(-1\) at \(3\pi\) and \(1\) at \(0\), so subtract the lower value \(2\) from the upper value \(-2\).
+\[\begin{aligned}
+&\int_0^\pi\bigl(3\cos(2x)-6\sin(3x)\bigr)\,dx\\
+&=\left[\frac32\sin(2x)+2\cos(3x)\right]_0^\pi\\
+&=0-2-0-2=-4.
+\end{aligned}\]
 The factors \(1/2\) and \(1/3\) in the antiderivatives account for the inner derivatives of \(2x\) and \(3x\).`,
   },
   {
@@ -3341,8 +3627,7 @@ The factors \(1/2\) and \(1/3\) in the antiderivatives account for the inner der
 \[\lim_{x\to1}\frac{x^2+2x-3}{x^2+4x+3}.\]`,
     choices: ["0", String.raw`\(\frac23\)`, String.raw`\(\frac35\)`, "1", "NOTA"],
     answer: "A",
-    solution: String.raw`The denominator is nonzero at \(x=1\), so direct substitution gives
-\[\frac{1+2-3}{1+4+3}=0.\]`,
+    solution: String.raw`A quotient of polynomials is continuous at every input where its denominator is nonzero. Evaluate that denominator first. At \(1\) it equals \(1^2+4(1)+3=8\). The numerator there is \(1^2+2(1)-3=0\). Thus the fraction has the determinate form \(0/8\), and the limit equals the function value \(0\).`,
   },
   {
     id: 10269,
@@ -3356,8 +3641,10 @@ The factors \(1/2\) and \(1/3\) in the antiderivatives account for the inner der
 \[\lim_{x\to0}\frac{\cos\left(\frac\pi6+x\right)-\cos\left(\frac\pi6\right)}x.\]`,
     choices: [String.raw`\(-\frac{\sqrt3}{2}\)`, String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, String.raw`\(\frac{\sqrt3}{2}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`This is the difference-quotient definition of the derivative of cosine at \(\pi/6\). Therefore, the limit is
-\[-\sin\left(\frac\pi6\right)=-\frac12.\]`,
+    solution: String.raw`Compare the expression with \(f'(a)=\lim_{h\to0}[f(a+h)-f(a)]/h\). Here the small increment \(h\) is named \(x\), the fixed input is \(a=\pi/6\), and the function evaluated at both inputs is \(f(t)=\cos t\).
+This is the difference-quotient definition of the derivative of cosine at \(\pi/6\). Therefore, the limit is
+\[-\sin\left(\frac\pi6\right)=-\frac12.\]
+The minus sign comes from differentiating cosine, and \(\sin(\pi/6)=1/2\).`,
   },
   {
     id: 10270,
@@ -3370,12 +3657,14 @@ The factors \(1/2\) and \(1/3\) in the antiderivatives account for the inner der
     question: String.raw`If \(f(x)=\sin(x^2)\cos(x^2)\), then \(f'\!\left(\sqrt{\frac\pi6}\right)=\)`,
     choices: [String.raw`\(-\frac{\sqrt{2\pi}}2\)`, String.raw`\(-\frac{\sqrt{6\pi}}6\)`, String.raw`\(\frac{\sqrt{6\pi}}6\)`, String.raw`\(\frac{\sqrt{2\pi}}2\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Using the sine double-angle identity,
+    solution: String.raw`The two factors have the same argument, which suggests \(2\sin u\cos u=\sin(2u)\) with \(u=x^2\). After combining them, the chain rule contributes \(4x\) from the angle \(2x^2\). This combines with the prefactor \(1/2\) to give \(2x\).
+Using the sine double-angle identity,
 \[f(x)=\frac12\sin(2x^2),\qquad f'(x)=2x\cos(2x^2).\]
 Thus,
 \[f'\!\left(\sqrt{\frac\pi6}\right)
 =2\sqrt{\frac\pi6}\cos\left(\frac\pi3\right)
-=\sqrt{\frac\pi6}=\frac{\sqrt{6\pi}}6.\]`,
+=\sqrt{\frac\pi6}=\frac{\sqrt{6\pi}}6.\]
+At the specified input the cosine is \(1/2\), canceling the factor of \(2\).`,
   },
   {
     id: 10271,
@@ -3389,7 +3678,8 @@ Thus,
 \[\int_0^{\pi/2}\sin^2x\cos x\,dx.\]`,
     choices: ["0", String.raw`\(\frac13\)`, String.raw`\(\frac12\)`, "1", "NOTA"],
     answer: "B",
-    solution: String.raw`Using the substitution \(u=\sin x\), \(du=\cos x\,dx\), we get
+    solution: String.raw`The integrand is the square of a function times its derivative. Replacing the function \(\sin x\) by \(u\) absorbs all of \(\cos x\,dx\) into \(du\), leaving only the square. We can then increase the exponent to three and divide by three.
+Using the substitution \(u=\sin x\), \(du=\cos x\,dx\), we get
 \[\int_0^{\pi/2}\sin^2x\cos x\,dx=\int_0^1u^2\,du
 =\left[\frac{u^3}{3}\right]_0^1=\frac13.\]
 The new bounds are \(\sin0=0\) and \(\sin(\pi/2)=1\).`,
@@ -3405,7 +3695,8 @@ The new bounds are \(\sin0=0\) and \(\sin(\pi/2)=1\).`,
     question: String.raw`If \(f(x)=e^{\cos(2x)}\), find \(f'(\pi/3)\).`,
     choices: [String.raw`\(-\sqrt3e^{-1/2}\)`, String.raw`\(-\frac{\sqrt3}{2}e^{-1/2}\)`, String.raw`\(\frac{\sqrt3}{2}e^{-1/2}\)`, String.raw`\(\sqrt3e^{-1/2}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\[f'(x)=-2\sin(2x)e^{\cos(2x)}.\]
+    solution: String.raw`There are three layers. The exponential stays in place and multiplies the derivative of its exponent. Differentiating \(\cos(2x)\) gives \(-\sin(2x)\) times the inner derivative \(2\). At \(x=\pi/3\), the angle is \(2\pi/3\), where sine is \(\sqrt3/2\) and cosine is \(-1/2\).
+\[f'(x)=-2\sin(2x)e^{\cos(2x)}.\]
 Therefore,
 \[f'(\pi/3)=-2\left(\frac{\sqrt3}{2}\right)e^{-1/2}=-\sqrt3e^{-1/2}.\]`,
   },
@@ -3449,7 +3740,9 @@ Indeed, for the same four equal subdivisions, the trapezoidal sum is the average
 \[\frac d{dx}\ln(\cos x).\]`,
     choices: [String.raw`\(\tan x\)`, String.raw`\(-\tan x\)`, String.raw`\(\cot x\)`, String.raw`\(-\cot x\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\[\frac d{dx}\ln(\cos x)=\frac{-\sin x}{\cos x}=-\tan x.\]`,
+    solution: String.raw`For the real logarithm we need \(\cos x>0\). On those intervals, use the chain rule \(d(\ln u)/dx=u'/u\). The inner function is \(u=\cos x\) and its derivative is \(-\sin x\). Substitution gives
+\[\frac d{dx}\ln(\cos x)=\frac{-\sin x}{\cos x}=-\tan x.\]
+The last equality uses \(\tan x=\sin x/\cos x\).`,
   },
   {
     id: 10275,
@@ -3509,7 +3802,7 @@ II is also false: for example, the antiderivative of the constant function \(f'(
     solution: String.raw`Let
 \[p(x)=k(x-2)(x-3)(x-5)\]
 for some nonzero real number \(k\). Differentiating gives
-\[p'(x)=k\bigl((x-3)(x-5)+(x-2)(x-5)+(x-2)(x-3)\bigr),\]
+\[\begin{aligned}&p'(x)=k\bigl((x-3)(x-5)+(x-2)(x-5)\\&\quad+(x-2)(x-3)\bigr),\end{aligned}\]
 \[p''(x)=k(6x-20).\]
 The inflection point is then obtained by setting \(p''(x)=0\), yielding \(x=10/3\). Because \(k\ne0\), \(p''\) changes sign there, so this is indeed an inflection point. Since 10 and 3 are relatively prime, \(a+b=10+3=13\).`,
   },
@@ -3527,8 +3820,11 @@ The inflection point is then obtained by setting \(p''(x)=0\), yielding \(x=10/3
     solution: String.raw`Let \(x(t)\) be the position of the cube. Then
 \[x''(t)=-2,\qquad x'(t)=-2t+3.\]
 The velocity remains positive until \(t=3/2\). Therefore, the distance traveled is
-\[\int_0^{3/2}(-2t+3)\,dt=\left[-t^2+3t\right]_0^{3/2}
-=-\frac94+\frac92=\frac94.\]
+\[\begin{aligned}
+&\int_0^{3/2}(-2t+3)\,dt\\
+&=\left[-t^2+3t\right]_0^{3/2}
+=-\frac94+\frac92=\frac94.
+\end{aligned}\]
 The integration constant in the velocity is 3, fixed by the initial velocity \(x'(0)=3\). Since the velocity is nonnegative on this interval, its integral is the distance traveled, not merely displacement.`,
   },
   {
@@ -3542,14 +3838,20 @@ The integration constant in the velocity is 3, fixed by the initial velocity \(x
     question: String.raw`One side of a triangle is growing at a rate of \(2\text{ m/s}\), another side is shrinking at a rate of \(1\text{ m/s}\), and the angle between these two sides is increasing at a rate of \(\sqrt3/2\) radians per second. At some point during this process, the triangle is an equilateral triangle with side length 4 meters. What is the rate of change of the area of the triangle at this time in \(\text{m}^2/\text{s}\)?`,
     choices: [String.raw`\(4\sqrt3\)`, String.raw`\(3\sqrt3\)`, String.raw`\(2\sqrt3\)`, String.raw`\(\sqrt3\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The area is \(A=\frac12ab\sin C\), where \(a\) and \(b\) are the two side lengths and \(C\) is their included angle. Thus,
-\[\frac{dA}{dt}=\frac12\frac{da}{dt}b\sin C+\frac12a\frac{db}{dt}\sin C+\frac12ab\cos C\frac{dC}{dt}.\]
+    solution: String.raw`The triangle is equilateral only at the specified instant. Its sides have different rates, so keep \(a\) and \(b\) separate while differentiating. The height perpendicular to side \(a\) is \(b\sin C\). In the product \(ab\sin C\), one term comes from each side and a third from the angle changing at rate \(C'\).
+The area is \(A=\frac12ab\sin C\), where \(a\) and \(b\) are the two side lengths and \(C\) is their included angle. Thus,
+\[\begin{aligned}
+&\frac{dA}{dt}=\frac12\frac{da}{dt}b\sin C\\
+&+\frac12a\frac{db}{dt}\sin C+\frac12ab\cos C\frac{dC}{dt}.
+\end{aligned}\]
 Substituting \(da/dt=2\), \(db/dt=-1\), \(dC/dt=\sqrt3/2\), \(a=b=4\), and \(C=\pi/3\) gives
-\[\frac{dA}{dt}
+\[\begin{aligned}
+&\frac{dA}{dt}
 =\frac12(2)(4)\frac{\sqrt3}{2}
-+\frac12(4)(-1)\frac{\sqrt3}{2}
-+\frac12(4)(4)\frac12\frac{\sqrt3}{2}
-=2\sqrt3-\sqrt3+2\sqrt3=3\sqrt3.\]`,
++\frac12(4)(-1)\frac{\sqrt3}{2}\\
+&+\frac12(4)(4)\frac12\frac{\sqrt3}{2}
+=2\sqrt3-\sqrt3+2\sqrt3=3\sqrt3.
+\end{aligned}\]`,
   },
   {
     id: 10281,
@@ -3562,10 +3864,14 @@ Substituting \(da/dt=2\), \(db/dt=-1\), \(dC/dt=\sqrt3/2\), \(a=b=4\), and \(C=\
     question: String.raw`One side of a triangle is growing at a rate of \(2\text{ m/s}\), another side is shrinking at a rate of \(1\text{ m/s}\), and the angle between these two sides is increasing at a rate of \(\sqrt3/2\) radians per second. At some point during this process, the triangle is an equilateral triangle with side length 4 meters. What is the rate of change of the third side length at this time?`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(\frac32\)`, String.raw`\(\frac52\)`, String.raw`\(\frac72\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Let \(c\) be the third side. The Law of Cosines gives
+    solution: String.raw`Use the Law of Cosines because the known angle lies between the two sides whose rates are specified. Keep the three lengths distinct until after differentiation. The cross term involves three changing factors. When the cosine is differentiated, its negative sign cancels the minus in front of \(2ab\cos C\).
+Let \(c\) be the third side. The Law of Cosines gives
 \[c^2=a^2+b^2-2ab\cos C.\]
 Differentiating with respect to time,
-\[2c\frac{dc}{dt}=2a\frac{da}{dt}+2b\frac{db}{dt}-2\frac{da}{dt}b\cos C-2a\frac{db}{dt}\cos C+2ab\sin C\frac{dC}{dt}.\]
+\[\begin{aligned}
+&2c\frac{dc}{dt}=2a\frac{da}{dt}+2b\frac{db}{dt}-2\frac{da}{dt}b\cos C\\
+&-2a\frac{db}{dt}\cos C+2ab\sin C\frac{dC}{dt}.
+\end{aligned}\]
 At the given instant, \(a=b=c=4\), \(C=\pi/3\), \(da/dt=2\), \(db/dt=-1\), and \(dC/dt=\sqrt3/2\). Substitution gives
 \[8\frac{dc}{dt}=16-8-8+4+24=28,\]
 \[\frac{dc}{dt}=\frac72\text{ m/s}.\]`,
@@ -3585,8 +3891,12 @@ Evaluate
     choices: [String.raw`\(-\pi\)`, "0", String.raw`\(\pi\)`, String.raw`\(\frac{m+n}{2}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`Using the product-to-sum identity,
-\[\sin(mx)\cos(nx)=\frac12\bigl(\sin((m+n)x)+\sin((m-n)x)\bigr).\]
-Each sine term integrates to 0 over \([0,2\pi]\), including when \(m=n\). Therefore, the integral is 0.`,
+\[\begin{aligned}
+&\sin(mx)\cos(nx)\\
+&=\frac12\bigl(\sin((m+n)x)+\sin((m-n)x)\bigr).
+\end{aligned}\]
+Each sine term integrates to 0 over \([0,2\pi]\), including when \(m=n\). Therefore, the integral is 0.
+For any nonzero integer \(k\), the endpoint difference \([-\cos(kx)/k]_0^{2\pi}\) vanishes because both cosines are \(1\). This covers negative \(m-n\) as well. If \(m=n\), the difference-frequency term is \(\sin0=0\) at every point, so there is no need to divide by zero.`,
   },
   {
     id: 10283,
@@ -3603,8 +3913,12 @@ Evaluate
     choices: [String.raw`\(-\pi\)`, "0", String.raw`\(\pi\)`, String.raw`\(\frac{m+n}{2}\)`, "NOTA"],
     answer: "E",
     solution: String.raw`Using the product-to-sum identity,
-\[\sin(mx)\sin(nx)=\frac12\bigl(\cos((m-n)x)-\cos((m+n)x)\bigr).\]
-If \(m\ne n\), the integral is 0. If \(m=n\), the integral is \(\pi\). Because the value depends on whether \(m=n\), none of the listed choices is always correct.`,
+\[\begin{aligned}
+&\sin(mx)\sin(nx)\\
+&=\frac12\bigl(\cos((m-n)x)-\cos((m+n)x)\bigr).
+\end{aligned}\]
+If \(m\ne n\), the integral is 0. If \(m=n\), the integral is \(\pi\). Because the value depends on whether \(m=n\), none of the listed choices is always correct.
+For a nonzero integer \(k\), \([\sin(kx)/k]_0^{2\pi}=0\). The sum \(m+n\) is always positive, so its cosine always integrates to zero. When \(m=n\), however, the other cosine is \(\cos0=1\) throughout. Its contribution is then \(\tfrac12(2\pi)=\pi\).`,
   },
   {
     id: 10284,
@@ -3626,9 +3940,11 @@ for positive \(a\)? Side note: the integral diverges if \(a\) is negative. Addit
 We can then use the substitution \(u=x+b/(2a)\), and the integral becomes
 \[e^{-c+b^2/(4a)}\int_{-\infty}^{\infty}e^{-au^2}\,du.\]
 We use one more substitution \(v=\sqrt a\,u\), \(dv=\sqrt a\,du\), and the integral becomes
-\[\int_{-\infty}^{\infty}e^{-(ax^2+bx+c)}\,dx
-=\frac{e^{-c+b^2/(4a)}}{\sqrt a}\int_{-\infty}^{\infty}e^{-v^2}\,dv
-=\frac{\sqrt{\pi a}}a e^{-c+b^2/(4a)}.\]
+\[\begin{aligned}
+&\int_{-\infty}^{\infty}e^{-(ax^2+bx+c)}\,dx\\
+&=\frac{e^{-c+b^2/(4a)}}{\sqrt a}\int_{-\infty}^{\infty}e^{-v^2}\,dv
+=\frac{\sqrt{\pi a}}a e^{-c+b^2/(4a)}.
+\end{aligned}\]
 The shifts preserve the infinite limits for real \(b\), and \(a>0\) makes the scaling positive. The supplied Gaussian integral evaluates the final integral to \(\sqrt\pi\).`,
   },
   {
@@ -3643,11 +3959,13 @@ The shifts preserve the infinite limits for real \(b\), and \(a>0\) makes the sc
 \[\int_1^4\frac{\ln x}{\sqrt x}\,dx.\]`,
     choices: [String.raw`\(\ln2-1\)`, String.raw`\(4\ln2-2\)`, String.raw`\(2\ln2-1\)`, String.raw`\(8\ln2-4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Using the substitution \(u=\sqrt x\), \(du=\frac1{2\sqrt x}\,dx\), which implies \(dx=2u\,du\), substituting into the integral yields
+    solution: String.raw`Choosing \(u=\sqrt x\) serves two purposes. The factor \(u\) in \(dx=2u\,du\) cancels the denominator, and the logarithm of \(u^2\) contributes another factor of \(2\). This explains the factor of \(4\) in front of the transformed integral.
+Using the substitution \(u=\sqrt x\), \(du=\frac1{2\sqrt x}\,dx\), which implies \(dx=2u\,du\), substituting into the integral yields
 \[\int_1^4\frac{\ln x}{\sqrt x}\,dx=4\int_1^2\ln u\,du.\]
 Here \(\ln x=\ln(u^2)=2\ln u\), and the bounds become 1 and 2. The integral of \(\ln u\) can be determined with integration by parts, setting \(w=\ln u\), \(dw=du/u\), \(dv=du\), and \(v=u\):
 \[\int\ln u\,du=u\ln u-\int1\,du=u\ln u-u+C.\]
-\[4\left[u\ln u-u\right]_1^2=4(2\ln2-2+1)=8\ln2-4.\]`,
+\[4\left[u\ln u-u\right]_1^2=4(2\ln2-2+1)=8\ln2-4.\]
+The lower endpoint contributes \(1\ln1-1=-1\). Subtracting it adds one inside the brackets.`,
   },
   {
     id: 10287,
@@ -3661,8 +3979,11 @@ Here \(\ln x=\ln(u^2)=2\ln u\), and the bounds become 1 and 2. The integral of \
     choices: [String.raw`\(-\frac1{16}\)`, String.raw`\(\frac1{16}\)`, "−16", "16", "NOTA"],
     answer: "A",
     solution: String.raw`Differentiating and multiplying the critical-point equation by \(x^3\) gives
-\[f'(x)=\frac1x-\frac2{x^3}+2bx=0
-\quad\Longleftrightarrow\quad 2bx^4+x^2-2=0.\]
+\[\begin{aligned}
+&f'(x)=\frac1x-\frac2{x^3}+2bx\\
+&=0
+\quad\Longleftrightarrow\quad 2bx^4+x^2-2=0.
+\end{aligned}\]
 Let \(u=x^2>0\). We need the quadratic
 \[2bu^2+u-2=0\]
 to have two positive roots. Its discriminant must be positive, its product \(-1/b\) positive, and its sum \(-1/(2b)\) positive. These conditions give
@@ -3688,11 +4009,17 @@ At \(b=-1/16\) the roots coincide, and at \(b=0\) the equation reduces to \(u=2\
     solution: String.raw`The domain is \([-5,5]\). Differentiating gives
 \[f'(x)=-\frac{x}{\sqrt{25-x^2}}+1.\]
 Setting the derivative equal to 0 gives
-\[\frac{x}{\sqrt{25-x^2}}=1,\qquad x^2=25-x^2,\qquad x=\pm\frac{5\sqrt2}{2}.\]
+\[\begin{aligned}
+&\frac{x}{\sqrt{25-x^2}}=1,\qquad x^2=25-x^2,\\
+&\qquad x=\pm\frac{5\sqrt2}{2}.
+\end{aligned}\]
 Checking for extraneous solutions, the negative value makes the left-hand side negative and cannot satisfy the unsquared equation. The only critical point is therefore \(x=5\sqrt2/2\). A second derivative also verifies that this critical point is a local maximum:
 \[f''(x)=-\frac{25}{(25-x^2)^{3/2}}<0.\]
 Now, notice that to get real values of this expression, we are restricted to the domain \([-5,5]\). Thus, to find the minimum and maximum values, we have to plug in \(\pm5\) and \(5\sqrt2/2\):
-\[f(-5)=-5,\qquad f(5)=5,\qquad f\left(\frac{5\sqrt2}{2}\right)=5\sqrt2.\]
+\[\begin{aligned}
+&f(-5)=-5,\qquad f(5)=5,\\
+&\qquad f\left(\frac{5\sqrt2}{2}\right)=5\sqrt2.
+\end{aligned}\]
 Thus, we see that the maximum is \(5\sqrt2\) and the minimum is \(-5\). The requested absolute difference is
 \[5\sqrt2-(-5)=5\sqrt2+5.\]`,
   },
@@ -3723,7 +4050,7 @@ II is true: due to the previous calculation, all derivatives of \(f\) at \(x=0\)
 
 III is false: clearly, \(e^{-1/x^2}\) is not equal to 0 for \(x>0\). Every neighborhood of 0 includes positive \(x\), so \(f\) does not agree with its Taylor series in any neighborhood of 0 and is not analytic there.
 
-This problem illustrates the subtleties of smooth functions, analytic functions, and Taylor series. A function being smooth at a point means it has a Taylor series at that point. The Taylor series can have any radius of convergence, but this in no way implies that in that radius of convergence, the function may or may not equal its Taylor series. Only I and II are true.`,
+Smoothness gives us all the coefficients at zero. Analyticity would also require that their series reproduce the function throughout some open interval containing zero. Here every coefficient vanishes, yet the function is positive immediately to the right. Only I and II are true.`,
   },
   {
     id: 10290,
@@ -3736,7 +4063,8 @@ This problem illustrates the subtleties of smooth functions, analytic functions,
     question: String.raw`A particle is moving along the parabola \(y=-x^2+5x+6\) at a constant speed of \(1\text{ m/s}\) measured along the curve, in the direction of increasing \(x\). What is \(\frac{dx}{dt}\) when the particle is at the larger of the two roots?`,
     choices: [String.raw`\(\frac{\sqrt2}{6}\)`, String.raw`\(\frac{\sqrt2}{8}\)`, String.raw`\(\frac{\sqrt2}{10}\)`, String.raw`\(\frac{\sqrt2}{12}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Differentiating the curve with respect to time gives
+    solution: String.raw`The factorization \(-x^2+5x+6=-(x-6)(x+1)\) gives roots \(-1\) and \(6\). At the larger root the tangent slope is \(-2(6)+5=-7\). At that instant the downward speed is seven times the horizontal speed. Both components contribute to the total speed.
+Differentiating the curve with respect to time gives
 \[\frac{dy}{dt}=(-2x+5)\frac{dx}{dt}.\]
 The speed condition is
 \[\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2=1.\]
@@ -3756,7 +4084,8 @@ The larger root of \(-x^2+5x+6\) is \(x=6\), so
     question: String.raw`A particle is moving along the parabola \(y=-x^2+5x+6\) at a constant speed of \(1\text{ m/s}\) measured along the curve, in the direction of increasing \(x\). What is \(\frac{dx}{dt}\) at the maximum of the parabola?`,
     choices: [String.raw`\(\frac15\)`, String.raw`\(\frac25\)`, String.raw`\(\frac35\)`, String.raw`\(\frac45\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`At the maximum of the parabola, \(dy/dx=0\), so \(dy/dt=0\). Since the particle has speed \(1\text{ m/s}\) and \(x\) is increasing,
+    solution: String.raw`Differentiating \(y=-x^2+5x+6\) gives \(dy/dx=-2x+5\), zero at the vertex \(x=5/2\). The chain rule gives \(dy/dt=(dy/dx)(dx/dt)\). At this instant the speed equation reduces to \((dx/dt)^2+0^2=1\), so the motion is entirely horizontal.
+At the maximum of the parabola, \(dy/dx=0\), so \(dy/dt=0\). Since the particle has speed \(1\text{ m/s}\) and \(x\) is increasing,
 \[\frac{dx}{dt}=1.\]
 This is not one of the listed choices.`,
   },
@@ -3772,7 +4101,8 @@ This is not one of the listed choices.`,
 \[\int_{1/2}^2\frac{\tan^{-1}x}{x}\,dx.\]`,
     choices: [String.raw`\(\pi\ln4\)`, String.raw`\(\frac\pi2\ln4\)`, String.raw`\(\frac\pi3\ln4\)`, String.raw`\(\frac\pi4\ln4\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Let
+    solution: String.raw`The bounds are reciprocals, so replacing \(x\) by \(1/u\) exchanges them. The minus sign in \(dx/x=-du/u\) reverses them back. For positive \(u\) the two acute angles with tangents \(u\) and \(1/u\) are complementary. Their sum is \(\pi/2\), which eliminates the arctangent when the two forms of the integral are added.
+Let
 \[I=\int_{1/2}^2\frac{\tan^{-1}x}{x}\,dx.\]
 Using \(u=1/x\) and \(\tan^{-1}(1/u)=\pi/2-\tan^{-1}u\), we obtain
 \[I=\int_{1/2}^2\frac{\pi/2-\tan^{-1}u}{u}\,du
@@ -3828,14 +4158,18 @@ The positive leading coefficient selects \(c=3/2\), and hence \(e=-1/2\). Theref
 \[\int_{\ln2}^{2\ln2}\frac{1}{1-4e^{-x}+8e^{-2x}}\,dx.\]`,
     choices: [String.raw`\(\frac14\ln2+\frac\pi4\)`, String.raw`\(\frac12\ln2+\frac\pi4\)`, String.raw`\(\ln2+\frac\pi4\)`, String.raw`\(2\ln2+\frac\pi4\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Multiply the numerator and denominator by \(e^{2x}\), then let \(u=e^x\), \(du=e^x\,dx\):
+    solution: String.raw`The two negative exponentials become powers of the same variable after multiplying by \(e^{2x}\). One copy of \(e^x\) supplies \(du\), and the other becomes the numerator \(u\). Completing the square \(u^2-4u+8=(u-2)^2+4\) suggests a tangent substitution to combine the terms by \(1+\tan^2\theta=\sec^2\theta\).
+Multiply the numerator and denominator by \(e^{2x}\), then let \(u=e^x\), \(du=e^x\,dx\):
 \[\int_{\ln2}^{2\ln2}\frac{e^{2x}}{e^{2x}-4e^x+8}\,dx
 =\int_2^4\frac{u}{(u-2)^2+4}\,du.\]
 Let \(u-2=2\tan\theta\). The bounds become \(0\) and \(\pi/4\), and the integral simplifies to
-\[\frac12\int_0^{\pi/4}(2\tan\theta+2)\,d\theta
-=\left[-\ln(\cos\theta)+\theta\right]_0^{\pi/4}
-=\frac12\ln2+\frac\pi4.\]
-Indeed, \(du=2\sec^2\theta\,d\theta\), \((u-2)^2+4=4\sec^2\theta\), and \(u=2\tan\theta+2\), which explains the factor \(1/2\) in the transformed integral.`,
+\[\begin{aligned}
+&\frac12\int_0^{\pi/4}(2\tan\theta+2)\,d\theta\\
+&=\left[-\ln(\cos\theta)+\theta\right]_0^{\pi/4}
+=\frac12\ln2+\frac\pi4.
+\end{aligned}\]
+Indeed, \(du=2\sec^2\theta\,d\theta\), \((u-2)^2+4=4\sec^2\theta\), and \(u=2\tan\theta+2\), which explains the factor \(1/2\) in the transformed integral.
+At the upper endpoint \(-\ln(\cos(\pi/4))=-\ln(1/\sqrt2)=\frac12\ln2\), and both terms at the lower endpoint vanish.`,
   },
   {
     id: 10295,
@@ -3848,7 +4182,8 @@ Indeed, \(du=2\sec^2\theta\,d\theta\), \((u-2)^2+4=4\sec^2\theta\), and \(u=2\ta
     question: String.raw`A particle starting at \((1,0)\) at rest moves counterclockwise on the unit circle, such that its rotational speed increases uniformly at a rate of \(\pi/6\) radians per second squared. What is the particle's acceleration the first time it reaches the point \((-1,0)\)?`,
     choices: [String.raw`\(\left\langle\frac{\pi^2}{3},-\frac\pi3\right\rangle\)`, String.raw`\(\left\langle\frac{\pi^2}{6},-\frac\pi3\right\rangle\)`, String.raw`\(\left\langle\frac{\pi^2}{3},-\frac\pi6\right\rangle\)`, String.raw`\(\left\langle\frac{\pi^2}{6},-\frac\pi6\right\rangle\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Parameterize the unit circle by
+    solution: String.raw`The first trip from \((1,0)\) to \((-1,0)\) is a half turn. We may take \(\theta(0)=0\) and \(\theta'(0)=0\), fixing both constants when integrating the angular acceleration. The acceleration in Cartesian coordinates includes both a change in speed and a change in direction, so each coordinate must be differentiated twice.
+Parameterize the unit circle by
 \[x=\cos\theta,\qquad y=\sin\theta.\]
 Since \(\theta''=\pi/6\) and the particle starts at rest,
 \[\theta'=\frac\pi6t,\qquad \theta=\frac\pi{12}t^2.\]
@@ -3875,7 +4210,8 @@ Thus, the acceleration vector is
     question: String.raw`Evaluate \(\displaystyle\int_0^3(1+x)^2\,dx\).`,
     choices: ["21", String.raw`\(\frac{64}{3}\)`, "63", String.raw`\(\frac{190}{3}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\[\int_0^3(1+x)^2\,dx
+    solution: String.raw`The inside expression \(1+x\) has derivative \(1\), so we can integrate its square directly by increasing the exponent to \(3\) and dividing by \(3\). At the upper endpoint the base is \(1+3=4\), and at the lower endpoint it is \(1+0=1\). Both endpoint values contribute.
+\[\int_0^3(1+x)^2\,dx
 =\left[\frac{(1+x)^3}{3}\right]_0^3
 =\frac{64}{3}-\frac13=21.\]`,
   },
@@ -3909,7 +4245,8 @@ for both \(+\sqrt2\) and \(-\sqrt2\). Of these, the maximum is \(\boxed5\).`,
     choices: [String.raw`\(\pi\)`, String.raw`\(\frac{3\pi}{2}\)`, String.raw`\(2\pi\)`, String.raw`\(3\pi\)`, "NOTA"],
     answer: "A",
     solution: String.raw`\[\int_{\pi/4}^x\cos(t)\,dt=\left[\sin(t)\right]_{\pi/4}^x=\sin(x)-\sin\left(\frac\pi4\right).\]
-If we set this to 0 then we get \(\sin(x)=\sin(\pi/4)\). This happens at \(x=\pi/4,3\pi/4\) in \(0<x<2\pi\). The sum of these is \(\pi/4+3\pi/4=\boxed\pi\).`,
+If we set this to 0 then we get \(\sin(x)=\sin(\pi/4)\). This happens at \(x=\pi/4,3\pi/4\) in \(0<x<2\pi\). The sum of these is \(\pi/4+3\pi/4=\boxed\pi\).
+The sine value is \(\sqrt2/2>0\), so only the first two quadrants contribute. The reference angle is \(\pi/4\), and the second solution is its supplement \(\pi-\pi/4\). The first solution is valid because an integral with identical endpoints is zero.`,
   },
   {
     id: 10299,
@@ -3922,8 +4259,9 @@ If we set this to 0 then we get \(\sin(x)=\sin(\pi/4)\). This happens at \(x=\pi
     question: String.raw`Gabriel's Little Horn is formed by revolving the graph \(y=\frac1x\) for \(1\le x\le4\) around the \(x\)-axis. What is the volume of Gabriel's little Horn?`,
     choices: [String.raw`\(\frac\pi4\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\frac{3\pi}{4}\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The volume of a solid of revolution defined by \(y=f(x)\), rotated around the \(x\)-axis, is \(\pi\int(f(x))^2\,dx\), by the washer method (here the inner radius is 0). So, the volume is
-\[\pi\int_1^4\frac1{x^2}\,dx=\pi\left[-\frac1x\right]_1^4=\pi\left[1-\frac14\right]=\boxed{\frac{3\pi}4}.\]`,
+    solution: String.raw`A cross section perpendicular to the \(x\)-axis is a disk whose radius is the distance from the axis to the graph, \(1/x\). Its area is \(\pi(1/x)^2\). Summing the volumes of thin slices of thickness \(dx\) from \(1\) to \(4\) gives
+\[V=\pi\int_1^4 x^{-2}\,dx=\pi\left[-\frac1x\right]_1^4.\]
+The power rule gives the antiderivative \(-x^{-1}\). Subtracting the value at the lower limit gives \(V=\pi(-1/4-(-1))=\boxed{3\pi/4}\).`,
   },
   {
     id: 10300,
@@ -3982,9 +4320,13 @@ To see why the entire interior is swept out, take a cross-section perpendicular 
     question: String.raw`Evaluate \(\displaystyle\int_1^e\frac{e^x}{e^x+1}\,dx\):`,
     choices: [String.raw`\(\ln\left(\frac{e^e+e}{e^e-e}\right)\)`, String.raw`\(\ln\left(\frac{e^e+1}{e+1}\right)\)`, String.raw`\(\ln\left(\frac{e^e-e}{e^e+e}\right)\)`, String.raw`\(\ln\left(\frac{e^e-1}{e-1}\right)\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Use the substitution \(u=e^x+1\), \(du=e^x\,dx\). Note the bounds must change: \(1\mapsto e^1+1=e+1\), and \(e\mapsto e^e+1\).
+    solution: String.raw`The numerator is exactly the derivative of the denominator. Choosing the denominator as the new variable therefore turns the integral into the standard logarithm integral. Since \(e^x+1>0\) throughout, the logarithm needs no absolute value.
+Use the substitution \(u=e^x+1\), \(du=e^x\,dx\). Note the bounds must change: \(1\mapsto e^1+1=e+1\), and \(e\mapsto e^e+1\).
 \[\int_1^e\frac1{e^x+1}e^x\,dx=\int_{e+1}^{e^e+1}\frac1u\,du\]
-\[=\left[\ln(u)\right]_{e+1}^{e^e+1}=\ln(e^e+1)-\ln(e+1)=\boxed{\ln\left(\frac{e^e+1}{e+1}\right)}.\]`,
+\[\begin{aligned}
+&=\left[\ln(u)\right]_{e+1}^{e^e+1}=\ln(e^e+1)-\ln(e+1)\\
+&=\boxed{\ln\left(\frac{e^e+1}{e+1}\right)}.
+\end{aligned}\]`,
   },
   {
     id: 10304,
@@ -3997,7 +4339,8 @@ To see why the entire interior is swept out, take a cross-section perpendicular 
     question: String.raw`At the point \((\pi,2\pi)\) on the curve \(y\sin(x)=x\sin(y)\), what is \(\frac{dy}{dx}\)?`,
     choices: ["−2", String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, "2", "NOTA"],
     answer: "A",
-    solution: String.raw`First, check that the point \((\pi,2\pi)\) is on the curve; plugging in gives \(2\pi\sin(\pi)=\pi\sin(2\pi)\); both sides are 0, so it is on the curve. Now, take \(d/dx\) of both sides and evaluate at the point:
+    solution: String.raw`Both sides are products. On the left, \(y\) contributes \(y'\) when differentiated. On the right, the chain rule gives \((\sin y)'=\cos(y)y'\). Keep these rates symbolic until the product rules have been applied.
+First, check that the point \((\pi,2\pi)\) is on the curve; plugging in gives \(2\pi\sin(\pi)=\pi\sin(2\pi)\); both sides are 0, so it is on the curve. Now, take \(d/dx\) of both sides and evaluate at the point:
 \[\frac d{dx}(y\sin x)=\frac d{dx}(x\sin y)\]
 \[y'\sin x+y\cos x=\sin y+xy'\cos y\]
 \[y'\sin\pi+2\pi\cos\pi=\sin(2\pi)+\pi y'\cos(2\pi)\]
@@ -4017,7 +4360,8 @@ To see why the entire interior is swept out, take a cross-section perpendicular 
 What is \(\frac{dy}{dx}\) on the curve at \(t=\pi\)?`,
     choices: ["−1", "0", "1", String.raw`\(\infty\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Note that \(dy/dx=y'(t)/x'(t)\). Finding these and then plugging in \(t=\pi\):
+    solution: String.raw`Both coordinates change with the parameter. The chain rule gives \(dy/dt=(dy/dx)(dx/dt)\), so dividing the vertical rate by the horizontal rate gives the tangent slope whenever the latter rate is nonzero.
+Note that \(dy/dx=y'(t)/x'(t)\). Finding these and then plugging in \(t=\pi\):
 \[\frac{dy}{dx}=\frac{(\sin t)'}{(t\cos t)'}=\frac{\cos t}{\cos t-t\sin t}=\frac{-1}{-1-0}=\boxed1.\]
 Here the product rule gives \(x'(t)=\cos t-t\sin t\), which is nonzero at \(t=\pi\), so the quotient is defined.`,
   },
@@ -4038,7 +4382,10 @@ Vignesh picks a point \((X,Y)\) on the curve and finds that the curve has a vert
 \[\cos(t)-t\sin(t)=0\quad\Longrightarrow\quad\cot(t)=t.\]
 At such a point \(\sin t\ne0\): otherwise the equation would also force \(\cos t=0\), which is impossible. Likewise \(y'(t)=\cos t\ne0\), since \(\cos t=0\) would force \(t=0\), where \(\cos0=1\).
 Using the first condition, \((X,Y)=(t\cos t,\sin t)\) for some \(t\). We want to use this along with our condition that \(t=\cot t\) to get an equation with only \(X\) and \(Y\), no \(t\). The easiest way to do this is to look at \(X/Y\):
-\[\frac XY=\frac{t\cos t}{\sin t}=t\cot t=\cot^2t=\csc^2t-1=\frac1{\sin^2t}-1=\frac1{Y^2}-1.\]
+\[\begin{aligned}
+&\frac XY=\frac{t\cos t}{\sin t}=t\cot t=\cot^2t\\
+&=\csc^2t-1=\frac1{\sin^2t}-1=\frac1{Y^2}-1.
+\end{aligned}\]
 Multiplying by \(Y\ne0\) gives \(\boxed{X=\frac{1-Y^2}{Y}}\).`,
   },
   {
@@ -4052,10 +4399,9 @@ Multiplying by \(Y\ne0\) gives \(\boxed{X=\frac{1-Y^2}{Y}}\).`,
     question: String.raw`Let \(x_0=1\), and \(x_{n+1}=\cos(x_n)\) for integers \(n\ge0\). This sequence converges, so \(\displaystyle\lim_{n\to\infty}\{x_n\}=D\), where \(D\) is Dottie's number. Which of the following is equivalent to \(\sin(D)\)?`,
     choices: [String.raw`\(\sqrt{1-D^2}\)`, String.raw`\(-\sqrt{1-D^2}\)`, String.raw`\(D^2-D\)`, String.raw`\(D-D^2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Since the sequence converges as \(n\to\infty\), it implies that, as \(n\to\infty\), \(x_n\) won't change from one term to the next. This means that the converging value \(D\) satisfies the equation \(D=\cos(D)\). Using \(\sin^2(D)+\cos^2(D)=1\), we get
+    solution: String.raw`Deleting the first term leaves the limit unchanged, so \(x_n\) and \(x_{n+1}\) both tend to \(D\). Cosine is continuous. Taking limits on the two sides of \(x_{n+1}=\cos x_n\) gives \(D=\cos D\). Using \(\sin^2(D)+\cos^2(D)=1\), we get
 \[\sin(D)=\pm\sqrt{1-\cos^2(D)}=\pm\sqrt{1-D^2}.\]
-To know whether \(\sin(D)\) is positive or negative, we need to find its approximate location. The easiest way to do this is to plot the graphs \(y=x\) and \(y=\cos x\); the intersection point has \(x=\cos x\), so the \(x\)-position of that point is \(D\).
-No numerical approximation is needed: \(x_0=1\), and \(0\le x_n\le1\) implies \(\cos1\le x_{n+1}\le1\). Consequently \(\cos1\le D\le1<\pi/2\), so \(0<D<\pi/2\). Since sine is positive throughout this interval, we must use the positive sign:
+We can determine the sign exactly by bounding the terms. We have \(x_0=1\), and \(0\le x_n\le1\) implies \(\cos1\le x_{n+1}\le1\). Consequently \(\cos1\le D\le1<\pi/2\), so \(0<D<\pi/2\). Since sine is positive throughout this interval, we must use the positive sign:
 \[\sin(D)=\boxed{\sqrt{1-D^2}}.\]`,
   },
   {
@@ -4106,15 +4452,23 @@ The floor and ceiling cannot simply be replaced by -1 and 0 at every noninteger 
 at \(x=1\). (Every \(x\) is added to \(\frac{1+\cdots}{x+\cdots}\), and every \(1\) is added to \(\frac{x+\cdots}{1+\cdots}\).)`,
     choices: [String.raw`\(\frac14\)`, String.raw`\(\frac34\)`, "2", String.raw`\(\frac{11}{4}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`If the expression in parentheses is \(y\), we can write an implicit equation for \(y\). Notice that for every \(x\), the expression added to it is \((1+\text{thing 1})/(x+\text{thing 2})\), where thing 1 and thing 2 are more nested expressions. But looking carefully, we can see that \(\text{thing 2}=1/\text{thing 1}\) and \(\text{thing 2}=y-x\). Mathematically, this means:
+    solution: String.raw`Let \(y\) be the entire expression beginning with \(x\) and let \(z\) be the repeating expression beginning with \(1\). Each numerator and denominator repeats one of these two expressions. Thus
+\(y=x+\frac{z}{y},\qquad z=1+\frac{y}{z}.\)
+For positive \(x\) near \(1\), the positive branches have \(y>x\) and \(z>1\). The first equation gives \(z/y=y-x\), so the second gives \(z=1+1/(y-x)\). Substitute this back into the first equation and clear the denominators.
 \[y=x+\frac{1+\frac1{y-x}}{x+(y-x)}=x+\frac{1+\frac1{y-x}}y\]
 \[y^2=xy+1+\frac1{y-x}\]
 \[y^3-xy^2=xy^2-x^2y+y-x+1\]
 \[0=-y^3+2xy^2-x^2y+y-x+1.\]
 Now, at \(x=1\), we get \(y^3=2y^2\), which implies either \(y=0\) or \(y=2\); given our expression is 1 plus something positive, clearly the first is impossible, so we take \(y=2\). Taking the derivative of our implicit equation:
-\[0=-3y^2y'+2y^2+4xyy'-2xy-x^2y'+y'-1.\]
+\[\begin{aligned}
+&0=-3y^2y'+2y^2\\
+&+4xyy'-2xy-x^2y'+y'-1.
+\end{aligned}\]
 Substituting \((x,y)=(1,2)\) gives
-\[0=y'(-12+8-1+1)+(8-4-1)=-4y'+3,\]
+\[\begin{aligned}
+&0=y'(-12+8-1+1)+(8-4-1)\\
+&=-4y'+3,
+\end{aligned}\]
 so \(y'=\boxed{3/4}\). The coefficient of \(y'\) is nonzero, so implicit differentiation determines the derivative locally.`,
   },
   {
@@ -4128,8 +4482,12 @@ so \(y'=\boxed{3/4}\). The coefficient of \(y'\) is nonzero, so implicit differe
     question: String.raw`What is \(\displaystyle\lim_{n\to\infty}\left(n\cdot\int_0^1x(1-x^2)^n\,dx\right)\)?`,
     choices: ["0", String.raw`\(\frac14\)`, String.raw`\(\frac12\)`, String.raw`\(\frac{\sqrt2}{2}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`We can evaluate this integral using \(u=1-x^2\), \(du=-2x\,dx\) (trig sub works too):
-\[\int_0^1x(1-x^2)^n\,dx=-\frac12\int_1^0u^n\,du=-\frac12\left[\frac{u^{n+1}}{n+1}\right]_1^0=\frac1{2(n+1)}.\]
+    solution: String.raw`The factor \(x\) outside the power matches the derivative of its base up to a constant. As \(x\) increases from \(0\) to \(1\), \(1-x^2\) decreases from \(1\) to \(0\), so the reversed bounds compensate for the negative differential.
+We can evaluate this integral using \(u=1-x^2\), \(du=-2x\,dx\) (trig sub works too):
+\[\begin{aligned}
+&\int_0^1x(1-x^2)^n\,dx=-\frac12\int_1^0u^n\,du\\
+&=-\frac12\left[\frac{u^{n+1}}{n+1}\right]_1^0=\frac1{2(n+1)}.
+\end{aligned}\]
 So, the limit is
 \[\lim_{n\to\infty}\frac{n}{2(n+1)}=\lim_{n\to\infty}\frac{n}{2n+2}=\boxed{\frac12}.\]`,
   },
@@ -4144,11 +4502,11 @@ So, the limit is
     question: String.raw`Let \(f(x)=x^3+x\), and \(f^{-1}(x)\) be the inverse of \(f(x)\). The integral \(\displaystyle\int\frac{f^{-1}(x)}x\,dx\), ignoring the integration constant, can be written as \(Af^{-1}(x)+B\arctan(f^{-1}(x))\) for integers \(A,B\). Find \(A+B\).`,
     choices: ["−2", "−1", "0", "1", "NOTA"],
     answer: "D",
-    solution: String.raw`Finding \(f^{-1}(x)\) analytically is technically possible with the cubic formula, but way too difficult. Instead, let's make the substitution \(x=\xi^3+\xi\), \(dx=(3\xi^2+1)\,d\xi\), then make use of the fact that \(f^{-1}(x)=f^{-1}(\xi^3+\xi)=\xi\):
+    solution: String.raw`The inverse is difficult to write explicitly, but the original function is a polynomial. Name the inverse value \(\xi=f^{-1}(x)\). By definition this gives the substitution \(x=\xi^3+\xi\), \(dx=(3\xi^2+1)\,d\xi\), then make use of the fact that \(f^{-1}(x)=f^{-1}(\xi^3+\xi)=\xi\):
 \[\int\frac{f^{-1}(x)}x\,dx=\int\frac{f^{-1}(\xi^3+\xi)}{\xi^3+\xi}(3\xi^2+1)\,d\xi\]
 \[=\int\frac{\xi}{\xi^3+\xi}(3\xi^2+1)\,d\xi=\int\frac{3\xi^2+1}{\xi^2+1}\,d\xi\]
 \[=\int\left(3-\frac2{\xi^2+1}\right)d\xi=3\xi-2\arctan\xi.\]
-The cancellation is valid on each interval where the original integrand is defined, namely \(x\ne0\). Also \(f'(x)=3x^2+1>0\), so \(f\) is one-to-one and the inverse exists.
+The last split uses \(3\xi^2+1=3(\xi^2+1)-2\), leaving the standard arctangent derivative. The cancellation is valid on each interval where the original integrand is defined, namely \(x\ne0\). Also \(f'(x)=3x^2+1>0\), so \(f\) is one-to-one and the inverse exists.
 Finally, again by definition, \(\xi=f^{-1}(x)\), so this is equivalent to \(3f^{-1}(x)-2\arctan(f^{-1}(x))\), so \(A+B=3-2=\boxed1\).`,
   },
   {
@@ -4186,9 +4544,15 @@ At 0 the displayed infinite list has infimum 0 but no attained minimum; defining
     choices: [String.raw`\(\frac\pi4\)`, String.raw`\(\frac\pi2\)`, String.raw`\(\pi\)`, String.raw`\(2\pi\)`, "NOTA"],
     answer: "D",
     solution: String.raw`First, use integration by parts with \(u=1-\cos(4t)\), \(dv=t^{-2}\,dt\), so \(du=4\sin(4t)\,dt\) and \(v=-1/t\):
-\[\int_0^\infty\frac{1-\cos(4t)}{t^2}\,dt=-\left[\frac{1-\cos(4t)}t\right]_0^\infty+\int_0^\infty\frac{4\sin(4t)}t\,dt.\]
+\[\begin{aligned}
+&\int_0^\infty\frac{1-\cos(4t)}{t^2}\,dt\\
+&=-\left[\frac{1-\cos(4t)}t\right]_0^\infty+\int_0^\infty\frac{4\sin(4t)}t\,dt.
+\end{aligned}\]
 We can convert the second term into the given integral by substituting \(u=4t\):
-\[\int_0^\infty\frac{4\sin(4t)}t\,dt=4\int_0^\infty\frac{\sin u}{u/4}\frac{du}4=4\int_0^\infty\frac{\sin u}u\,du=2\pi.\]
+\[\begin{aligned}
+&\int_0^\infty\frac{4\sin(4t)}t\,dt=4\int_0^\infty\frac{\sin u}{u/4}\frac{du}4\\
+&=4\int_0^\infty\frac{\sin u}u\,du=2\pi.
+\end{aligned}\]
 What about the first term? We need to evaluate it as \(t\to+\infty\) and as \(t\to0^+\). In the former case, the denominator means the expression approaches 0, because \(|1-\cos(4t)|\le2\). In the latter, we can evaluate it using L'Hopital's:
 \[\lim_{t\to0^+}\frac{1-\cos(4t)}t=\lim_{t\to0^+}4\sin(4t)=0.\]
 So, we get \(-[0-0]+2\pi=\boxed{2\pi}\). The integrations by parts can first be performed on \([\varepsilon,R]\), then passed to the limits just established.`,
@@ -4208,7 +4572,10 @@ So, we get \(-[0-0]+2\pi=\boxed{2\pi}\). The integrations by parts can first be 
 \[\lim_{x\to1^+}\frac{\int_x^\infty\frac1{t(\ln t)^3}\,dt}{1/(\ln x)^2}
 =\lim_{x\to1^+}\frac{-1/[x(\ln x)^3]}{-2/[x(\ln x)^3]}=\boxed{\frac12}.\]
 For a direct check, put \(u=\ln t\), \(du=dt/t\). For every \(x>1\),
-\[\int_x^\infty\frac{dt}{t(\ln t)^3}=\int_{\ln x}^\infty u^{-3}\,du=\left[-\frac1{2u^2}\right]_{\ln x}^\infty=\frac1{2(\ln x)^2}.\]
+\[\begin{aligned}
+&\int_x^\infty\frac{dt}{t(\ln t)^3}=\int_{\ln x}^\infty u^{-3}\,du\\
+&=\left[-\frac1{2u^2}\right]_{\ln x}^\infty=\frac1{2(\ln x)^2}.
+\end{aligned}\]
 Thus the product is exactly \(1/2\) for every \(x>1\).
 The factor \(t\) in the denominator is essential: without it, the improper integral diverges at infinity, so the printed limit would not have the keyed finite value.`,
   },
@@ -4230,7 +4597,10 @@ What is \(h'(\pi)\)? (Note: \(f(\pi)\) and \(g(\pi)\) are well-defined.)`,
     solution: String.raw`We could simply try finding expressions for \(f'(x)\) and \(g'(x)\), but this is difficult when there is an \(x\) term in the integral itself. However, rewriting \(h(x)\) by putting the \(\sin x\) and \(\cos x\) factors into the integrals allows us to simplify it considerably:
 \[h(x)=f(x)\sin x-g(x)\cos x\]
 \[=\sin x\int_0^\infty\frac{\sin t}{t+x}\,dt-\cos x\int_0^\infty\frac{\cos t}{t+x}\,dt\]
-\[=\int_0^\infty\frac{\sin x\sin t-\cos x\cos t}{t+x}\,dt=\int_0^\infty\frac{-\cos(x+t)}{x+t}\,dt\]
+\[\begin{aligned}
+&=\int_0^\infty\frac{\sin x\sin t-\cos x\cos t}{t+x}\,dt\\
+&=\int_0^\infty\frac{-\cos(x+t)}{x+t}\,dt
+\end{aligned}\]
 \[=-\int_x^\infty\frac{\cos u}u\,du.\]
 The change of bounds in the final line can be justified by using the substitution \(u=t+x\), noting that \(x\) is a constant with respect to the integral, so \(du=dt\). This means that \(h'(x)=\cos(x)/x\) by the Fundamental Theorem of Calculus, so
 \[h'(\pi)=\frac{\cos\pi}\pi=\boxed{-\frac1\pi}.\]
@@ -4252,14 +4622,27 @@ what is
     answer: "E",
     solution: String.raw`Let \(x=u+2\), \(dx=du\) so the denominator simplifies. Then, use the trig sub \(u=2\sin\theta\), \(du=2\cos\theta\,d\theta\):
 \[\int_0^4\frac{\ln x}{\sqrt{4x-x^2}}\,dx=\int_{-2}^2\frac{\ln(u+2)}{\sqrt{4-u^2}}\,du\]
-\[=\int_{-\pi/2}^{\pi/2}\frac{\ln(2\sin\theta+2)}{2\cos\theta}\,2\cos\theta\,d\theta=\int_{-\pi/2}^{\pi/2}\ln(2\sin\theta+2)\,d\theta\]
+\[\begin{aligned}
+&=\int_{-\pi/2}^{\pi/2}\frac{\ln(2\sin\theta+2)}{2\cos\theta}\,2\cos\theta\,d\theta\\
+&=\int_{-\pi/2}^{\pi/2}\ln(2\sin\theta+2)\,d\theta
+\end{aligned}\]
 \[=\int_{-\pi/2}^{\pi/2}\ln2\,d\theta+\int_{-\pi/2}^{\pi/2}\ln(1+\sin\theta)\,d\theta.\]
 The first is the integral of a constant, so it's just \(\pi\ln2\). For the second integral, substitute \(\theta'=-\theta\):
-\[\int_{-\pi/2}^{\pi/2}\ln(1+\sin\theta)\,d\theta=\int_{\pi/2}^{-\pi/2}\ln(1-\sin\theta')(-d\theta')=\int_{-\pi/2}^{\pi/2}\ln(1-\sin\theta')\,d\theta'.\]
+\[\begin{aligned}
+&\int_{-\pi/2}^{\pi/2}\ln(1+\sin\theta)\,d\theta\\
+&=\int_{\pi/2}^{-\pi/2}\ln(1-\sin\theta')(-d\theta')\\
+&=\int_{-\pi/2}^{\pi/2}\ln(1-\sin\theta')\,d\theta'.
+\end{aligned}\]
 Since this integral has the same bounds as the other one, we can add them together, as long as we rename \(\theta'\) to \(\theta\). We'll let this integral equal \(I\) to keep track of it:
-\[I=\int_{-\pi/2}^{\pi/2}\ln(1+\sin\theta)\,d\theta=\int_{-\pi/2}^{\pi/2}\ln(1-\sin\theta)\,d\theta\]
+\[\begin{aligned}
+&I=\int_{-\pi/2}^{\pi/2}\ln(1+\sin\theta)\,d\theta\\
+&=\int_{-\pi/2}^{\pi/2}\ln(1-\sin\theta)\,d\theta
+\end{aligned}\]
 \[2I=\int_{-\pi/2}^{\pi/2}\left[\ln(1+\sin\theta)+\ln(1-\sin\theta)\right]d\theta\]
-\[=\int_{-\pi/2}^{\pi/2}\ln(1-\sin^2\theta)\,d\theta=\int_{-\pi/2}^{\pi/2}\ln(\cos^2\theta)\,d\theta=2\int_{-\pi/2}^{\pi/2}\ln|\cos\theta|\,d\theta.\]
+\[\begin{aligned}
+&=\int_{-\pi/2}^{\pi/2}\ln(1-\sin^2\theta)\,d\theta\\
+&=\int_{-\pi/2}^{\pi/2}\ln(\cos^2\theta)\,d\theta=2\int_{-\pi/2}^{\pi/2}\ln|\cos\theta|\,d\theta.
+\end{aligned}\]
 Hence, \(I=-\pi\ln2\) based on the given in the problem, so the total integral is \(\pi\ln2-\pi\ln2=\boxed0\), which is NOTA.
 The endpoint singularities are integrable: near \(x=0\) the magnitude behaves like \(|\ln x|/\sqrt{x}\), and near \(x=4\) like a constant times \(1/\sqrt{4-x}\). Thus the substitutions and endpoint limits are legitimate.`,
   },
@@ -4274,7 +4657,8 @@ The endpoint singularities are integrable: near \(x=0\) the magnitude behaves li
     question: String.raw`The Airy function, \(f(x)=\operatorname{Ai}(x)\), is a solution to the differential equation \(f''(x)-xf(x)=0\). Given that \(\operatorname{Ai}(1)=\psi\) and \(\operatorname{Ai}'(1)=\phi\), the value of \(\operatorname{Ai}'''(1)+\operatorname{Ai}^{(4)}(1)\) can be written as \(A\psi+B\phi\) for integers \(A,B\). What is \(A+B\)?`,
     choices: ["2", "3", "5", "7", "NOTA"],
     answer: "C",
-    solution: String.raw`Take the first and second derivatives of the given differential equation:
+    solution: String.raw`The differential equation replaces every occurrence of \(f''\) by \(xf\), so higher derivatives can be reduced to \(f\) and \(f'\) without a formula for the Airy function. When differentiating \(f+xf'\) the second time, one copy of \(f'\) comes from \(f\) and another comes from the product rule on \(xf'\).
+Take the first and second derivatives of the given differential equation:
 \[f''(x)=xf(x)\]
 \[f'''(x)=f(x)+xf'(x)\]
 \[f^{(4)}(x)=2f'(x)+xf''(x)=2f'(x)+x^2f(x).\]
@@ -4300,7 +4684,10 @@ One, and only one, of these functions \(f(x)\) is sadder than \(g(x)=\arctan x\)
     choices: [String.raw`\(\frac{x}{1-x}\)`, String.raw`\(2x\)`, String.raw`\(2x^2\)`, String.raw`\(\frac{2x}{1+x^2}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`For \(0<x<1\),
-\[\frac{x}{1-x}>x>\arctan x\qquad\text{and}\qquad 2x>x>\arctan x.\]
+\[\begin{aligned}
+&\frac{x}{1-x}>x>\arctan x\qquad\text{and}\\
+&\qquad 2x>x>\arctan x.
+\end{aligned}\]
 Also, \(2x^2<\arctan x\) for sufficiently small positive \(x\). Finally, let
 \[q(x)=\frac{2x}{1+x^2}-\arctan x.\]
 Then \(q(0)=0\), \(q(1)=1-\pi/4>0\), and
@@ -4404,9 +4791,13 @@ The first two Hermite polynomials are:
 Given that \(H_8(a)=h\) and \(H_8'(a)=0\), what is \(H_9(a)\)?`,
     choices: [String.raw`\(18h\)`, String.raw`\(2ah\)`, String.raw`\((9+8a)h\)`, String.raw`\((9+2a)h\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Take the derivative of the given equation to find \(H_n'(x)\). Note that \(H_n(x)\) is the product of two expressions, the second of which involves an \(n\)th derivative that becomes an \((n+1)\)th derivative:
+    solution: String.raw`The expression for \(H_9\) contains one more differentiation of the Gaussian than \(H_8\). Differentiating the whole formula for \(H_8\) brings out that term, together with an extra term from the multiplier \(e^{x^2}\). This gives a relation we can evaluate at \(a\) without expanding a ninth-degree polynomial.
+Take the derivative of the given equation to find \(H_n'(x)\). Note that \(H_n(x)\) is the product of two expressions, the second of which involves an \(n\)th derivative that becomes an \((n+1)\)th derivative:
 \[H_n(x)=(-1)^ne^{x^2}\left(\frac d{dx}\right)^n(e^{-x^2})\]
-\[H_n'(x)=(-1)^n2xe^{x^2}\left(\frac d{dx}\right)^n(e^{-x^2})+(-1)^ne^{x^2}\left(\frac d{dx}\right)^{n+1}(e^{-x^2})\]
+\[\begin{aligned}
+&H_n'(x)=(-1)^n2xe^{x^2}\left(\frac d{dx}\right)^n(e^{-x^2})\\
+&+(-1)^ne^{x^2}\left(\frac d{dx}\right)^{n+1}(e^{-x^2})
+\end{aligned}\]
 \[=2xH_n(x)-H_{n+1}(x).\]
 The minus sign follows because \((-1)^n=-(-1)^{n+1}\). If we let \(n=8\) and substitute \(x=a\), we get
 \[H_8'(a)=0=2aH_8(a)-H_9(a),\]
@@ -4429,7 +4820,10 @@ Given that \(H_8(a)=h\) and \(H_8'(a)=0\), what is \(H_9'(a)\)?`,
     choices: [String.raw`\(18h\)`, String.raw`\(2ah\)`, String.raw`\((9+8a)h\)`, String.raw`\((9+2a)h\)`, "NOTA"],
     answer: "A",
     solution: String.raw`The equation \(H_n'(x)=2xH_n(x)-H_{n+1}(x)\), obtained by the product rule from the definition, is helpful, but we need another relation to other terms. The easiest way to do this is to take the \((n+1)\)th derivative in \(H_{n+1}\), break it into an \(n\)th derivative and a first derivative, and then take advantage of the Leibniz product rule. Write \(D=d/dx\):
-\[H_{n+1}(x)=(-1)^{n+1}e^{x^2}D^{n+1}(e^{-x^2})=(-1)^{n+1}e^{x^2}D^n(-2xe^{-x^2})\]
+\[\begin{aligned}
+&H_{n+1}(x)=(-1)^{n+1}e^{x^2}D^{n+1}(e^{-x^2})\\
+&=(-1)^{n+1}e^{x^2}D^n(-2xe^{-x^2})
+\end{aligned}\]
 \[=(-1)^ne^{x^2}D^n(2xe^{-x^2}).\]
 By the Leibniz product rule,
 \[D^n(2xe^{-x^2})=\sum_{k=0}^n\binom nk D^k(2x)D^{n-k}(e^{-x^2}).\]
@@ -4499,7 +4893,10 @@ Solving \(f''(x)=0\) gives \(x=1/3\), where we can then show that \(f''\) change
     choices: [String.raw`\(8+\int_3^4f(x)\,dx\)`, String.raw`\(8-\int_3^4f(x)\,dx\)`, String.raw`\(18+\int_3^4f(x)\,dx\)`, String.raw`\(18-\int_3^4f(x)\,dx\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Since \(f\) is differentiable, it must also be continuous. This means we can safely apply the additivity property of integrals for \(f\) on the given interval and then substitute the given values:
-\[\int_1^7f(x)\,dx=\int_1^3f(x)\,dx+\int_3^4f(x)\,dx+\int_4^7f(x)\,dx\]
+\[\begin{aligned}
+&\int_1^7f(x)\,dx\\
+&=\int_1^3f(x)\,dx+\int_3^4f(x)\,dx+\int_4^7f(x)\,dx
+\end{aligned}\]
 \[=5+\int_3^4f(x)\,dx+13=18+\int_3^4f(x)\,dx,\]
 which gives the desired result. The middle interval \([3,4]\) is not supplied, so its integral must remain in the answer.`,
   },
@@ -4511,7 +4908,10 @@ which gives the desired result. The middle interval \([3,4]\) is not supplied, s
     choices: ["-1", "0", "1", String.raw`\(\frac\pi2\)`, "NOTA"],
     answer: "A",
     solution: String.raw`The derivative of \(\sin(x)\) repeats every four iterations (try it!)
-\[\sin x\longmapsto\cos x\longmapsto-\sin x\longmapsto-\cos x\longmapsto\sin x.\]
+\[\begin{aligned}
+&\sin x\longmapsto\cos x\longmapsto-\sin x\\
+&\longmapsto-\cos x\longmapsto\sin x.
+\end{aligned}\]
 Given we want the 1738th derivative, we can observe that 1700 is a multiple of 4, as is 36, so 1736 is a multiple of 4. This means that the 1736th derivative of \(\sin(x)\) is still \(\sin(x)\). Taking two more derivatives gives us that the 1737th derivative is \(\cos(x)\) and the 1738th derivative is \(-\sin(x)\). Plugging in \(x=\pi/2\) into \(-\sin(x)\) gives us \(-\sin(\pi/2)=-1\) as our answer. The notation \(f^{(1738)}\) denotes a derivative, not a power.`,
   },
   {
@@ -4574,7 +4974,10 @@ To verify that this is a global maximum over all real \(x\), write \(r(x)=1+\sqr
     choices: [String.raw`\(-\frac{8\sqrt3}{3}\)`, "-4", "4", String.raw`\(\frac{8\sqrt3}{3}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`Applying the 2nd Fundamental Theorem of Calculus, taking the derivative of both sides yields
-\[\frac d{dx}\left[\int_k^x f(t)\,dt\right]=\frac d{dx}[x^3+64],\qquad f(x)=3x^2.\]
+\[\begin{aligned}
+&\frac d{dx}\left[\int_k^x f(t)\,dt\right]=\frac d{dx}[x^3+64],\\
+&\qquad f(x)=3x^2.
+\end{aligned}\]
 Substituting \(f(x)=3x^2\) (or \(f(t)=3t^2\)) into the original equation yields
 \[\int_k^x3t^2\,dt=x^3+64,\qquad [t^3]_{t=k}^{t=x}=x^3+64\]
 \[x^3-k^3=x^3+64,\]
@@ -4603,8 +5006,11 @@ The product rule gives the same check: both terms in \(h(t)=2ff'g+f^2g'\) have t
     choices: [String.raw`\(\left(\frac\pi3-\frac14,0\right)\)`, String.raw`\(\left(\frac\pi3-\frac{\sqrt3}{4},0\right)\)`, String.raw`\(\left(\frac\pi3+\frac14,0\right)\)`, String.raw`\(\left(\frac\pi3+\frac{\sqrt3}{4},0\right)\)`, "NOTA"],
     answer: "B",
     solution: String.raw`We first need the point where this normal line is intersecting the curve \(y=\cos(x)\); plugging in \(x=\pi/3\) gives \(1/2\). So we'll plug \((x_1,y_1)=(\pi/3,1/2)\) into our point-slope form \(y-y_1=m(x-x_1)\). To get \(m\), we'll need the perpendicular slope to \(y=\cos(x)\) at this point (as the line is normal, not tangent).
-\[y'=-\sin(x),\qquad y'(\pi/3)=-\frac{\sqrt3}{2}=-\frac1m
-\quad\Longrightarrow\quad m=\frac2{\sqrt3}.\]
+\[\begin{aligned}
+&y'=-\sin(x),\qquad y'(\pi/3)=-\frac{\sqrt3}{2}\\
+&=-\frac1m
+\quad\Longrightarrow\quad m=\frac2{\sqrt3}.
+\end{aligned}\]
 Substituting everything in gives \(y-\frac12=\frac2{\sqrt3}(x-\frac\pi3)\). Since we want the \(x\)-intercept of this line, we set \(y=0\) and solve:
 \[-\frac12=\frac2{\sqrt3}\left(x-\frac\pi3\right)
 \quad\Longrightarrow\quad x=\frac\pi3-\frac{\sqrt3}{4}.\]
@@ -4654,8 +5060,11 @@ For item III, we can employ the same logic as item II about what might happen if
 
 A concrete simultaneous counterexample can be built as follows. Put \(\varepsilon=1/100\) and use these quadratics on \([j-\varepsilon,j+\varepsilon]\):
 \[P_1(x)=2+(x-1)+\tfrac12(x-1)^2,\]
-\[P_2(x)=1+4(x-2)-\tfrac12(x-2)^2,\qquad
-P_3(x)=4+3(x-3)+(x-3)^2.\]
+\[\begin{aligned}
+&P_2(x)=1+4(x-2)-\tfrac12(x-2)^2,\\
+&\qquad
+P_3(x)=4+3(x-3)+(x-3)^2.
+\end{aligned}\]
 They give exactly the three rows of the table. All are positive and have nonzero first and second derivatives on their small intervals. In each intervening gap \([L,R]\), join the endpoint values \(u\) and \(v\) with
 \[H(x)=u+(v-u)\frac{e^{(x-L)/(R-L)}-1}{e-1}.\]
 Here \(u\ne v\), so both \(H'\) and \(H''\) are nonzero. The first gap decreases and the second increases, and these arcs remain between their positive endpoint values. Their slopes do not match the adjacent quadratic slopes, so the joins are corners rather than stationary points. Extend the two outer ends by positive multiples of \(e^x\), matching their endpoint values. These also create corners and have nonzero first and second derivatives.
@@ -4677,10 +5086,14 @@ If \(p\) is now also twice-differentiable on \((1,2)\) and \(\int_1^2\frac{(p'(x
 \[\int_1^2\frac{(p'(x))^2+xp'(x)p''(x)+1}{\sqrt{1+(p'(x))^2}}\,dx\]
 \[=\int_1^2\left(\sqrt{1+(p'(x))^2}
 +\frac{xp'(x)p''(x)}{\sqrt{1+(p'(x))^2}}\right)\,dx\]
-\[=\int_1^2\frac d{dx}\left[x\sqrt{1+(p'(x))^2}\right]\,dx
-=\left[x\sqrt{1+(p'(x))^2}\right]_1^2\]
-\[=2\sqrt{1+(p'(2))^2}-\sqrt{1+(p'(1))^2}
-=2\sqrt{17}-\sqrt2.\]
+\[\begin{aligned}
+&=\int_1^2\frac d{dx}\left[x\sqrt{1+(p'(x))^2}\right]\,dx\\
+&=\left[x\sqrt{1+(p'(x))^2}\right]_1^2
+\end{aligned}\]
+\[\begin{aligned}
+&=2\sqrt{1+(p'(2))^2}-\sqrt{1+(p'(1))^2}\\
+&=2\sqrt{17}-\sqrt2.
+\end{aligned}\]
 In the last line the table supplies \(p'(2)=4\) and \(p'(1)=1\). The denominator never vanishes, since \(1+(p')^2\ge1\).
 
 Our entirely unnecessary way (and not as easy) way of spotting and approaching this question would be to recognize the \(\sqrt{1+(p'(x))^2}\) part as something related to the arc length formula of \(p(x)\) on \([1,2]\). Indeed, I made this integral by integrating by parts backwards and combining terms! This is not, however, meant to be an AP Calculus BC-only question.
@@ -4741,8 +5154,11 @@ The digits \(a=1,b=6\) realize \(16/99\), so \(115\) is actually achieved. The a
     choices: [String.raw`\(\frac{33}{4}\)`, String.raw`\(\frac{63}{4}\)`, String.raw`\(\frac{65}{4}\)`, String.raw`\(\frac{33}{2}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Since we have four subintervals of equal length, and the length of the interval \([0,2]\) is \(2-0=2\), then the length of each interval is \(\Delta x=2/4=1/2\). A right Riemann sum will use the right endpoints of the intervals \([0,1/2],[1/2,1],[1,3/2],[3/2,2]\). Altogether, we let \(f(x)=3x^2+2x\) and get that
-\[\int_0^2(3x^2+2x)\,dx\approx\Delta x(f(0.5)+f(1)+f(1.5)+f(2))\]
-\[=\tfrac12\left(3(0.5^2+1^2+1.5^2+2^2)+2(0.5+1+1.5+2)\right)\]
+\[\begin{aligned}
+&\int_0^2(3x^2+2x)\,dx\\
+&\approx\Delta x(f(0.5)+f(1)+f(1.5)+f(2))
+\end{aligned}\]
+\[\begin{aligned}&=\tfrac12\bigl(3(0.5^2+1^2+1.5^2+2^2)\\&\quad+2(0.5+1+1.5+2)\bigr)\end{aligned}\]
 \[=\tfrac12(3(7.5)+2(5))=\frac{65}{4}\]
 as our estimated area. The factor \(\Delta x=1/2\) is the width of each rectangle and must multiply the entire sum. This is an approximation, not the exact integral, which is \(12\).`,
   },
@@ -4775,8 +5191,10 @@ Alternatively, for positive \(x\), \(\operatorname{arccot}(b/x)=\pi/2-\arctan(b/
     answer: "D",
     solution: String.raw`This derivative will involve repeated instances of the chain rule, where we first note that the derivative of \(g(x)=e^x=\exp(x)\) is itself. Applying \(g(x)=g'(x)\), we get the following work:
 \[\frac d{dx}[g(g(g(x)))]=g'(g(g(x)))\frac d{dx}[g(g(x))]\]
-\[=g'(g(g(x)))g'(g(x))g'(x)
-=g(g(g(x)))g(g(x))g(x)\]
+\[\begin{aligned}
+&=g'(g(g(x)))g'(g(x))g'(x)\\
+&=g(g(g(x)))g(g(x))g(x)
+\end{aligned}\]
 \[=e^{e^{e^x}}e^{e^x}e^x.\]
 Now set \(x=1\), obtaining
 \[h'(1)=e^{e^e}e^ee=e^{(e^e+e+1)},\]
@@ -4790,7 +5208,10 @@ using the identity \(e^a\cdot e^b=e^{a+b}\). Evaluation at \(x=1\) happens after
     choices: [String.raw`\(3\cos(1)+\sin(1)\)`, String.raw`\( \cos(1)+3\sin(1)\)`, String.raw`\( \cos(1)+\sin(1)\)`, String.raw`\(3\cos(1)+3\sin(1)\)`, "NOTA"],
     answer: "E",
     solution: String.raw`By the first fundamental theorem of calculus,
-\[f'(x)=[\cos(x)+\sin(x)]-[\cos(x^2)+\sin(x^2)][2x],\]
+\[\begin{aligned}
+&f'(x)=[\cos(x)+\sin(x)]\\
+&-[\cos(x^2)+\sin(x^2)][2x],
+\end{aligned}\]
 and plugging in \(x=1\) gives \(-\cos(1)-\sin(1)\).
 
 For an integral \(\int_{a(x)}^{b(x)}F(t)\,dt\), the derivative is \(F(b(x))b'(x)-F(a(x))a'(x)\). Here \(b(x)=x\), so \(b'(x)=1\), while \(a(x)=x^2\), so \(a'(x)=2x\). At \(1\) the two integrand values coincide, but their endpoint speeds are \(1\) and \(2\), so their contributions do not cancel. Since both \(\cos1\) and \(\sin1\) are positive, the result is negative, unlike A-D. Select NOTA.`,
@@ -4811,13 +5232,18 @@ The picture illustrates the general identity with an increasing function; our pa
 In general,
 \[\int_a^b f(x)\,dx+\int_{f(a)}^{f(b)}f^{-1}(x)\,dx=bf(b)-af(a).\]
 In our example, \(a=0,b=1,f(a)=1\), and \(f(b)=0\). This leads to
-\[\int_0^1\sqrt[7]{1-x^9}\,dx+\int_1^0\sqrt[9]{1-x^7}\,dx
-=1(0)-0(1)=0.\]
+\[\begin{aligned}
+&\int_0^1\sqrt[7]{1-x^9}\,dx+\int_1^0\sqrt[9]{1-x^7}\,dx\\
+&=1(0)-0(1)=0.
+\end{aligned}\]
 Reversing the second integral gives exactly \(J\). If \(J=0\), then \(63J=0\) all the same.
 
 To verify the inverse relation, \(y=(1-x^9)^{1/7}\) implies \(x^9=1-y^7\), hence \(x=(1-y^7)^{1/9}\) on \([0,1]\). To justify the identity, substitute \(y=f(x)\) in the inverse integral and use integration by parts:
-\[\int_{f(a)}^{f(b)}f^{-1}(y)\,dy
-=\int_a^b x f'(x)\,dx=[xf(x)]_a^b-\int_a^bf(x)\,dx.\]
+\[\begin{aligned}
+&\int_{f(a)}^{f(b)}f^{-1}(y)\,dy
+=\int_a^b x f'(x)\,dx\\
+&=[xf(x)]_a^b-\int_a^bf(x)\,dx.
+\end{aligned}\]
 The same equality holds here by taking endpoint limits; \(f\) is continuous and bounded on the closed interval and the transformed integrals converge.`,
   },
   {
@@ -4831,10 +5257,12 @@ The same equality holds here by taking endpoint limits; \(f\) is continuous and 
 \[\frac d{dx}[x^2+y^2]=\frac d{dx}[1],\qquad 2x+2yy'=0,\]
 \[x+yy'=0,\qquad y'=-\frac xy.\]
 To finish the question, we can now take the derivative of both sides once more to calculate \(y''=\frac{d^2y}{dx^2}\):
-\[y''=\frac{(-1)y-(-x)y'}{y^2}
-=\frac{-y+x(-x/y)}{y^2}
-=\frac{-y^2-x^2}{y^3}
-=-\frac{x^2+y^2}{y^3}=-\frac1{y^3}.\]
+\[\begin{aligned}
+&y''=\frac{(-1)y-(-x)y'}{y^2}
+=\frac{-y+x(-x/y)}{y^2}\\
+&=\frac{-y^2-x^2}{y^3}
+=-\frac{x^2+y^2}{y^3}=-\frac1{y^3}.
+\end{aligned}\]
 We substituted \(y'=-x/y\) before simplifying and used the original equation \(x^2+y^2=1\) only at the end. The condition \(y>0\) ensures that each division by \(y\) is valid.`,
   },
   {
@@ -4851,14 +5279,21 @@ We substituted \(y'=-x/y\) before simplifying and used the original equation \(x
     ],
     answer: "C",
     solution: String.raw`Note that the derivative of each of our proposed antiderivatives is indeed \(2\sin(x)\cos(x)\) (by the chain rule), so Meepfrog is correct:
-\[\frac d{dx}[-\cos^2x+C_1]=2\sin x\cos x,\qquad
-\frac d{dx}[\sin^2x+C_2]=2\sin x\cos x.\]
+\[\begin{aligned}
+&\frac d{dx}[-\cos^2x+C_1]=2\sin x\cos x,\\
+&\qquad
+\frac d{dx}[\sin^2x+C_2]=2\sin x\cos x.
+\end{aligned}\]
 If two functions are antiderivatives of another function on an interval, then the antiderivatives must differ by only a constant. Here their difference is
-\[(-\cos^2x+C_1)-(\sin^2x+C_2)
-=C_1-C_2-(\cos^2x+\sin^2x)=C_1-C_2-1.\]
+\[\begin{aligned}
+&(-\cos^2x+C_1)-(\sin^2x+C_2)\\
+&=C_1-C_2-(\cos^2x+\sin^2x)=C_1-C_2-1.
+\end{aligned}\]
 Any two real integration constants give valid antiderivatives. They need not represent the same antiderivative. If we choose to set the two expressions equal, we get
-\[-\cos^2x+C_1=\sin^2x+C_2
-\quad\Longleftrightarrow\quad 1=C_1-C_2.\]
+\[\begin{aligned}
+&-\cos^2x+C_1=\sin^2x+C_2\\
+&\quad\Longleftrightarrow\quad 1=C_1-C_2.
+\end{aligned}\]
 Thus we could have \(C_1-C_2=1\), as C states, but this is not absolutely required, so D is false. For example \(C_1=1,C_2=0\) makes the two expressions identical, whereas \(C_1=C_2=0\) gives distinct antiderivatives that differ by \(-1\).
 
 The original B said we cannot say "anything at all" about the relationship, which overlaps the freedom of the constants described above. B has been clarified to an explicitly false impossibility claim, keeping the intended answer C unique.`,
@@ -4878,13 +5313,18 @@ The original B said we cannot say "anything at all" about the relationship, whic
     solution: String.raw`We can define Meepfrog's journey to the seagull as swimming in a straight line (at some angle) to the shore, and then immediately moving West to the seagull. Suppose Meepfrog travels \(x\) feet in the water. Then, the horizontal component of that \(x\) feet is \(\sqrt{x^2-1600}\), applying the Pythagorean Theorem (draw a right triangle!). Then, the remaining shore running distance would be \(80-\sqrt{x^2-1600}\) feet.
 
 We don't know the exact speeds here, but we'll see that won't be necessary. Let's call the swimming speed \(s\) and the running speed \(2s\). Then "time equals distance over speed" yields
-\[T(x)=\text{swimming time}+\text{running time}
-=\frac xs+\frac{80-\sqrt{x^2-1600}}{2s},\]
+\[\begin{aligned}
+&T(x)=\text{swimming time}+\text{running time}\\
+&=\frac xs+\frac{80-\sqrt{x^2-1600}}{2s},
+\end{aligned}\]
 where \(T(x)\) is the time it takes Meepfrog to reach the seagull due to the choice of \(x\) feet swum. Minimizing \(T(x)\) yields the critical-point equation
 \[T'(x)=\frac1s-\frac{x}{2s\sqrt{x^2-1600}}=0.\]
 Since \(s>0\) is just a constant, we can multiply it out. The derivative is positive if and only if \(2\sqrt{x^2-1600}>x\), so the derivative changes from negative to positive at
-\[2\sqrt{x^2-1600}=x,\quad
-4x^2-6400=x^2,\quad x=\frac{80\sqrt3}{3},\]
+\[\begin{aligned}
+&2\sqrt{x^2-1600}=x,\\
+&\quad
+4x^2-6400=x^2,\quad x=\frac{80\sqrt3}{3},
+\end{aligned}\]
 giving us our minimum.
 
 For completeness, the landing point can be restricted to the shoreline between the point directly below Meepfrog and the seagull: landing to the east or beyond the seagull increases both swimming and running distances compared with the nearest endpoint. Thus \(40\le x\le\sqrt{40^2+80^2}=40\sqrt5\). The critical distance lies strictly inside this interval. Since the time decreases before it and increases afterward, it beats both swimming straight to the nearest shore and swimming all the way to the seagull. The optimal horizontal swimming displacement is only \(\sqrt{x^2-1600}=40/\sqrt3\); the question asks for the full hypotenuse distance \(80\sqrt3/3\).`,
@@ -4922,8 +5362,11 @@ where the latter term vanishes as \(x\) grows large in magnitude. In the latter 
 so by the squeeze theorem \(\sin(x)/(x+1)\) goes to \(0\). As such, the limiting behavior of the original function looks like \(y=x-1\).
 
 More precisely,
-\[f(x)-(x-1)=\frac{1+\sin x}{x+1},\qquad
-|f(x)-(x-1)|\le\frac2{|x+1|}\longrightarrow0\]
+\[\begin{aligned}
+&f(x)-(x-1)=\frac{1+\sin x}{x+1},\\
+&\qquad
+|f(x)-(x-1)|\le\frac2{|x+1|}\longrightarrow0
+\end{aligned}\]
 as \(x\to+\infty\) and \(x\to-\infty\). This vanishing difference is the definition of a slant asymptote. The absolute-value bounds avoid reversing inequalities when \(x+1<0\).`,
   },
   {
@@ -4949,7 +5392,7 @@ If \(f(x)=-|x|\), we could find \(f'(x)\) here as a piecewise function, but the 
 \[\big||u|-|v|\big|\le|u-v|,\]
 which is exactly the Reverse Triangle Inequality! It follows from \(|u|\le|u-v|+|v|\) and the same inequality with \(u,v\) interchanged.
 
-We can use \(u=0.1\) and \(v=-0.1\) as a counterexample to the last example. Their function values are \(1\) and \(-1\), so \(|f(u)-f(v)|=2>0.2=|u-v|\). If you'd like the simplest geometric answer as to why this one fails, it's because the absolute value of the average rate of change on the different pieces of \(f\) could exceed \(1\) if we are super close to the discontinuity (\(x=0\)).
+We can use \(u=0.1\) and \(v=-0.1\) as a counterexample to the last example. Their function values are \(1\) and \(-1\), so \(|f(u)-f(v)|=2>0.2=|u-v|\). In fact, at inputs \(\varepsilon\) and \(-\varepsilon\) with \(\varepsilon>0\) the output difference is fixed at \(2\), but the input difference is \(2\varepsilon\). The ratio \(1/\varepsilon\) grows without bound as the inputs approach the jump.
 
 Therefore, items I, II, and III work only.`,
   },
@@ -4985,9 +5428,11 @@ for \(0<k<1\)?`,
     choices: [String.raw`\(\frac{2\pi-I}{kI-2\pi}\)`, String.raw`\(\frac{I-2\pi}{kI-2\pi}\)`, String.raw`\(\frac{I-\pi}{2kI-\pi}\)`, String.raw`\(\frac{\pi-2I}{2kI-\pi}\)`, "NOTA"],
     answer: "D",
     solution: String.raw`Even though the \(I_s\) and \(I_c\) integrals look intractable at first, we can actually extract their ratio without insane calculation! With the motivation of using \(\sin^2(x)+\cos^2(x)=1\) as much as possible, we can note that \(I_s+I_c=I\) immediately. The more complicated equation involves (thinking to simplify via the denominators) \(kI_s+I_c\) because
-\[kI_s+I_c=\int_0^{\pi/2}
-\frac{k\sin^2(x)+\cos^2(x)}{k\sin^2(x)+\cos^2(x)}\,dx
-=\int_0^{\pi/2}1\,dx=\frac\pi2.\]
+\[\begin{aligned}
+&kI_s+I_c=\int_0^{\pi/2}
+\frac{k\sin^2(x)+\cos^2(x)}{k\sin^2(x)+\cos^2(x)}\,dx\\
+&=\int_0^{\pi/2}1\,dx=\frac\pi2.
+\end{aligned}\]
 Solving this system of equations gives
 \[(k-1)I_s=\frac\pi2-I,\qquad
 I_s=\frac{\pi-2I}{2(k-1)},\]
@@ -5010,9 +5455,11 @@ for all \(0<k<1\)?`,
 We can rewrite this creatively as
 \[\int_0^{\pi/2}\frac{\sec^2(x)}{(\sqrt{k}\tan(x))^2+1}\,dx\]
 to apply the substitution \(u=\sqrt{k}\tan(x)\), so that \(du/\sqrt{k}=\sec^2(x)\,dx\). Plugging this all in yields
-\[\frac1{\sqrt{k}}\int_0^\infty\frac{du}{u^2+1}
-=\lim_{t\to\infty}\left[\frac1{\sqrt{k}}\arctan u\right]_0^t
-=\frac{\pi k^{-1/2}}2,\]
+\[\begin{aligned}
+&\frac1{\sqrt{k}}\int_0^\infty\frac{du}{u^2+1}\\
+&=\lim_{t\to\infty}\left[\frac1{\sqrt{k}}\arctan u\right]_0^t
+=\frac{\pi k^{-1/2}}2,
+\end{aligned}\]
 so \(n=-1/2\).
 
 The original integrand is continuous even at \(x=\pi/2\), where its value is \(1/k\). The transformed upper limit is nevertheless infinite because \(\tan x\to+\infty\). Perform the substitution up to \(b<\pi/2\) and then take \(b\to(\pi/2)^-\); this avoids dividing by the zero value of \(\cos(\pi/2)\) at the endpoint.`,
@@ -5039,10 +5486,12 @@ So
 Now we get to evaluate this monster sum! Given that our answer is supposed to be in a form that involves a power of \(e\), we definitely want to manipulate this sum to be terms of \(\sum_{k=0}^{+\infty}2^k/k!=e^2\), referencing the popular Taylor series \(\sum_{k=0}^{+\infty}x^k/k!=e^x\). But the \(k^2\) in the numerator of our sum proposes a problem: how do we reduce an extra quadratic factor to get that easier sum? The trick will be to break up \(k^2\) into a linear combination of terms involving \(k+1\).
 
 Ready? It's time to put everything together in painstaking fashion:
-\[\sum_{k=2}^\infty\frac{k^2\,2^{k+1}}{(k+1)!}
-=\sum_{k=2}^\infty\frac{(k+1)^2\,2^{k+1}}{(k+1)!}
--2\sum_{k=2}^\infty\frac{(k+1)\,2^{k+1}}{(k+1)!}
-+\sum_{k=2}^\infty\frac{2^{k+1}}{(k+1)!}\]
+\[\begin{aligned}
+&\sum_{k=2}^\infty\frac{k^2\,2^{k+1}}{(k+1)!}
+=\sum_{k=2}^\infty\frac{(k+1)^2\,2^{k+1}}{(k+1)!}\\
+&-2\sum_{k=2}^\infty\frac{(k+1)\,2^{k+1}}{(k+1)!}
++\sum_{k=2}^\infty\frac{2^{k+1}}{(k+1)!}
+\end{aligned}\]
 \[=\sum_{k=2}^\infty\frac{(k+1)\,2^{k+1}}{k!}
 -2\sum_{k=2}^\infty\frac{2^{k+1}}{k!}
 +\sum_{k=2}^\infty\frac{2^{k+1}}{(k+1)!}\]
@@ -5084,10 +5533,12 @@ As \(x\to1^-\), the numerator approaches \(3>0\) and the denominator approaches 
     choices: [String.raw`\(2\sqrt{2\pi}\)`, String.raw`\(4\sqrt\pi\)`, String.raw`\(4\pi\)`, "DNE", "NOTA"],
     answer: "B",
     solution: String.raw`\(f'(x)=4x\tan(x^2)\sec^2(x^2)\) by application of the chain rule, therefore
-\[f'\left(\frac{\sqrt\pi}{2}\right)
+\[\begin{aligned}
+&f'\left(\frac{\sqrt\pi}{2}\right)
 =4\left(\frac{\sqrt\pi}{2}\right)\tan\left(\frac\pi4\right)
-\sec^2\left(\frac\pi4\right)
-=4\left(\frac{\sqrt\pi}{2}\right)(1)(\sqrt2)^2=4\sqrt\pi.\]
+\sec^2\left(\frac\pi4\right)\\
+&=4\left(\frac{\sqrt\pi}{2}\right)(1)(\sqrt2)^2=4\sqrt\pi.
+\end{aligned}\]
 There are three nested operations: squaring the tangent contributes \(2\tan(x^2)\), differentiating tangent contributes \(\sec^2(x^2)\), and differentiating its input \(x^2\) contributes \(2x\). Also \((\sqrt\pi/2)^2=\pi/4\), not \(\pi/2\). Thus the answer is B.`,
   },
   {
@@ -5097,7 +5548,8 @@ There are three nested operations: squaring the tangent contributes \(2\tan(x^2)
     question: String.raw`Determine the equation of the line tangent to \(f(x)=e^x+\cos x+x\) at \(x=0\).`,
     choices: [String.raw`\(-2x+y=2\)`, String.raw`\(-x+y=1\)`, String.raw`\(-x+y=0\)`, String.raw`\(y=1\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(f(0)=2\) by substitution, \(f'(x)=e^x-\sin x+1\) so \(f'(0)=2\) by substitution, then the equation of the tangent line is found using \(y-2=2(x-0)\) or \(y-2x=2\).
+    solution: String.raw`For a tangent at \(x=a\), first find the height \(f(a)\) and slope \(f'(a)\). Here \(e^0=1\), \(\cos0=1\) and \(\sin0=0\). These give \(1+1+0\) for the height and \(1-0+1\) for the slope. They happen to agree at this particular input.
+\(f(0)=2\) by substitution, \(f'(x)=e^x-\sin x+1\) so \(f'(0)=2\) by substitution, then the equation of the tangent line is found using \(y-2=2(x-0)\) or \(y-2x=2\).
 
 The point of tangency is \((0,2)\), and the derivative gives its slope, \(2\). Rearranging point-slope form to match the listed choices gives \(-2x+y=2\), choice A.`,
   },
@@ -5170,9 +5622,11 @@ Given that \(h(x)=\frac{f(x)}{g(x^2+1)}\) determine the value of \(h'(1)\).`,
 \[h'(x)=\frac{f'(x)g(x^2+1)-2xf(x)g'(x^2+1)}
 {[g(x^2+1)]^2}\]
 so
-\[h'(1)=\frac{f'(1)g(2)-2f(1)g'(2)}{[g(2)]^2}
-=\frac{(-3)(4)-2(7)(1)}{4^2}
-=\frac{-12-14}{16}=-\frac{13}{8}.\]
+\[\begin{aligned}
+&h'(1)=\frac{f'(1)g(2)-2f(1)g'(2)}{[g(2)]^2}\\
+&=\frac{(-3)(4)-2(7)(1)}{4^2}
+=\frac{-12-14}{16}=-\frac{13}{8}.
+\end{aligned}\]
 In particular, the chain rule contributes the factor \(2x\) when differentiating \(g(x^2+1)\). At \(x=1\) the inner argument is \(2\), so use the \(x=2\) column for \(g\) and \(g'\), but the \(x=1\) column for \(f\) and \(f'\). The denominator \(g(2)=4\) is nonzero. The answer is B.`,
   },
   {
@@ -5196,9 +5650,11 @@ Consequently \(c_2=0\) and \(g(x)=f(x)-x\). Because the even power function \(f\
     choices: ["0", "1", String.raw`\(e\)`, String.raw`\(e^{-2}\)`, "NOTA"],
     answer: "E",
     solution: String.raw`Notice that the limit can be rewritten as
-\[\lim_{n\to\infty}\left(\frac{n-2}{n}\right)^{-n}
-=\lim_{n\to\infty}\left(1-\frac2n\right)^{-n}
-=e^{(-2)(-1)}=e^2.\]
+\[\begin{aligned}
+&\lim_{n\to\infty}\left(\frac{n-2}{n}\right)^{-n}\\
+&=\lim_{n\to\infty}\left(1-\frac2n\right)^{-n}
+=e^{(-2)(-1)}=e^2.
+\end{aligned}\]
 To justify the exponential-limit step, let \(L_n=(1-2/n)^{-n}>0\) for \(n>2\). Then
 \[\ln L_n=-n\ln(1-2/n)
 =2\,\frac{\ln(1-2/n)}{-2/n}\longrightarrow2,\]
@@ -5211,12 +5667,15 @@ using \(\lim_{u\to0}\ln(1+u)/u=1\). Continuity of the exponential gives \(L_n\to
     question: String.raw`Given that \(f(x)=x\arcsin x\), use the line tangent to \(f(x)\) at \(x=\frac12\) to approximate \(f(1)\).`,
     choices: [String.raw`\(\frac{\sqrt3}{6}\)`, String.raw`\(\frac{\pi+\sqrt3}{6}\)`, String.raw`\(\frac{\pi+\sqrt3}{12}\)`, String.raw`\(\frac{\pi+2\sqrt3}{12}\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`\(f(\frac12)=\frac\pi{12}\) by substitution, \(f'(x)=\frac{x}{\sqrt{1-x^2}}+\arcsin x\) by the product rule, \(f'(\frac12)=\frac1{\sqrt3}+\frac\pi6\) by substitution, then the equation of the tangent line is found using
+    solution: String.raw`For a tangent approximation, the change in the output equals the tangent slope times the input change. Here the change in input is \(1-1/2=1/2\). At the starting point, \(\arcsin(1/2)=\pi/6\) and \(\sqrt{1-(1/2)^2}=\sqrt3/2\), which give the exact constants in the slope.
+\(f(\frac12)=\frac\pi{12}\) by substitution, \(f'(x)=\frac{x}{\sqrt{1-x^2}}+\arcsin x\) by the product rule, \(f'(\frac12)=\frac1{\sqrt3}+\frac\pi6\) by substitution, then the equation of the tangent line is found using
 \[y-\frac\pi{12}=\left(\frac1{\sqrt3}+\frac\pi6\right)\left(x-\frac12\right).\]
 So
-\[f(1)\approx\left(\frac1{\sqrt3}+\frac\pi6\right)\left(1-\frac12\right)+\frac\pi{12}
-=\frac1{2\sqrt3}+\frac\pi{12}+\frac\pi{12}
-=\frac{\sqrt3+\pi}{6}.\]
+\[\begin{aligned}
+&f(1)\approx\left(\frac1{\sqrt3}+\frac\pi6\right)\left(1-\frac12\right)+\frac\pi{12}\\
+&=\frac1{2\sqrt3}+\frac\pi{12}+\frac\pi{12}
+=\frac{\sqrt3+\pi}{6}.
+\end{aligned}\]
 This is the tangent-line estimate, choice B, not the actual value \(f(1)=\pi/2\). The requested procedure extrapolates from \(x=1/2\) to \(x=1\).`,
   },
   {
@@ -5229,7 +5688,10 @@ This is the tangent-line estimate, choice B, not the actual value \(f(1)=\pi/2\)
     solution: String.raw`The absolute maximum of a continuous function over a closed interval will occur at a critical point or an endpoint. Deriving \(f(x)\) we have \(f'(x)=6x^2-8x+2\). Setting equal to \(0\) and factoring we have \(0=2(3x-1)(x-1)\) giving us critical points at \(x=\frac13,1\).
 
 Check all four candidates:
-\[f(-1/2)=-\frac54,\qquad f(1/3)=\frac{35}{27},\qquad f(1)=1,\qquad f(3/2)=\frac74.\]
+\[\begin{aligned}
+&f(-1/2)=-\frac54,\qquad f(1/3)=\frac{35}{27},\\
+&\qquad f(1)=1,\qquad f(3/2)=\frac74.
+\end{aligned}\]
 The largest is \(7/4\), which is not listed, so the answer is E. The source's opening word "minimum" is a typo; this is a maximum problem.
 
 For the local behavior, \(f'\) is positive before \(1/3\), negative between \(1/3\) and \(1\), and positive after \(1\). Thus \(1/3\) is a local maximum and \(1\) a local minimum, but an endpoint can still give the absolute maximum, as happens here.`,
@@ -5242,9 +5704,11 @@ For the local behavior, \(f'\) is positive before \(1/3\), negative between \(1/
     choices: ["0", "1", "2", "4", "NOTA"],
     answer: "D",
     solution: String.raw`Begin by rewriting each trig ratio in terms of sines and cosines:
-\[\lim_{x\to0}\frac{\sin x\sin^2(2x)}{x^3\cos x}
-=\lim_{x\to0}\frac{\sin x}{x}\cdot\frac{\sin^2(2x)}{x^2}\cdot\frac1{\cos x}
-=1\cdot4\cdot1=4.\]
+\[\begin{aligned}
+&\lim_{x\to0}\frac{\sin x\sin^2(2x)}{x^3\cos x}\\
+&=\lim_{x\to0}\frac{\sin x}{x}\cdot\frac{\sin^2(2x)}{x^2}\cdot\frac1{\cos x}
+=1\cdot4\cdot1=4.
+\end{aligned}\]
 In detail, \(\sin(2x)/x=2[\sin(2x)/(2x)]\to2\), so its square tends to \(4\). The other factors tend to \(1\) by the standard sine limit and continuity of cosine. These identities hold in a punctured neighborhood of \(0\), which is all the limit requires. The answer is D.`,
   },
   {
@@ -5255,14 +5719,19 @@ In detail, \(\sin(2x)/x=2[\sin(2x)/(2x)]\to2\), so its square tends to \(4\). Th
 \[\lim_{x\to\infty}\left(\sqrt{2x^2-2x}-\sqrt{2x^2+12x+1}\right).\]`,
     choices: [String.raw`\(-\frac{7\sqrt2}{2}\)`, String.raw`\(-\frac72\)`, "0", String.raw`\(-14\sqrt2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Utilize the conjugate:
-\[\sqrt{2x^2-2x}-\sqrt{2x^2+12x+1}
-=\frac{(2x^2-2x)-(2x^2+12x+1)}
-{\sqrt{2x^2-2x}+\sqrt{2x^2+12x+1}}\]
+    solution: String.raw`Each root is unbounded and grows at the same leading rate. The smaller terms can still make a finite difference. Multiplying and dividing by the sum of the roots turns the numerator into a difference of radicands so the \(2x^2\) terms cancel exactly.
+Utilize the conjugate:
+\[\begin{aligned}
+&\sqrt{2x^2-2x}-\sqrt{2x^2+12x+1}\\
+&=\frac{(2x^2-2x)-(2x^2+12x+1)}
+{\sqrt{2x^2-2x}+\sqrt{2x^2+12x+1}}
+\end{aligned}\]
 \[=\frac{-14x-1}{\sqrt{2x^2-2x}+\sqrt{2x^2+12x+1}}.\]
 Because \(x\to+\infty\), we have \(x>0\) eventually, so dividing numerator and denominator by \(x\) gives
-\[\frac{-14-1/x}{\sqrt{2-2/x}+\sqrt{2+12/x+1/x^2}}
-\longrightarrow\frac{-14}{2\sqrt2}=-\frac{7\sqrt2}{2}.\]
+\[\begin{aligned}
+&\frac{-14-1/x}{\sqrt{2-2/x}+\sqrt{2+12/x+1/x^2}}\\
+&\longrightarrow\frac{-14}{2\sqrt2}=-\frac{7\sqrt2}{2}.
+\end{aligned}\]
 Rationalization removes the indeterminate difference of two unbounded terms. The answer is A.`,
   },
   {
@@ -5292,13 +5761,21 @@ which never equals \(0\). Thus there is no such value supplied by the theorem, a
     solution: String.raw`Implicitly, using the product rule,
 \[\sec(xy)y'+y\sec(xy)\tan(xy)(y+xy')=1.\]
 Here \((xy)'=y+xy'\), and \((\sec u)'=\sec u\tan u\cdot u'\). With some algebraic manipulation we have
-\[\sec(xy)y'+y^2\sec(xy)\tan(xy)+xy\sec(xy)\tan(xy)y'=1,\]
+\[\begin{aligned}
+&\sec(xy)y'+y^2\sec(xy)\tan(xy)\\
+&+xy\sec(xy)\tan(xy)y'=1,
+\end{aligned}\]
 then
-\[[\sec(xy)+xy\sec(xy)\tan(xy)]y'=1-y^2\sec(xy)\tan(xy).\]
+\[\begin{aligned}
+&[\sec(xy)+xy\sec(xy)\tan(xy)]y'\\
+&=1-y^2\sec(xy)\tan(xy).
+\end{aligned}\]
 Thus
-\[y'=\frac{1-y^2\sec(xy)\tan(xy)}
-{\sec(xy)+xy\sec(xy)\tan(xy)}
-=\frac{\cos(xy)-y^2\tan(xy)}{1+xy\tan(xy)},\]
+\[\begin{aligned}
+&y'=\frac{1-y^2\sec(xy)\tan(xy)}
+{\sec(xy)+xy\sec(xy)\tan(xy)}\\
+&=\frac{\cos(xy)-y^2\tan(xy)}{1+xy\tan(xy)},
+\end{aligned}\]
 which is D. The final simplification divides numerator and denominator by \(\sec(xy)\); the original curve already requires \(\cos(xy)\ne0\). The formula describes a finite derivative where \(1+xy\tan(xy)\ne0\).`,
   },
   {
@@ -5342,8 +5819,10 @@ Help her out by choosing the correct answer! If you believe the limit doesn't ex
     choices: [String.raw`\(-\infty\)`, "0", "1", "DNE", "NOTA"],
     answer: "E",
     solution: String.raw`Use a Pythagorean identity on the denominator of the limit, then, evaluating the limit at zero results in an indeterminate form so L'Hopital's gives us
-\[\lim_{x\to0^-}\frac{\ln(1-x)-\sin x}{\sin^2x}
-=\lim_{x\to0^-}\frac{-1/(1-x)-\cos x}{2\sin x\cos x}.\]
+\[\begin{aligned}
+&\lim_{x\to0^-}\frac{\ln(1-x)-\sin x}{\sin^2x}\\
+&=\lim_{x\to0^-}\frac{-1/(1-x)-\cos x}{2\sin x\cos x}.
+\end{aligned}\]
 The numerator of the derivative quotient tends to \(-2\), while its denominator approaches \(0\) through negative values because \(\sin x<0\) and \(\cos x>0\) for small negative \(x\). Thus the quotient tends to \(+\infty\), and the one-sided version of L'Hopital's rule establishes the same infinite limit for the original expression.
 
 This is not \(-\infty\), \(0\), or \(1\), and the signed value \(+\infty\) is not listed, so the intended answer is E. The question now explicitly uses the source's extended-real convention for infinite one-sided limits; otherwise some conventions use DNE for every nonfinite limit. A direct check uses \(\ln(1-x)-\sin x\sim-2x\) and \(\sin^2x\sim x^2\), giving \(-2/x\to+\infty\) from the left.`,
@@ -5414,9 +5893,11 @@ The quadratic factor is \(2(y-\frac12)^2+\frac52>0\) for every real \(y\). Thus 
     solution: String.raw`Although both integrals can be calculated using by-parts, noticing that \(x\sin x\) is an even function as it is the product of two odd functions allows integral \(A\) to be rewritten as \(A=2\int_0^{\pi/2}x\sin x\,dx\). Now the two integrals can be written together as
 \[A+B=\int_0^{\pi/2}(2x\sin x+x^2\cos x)\,dx.\]
 Noticing that \(2x\sin x+x^2\cos x\) is the derivative of \(x^2\sin x\), then
-\[A+B=[x^2\sin x]_0^{\pi/2}
-=\left(\frac\pi2\right)^2\sin\left(\frac\pi2\right)-0^2\sin0
-=\frac{\pi^2}{4}.\]
+\[\begin{aligned}
+&A+B=[x^2\sin x]_0^{\pi/2}\\
+&=\left(\frac\pi2\right)^2\sin\left(\frac\pi2\right)-0^2\sin0
+=\frac{\pi^2}{4}.
+\end{aligned}\]
 The key is to combine the integrals only after their bounds match. The product rule supplies exactly the two summands, avoiding two separate integrations by parts. As a check, integration by parts separately gives \(A=2\) and \(B=\pi^2/4-2\); their sum agrees with B.`,
   },
   {
@@ -5427,8 +5908,10 @@ The key is to combine the integrals only after their bounds match. The product r
     choices: [String.raw`\(\frac{e^{1/2}+e+e^{3/2}+e^2}{4}\)`, String.raw`\(\frac{e^{1/2}+2e+2e^{3/2}+e^2}{4}\)`, String.raw`\(\frac{\sqrt[4]{e+e^2+e^3+e^4}}2\)`, String.raw`\(\frac{\sqrt[4]e+\sqrt[4]{e^3}+\sqrt[4]{e^5}+\sqrt[4]{e^7}}2\)`, "NOTA"],
     answer: "D",
     solution: String.raw`The width of each interval will be \(1/2\) and the heights will be based on using the middle \(x\)-values over each interval or \(1/4,3/4,5/4,7/4\), giving us
-\[\frac12e^{1/4}+\frac12e^{3/4}+\frac12e^{5/4}+\frac12e^{7/4}
-=\frac{\sqrt[4]e+\sqrt[4]{e^3}+\sqrt[4]{e^5}+\sqrt[4]{e^7}}2.\]
+\[\begin{aligned}
+&\frac12e^{1/4}+\frac12e^{3/4}+\frac12e^{5/4}+\frac12e^{7/4}\\
+&=\frac{\sqrt[4]e+\sqrt[4]{e^3}+\sqrt[4]{e^5}+\sqrt[4]{e^7}}2.
+\end{aligned}\]
 Indeed the four subintervals are \([0,1/2]\), \([1/2,1]\), \([1,3/2]\), and \([3/2,2]\). Each rectangle's area is its width, \(1/2\), times the function value at its midpoint.
 
 Choice D and the last equality in the supplied solution printed one fourth-root sign over the entire sum. Fourth roots do not distribute over addition. D has been repaired to the sum of four separate fourth roots, preserving the intended answer and the correct midpoint calculation. This is an approximation, not the exact integral \(e^2-1\).`,
@@ -5483,7 +5966,10 @@ Over which of the following intervals of time has the particle been slowing down
     solution: String.raw`By deriving we have the velocity function \(x'(t)=4t^3+4t^2-20t-20\) and again for the acceleration function \(x''(t)=12t^2+8t-20\). Setting the velocity function equal to zero, factoring and utilizing the rational root theorem, we find the critical times \(t=-\sqrt5,-1,\sqrt5\) and factoring the acceleration function, we find critical times \(t=-5/3,1\).
 
 Explicitly,
-\[v(t)=4(t+1)(t^2-5),\qquad a(t)=4(3t+5)(t-1).\]
+\[\begin{aligned}
+&v(t)=4(t+1)(t^2-5),\\
+&\qquad a(t)=4(3t+5)(t-1).
+\end{aligned}\]
 The particle will be slowing down when velocity and acceleration have opposite signs and speeding up when they have the same signs. The sign chart gives slowing on
 \[(-\infty,-\sqrt5),\quad(-5/3,-1),\quad(1,\sqrt5),\]
 and speeding on
@@ -5513,8 +5999,11 @@ while the road can be modeled by the line \(x+2y=6\). What is the x-coordinate o
     solution: String.raw`Realizing that the river's course is in fact an ellipse helps to simplify this problem. Completing the square, we can put the equation \(5y^2+10y=-3x^2+12x-2\) into the standard form for an ellipse
 \[\frac{(x-2)^2}{5}+\frac{(y+1)^2}{3}=1.\]
 The point on the ellipse closest to the line will be one of the two points where the line tangent to the ellipse has the same slope as the given line. Deriving the equation of the ellipse we have
-\[\frac{2(x-2)}5+\frac{2(y+1)}3y'=0,\qquad
-y'=-\frac{3(x-2)}{5(y+1)}.\]
+\[\begin{aligned}
+&\frac{2(x-2)}5+\frac{2(y+1)}3y'=0,\\
+&\qquad
+y'=-\frac{3(x-2)}{5(y+1)}.
+\end{aligned}\]
 The slope of the road is \(-1/2\), so the tangency condition gives
 \[-\frac12=-\frac{3(x-2)}{5(y+1)},\qquad
 y+1=\frac65(x-2).\]
@@ -5526,10 +6015,12 @@ Thus the two parallel-tangent candidates are
 with matching signs.
 
 To determine which is closest and verify a global minimum, the point-to-line distance is \(|x+2y-6|/\sqrt5=|u+2v-6|/\sqrt5\). By Cauchy-Schwarz,
-\[|u+2v|
-=\left|\frac u{\sqrt5}\sqrt5+\frac v{\sqrt3}(2\sqrt3)\right|
-\le\sqrt{\frac{u^2}5+\frac{v^2}3}\sqrt{5+12}
-=\sqrt{17}<6.\]
+\[\begin{aligned}
+&|u+2v|
+=\left|\frac u{\sqrt5}\sqrt5+\frac v{\sqrt3}(2\sqrt3)\right|\\
+&\le\sqrt{\frac{u^2}5+\frac{v^2}3}\sqrt{5+12}
+=\sqrt{17}<6.
+\end{aligned}\]
 So the ellipse lies strictly on one side of the road, and minimizing distance means maximizing \(u+2v\). Its maximum \(\sqrt{17}\) is attained at \(u=5/\sqrt{17}\), \(v=6/\sqrt{17}\), the plus-sign candidate. Therefore
 \[x=2+\frac5{\sqrt{17}}\approx3.212678,\qquad
 d_{\min}=\frac{6-\sqrt{17}}{\sqrt5}.\]
@@ -5544,27 +6035,37 @@ The supplied key gives A, but its solution incorrectly changes \(10y+10\) to \(1
     question: String.raw`Evaluate the following indefinite integral: \(\displaystyle\int\frac{\sqrt{1-x}}{\sqrt x}\,dx\).`,
     choices: [String.raw`\(\frac23\sqrt{(1-x)^3}+C\)`, String.raw`\(\arcsin\sqrt x+\sqrt{x-x^2}+C\)`, String.raw`\(\arcsin\sqrt x+\sqrt{\sqrt x-x}+C\)`, String.raw`\(\frac12\arcsin\sqrt x+C\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Use \(u^2=x\) thus \(2u\,du=dx\). Substituting, we have
+    solution: String.raw`There are two radicals to handle. First set \(u=\sqrt x\) to cancel the radical in the denominator. The remaining expression \(\sqrt{1-u^2}\) suggests sine, since then \(1-u^2\) is a square of cosine. Once the two cosine factors multiply, the power-reduction identity \(2\cos^2t=1+\cos(2t)\) makes the integral elementary.
+Use \(u^2=x\) thus \(2u\,du=dx\). Substituting, we have
 \[\int\frac{\sqrt{1-u^2}}u\,2u\,du=2\int\sqrt{1-u^2}\,du.\]
 Now use \(u=\sin t\) and \(du=\cos t\,dt\). Substituting again we have
-\[2\int\sqrt{1-\sin^2t}\cos t\,dt
-=2\int\sqrt{\cos^2t}\cos t\,dt
-=2\int\cos^2t\,dt\]
-\[=\int(1+\cos2t)\,dt
-=t+\frac12\sin2t+C=t+\sin t\cos t+C.\]
+\[\begin{aligned}
+&2\int\sqrt{1-\sin^2t}\cos t\,dt\\
+&=2\int\sqrt{\cos^2t}\cos t\,dt
+=2\int\cos^2t\,dt
+\end{aligned}\]
+\[\begin{aligned}
+&=\int(1+\cos2t)\,dt
+=t+\frac12\sin2t+C\\
+&=t+\sin t\cos t+C.
+\end{aligned}\]
 Since \(u=\sin t\), \(\arcsin u=t\) or \(\arcsin\sqrt x=t\). Substituting for \(t\), we have
 \[\arcsin\sqrt x+\sin(\arcsin\sqrt x)\cos(\arcsin\sqrt x)+C\]
-\[=\arcsin\sqrt x+\sqrt x\sqrt{1-x}+C
-=\arcsin\sqrt x+\sqrt{x-x^2}+C,\]
+\[\begin{aligned}
+&=\arcsin\sqrt x+\sqrt x\sqrt{1-x}+C\\
+&=\arcsin\sqrt x+\sqrt{x-x^2}+C,
+\end{aligned}\]
 choice B.
 
 For a real antiderivative on \(0<x<1\), choose \(u=\sqrt x\) and \(t=\arcsin u\in(0,\pi/2)\). Then \(\sqrt{\cos^2t}=|\cos t|=\cos t\), which justifies removing the square root in the trigonometric substitution.
 
 Differentiating the result provides a check:
-\[\frac1{2\sqrt x\sqrt{1-x}}
-+\frac{1-2x}{2\sqrt{x-x^2}}
-=\frac{2-2x}{2\sqrt x\sqrt{1-x}}
-=\frac{\sqrt{1-x}}{\sqrt x}.\]`,
+\[\begin{aligned}
+&\frac1{2\sqrt x\sqrt{1-x}}
++\frac{1-2x}{2\sqrt{x-x^2}}\\
+&=\frac{2-2x}{2\sqrt x\sqrt{1-x}}
+=\frac{\sqrt{1-x}}{\sqrt x}.
+\end{aligned}\]`,
   },
   {
     id: 10384, number: 262, division: "Mu",
@@ -5610,11 +6111,15 @@ Set \(\theta=x+x^2\), so \(d\theta=(1+2x)\,dx\). In order to integrate cosecant,
 Use the substitution \(u=\csc\theta+\cot\theta\) and
 \[du=-(\csc\theta\cot\theta+\csc^2\theta)\,d\theta.\]
 The numerator is exactly \(-du\), so integrating and substituting back in we have
-\[-\int\frac{du}u=-\ln|u|+C
-=-\ln|\csc\theta+\cot\theta|+C.\]
+\[\begin{aligned}
+&-\int\frac{du}u=-\ln|u|+C\\
+&=-\ln|\csc\theta+\cot\theta|+C.
+\end{aligned}\]
 Substituting with sine and cosine we get
-\[-\ln\left|\frac{1+\cos\theta}{\sin\theta}\right|+C
-=\ln|\sin\theta|-\ln|1+\cos\theta|+C.\]
+\[\begin{aligned}
+&-\ln\left|\frac{1+\cos\theta}{\sin\theta}\right|+C\\
+&=\ln|\sin\theta|-\ln|1+\cos\theta|+C.
+\end{aligned}\]
 Therefore the answer is
 \[\ln|\sin(x+x^2)|-\ln|1+\cos(x+x^2)|+C,\]
 choice C.
@@ -5641,9 +6146,11 @@ The constant coefficient \(7\) remains as a multiplier, while the exponent \(5\)
     choices: [String.raw`\(-4\cos(4x+3)\)`, String.raw`\(\cos(4x+3)\)`, String.raw`\(3\cos(4x+3)\)`, String.raw`\(4\cos(4x+3)\)`, "NOTA"],
     answer: "D",
     solution: String.raw`Using the chain rule and the fact that the derivative of sine is cosine, we have
-\[f'(x)=\frac d{dx}[\sin(4x+3)]
-=\cos(4x+3)\frac d{dx}(4x+3)
-=4\cos(4x+3).\]
+\[\begin{aligned}
+&f'(x)=\frac d{dx}[\sin(4x+3)]\\
+&=\cos(4x+3)\frac d{dx}(4x+3)
+=4\cos(4x+3).
+\end{aligned}\]
 The outer function is sine and the inner function is \(4x+3\). Its inner derivative is \(4\); the constant \(3\) differentiates to zero. All angles here are in radians, as stipulated by the original test. The answer is D.`,
   },
   {
@@ -5654,9 +6161,11 @@ The outer function is sine and the inner function is \(4x+3\). Its inner derivat
     choices: ["3", "7", "10", String.raw`\(\infty\)`, "NOTA"],
     answer: "A",
     solution: String.raw`Separating into two rational expressions, simplifying, and then evaluating the limit yields
-\[\lim_{x\to\infty}\frac{3x+7}{x}
-=\lim_{x\to\infty}\left(\frac{3x}x+\frac7x\right)
-=\lim_{x\to\infty}\left(3+\frac7x\right)=3+0=3.\]
+\[\begin{aligned}
+&\lim_{x\to\infty}\frac{3x+7}{x}
+=\lim_{x\to\infty}\left(\frac{3x}x+\frac7x\right)\\
+&=\lim_{x\to\infty}\left(3+\frac7x\right)=3+0=3.
+\end{aligned}\]
 For large positive \(x\), the denominator grows without bound while the numerator of \(7/x\) stays fixed, so \(7/x\to0\). The nonvanishing term is the constant \(3\). The answer is A, not infinity merely because the original numerator and denominator both grow.`,
   },
   {
@@ -5708,8 +6217,10 @@ Choice C has the correct magnitude but the wrong sign; neither A nor B has the r
     choices: [String.raw`\(-\infty\)`, String.raw`\(\frac23\)`, String.raw`\(\frac53\)`, "DNE", "NOTA"],
     answer: "B",
     solution: String.raw`The limit to \(\infty\) or to \(-\infty\) of any rational expression in one variable is determined completely by the highest degree term in the numerator and the highest degree term in the denominator; the lower-degree terms have no effect on the value of the limit. Therefore,
-\[\lim_{x\to-\infty}\frac{4x^3+3x^2-7x-20}{6x^3-8x^2+5x-12}
-=\lim_{x\to-\infty}\frac{4x^3}{6x^3}=\frac46=\frac23.\]
+\[\begin{aligned}
+&\lim_{x\to-\infty}\frac{4x^3+3x^2-7x-20}{6x^3-8x^2+5x-12}\\
+&=\lim_{x\to-\infty}\frac{4x^3}{6x^3}=\frac46=\frac23.
+\end{aligned}\]
 More explicitly, divide numerator and denominator by \(x^3\):
 \[\frac{4+3/x-7/x^2-20/x^3}{6-8/x+5/x^2-12/x^3}
 \longrightarrow\frac46.\]
@@ -5753,10 +6264,12 @@ This agrees with \(24\sqrt[3]0=0\), so C is valid for all real \(x\).`,
 \[\int_0^1x^a\,dx=\left[\frac{x^{a+1}}{a+1}\right]_0^1
 =\frac1{a+1}-0=\frac1{a+1},\]
 from using the reverse of the power rule and using the Fundamental Theorem of Calculus. Since this area is \(5/7\), we have \(1/(a+1)=5/7\) which yields \(a=2/5\). Therefore, the area of the region bounded by the \(x\)-axis, the \(y\)-axis, the line \(x=1\), and the curve \(y=x^{2a}\) is equal to
-\[\int_0^1x^{2a}\,dx
-=\left[\frac{x^{2a+1}}{2a+1}\right]_0^1
-=\frac1{2a+1}
-=\frac1{2(2/5)+1}=\frac59,\]
+\[\begin{aligned}
+&\int_0^1x^{2a}\,dx
+=\left[\frac{x^{2a+1}}{2a+1}\right]_0^1\\
+&=\frac1{2a+1}
+=\frac1{2(2/5)+1}=\frac59,
+\end{aligned}\]
 again from using the reverse of the power rule and using the Fundamental Theorem of Calculus.
 
 Both curves are nonnegative on \([0,1]\), so these integrals equal their geometric areas. Doubling an exponent does not square or halve an integral; the denominator changes from \(a+1\) to \(2a+1\). The answer is D.`,
@@ -5769,9 +6282,11 @@ Both curves are nonnegative on \([0,1]\), so these integrals equal their geometr
     choices: [String.raw`\(\frac1{10}\)`, String.raw`\(\frac18\)`, String.raw`\(\frac3{10}\)`, String.raw`\(\frac38\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Observe that the position function is \(s(t)=\sqrt{3t+1}=(3t+1)^{1/2}\). Since the instantaneous velocity function is the derivative of the position function, it follows from the power and chain rules that the instantaneous velocity function is
-\[s'(t)=\frac12(3t+1)^{1/2-1}\frac d{dt}(3t+1)
-=\frac32(3t+1)^{-1/2}
-=\frac3{2\sqrt{3t+1}}=\frac3{2s(t)}.\]
+\[\begin{aligned}
+&s'(t)=\frac12(3t+1)^{1/2-1}\frac d{dt}(3t+1)\\
+&=\frac32(3t+1)^{-1/2}
+=\frac3{2\sqrt{3t+1}}=\frac3{2s(t)}.
+\end{aligned}\]
 Therefore, when the position is \(5\), the instantaneous velocity is \(3/(2\cdot5)=3/10\).
 
 The condition is position \(5\), not time \(5\). If desired, solve \(\sqrt{3t+1}=5\) to obtain \(t=8\ge0\), and substituting \(8\) into \(s'\) gives the same result. The answer is C.`,
@@ -5805,8 +6320,10 @@ Which inequality correctly compares these functions for sufficiently large posit
     solution: String.raw`In the long run, exponential growth dominates polynomial growth, and polynomials with larger degrees dominate polynomials with smaller degrees. Since \(f(x)\) is a polynomial growth function with degree \(2025\), \(g(x)\) is an exponential growth function, and \(h(x)\) is a polynomial growth function with degree \(2024\). Therefore, \(h(x)\ll f(x)\ll g(x)\).
 
 To check the first comparison, \(h\)'s leading term is \(2025x^{2024}\). Dividing by \(x^{2025}\), every term tends to zero; in particular the leading ratio is \(2025/x\to0\). For the second comparison, put \(c=\ln(2025/2024)>0\). Then
-\[\ln\left(\frac{f(x)}{g(x)}\right)=2025\ln x-cx
-=x\left(2025\frac{\ln x}{x}-c\right)\longrightarrow-\infty,\]
+\[\begin{aligned}
+&\ln\left(\frac{f(x)}{g(x)}\right)=2025\ln x-cx\\
+&=x\left(2025\frac{\ln x}{x}-c\right)\longrightarrow-\infty,
+\end{aligned}\]
 because \(\ln x/x\to0\). Exponentiating gives \(f(x)/g(x)\to0\).
 
 The exponential base is only slightly greater than \(1\), so it may take very large \(x\) to dominate, but the limiting order is unchanged. The correct order is absent from A-D, giving E.`,
@@ -5819,8 +6336,10 @@ The exponential base is only slightly greater than \(1\), so it may take very la
     choices: [String.raw`\(\frac{n!}{(n-k)!}x^{n-k}\)`, String.raw`\(\frac{(n-1)!}{(n-k-1)!}x^{n-k}\)`, String.raw`\(n^kx^{n-k}\)`, String.raw`\(\frac{n!}{(n-k)!}x^{n-k+1}\)`, "NOTA"],
     answer: "A",
     solution: String.raw`We use \(k\) applications of the power rule. In each application, we first multiply by the current exponent on \(x\), and then reduce this exponent by \(1\). So, the \(k\)th derivative of \(x^n\), with respect to \(x\), is
-\[n(n-1)(n-2)\cdots(n-k+1)x^{n-k}
-=\frac{n!}{(n-k)!}x^{n-k}.\]
+\[\begin{aligned}
+&n(n-1)(n-2)\cdots(n-k+1)x^{n-k}\\
+&=\frac{n!}{(n-k)!}x^{n-k}.
+\end{aligned}\]
 The coefficient contains exactly \(k\) factors: it begins at \(n\) and ends at \(n-k+1\). Multiplying and dividing by \((n-k)!\) identifies this product as the factorial quotient. For example, \(k=2\) gives \(n(n-1)x^{n-2}\), not \(n^2x^{n-2}\).
 
 Since \(k<n\), the factorial arguments in the choices are nonnegative integers. A has both the correct coefficient and the correct remaining exponent; B starts its coefficient one integer too low, C incorrectly uses the same multiplier repeatedly, and D reduces the exponent one too few times.`,
@@ -5836,9 +6355,11 @@ Since \(k<n\), the factorial arguments in the choices are nonnegative integers. 
 \[s'(t)=\frac d{dt}(3^{2t})
 =3^{2t}\ln3\frac d{dt}(2t)=2\cdot3^{2t}\ln3,\]
 and the instantaneous acceleration is
-\[s''(t)=\frac d{dt}(2\cdot3^{2t}\ln3)
-=2\cdot3^{2t}\ln3\cdot\ln3\cdot2
-=4\cdot3^{2t}(\ln3)^2.\]
+\[\begin{aligned}
+&s''(t)=\frac d{dt}(2\cdot3^{2t}\ln3)\\
+&=2\cdot3^{2t}\ln3\cdot\ln3\cdot2
+=4\cdot3^{2t}(\ln3)^2.
+\end{aligned}\]
 Therefore, the instantaneous acceleration at time \(1\) is
 \[s''(1)=4\cdot3^{2(1)}(\ln3)^2=36(\ln3)^2.\]
 Each differentiation contributes a factor \(2\ln3\). It is important to differentiate twice before setting \(t=1\), since substituting first would leave a constant rather than a position function. The answer is A.`,
@@ -5900,12 +6421,16 @@ The point really is on the curve because \(3^2+2^3=9+8=17\). Both logarithms are
     choices: [String.raw`\(\frac1{1+x^4e^{2x}}\)`, String.raw`\(\frac{2xe^x}{1+x^4e^{2x}}\)`, String.raw`\(\frac{x(x+2)e^x}{\sqrt{1-x^4e^{2x}}}\)`, String.raw`\(\frac{x(x+2)e^x}{1+x^4e^{2x}}\)`, "NOTA"],
     answer: "D",
     solution: String.raw`From the derivative of the arctangent function, the derivative of the exponential function, the power rule, the chain rule, and the product rule, we have
-\[f'(x)=\frac d{dx}[\arctan(x^2e^x)]
-=\frac1{1+(x^2e^x)^2}\frac d{dx}(x^2e^x)\]
-\[=\frac{x^2\frac d{dx}(e^x)+e^x\frac d{dx}(x^2)}
-{1+(x^2e^x)^2}
-=\frac{x^2e^x+2xe^x}{1+x^4e^{2x}}
-=\frac{x(x+2)e^x}{1+x^4e^{2x}}.\]
+\[\begin{aligned}
+&f'(x)=\frac d{dx}[\arctan(x^2e^x)]\\
+&=\frac1{1+(x^2e^x)^2}\frac d{dx}(x^2e^x)
+\end{aligned}\]
+\[\begin{aligned}
+&=\frac{x^2\frac d{dx}(e^x)+e^x\frac d{dx}(x^2)}
+{1+(x^2e^x)^2}\\
+&=\frac{x^2e^x+2xe^x}{1+x^4e^{2x}}
+=\frac{x(x+2)e^x}{1+x^4e^{2x}}.
+\end{aligned}\]
 The usual arctangent has range \((-\pi/2,\pi/2)\) and derivative \(1/(1+u^2)\). Its denominator has a plus sign and no square root; that distinguishes it from an arcsine derivative. The product inside it requires both numerator terms, not just \(2xe^x\). The denominator is strictly positive for all real \(x\), and the correct answer is D.`,
   },
   {
@@ -5918,8 +6443,10 @@ The usual arctangent has range \((-\pi/2,\pi/2)\) and derivative \(1/(1+u^2)\). 
     solution: String.raw`For this polynomial, an inflection point occurs where concavity changes; we can detect this by a sign change of its second derivative. From the power rule, we have
 \[f'(x)=(n+1)x^n-nx^{n-1},\]
 and, for \(n\ge2\),
-\[f''(x)=n(n+1)x^{n-1}-n(n-1)x^{n-2}
-=nx^{n-2}[(n+1)x-(n-1)].\]
+\[\begin{aligned}
+&f''(x)=n(n+1)x^{n-1}-n(n-1)x^{n-2}\\
+&=nx^{n-2}[(n+1)x-(n-1)].
+\end{aligned}\]
 For \(n=1\), \(f''(x)=2\), which never changes sign.
 
 For \(n\ge2\), the factor \((n+1)x-(n-1)\) is negative both just to the left and just to the right of \(x=0\), \(nx^{n-2}\) is positive just to the right of \(x=0\), and \(nx^{n-2}\) is positive for even \(n\) and negative for odd \(n\), just to the left of \(x=0\). So \(f''(x)\) changes sign for odd \(n\) but not for even \(n\), at \(x=0\).
@@ -5938,12 +6465,14 @@ For an explicit check of the smallest candidates, \(n=2\) gives \(f''(x)=6x-2\),
     solution: String.raw`From the power rule, the chain rule, and two applications of the product rule, we have
 \[j'(x)=2f(x)g(x)h(x)\frac d{dx}[f(x)g(x)h(x)].\]
 Apply the product rule first to \(f(gh)\) and then to \(gh\):
-\[\frac d{dx}[fgh]=f'gh+f(g'h+gh')=f'gh+fg'h+fgh'.\]
+\[\begin{aligned}
+&\frac d{dx}[fgh]=f'gh+f(g'h+gh')\\
+&=f'gh+fg'h+fgh'.
+\end{aligned}\]
 Therefore, from the given information, we have
-\[j'(0)=2f(0)g(0)h(0)\bigl[f'(0)g(0)h(0)
-+f(0)g'(0)h(0)+f(0)g(0)h'(0)\bigr]\]
-\[=2(4)(5)(6)[(1)(5)(6)+(4)(2)(6)+(4)(5)(3)]
-=240(30+48+60)=33120.\]
+\[\begin{aligned}&j'(0)=2f(0)g(0)h(0)\bigl[f'(0)g(0)h(0)
+\\&\quad+f(0)g'(0)h(0)\\&\quad+f(0)g(0)h'(0)\bigr]\end{aligned}\]
+\[\begin{aligned}&=2(4)(5)(6)[(1)(5)(6)+(4)(2)(6)\\&\quad+(4)(5)(3)]\\&=240(30+48+60)=33120.\end{aligned}\]
 Each term inside the brackets differentiates exactly one of the three factors while keeping the other two unchanged. The outside factor \(2fgh\) is also essential because \(j\) is the square of that product, not the product itself. Thus D is correct.`,
   },
   {
@@ -5992,19 +6521,33 @@ The displayed rational formula requires \(x,y\ne0\) and a nonzero denominator; t
     question: String.raw`Let \(f(x)\) and \(g(x)\) represent thrice-differentiable functions with \(f(0)=1\), \(g(0)=2\), \(f'(0)=3\), \(g'(0)=4\), \(f''(0)=5\), \(g''(0)=6\), \(f'''(0)=10\), and \(g'''(0)=25\). Assume that these functions and their first three derivatives have a domain of all real numbers. Define \(h(x)=f(x)g(x)\). What is the value of \(h'''(0)\)?`,
     choices: ["45", "83", "159", "250", "NOTA"],
     answer: "C",
-    solution: String.raw`From repeatedly using the product rule, we have
+    solution: String.raw`Each differentiation acts on one of the two factors. To obtain \(f''g'\) after three differentiations, for instance, we can differentiate \(g\) first, second, or third while using the remaining two steps on \(f\). This accounts for three identical terms, and the same counting applies to \(f'g''\).
+From repeatedly using the product rule, we have
 \[h'(x)=\frac d{dx}[f(x)g(x)]=f(x)g'(x)+f'(x)g(x),\]
-\[h''(x)=f(x)g''(x)+f'(x)g'(x)+f'(x)g'(x)+f''(x)g(x)\]
+\[\begin{aligned}
+&h''(x)=f(x)g''(x)+f'(x)g'(x)\\
+&+f'(x)g'(x)+f''(x)g(x)
+\end{aligned}\]
 \[=f(x)g''(x)+2f'(x)g'(x)+f''(x)g(x),\]
 and
-\[h'''(x)=f(x)g'''(x)+f'(x)g''(x)
-+2f'(x)g''(x)+2f''(x)g'(x)
-+f''(x)g'(x)+f'''(x)g(x)\]
-\[=f(x)g'''(x)+3f'(x)g''(x)+3f''(x)g'(x)+f'''(x)g(x).\]
+\[\begin{aligned}
+&h'''(x)=f(x)g'''(x)+f'(x)g''(x)\\
+&+2f'(x)g''(x)+2f''(x)g'(x)\\
+&+f''(x)g'(x)+f'''(x)g(x)
+\end{aligned}\]
+\[\begin{aligned}
+&=f(x)g'''(x)+3f'(x)g''(x)\\
+&+3f''(x)g'(x)+f'''(x)g(x).
+\end{aligned}\]
 Therefore, from the given information,
-\[h'''(0)=f(0)g'''(0)+3f'(0)g''(0)+3f''(0)g'(0)+f'''(0)g(0)\]
-\[=1\cdot25+3\cdot3\cdot6+3\cdot5\cdot4+10\cdot2
-=25+54+60+20=159.\]
+\[\begin{aligned}
+&h'''(0)=f(0)g'''(0)+3f'(0)g''(0)\\
+&+3f''(0)g'(0)+f'''(0)g(0)
+\end{aligned}\]
+\[\begin{aligned}
+&=1\cdot25+3\cdot3\cdot6+3\cdot5\cdot4+10\cdot2\\
+&=25+54+60+20=159.
+\end{aligned}\]
 The coefficients \(1,3,3,1\) arise because the mixed-derivative terms repeat during successive product-rule applications. Differentiating a product three times is not just multiplying the third derivatives. The answer is C.`,
   },
   {
@@ -6017,14 +6560,18 @@ where \(T\) is a constant such that \(0\le T\le3\). The parts are neither repair
     choices: [String.raw`\(\frac8{243}\)`, String.raw`\(\frac{25}{729}\)`, String.raw`\(\frac{28}{243}\)`, String.raw`\(\frac{92}{729}\)`, "NOTA"],
     answer: "B",
     solution: String.raw`Using the reverse power rule and the reverse chain rule, we find that the probability that any given part fails within \(1\) year from now is
-\[p=\int_0^1\frac1{84}(2t+2)^2\,dt
-=\left[\frac{(2t+2)^3}{84\cdot3\cdot2}\right]_0^1
-=\frac{4^3-2^3}{84\cdot3\cdot2}=\frac19.\]
+\[\begin{aligned}
+&p=\int_0^1\frac1{84}(2t+2)^2\,dt\\
+&=\left[\frac{(2t+2)^3}{84\cdot3\cdot2}\right]_0^1
+=\frac{4^3-2^3}{84\cdot3\cdot2}=\frac19.
+\end{aligned}\]
 Since the machine fails as soon as two parts fail, the probability that the machine fails within \(1\) year from now equals the probability that at least two of the three parts fail within a year from now. Therefore, since the lifetimes of the parts are independent, the probability that the machine fails within \(1\) year from now is
-\[\binom32\left(\frac19\right)^2\left(\frac89\right)
-+\binom33\left(\frac19\right)^3
-=3\left(\frac8{729}\right)+\frac1{729}
-=\frac{25}{729}.\]
+\[\begin{aligned}
+&\binom32\left(\frac19\right)^2\left(\frac89\right)
++\binom33\left(\frac19\right)^3\\
+&=3\left(\frac8{729}\right)+\frac1{729}
+=\frac{25}{729}.
+\end{aligned}\]
 The first term counts exactly two failed parts: choose which two in \(3\) ways, multiply their failure probabilities, and multiply by the remaining part's survival probability. The second term counts all three failing. These events are disjoint, so add them. Repairs and replacements are excluded, which makes failure by the deadline equivalent to at least two individual lifetimes being at most \(1\).
 
 As a normalization check, the same integral to \(T=3\) is \((8^3-2^3)/504=1\), consistent with the stated maximum lifetime. The answer is B.`,
@@ -6060,12 +6607,18 @@ The horizontal semiaxis is \(b+1>b\), which is why the foci lie on the \(x\)-axi
     solution: String.raw`Let \(a\) represent the length (in feet) of the vertical leg, let \(b\) represent the length (in feet) of the horizontal leg, let \(c\) represent the length of the hypotenuse (in feet), and let \(h\) represent the length of the altitude to the hypotenuse (in feet). From the Pythagorean theorem, \(a^2+b^2=c^2\). From expressing twice the area of the triangle in two ways (using either leg as the base for one way, and using the hypotenuse as the base for the other way), we have \(ab=hc\).
 
 Differentiating the first equation with respect to time \(t\) (in seconds) gives
-\[2a\frac{da}{dt}+2b\frac{db}{dt}=2c\frac{dc}{dt},\qquad
-\frac{dc}{dt}=\frac{a\,da/dt+b\,db/dt}{c}.\]
+\[\begin{aligned}
+&2a\frac{da}{dt}+2b\frac{db}{dt}=2c\frac{dc}{dt},\\
+&\qquad
+\frac{dc}{dt}=\frac{a\,da/dt+b\,db/dt}{c}.
+\end{aligned}\]
 Differentiating the second equation with respect to time \(t\) (in seconds) gives
-\[a\frac{db}{dt}+b\frac{da}{dt}
-=h\frac{dc}{dt}+c\frac{dh}{dt},\qquad
-\frac{dh}{dt}=\frac{a\,db/dt+b\,da/dt-h\,dc/dt}{c}.\]
+\[\begin{aligned}
+&a\frac{db}{dt}+b\frac{da}{dt}
+=h\frac{dc}{dt}+c\frac{dh}{dt},\\
+&\qquad
+\frac{dh}{dt}=\frac{a\,db/dt+b\,da/dt-h\,dc/dt}{c}.
+\end{aligned}\]
 At the moment mentioned in the problem, \(a=30\), \(da/dt=2\), \(b=40\), \(db/dt=3\), and so \(c=\sqrt{30^2+40^2}=50\) and \(h=ab/c=30(40)/50=24\). Therefore, at that moment,
 \[\frac{dc}{dt}=\frac{30(2)+40(3)}{50}=3.6,\]
 and finally
@@ -6090,9 +6643,11 @@ Using the derivative of the arc cotangent function and the chain rule, we differ
 Since we are given that the boat's velocity is constant, \(dD/dt\) is constant. Therefore, the magnitude of \(d\theta/dt\) is inversely proportional to \(1+(D/20)^2\). We are given that when \(D=60\), \(d\theta/dt=-0.05\).
 
 Therefore, when \(D=600\),
-\[\frac{d\theta}{dt}
-=-0.05\frac{1+(60/20)^2}{1+(600/20)^2}
-=-0.05\frac{10}{901}=-\frac1{1802}.\]
+\[\begin{aligned}
+&\frac{d\theta}{dt}
+=-0.05\frac{1+(60/20)^2}{1+(600/20)^2}\\
+&=-0.05\frac{10}{901}=-\frac1{1802}.
+\end{aligned}\]
 At the moment the boat is \(600\) meters away from the base of the lighthouse, this angle of elevation is decreasing at \(1/1802\) of a radian per second.
 
 As an independent check, rewrite the derivative as \(\theta'=-20D'/(400+D^2)\). The first observation gives \(-0.05=-20D'/4000\), so \(D'=10\) meters per second. At \(D=600\), \(\theta'=-200/360400=-1/1802\). The question asks how fast it is decreasing, so report the positive magnitude, choice B, rather than a negative rate or a simple tenfold rescaling.`,
@@ -6105,15 +6660,19 @@ As an independent check, rewrite the derivative as \(\theta'=-20D'/(400+D^2)\). 
     choices: [String.raw`\(\frac{\sqrt6}{4}\)`, String.raw`\(\frac{15}{16}\)`, String.raw`\(\frac{\sqrt{15}}4\)`, "1", "NOTA"],
     answer: "C",
     solution: String.raw`We need to find the minimum distance between \((0,1)\) and \((x,\frac23x^2)\). At a given \(x\) value, the distance is minimized if and only if the square of the distance is minimized. So, let's first minimize the square of the distance, which is represented by the function
-\[S(x)=(x-0)^2+\left(\frac23x^2-1\right)^2
-=\frac49x^4-\frac13x^2+1.\]
+\[\begin{aligned}
+&S(x)=(x-0)^2+\left(\frac23x^2-1\right)^2\\
+&=\frac49x^4-\frac13x^2+1.
+\end{aligned}\]
 Differentiating with respect to \(x\) gives us
 \[S'(x)=\frac{16}9x^3-\frac23x
 =\frac{16}9x\left(x^2-\frac38\right).\]
 Observe that \(S'(x)\) is zero at \(x=0\) and at \(x=\pm\sqrt{3/8}\), negative when \(x<-\sqrt{3/8}\) or \(0<x<\sqrt{3/8}\), and positive when \(-\sqrt{3/8}<x<0\) or \(x>\sqrt{3/8}\). So, the (global) minimum value of the square of the distance is the smaller of \(S(-\sqrt{3/8})\) and \(S(\sqrt{3/8})\). Observe that
-\[S\left(-\sqrt{3/8}\right)=S\left(\sqrt{3/8}\right)
-=\frac49\left(\frac38\right)^2-\frac13\left(\frac38\right)+1
-=\frac{15}{16},\]
+\[\begin{aligned}
+&S\left(-\sqrt{3/8}\right)=S\left(\sqrt{3/8}\right)\\
+&=\frac49\left(\frac38\right)^2-\frac13\left(\frac38\right)+1
+=\frac{15}{16},
+\end{aligned}\]
 so the minimum value of the square of the distance is \(15/16\). Therefore, the minimum distance is \(\sqrt{15/16}=\sqrt{15}/4\).
 
 The positive quartic leading term ensures \(S(x)\to+\infty\) as \(|x|\to\infty\), so there is no missing minimum at infinity. Completing the square also verifies the global bound directly:
@@ -6168,8 +6727,10 @@ h'(x)=\frac{g(x)[xf'(x)+f(x)]-xf(x)g'(x)}{(g(x))^2}.
 By substituting in our values given, \(h'(2)=-123/25\).
 
 The numerator \(xf(x)\) is itself a product, so its derivative is \(xf'(x)+f(x)\). Apply the quotient rule only after accounting for that derivative:
-\[h'(2)=\frac{(-5)[2(6)+3]-2(3)(8)}{(-5)^2}
-=\frac{-75-48}{25}=-\frac{123}{25}.\]
+\[\begin{aligned}
+&h'(2)=\frac{(-5)[2(6)+3]-2(3)(8)}{(-5)^2}\\
+&=\frac{-75-48}{25}=-\frac{123}{25}.
+\end{aligned}\]
 The denominator is nonzero at \(2\), and its square is positive. Forgetting either the derivative of the initial factor \(x\) or the minus sign in the quotient rule changes the result. D is correct.`,
   },
   {
@@ -6198,13 +6759,17 @@ at the point \((-1,1)\).`,
     choices: [String.raw`\(\frac{-e-\pi}{1-e}\)`, String.raw`\(\frac{1+e}{\pi+e}\)`, String.raw`\(\frac{1-e}{\pi+e}\)`, String.raw`\(\frac{-e-\pi}{1+e}\)`, "NOTA"],
     answer: "C",
     solution: String.raw`Differentiating to find the slope:
-\[x\pi y'\cos(\pi y)+\sin(\pi y)+y'e^y
-=\sec^2(x+1)-e^{-x}.\]
+\[\begin{aligned}
+&x\pi y'\cos(\pi y)+\sin(\pi y)+y'e^y\\
+&=\sec^2(x+1)-e^{-x}.
+\end{aligned}\]
 Isolating \(y'\) and substituting \(x=-1\), \(y=1\) results in \((1-e)/(\pi+e)\).
 
 Specifically, collect the derivative terms:
-\[y'[x\pi\cos(\pi y)+e^y]
-=\sec^2(x+1)-e^{-x}-\sin(\pi y).\]
+\[\begin{aligned}
+&y'[x\pi\cos(\pi y)+e^y]\\
+&=\sec^2(x+1)-e^{-x}-\sin(\pi y).
+\end{aligned}\]
 At the given point, \(\sin\pi=0\), \(\cos\pi=-1\), and \(\sec^20=1\), so
 \[y'=\frac{1-e-0}{(-1)\pi(-1)+e}=\frac{1-e}{\pi+e}.\]
 The original equation holds there because both sides equal \(e\). The normal line is perpendicular to the tangent; a line perpendicular to that normal is parallel to the tangent and has the tangent's slope, not the normal's reciprocal slope. The coefficient \(\pi+e\) is nonzero, so this is a finite slope, choice C.
@@ -6356,19 +6921,13 @@ The logarithmic quotient is \(0/0\), and both its numerator and denominator are 
     question: String.raw`If \(g(x)=e^{e^x+e^{-x}}\), then find \(g''(\ln2)\).`,
     choices: [String.raw`\(\frac{19}4e^{5/2}\)`, String.raw`\(\frac{13}4e^{7/4}\)`, String.raw`\(e^{3/4}\)`, String.raw`\(e^{7/4}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\[
-g'(x)=e^{e^x+e^{-x}}(e^x-e^{-x}),
-\]
-so
-\[g''(x)=e^{e^x+e^{-x}}(e^x+e^{-x})
-+(e^x-e^{-x})[e^{e^x+e^{-x}}(e^x-e^{-x})].\]
-Substituting \(\ln2\) (very carefully...) results in \(\frac{19}4e^{5/2}\).
-
-To organize the arithmetic, set \(u(x)=e^x+e^{-x}\). Then \(g=e^u\), \(u'=e^x-e^{-x}\), and \(u''=e^x+e^{-x}\). The second derivative is
+    solution: String.raw`Differentiate the outer exponential first. Its derivative retains the exponential and multiplies it by the rate of change of the exponent. To track that rate, set \(u(x)=e^x+e^{-x}\). Then \(g=e^u\), \(u'=e^x-e^{-x}\), and \(u''=e^x+e^{-x}\). Since \(g'=e^u u'\), the product rule gives one term \((e^u u')u'\) from the exponential and another \(e^u u''\) from the second factor. Factoring out \(e^u\) gives
 \[g''=e^u[(u')^2+u''].\]
 At \(x=\ln2\), \(e^x=2\) and \(e^{-x}=1/2\), so \(u=5/2\), \(u'=3/2\), and \(u''=5/2\). Hence
-\[g''(\ln2)=e^{5/2}\left[\left(\frac32\right)^2+\frac52\right]
-=e^{5/2}\left(\frac94+\frac{10}4\right)=\frac{19}4e^{5/2},\]
+\[\begin{aligned}
+&g''(\ln2)=e^{5/2}\left[\left(\frac32\right)^2+\frac52\right]\\
+&=e^{5/2}\left(\frac94+\frac{10}4\right)=\frac{19}4e^{5/2},
+\end{aligned}\]
 choice A. Differentiating \(e^u u'\) needs both product-rule contributions.`,
   },
   {
@@ -6378,14 +6937,17 @@ choice A. Differentiating \(e^u u'\) needs both product-rule contributions.`,
     question: String.raw`If the graph of the function \(u\) passes through the origin with a slope of \(-1\), find \(v'(3)\) if \(v(x)=x\cdot u(x^2+4x-21)\).`,
     choices: ["-4", "0", "-6", "-30", "NOTA"],
     answer: "D",
-    solution: String.raw`\[
-v'(x)=x[u'(x^2+4x-21)(2x+4)]+u(x^2+4x-21).
-\]
+    solution: String.raw`\[\begin{aligned}
+&v'(x)=x[u'(x^2+4x-21)(2x+4)]\\
+&+u(x^2+4x-21).
+\end{aligned}\]
 Substituting \(x=3\) results in \(v'(3)=-30\).
 
 Passing through the origin means \(u(0)=0\), while the slope there means \(u'(0)=-1\). At the requested input the inner expression is \(3^2+4(3)-21=0\), so both of those given values apply:
-\[v'(3)=3[u'(0)(2(3)+4)]+u(0)
-=3(-1)(10)+0=-30.\]
+\[\begin{aligned}
+&v'(3)=3[u'(0)(2(3)+4)]+u(0)\\
+&=3(-1)(10)+0=-30.
+\end{aligned}\]
 The factor \(x\) also differentiates, producing the final \(u\) term. The source labels the left side \(v'(t)\) despite using \(x\) throughout the right side; the variable is corrected to \(x\). The answer is D.`,
   },
   {
@@ -6481,9 +7043,11 @@ so its reciprocal is \(3/5\). As a direct check, \(\sinh(\ln3)=4/3\), giving \((
     choices: ["750", "784", "836", "993", "NOTA"],
     answer: "B",
     solution: String.raw`Integrate the rate over the lunch period to find the number of additional hidden peas:
-\[\int_0^{16}\left(t^{1/2}+\frac37t^2\right)\,dt
-=\left[\frac23t^{3/2}+\frac17t^3\right]_0^{16}
-=\frac{128}3+\frac{4096}7=\frac{13184}{21}.\]
+\[\begin{aligned}
+&\int_0^{16}\left(t^{1/2}+\frac37t^2\right)\,dt
+=\left[\frac23t^{3/2}+\frac17t^3\right]_0^{16}\\
+&=\frac{128}3+\frac{4096}7=\frac{13184}{21}.
+\end{aligned}\]
 Since the students each came in with \(12\) peas each, we will need to add \(12\cdot13=156\). Therefore the total is
 \[156+\frac{13184}{21}=\frac{16460}{21}
 \approx783.8095,\]
@@ -6518,8 +7082,11 @@ Third, split an integral at an interior endpoint to subtract the known piece fro
 For left and right Riemann sums, monotonicity is the relevant condition, not concavity alone. Here \(f'(x)=2(x-2)>0\) on \([3,5]\), so the function is increasing: the left sum underestimates and the right sum overestimates. Also \(f''(x)=2>0\), justifying the trapezoidal and midpoint statements. Simpson's rule is exact for every polynomial of degree at most \(3\), including this degree-\(2\) polynomial; \(n=4\) is even as required.
 
 An explicit numerical check uses \(\Delta x=(5-3)/4=1/2\):
-\[L_4=\frac{67}4,\quad R_4=\frac{83}4,\quad
-M_4=\frac{149}{8},\quad T_4=\frac{75}4,\quad S_4=\frac{56}3.\]
+\[\begin{aligned}
+&L_4=\frac{67}4,\quad R_4=\frac{83}4,\quad
+M_4=\frac{149}{8},\\
+&\quad T_4=\frac{75}4,\quad S_4=\frac{56}3.
+\end{aligned}\]
 The exact integral is
 \[\int_3^5[(x-2)^2+5]\,dx=\left[\frac{(x-2)^3}3+5x\right]_3^5=\frac{56}3.\]
 Only \(R_4\) and \(T_4\) are strictly larger, so there are \(2\) overapproximations, choice B. The source's implication that concavity alone determines left/right error is corrected; its final count is unchanged.`,
@@ -6534,14 +7101,19 @@ Only \(R_4\) and \(T_4\) are strictly larger, so there are \(2\) overapproximati
     solution: String.raw`The supplied correction changes C to A because the denominator should be the sum of the areas associated with the three even functions.
 
 The even functions are \(f(x)=x^2\), \(h(x)=x^4\), and \(j(x)=x^6\). Their corresponding areas on \([0,1]\) are
-\[A_f=\int_0^1x^2\,dx=\frac13,\qquad
-A_h=\int_0^1x^4\,dx=\frac15,\qquad
-A_j=\int_0^1x^6\,dx=\frac17.\]
+\[\begin{aligned}
+&A_f=\int_0^1x^2\,dx=\frac13,\qquad
+A_h=\int_0^1x^4\,dx=\frac15,\\
+&\qquad
+A_j=\int_0^1x^6\,dx=\frac17.
+\end{aligned}\]
 Under the area-weighted labeled-region experiment specified in the repaired question, conditioning on an even function removes the two odd-function regions and renormalizes the three remaining weights. Thus
-\[P(h\mid\text{even})
-=\frac{A_h}{A_f+A_h+A_j}
-=\frac{1/5}{1/3+1/5+1/7}
-=\frac{21/105}{71/105}=\frac{21}{71},\]
+\[\begin{aligned}
+&P(h\mid\text{even})
+=\frac{A_h}{A_f+A_h+A_j}\\
+&=\frac{1/5}{1/3+1/5+1/7}
+=\frac{21/105}{71/105}=\frac{21}{71},
+\end{aligned}\]
 choice A.
 
 The original wording only says a point is selected "within the areas" and does not specify how overlapping regions are sampled. These regions are nested, so a point's coordinates can belong to several regions at once. The source's original \(3/5\) computes the quartic area divided by the union of the even regions, not the corrected area's sum. Choosing one of three even functions uniformly would instead give \(1/3\). The sampling and region-label wording is made explicit to uniquely implement the official correction, rather than silently mixing these different experiments.`,
@@ -6586,7 +7158,10 @@ After substituting the coordinate \((1,0)\), \(C_1=-1+\ln4\). Substituting in \(
 The branch through the initial value has \(4-y>0\). Its interval containing the initial input is \(x>0\), since the equation in solved form is singular at \(0\).
 
 To verify the result directly, \(y'=4e^{1/x-1}/x^2\), so
-\[x^2y'+y=4e^{1/x-1}+4-4e^{1/x-1}=4,\qquad y(1)=0.\]
+\[\begin{aligned}
+&x^2y'+y=4e^{1/x-1}+4-4e^{1/x-1}=4,\\
+&\qquad y(1)=0.
+\end{aligned}\]
 The equilibrium solution \(y=4\), lost when dividing by \(4-y\), does not satisfy the initial condition. The source prints integrals with reciprocal differentials before its valid logarithmic line; the properly separated integrals are given above. Choice D also gives \(y(1)=0\), but its derivative at \(1\) is \(-4\), whereas the equation requires \(y'(1)=4\). The answer is C.`,
   },
   {
@@ -6684,9 +7259,11 @@ so \(G(1)=(\pi-3)-(\pi/2-2)=\pi/2-1\), confirming the result. Areas below the ax
     topic: "Limits", difficulty: 1, methods: [],
     question: String.raw`Compute the following limit: \(\displaystyle\lim_{x\to1}(x^4+2x^2+1)\).`,
     choices: ["2", "3", "4", "5", "NOTA"], answer: "C",
-    solution: String.raw`We can plug in \(x=1\) directly to get \(1^4+2\cdot1^2+1=1+2+1=4\).
+    solution: String.raw`The expression contains only powers of \(x\) with nonnegative integer exponents, constants, and sums. These operations preserve continuity, so each appearance of \(x\) tends to the same value \(1\). In particular, \(x^4\) tends to \(1\) and \(2x^2\) tends to \(2\).
+We can plug in \(x=1\) directly to get \(1^4+2\cdot1^2+1=1+2+1=4\).
 
-Direct substitution is valid because a polynomial is continuous at every real number. Thus the limit equals the polynomial's value at \(1\), which is \(4\).`,
+Direct substitution is valid because a polynomial is continuous at every real number. Thus the limit equals the polynomial's value at \(1\), which is \(4\).
+A second check is to factor the expression as \((x^2+1)^2\). At \(1\) this gives \((1+1)^2=4\).`,
   },
   {
     id: 10446, number: 324, division: "Mu",
@@ -6708,7 +7285,8 @@ The simplification does not restore the excluded input \(0\). This composition h
     topic: "Derivatives", difficulty: 1, methods: [],
     question: String.raw`The derivative of \(ax^2+bx\) (with respect to \(x\)) is \(4x+8\). Compute \(a+b\).`,
     choices: ["6", "8", "10", "12", "NOTA"], answer: "C",
-    solution: String.raw`The derivative of \(ax^2+bx\) is \(2ax+b\) using Power Rule, so equating the coefficients tells us that \(2a=4\) and \(b=8\), meaning that \((a,b)=(2,8)\), and their sum is \(10\).
+    solution: String.raw`The constants \(a\) and \(b\) multiply separate powers. Differentiating the quadratic contributes a linear term, and differentiating the linear term contributes the constant. Thus there are two independent equations for the two unknowns.
+The derivative of \(ax^2+bx\) is \(2ax+b\) using Power Rule, so equating the coefficients tells us that \(2a=4\) and \(b=8\), meaning that \((a,b)=(2,8)\), and their sum is \(10\).
 
 The identity \(2ax+b=4x+8\) holds for every \(x\), so both the coefficient of \(x\) and the constant term must match separately. Thus \(a+b=2+8=10\).`,
   },
@@ -6719,7 +7297,10 @@ The identity \(2ax+b=4x+8\) holds for every \(x\), so both the coefficient of \(
     question: String.raw`Which of the following is the derivative of \(f(x)=\sin(x)+\cos(x)\)?`,
     choices: [String.raw`\(f(x)\)`, String.raw`\(-f(x)\)`, String.raw`\(f(-x)\)`, String.raw`\(-f(-x)\)`, "NOTA"], answer: "C",
     solution: String.raw`Using standard trig derivatives, we have \(f'(x)=\cos(x)-\sin(x)\). Notice that \(\sin(x)\) is odd and \(\cos(x)\) is even, so
-\[f(-x)=\sin(-x)+\cos(-x)=-\sin(x)+\cos(x)=f'(x),\]
+\[\begin{aligned}
+&f(-x)=\sin(-x)+\cos(-x)\\
+&=-\sin(x)+\cos(x)=f'(x),
+\end{aligned}\]
 so \(f(-x)\) is our desired derivative.
 
 The minus sign affects the sine term but not the cosine term. Therefore the correct expression is choice C, not the negative of that expression.`,
@@ -6735,7 +7316,10 @@ The minus sign affects the sine term but not the cosine term. Therefore the corr
 Noticing that this is the negative of the answer to the previous question, this gives us \(-f(-x)\) as a valid antiderivative.
 
 Independently of that previous question,
-\[-f(-x)=-[\sin(-x)+\cos(-x)]=\sin x-\cos x.\]
+\[\begin{aligned}
+&-f(-x)=-[\sin(-x)+\cos(-x)]\\
+&=\sin x-\cos x.
+\end{aligned}\]
 Differentiating gives \(\cos x+\sin x=f(x)\), verifying D. The question asks for an antiderivative, so choosing the constant of integration to be \(0\) is valid.`,
   },
   {
@@ -6744,8 +7328,12 @@ Differentiating gives \(\cos x+\sin x=f(x)\), verifying D. The question asks for
     topic: "Derivatives", difficulty: 1, methods: ["Chain Rule"],
     question: String.raw`Which of the following is the derivative of \(f(f(x))\) if \(f(x)=x^2+1\)?`,
     choices: [String.raw`\(2xf(x)\)`, String.raw`\(4xf(x)\)`, String.raw`\(xf(x)\)`, String.raw`\(4f(x)\)`, "NOTA"], answer: "B",
-    solution: String.raw`Using the Chain Rule and Power Rule, we have \(f'(x)=2x\) and
-\[\frac d{dx}f(f(x))=f'(f(x))f'(x)=2f(x)\cdot2x=4xf(x).\]
+    solution: String.raw`The two copies of \(f\) have different inputs. Set \(u=f(x)\). The outside operation sends \(u\) to \(u^2+1\), with derivative \(2u\), while the inside operation changes at rate \(du/dx=2x\). Multiplying these rates and replacing \(u\) gives the desired expression.
+Using the Chain Rule and Power Rule, we have \(f'(x)=2x\) and
+\[\begin{aligned}
+&\frac d{dx}f(f(x))=f'(f(x))f'(x)\\
+&=2f(x)\cdot2x=4xf(x).
+\end{aligned}\]
 The outer derivative is evaluated at \(f(x)\), not at \(x\). As a direct check, \(f(f(x))=(x^2+1)^2+1\), whose derivative is \(2(x^2+1)(2x)=4xf(x)\).`,
   },
   {
@@ -6756,10 +7344,12 @@ The outer derivative is evaluated at \(f(x)\), not at \(x\). As a direct check, 
 \[\lim_{x\to0}\frac{2^x-1}{\sin(x)+\tan(x)}.\]`,
     choices: [String.raw`\(\ln\sqrt2\)`, String.raw`\(\ln2\)`, String.raw`\(\ln4\)`, String.raw`\(\ln8\)`, "NOTA"], answer: "A",
     solution: String.raw`Substituting \(x=0\) in both the numerator and denominator gives \(0\), meaning we can use L'Hopital's Rule:
-\[\lim_{x\to0}\frac{2^x-1}{\sin(x)+\tan(x)}
-=\lim_{x\to0}\frac{2^x\ln2}{\cos(x)+\sec^2(x)}
-=\frac{2^0\ln2}{\cos(0)+\sec^2(0)}
-=\frac{\ln2}{2}=\ln\sqrt2.\]
+\[\begin{aligned}
+&\lim_{x\to0}\frac{2^x-1}{\sin(x)+\tan(x)}
+=\lim_{x\to0}\frac{2^x\ln2}{\cos(x)+\sec^2(x)}\\
+&=\frac{2^0\ln2}{\cos(0)+\sec^2(0)}
+=\frac{\ln2}{2}=\ln\sqrt2.
+\end{aligned}\]
 Both functions are differentiable near \(0\), and the derivative of the denominator tends to \(2\), so it is nonzero sufficiently near \(0\). Thus the rule's hypotheses hold and direct substitution in the derivative quotient is valid.`,
   },
   {
@@ -6769,8 +7359,10 @@ Both functions are differentiable near \(0\), and the derivative of the denomina
     question: String.raw`The normal line to \(y=x^2\) at \((1,1)\) intersects \(y=x^2\) again at the point \((a,a^2)\). Compute \(a\).`,
     choices: ["−1", "−1.5", "−2", "−2.5", "NOTA"], answer: "B",
     solution: String.raw`The slope of the tangent line of \(y=x^2\) through \((1,1)\) is \(y'(1)=2(1)=2\), meaning that the slope of the normal line is \(-1/2\). Therefore, the equation of the normal line is \(y-1=-\frac12(x-1)\), which can be rewritten as \(x+2y=3\). Substituting \(y=x^2\) gives
-\[x+2x^2=3\quad\Longrightarrow\quad(2x+3)(x-1)=0
-\quad\Longrightarrow\quad x=-1.5,1.\]
+\[\begin{aligned}
+&x+2x^2=3\quad\Longrightarrow\quad(2x+3)(x-1)=0\\
+&\quad\Longrightarrow\quad x=-1.5,1.
+\end{aligned}\]
 The desired value of \(a\) is \(-1.5\).
 
 Here the normal is taken at the given point \((1,1)\); it is perpendicular to the tangent there. The source's "passing through" is clarified to "at" because other normals at different points can also pass through \((1,1)\). The root \(x=1\) is the original intersection, so the word "again" selects the other root, \(-3/2\).`,
@@ -6794,9 +7386,11 @@ To check that this is genuinely an inflection point, \(6x+2\) is negative to the
     question: String.raw`If \(y=\frac{1+2x}{3+4x^2}\), then as \(x\) ranges over all reals, the minimum and maximum of \(y\) are \(A\) and \(B\), respectively. Compute the sum of the reciprocals of \(A\) and \(B\).`,
     choices: ["−4", "−5", "−6", "−7", "NOTA"], answer: "A",
     solution: String.raw`Taking the derivative to find critical points gives
-\[y'=\frac{(3+4x^2)(2)-(1+2x)(8x)}{(3+4x^2)^2}
-=\frac{-8x^2-8x+6}{(3+4x^2)^2}
-=\frac{-2(2x-1)(2x+3)}{(3+4x^2)^2}.\]
+\[\begin{aligned}
+&y'=\frac{(3+4x^2)(2)-(1+2x)(8x)}{(3+4x^2)^2}\\
+&=\frac{-8x^2-8x+6}{(3+4x^2)^2}
+=\frac{-2(2x-1)(2x+3)}{(3+4x^2)^2}.
+\end{aligned}\]
 The critical points occur at \(x=\frac12\) and \(x=-\frac32\), and the corresponding \(y\) values are \(y(\frac12)=\frac12\) and \(y(-\frac32)=-\frac16\). Since the limits as \(x\to-\infty\) and \(x\to+\infty\) are both \(0\), we can assert that \(A=-\frac16\) and \(B=\frac12\). Our answer is thus \(-6+2=-4\).
 
 For the global check, the denominator is always positive, while the numerator of \(y'\) has signs negative, positive, negative on the three intervals cut by \(-3/2\) and \(1/2\). Therefore the function decreases to \(-1/6\), increases to \(1/2\), and decreases back toward \(0\), with no other critical points or finite-domain endpoints. This establishes the absolute minimum and maximum, not just local extrema.`,
@@ -6807,11 +7401,9 @@ For the global check, the denominator is always positive, while the numerator of
     topic: "Derivatives", difficulty: 2, methods: ["Chain Rule"],
     question: String.raw`Given that \(f(x)=\sqrt[3]{x^3+x^2+x+1}\), compute \(f'(4)\cdot f(4)^2\).`,
     choices: ["16", "17", "18", "19", "NOTA"], answer: "D",
-    solution: String.raw`Using Chain Rule and Power Rule gives
-\[f'(x)\cdot f(x)^2
-=\frac13(x^3+x^2+x+1)^{-2/3}(3x^2+2x+1)\cdot f(x)^2
-=\frac13f(x)^{-2}(3x^2+2x+1)\cdot f(x)^2
-=\frac{3x^2+2x+1}{3}.\]
+    solution: String.raw`The factor \(f(x)^2\) is a clue that the cube is easier to differentiate than the radical. The chain rule gives \((f^3)'=3f^2 f'\), exactly three times the requested product. This explains why the cube-root factors cancel in the direct calculation below.
+Using Chain Rule and Power Rule gives
+\[\begin{aligned}&f'(x)\cdot f(x)^2\\&=\frac13(x^3+x^2+x+1)^{-2/3}\\&\quad\cdot(3x^2+2x+1)\cdot f(x)^2\\&=\frac13f(x)^{-2}(3x^2+2x+1)\cdot f(x)^2\\&=\frac{3x^2+2x+1}{3}.\end{aligned}\]
 Substituting \(x=4\) gives \(\frac{3\cdot4^2+2\cdot4+1}{3}=\frac{57}{3}=19\).
 
 There is no need to evaluate the cube root explicitly. Near \(4\), \(f(x)\ne0\), so the cancellation is valid. Equivalently, differentiating \(f(x)^3=x^3+x^2+x+1\) gives \(3f(x)^2f'(x)=3x^2+2x+1\) immediately.`,
@@ -6823,9 +7415,11 @@ There is no need to evaluate the cube root explicitly. Near \(4\), \(f(x)\ne0\),
     question: String.raw`Given that an antiderivative of \(x(x+1)\) (with respect to \(x\)) is \((x+1)^2(ax+b)\), for constants \(a\) and \(b\), compute the reciprocal of \(a+b\).`,
     choices: ["6", "8", "9", "12", "NOTA"], answer: "A",
     solution: String.raw`Going the other way around, taking the derivative of \((x+1)^2(ax+b)\) using Product Rule gives
-\[2(x+1)(ax+b)+a(x+1)^2
-=(x+1)[(2ax+2b)+(ax+a)]
-=(x+1)[3ax+(a+2b)].\]
+\[\begin{aligned}
+&2(x+1)(ax+b)+a(x+1)^2\\
+&=(x+1)[(2ax+2b)+(ax+a)]\\
+&=(x+1)[3ax+(a+2b)].
+\end{aligned}\]
 This means that \(3ax+(a+2b)=x\), so equating coefficients gives \(3a=1\) and \(a+2b=0\). Solving this gives \((a,b)=(\frac13,-\frac16)\), meaning that \(a+b=\frac16\), and the reciprocal of this is \(6\).
 
 The derivative equality is a polynomial identity: factoring out \(x+1\) identifies the remaining linear factor, even though \(x+1=0\) at one particular input. As a check, the resulting antiderivative expands to \(x^3/3+x^2/2-1/6\), whose derivative is exactly \(x^2+x\).`,
@@ -6837,12 +7431,18 @@ The derivative equality is a polynomial identity: factoring out \(x+1\) identifi
     question: String.raw`The two vertical tangent lines to \(x^2+2xy+3y^2+4x=0\) are \(x=0\) and \(x=m\). Find \(m\).`,
     choices: ["−4", "−5", "−6", "−7", "NOTA"], answer: "C",
     solution: String.raw`Using implicit differentiation, we get
-\[2x+2y+2x\frac{dy}{dx}+6y\frac{dy}{dx}+4=0
-\quad\Longrightarrow\quad\frac{dy}{dx}=-\frac{2x+2y+4}{2x+6y}.\]
+\[\begin{aligned}
+&2x+2y+2x\frac{dy}{dx}+6y\frac{dy}{dx}+4\\
+&=0
+\quad\Longrightarrow\quad\frac{dy}{dx}=-\frac{2x+2y+4}{2x+6y}.
+\end{aligned}\]
 In order to have a vertical line tangent, the denominator of this expression is \(0\), meaning that \(2x+6y=0\), or \(x=-3y\). Substituting this back into the original equation gives
-\[(-3y)^2+2(-3y)y+3y^2+4(-3y)=0
+\[\begin{aligned}
+&(-3y)^2+2(-3y)y+3y^2+4(-3y)\\
+&=0
 \quad\Longrightarrow\quad6y^2-12y=0
-\quad\Longrightarrow\quad y=0,2.\]
+\quad\Longrightarrow\quad y=0,2.
+\end{aligned}\]
 Using \(x=-3y\) gives that the possible \(x\) values are \(x=0\) and \(x=-6\).
 
 At the corresponding points \((0,0)\) and \((-6,2)\), the numerator \(2x+2y+4\) is respectively \(4\) and \(-4\), not \(0\). Thus the vanishing denominator gives genuine vertical tangents rather than an indeterminate singular-point calculation. The other tangent is \(x=m=-6\).`,
@@ -6868,8 +7468,10 @@ The second equation gives \(h=-3k\); substituting into the first gives \(k=1\), 
     solution: String.raw`Using standard trig derivatives, we have \(f'(x)=3\cos(x)-4\sin(x)\). We can start evaluating the answer choices, or realize that in order to go from \((\cos(x),\sin(x))\) to \((-\sin(x),\cos(x))\) is equivalent to a counterclockwise rotation of \(\frac\pi2\) radians, meaning that this derivative is equal to \(f(x+\frac\pi2)\).
 
 Directly applying the angle-addition identities makes the match explicit:
-\[f(x+\tfrac\pi2)=3\sin(x+\tfrac\pi2)+4\cos(x+\tfrac\pi2)
-=3\cos x-4\sin x=f'(x).\]
+\[\begin{aligned}
+&f(x+\tfrac\pi2)=3\sin(x+\tfrac\pi2)+4\cos(x+\tfrac\pi2)\\
+&=3\cos x-4\sin x=f'(x).
+\end{aligned}\]
 Therefore choice A has both the required shift and the required signs.`,
   },
   {
@@ -6879,8 +7481,10 @@ Therefore choice A has both the required shift and the required signs.`,
     question: String.raw`Compute the slope of the line tangent to the curve \(x\sin(\pi y)+y\sin(\pi x)=0\) at \((3,4)\).`,
     choices: [String.raw`\(\frac43\)`, String.raw`\(\frac34\)`, String.raw`\(-\frac43\)`, String.raw`\(-\frac34\)`, "NOTA"], answer: "A",
     solution: String.raw`We can first verify that this point does indeed lie on the given curve. Using implicit differentiation, we get:
-\[\sin(\pi y)+x\pi\cos(\pi y)\frac{dy}{dx}
-+\sin(\pi x)\frac{dy}{dx}+y\pi\cos(\pi x)=0,\]
+\[\begin{aligned}
+&\sin(\pi y)+x\pi\cos(\pi y)\frac{dy}{dx}\\
+&+\sin(\pi x)\frac{dy}{dx}+y\pi\cos(\pi x)=0,
+\end{aligned}\]
 \[\frac{dy}{dx}
 =-\frac{\sin(\pi y)+y\pi\cos(\pi x)}{\sin(\pi x)+x\pi\cos(\pi y)}
 =-\frac{0-4\pi}{0+3\pi}=\frac43.\]
@@ -6893,9 +7497,15 @@ Indeed, \(3\sin(4\pi)+4\sin(3\pi)=0\), so \((3,4)\) is on the curve. The denomin
     question: String.raw`The distance from \((18,0)\) to the parabola \(y=x^2\) can be expressed as \(a\sqrt b\), for positive integers \(a\) and \(b\), where \(b\) is not divisible by the square of any prime. Compute \(a+b\).`,
     choices: ["18", "19", "20", "21", "NOTA"], answer: "D",
     solution: String.raw`Let \((a,a^2)\) be an arbitrary point on the parabola. The distance from this point to \((18,0)\) is \(\sqrt{(a-18)^2+a^4}\), which is what we have to minimize. This is equivalent to minimizing \(a^4+(a-18)^2\). Taking the derivative, we must have \(4a^3+2(a-18)=0\) at the minimum. This gives
-\[2a^3+a-18=0\quad\Longrightarrow\quad(a-2)(2a^2+4a+9)=0.\]
+\[\begin{aligned}
+&2a^3+a-18=0\quad\Longrightarrow\\
+&\quad(a-2)(2a^2+4a+9)=0.
+\end{aligned}\]
 The quadratic has no real solutions, meaning the minimum occurs at \(a=2\). The minimum distance is thus
-\[\sqrt{(2-18)^2+2^4}=\sqrt{16^2+16}=\sqrt{16\cdot17}=4\sqrt{17}.\]
+\[\begin{aligned}
+&\sqrt{(2-18)^2+2^4}=\sqrt{16^2+16}\\
+&=\sqrt{16\cdot17}=4\sqrt{17}.
+\end{aligned}\]
 Our answer is \(4+17=21\).
 
 The temporary coordinate variable \(a\) above is separate from the final coefficient in \(a\sqrt b\). To justify a global minimum, the squared distance has second derivative \(12a^2+2>0\) for every real \(a\), so it is strictly convex; it also tends to infinity at both ends. Thus the sole stationary point is the unique global minimizer. Since \(17\) is square-free, the final requested integers are \(a=4\) and \(b=17\).`,
@@ -6907,7 +7517,10 @@ The temporary coordinate variable \(a\) above is separate from the final coeffic
     question: String.raw`Let \(m\) denote the slope of one of the tangent lines to \(1+x+y^2=0\) that passes through the origin. Compute \(m^2\).`,
     choices: ["0.16", "0.25", "0.5", "1", "NOTA"], answer: "B",
     solution: String.raw`A line with slope \(m\) passing through the origin is given by the equation \(y=mx\). Substituting this into the given curve gives \(1+x+m^2x^2=0\). In order for the line to be tangent to the curve, this quadratic must have a double root, meaning the discriminant is \(0\). Therefore, we have:
-\[\Delta=1^2-4(1)(m^2)=0\quad\Longrightarrow\quad m^2=\frac14=0.25.\]
+\[\begin{aligned}
+&\Delta=1^2-4(1)(m^2)\\
+&=0\quad\Longrightarrow\quad m^2=\frac14=0.25.
+\end{aligned}\]
 The case \(m=0\) makes the substituted equation linear rather than quadratic and is not a tangent: at \((-1,0)\) the curve's tangent is vertical. For \(m=\pm1/2\), the repeated root is \(x=-2\), giving the tangency points \((-2,-1)\) and \((-2,1)\). The implicit derivative \(y'=-1/(2y)\) agrees with the corresponding line slopes there.`,
   },
   {
@@ -6917,12 +7530,16 @@ The case \(m=0\) makes the substituted equation linear rather than quadratic and
     question: String.raw`What is the \(x\)-coordinate of the unique inflection point of \(f(x)=(x-2)\sqrt{4-x^2}\)?`,
     choices: [String.raw`\(\sqrt3-1\)`, String.raw`\(\sqrt2-1\)`, "1", "2", "NOTA"], answer: "A",
     solution: String.raw`Taking the first derivative gives us
-\[f'(x)=\sqrt{4-x^2}-\frac{2x(x-2)}{2\sqrt{4-x^2}}
-=\frac{(4-x^2)-x(x-2)}{\sqrt{4-x^2}}
-=\frac{-2x^2+2x+4}{\sqrt{4-x^2}}.\]
+\[\begin{aligned}
+&f'(x)=\sqrt{4-x^2}-\frac{2x(x-2)}{2\sqrt{4-x^2}}\\
+&=\frac{(4-x^2)-x(x-2)}{\sqrt{4-x^2}}
+=\frac{-2x^2+2x+4}{\sqrt{4-x^2}}.
+\end{aligned}\]
 In order for \(f''(x)=0\), we can look at its numerator that arises from the Quotient Rule to get
-\[0=(-4x+2)\sqrt{4-x^2}
--(-2x^2+2x+4)\frac{-2x}{2\sqrt{4-x^2}}.\]
+\[\begin{aligned}
+&0=(-4x+2)\sqrt{4-x^2}\\
+&-(-2x^2+2x+4)\frac{-2x}{2\sqrt{4-x^2}}.
+\end{aligned}\]
 Multiplying both sides by \(\sqrt{4-x^2}\) gives
 \[0=(-4x+2)(4-x^2)-(-x)(-2x^2+2x+4),\]
 \[0=(4x^3-2x^2-16x+8)-(2x^3-2x^2-4x),\]
@@ -6942,7 +7559,10 @@ The denominator is positive and \(x-2<0\). The quadratic is negative before \(\s
     solution: String.raw`Taking the first derivative to find the slope gives
 \[y'=-2xe^{-x^2}.\]
 Now, finding the maximum of this is equivalent to finding when \(y''=0\). This means
-\[0=y''=-2e^{-x^2}+(-2x)(-2xe^{-x^2})=(4x^2-2)e^{-x^2}.\]
+\[\begin{aligned}
+&0=y''=-2e^{-x^2}+(-2x)(-2xe^{-x^2})\\
+&=(4x^2-2)e^{-x^2}.
+\end{aligned}\]
 Since \(e^{-x^2}>0\) for all \(x\), we must have \(4x^2-2=0\), or \(x=\pm1/\sqrt2\). \(x=1/\sqrt2\) gives a negative value for \(y'\), so we choose \(x=-1/\sqrt2\) instead, giving
 \[y'(-\tfrac1{\sqrt2})=-2(-\tfrac1{\sqrt2})e^{-1/2}
 =\sqrt2\cdot\frac1{\sqrt e}=\sqrt{\frac2e}.\]
@@ -6957,9 +7577,11 @@ For completeness, the slope function \(s(x)=-2xe^{-x^2}\) has derivative positiv
     solution: String.raw`We use Integration by Parts, using the tabular/DI method in particular. In the differentiation column, we start with \(x^3\), and differentiate to get \(x^3,3x^2,6x,6,0\). In the integration column, we start with \(e^{-x/2}\), and integrate to get
 \[e^{-x/2},-2e^{-x/2},4e^{-x/2},-8e^{-x/2},16e^{-x/2}.\]
 Multiplying across the diagonals and adding (and not forgetting to alternate signs) gives that
-\[I=\int_0^1x^3e^{-x/2}\,dx
-=\left[(-2x^3-12x^2-48x-96)e^{-x/2}\right]_0^1
-=96-\frac{158}{\sqrt e}.\]
+\[\begin{aligned}
+&I=\int_0^1x^3e^{-x/2}\,dx\\
+&=\left[(-2x^3-12x^2-48x-96)e^{-x/2}\right]_0^1\\
+&=96-\frac{158}{\sqrt e}.
+\end{aligned}\]
 The source then uses \(96-158/\sqrt e\approx0\), suggesting \(48\sqrt e\approx158/2=79\). To prove which integer is closest, we need an actual error bound.
 
 For \(0<x<1\), \(0<e^{-x/2}<1\), so
@@ -6967,10 +7589,12 @@ For \(0<x<1\), \(0<e^{-x/2}<1\), so
 Rearranging the exact identity gives
 \[48\sqrt e=\frac{7584}{96-I}.\]
 Consequently,
-\[79=\frac{7584}{96}
+\[\begin{aligned}
+&79=\frac{7584}{96}
 <48\sqrt e
-<\frac{7584}{96-\frac14}
-=\frac{30336}{383}<\frac{159}{2}=79.5.\]
+<\frac{7584}{96-\frac14}\\
+&=\frac{30336}{383}<\frac{159}{2}=79.5.
+\end{aligned}\]
 The last comparison follows from \(60672<60897\) after cross-multiplication by the positive denominators. Therefore \(48\sqrt e\) lies between \(79\) and \(79.5\), so its nearest integer is \(79\), choice A. The bound, not merely the informal approximation by zero, establishes the rounding.`,
   },
   {
@@ -6982,9 +7606,11 @@ The last comparison follows from \(60672<60897\) after cross-multiplication by t
     solution: String.raw`We again use Integration by Parts. In the differentiation column, we start with \(x^3\), and differentiate to get \(x^3,3x^2,6x,6,0\). In the integration column we start with \(e^{-x/3}\), and integrate to get
 \[e^{-x/3},-3e^{-x/3},9e^{-x/3},-27e^{-x/3},81e^{-x/3}.\]
 Multiplying across the diagonals and alternatingly adding and subtracting gives
-\[J=\int_0^1x^3e^{-x/3}\,dx
-=\left[(-3x^3-27x^2-162x-486)e^{-x/3}\right]_0^1
-=486-\frac{678}{\sqrt[3]e}.\]
+\[\begin{aligned}
+&J=\int_0^1x^3e^{-x/3}\,dx\\
+&=\left[(-3x^3-27x^2-162x-486)e^{-x/3}\right]_0^1\\
+&=486-\frac{678}{\sqrt[3]e}.
+\end{aligned}\]
 The source's approximation \(486-678/\sqrt[3]e\approx0\) suggests \(81\sqrt[3]e\approx678/6=113\). Here is the bound that rigorously establishes the nearest integer, without requiring the previous question.
 
 Since \(0<e^{-x/3}<1\) for \(0<x<1\),
@@ -6992,10 +7618,12 @@ Since \(0<e^{-x/3}<1\) for \(0<x<1\),
 The exact integral identity implies
 \[81\sqrt[3]e=\frac{54918}{486-J}.\]
 Hence
-\[113=\frac{54918}{486}
+\[\begin{aligned}
+&113=\frac{54918}{486}
 <81\sqrt[3]e
-<\frac{54918}{486-\frac14}
-=\frac{219672}{1943}<\frac{227}{2}=113.5.\]
+<\frac{54918}{486-\frac14}\\
+&=\frac{219672}{1943}<\frac{227}{2}=113.5.
+\end{aligned}\]
 For the final inequality, \(439344<441061\). Therefore the number is strictly between \(113\) and \(113.5\), and its closest integer is \(113\), choice A. The shared idea from original Question 21 is bounding a positive integral, not substituting an approximate value of \(e\).`,
   },
   {
@@ -7005,8 +7633,11 @@ For the final inequality, \(439344<441061\). Therefore the number is strictly be
     question: String.raw`Suppose you wanted to compute the integral \(\int_1^2(\ln(x)+1)\,dx\). One could painlessly use integration by parts, but that's no fun. With the substitution \(u=x^x\), the integral becomes \(\int_a^bu^c\,du\), for integers \(a,b,c\). Compute \(a^2+b^2+c^2\).`,
     choices: ["6", "9", "18", "21", "NOTA"], answer: "C",
     solution: String.raw`We start by computing \(du\) by taking the natural logarithm:
-\[u=x^x\quad\Longrightarrow\quad\ln(u)=\ln(x^x)=x\ln(x)
-\quad\Longrightarrow\quad\frac{du}{u}=(\ln(x)+1)\,dx.\]
+\[\begin{aligned}
+&u=x^x\quad\Longrightarrow\quad\ln(u)=\ln(x^x)\\
+&=x\ln(x)
+\quad\Longrightarrow\quad\frac{du}{u}=(\ln(x)+1)\,dx.
+\end{aligned}\]
 Substituting this into the integral and changing the bounds from \(1\) and \(2\) to \(1^1=1\) and \(2^2=4\) gives that \((a,b,c)=(1,4,-1)\). Therefore, \(a^2+b^2+c^2=1+16+1=18\).
 
 To display the transformed integral explicitly,
@@ -7020,15 +7651,26 @@ On \([1,2]\), both \(x\) and \(u=x^x\) are positive, so the logarithmic manipula
     question: String.raw`Let \(P(x)\) be a degree \(3\) polynomial such that \(P(1)=P'(2)=P''(3)=0\). Which of the following is a root of \(P(x)\)?`,
     choices: ["4", "5", "6", "7", "NOTA"], answer: "A",
     solution: String.raw`Let \(P(x)=ax^3+bx^2+cx+d\). This means that \(P'(x)=3ax^2+2bx+c\) and \(P''(x)=6ax+2b\). We now rewrite all the variables in terms of \(a\). Note that:
-\[0=P''(3)=6a(3)+2b=18a+2b\quad\Longrightarrow\quad b=-9a,\]
-\[0=P'(2)=3a(4)+2b(2)+c=12a+4(-9a)+c
-\quad\Longrightarrow\quad c=24a,\]
-\[0=P(1)=a+b+c+d=a-9a+24a+d
-\quad\Longrightarrow\quad d=-16a.\]
+\[\begin{aligned}
+&0=P''(3)=6a(3)+2b\\
+&=18a+2b\quad\Longrightarrow\quad b=-9a,
+\end{aligned}\]
+\[\begin{aligned}
+&0=P'(2)=3a(4)+2b(2)+c\\
+&=12a+4(-9a)+c
+\quad\Longrightarrow\quad c=24a,
+\end{aligned}\]
+\[\begin{aligned}
+&0=P(1)=a+b+c+d\\
+&=a-9a+24a+d
+\quad\Longrightarrow\quad d=-16a.
+\end{aligned}\]
 Therefore, we must have
-\[P(x)=ax^3-9ax^2+24ax-16a
-=a(x^3-9x^2+24x-16)
-=a(x-1)(x^2-8x+16)=a(x-1)(x-4)^2.\]
+\[\begin{aligned}
+&P(x)=ax^3-9ax^2+24ax-16a\\
+&=a(x^3-9x^2+24x-16)\\
+&=a(x-1)(x^2-8x+16)=a(x-1)(x-4)^2.
+\end{aligned}\]
 The only root of \(P(x)\) in the answer choices is \(x=4\).
 
 Because the polynomial has degree \(3\), \(a\ne0\); it cannot be the zero polynomial. Its roots are \(1\) and \(4\), with \(4\) a double root. Only \(4\) is offered, so A is uniquely correct.`,
@@ -7042,13 +7684,17 @@ Because the polynomial has degree \(3\), \(a\ne0\); it cannot be the zero polyno
     solution: String.raw`Since \(P\) lies on the unit circle, we can parameterize it with \(P=(\cos(\theta),\sin(\theta))\). Since \(P\) starts from \((0,1)\) and ends on \((1,0)\), moving counterclockwise, the angle \(\theta\) starts from \(\pi/2\) and ends at \(2\pi\). The printed solution's terminal angle \(3\pi/2\) is a typo: it describes \((0,-1)\), not \(B\).
 
 To compute \(K(\theta)\), we can view \(AB\) as the base of the triangle. Note that \(AB=\sqrt2\), and the distance from \(P\) to line \(AB\) is given by the distance from \(P\) to the line \(x+y-1=0\). Using the Point-to-Line distance formula, we get
-\[\frac{|Ax+By+C|}{\sqrt{A^2+B^2}}
-=\frac{|\cos(\theta)+\sin(\theta)-1|}{\sqrt2}
-=\frac{1-\cos(\theta)-\sin(\theta)}{\sqrt2}.\]
+\[\begin{aligned}
+&\frac{|Ax+By+C|}{\sqrt{A^2+B^2}}
+=\frac{|\cos(\theta)+\sin(\theta)-1|}{\sqrt2}\\
+&=\frac{1-\cos(\theta)-\sin(\theta)}{\sqrt2}.
+\end{aligned}\]
 (The absolute value sign negates the interior quantity because \(P\) lies below line \(AB\).) Using \(K=\frac12bh\), we get that
-\[K(\theta)=\frac12\cdot\sqrt2\cdot
-\frac{1-\cos(\theta)-\sin(\theta)}{\sqrt2}
-=\frac{1-\cos(\theta)-\sin(\theta)}2,\]
+\[\begin{aligned}
+&K(\theta)=\frac12\cdot\sqrt2\cdot
+\frac{1-\cos(\theta)-\sin(\theta)}{\sqrt2}\\
+&=\frac{1-\cos(\theta)-\sin(\theta)}2,
+\end{aligned}\]
 \[\frac{dK}{d\theta}=\frac{\sin(\theta)-\cos(\theta)}2.\]
 Additionally, \(\frac{dK}{dt}=\frac{dK}{d\theta}\cdot\frac{d\theta}{dt}=8\pi\frac{dK}{d\theta}\), so the problem essentially boils down into maximizing \(\sin(\theta)-\cos(\theta)\). The amplitude of the function \(A\sin(x)+B\cos(x)\) is \(\sqrt{A^2+B^2}\), meaning that \(\sin(\theta)-\cos(\theta)\le\sqrt2\), and equality is attainable at \(\theta=3\pi/4\). Therefore, the maximum of \(\frac{dK}{dt}\) is equal to \(8\pi\cdot\frac{\sqrt2}{2}=4\pi\sqrt2\).
 
@@ -7061,10 +7707,16 @@ The maximizing angle is inside the actual traversal interval \([\pi/2,2\pi]\), o
     question: String.raw`The two distinct lines \(y=x+a\) and \(y=x+b\) are tangent to \(y=\sin(x)+\cos(x)\), and \(6<a,b<8\). Compute the sum of \(a\) and \(b\).`,
     choices: [String.raw`\(4\pi\)`, String.raw`\(\frac{9\pi}2\)`, String.raw`\(\frac{14\pi}3\)`, String.raw`\(5\pi\)`, "NOTA"], answer: "B",
     solution: String.raw`Note that if a line of slope \(1\) is tangent to the given curve, we must have
-\[1=y'=\cos(x)-\sin(x)\quad\Longrightarrow\quad
-1=(\cos(x)-\sin(x))^2,\]
-\[1=\sin^2(x)+\cos^2(x)-2\sin(x)\cos(x)
-=1-2\sin(x)\cos(x)\quad\Longrightarrow\quad\sin(x)\cos(x)=0.\]
+\[\begin{aligned}
+&1=y'=\cos(x)-\sin(x)\quad\Longrightarrow\\
+&\quad
+1=(\cos(x)-\sin(x))^2,
+\end{aligned}\]
+\[\begin{aligned}
+&1=\sin^2(x)+\cos^2(x)-2\sin(x)\cos(x)
+=1\\
+&-2\sin(x)\cos(x)\quad\Longrightarrow\quad\sin(x)\cos(x)=0.
+\end{aligned}\]
 Substituting the possibilities into the original unsquared equation leaves \((\cos(x),\sin(x))=(1,0),(0,-1)\).
 
 These two points correspond with \(x=0\) and \(x=3\pi/2\), which correspond with \(y=1\) and \(y=-1\), respectively. Additionally, any multiple of \(2\pi\) can be added or subtracted to \(x\), meaning that multiples of \(2\pi\) must be added to the values of \(y-x=1\) and \(y-x=-1-3\pi/2\) in order to lie in the interval \((6,8)\). These values are \(1+2\pi\) and \(-1-3\pi/2+4\pi=5\pi/2-1\). These are our desired values of \(a\) and \(b\), so our answer is
@@ -7078,12 +7730,17 @@ Explicitly, the full intercept families are \(1-2k\pi\) and \(-1-3\pi/2-2k\pi\) 
     question: String.raw`In rectangle \(ABCD\), with \(AB=8\) and \(BC=16\), point \(P\) travels from \(A\) to \(B\) at a constant speed of \(1\) unit/sec, point \(Q\) travels from \(B\) to \(C\) at a constant speed of \(2\) units/sec, and point \(R\) travels from \(C\) to \(D\) at a constant speed of \(1\) unit/sec. All of the points start moving at the same time. From \(t=0\) seconds to \(t=8\) seconds, what is the minimum area of triangle \(PQR\)?`,
     choices: ["16", "24", "32", "36", "NOTA"], answer: "C",
     solution: String.raw`We place the rectangle in the coordinate plane, with \(B=(0,0)\), \(C=(16,0)\), \(D=(16,8)\), and \(A=(0,8)\). Based on the speeds of the points, at time \(t\), we have \(P=(0,8-t)\), \(Q=(2t,0)\), and \(R=(16,t)\). Notice that \([PQR]=[PBCR]-[PBQ]-[QCR]\). Additionally, \(PBCR\) is a trapezoid, with bases of length \(8-t\) and \(t\), with height \(16\), meaning the area is \(0.5(8-t+t)\cdot16=64\). Both \(PBQ\) and \(QCR\) are right triangles, and computing their areas with standard methods gives
-\[[PQR]=64-\frac12(8-t)(2t)-\frac12(16-2t)t
-=64-(8-t)t-(8-t)t=64-2t(8-t).\]
+\[\begin{aligned}
+&[PQR]=64-\frac12(8-t)(2t)-\frac12(16-2t)t\\
+&=64-(8-t)t-(8-t)t=64-2t(8-t).
+\end{aligned}\]
 Minimizing this quantity is maximizing \(t(8-t)\), which occurs at \(t=4\), giving our minimum area as \(64-2\cdot4^2=64-32=32\).
 
 Equivalently, the area is
-\[A(t)=2t^2-16t+64=2(t-4)^2+32,\qquad0\le t\le8.\]
+\[\begin{aligned}
+&A(t)=2t^2-16t+64=2(t-4)^2+32,\\
+&\qquad0\le t\le8.
+\end{aligned}\]
 The squared term is nonnegative and vanishes at the permitted time \(t=4\); both endpoints give \(64\). Hence the absolute minimum on the full time interval is \(32\) square units. The notation \([XYZ]\) denotes the area of triangle \(XYZ\).`,
   },
   {
@@ -7107,7 +7764,10 @@ The original domain excludes zeros of both sine and cosine, so \(a>0\) and \(\co
 Additionally, \(f(x)=e^{1/x}\). Compute \(g(\sqrt3)/g(1)\).`,
     choices: [String.raw`\(e^{\pi/12}\)`, String.raw`\(e^{\pi/8}\)`, String.raw`\(e^{\pi/4}\)`, String.raw`\(e^{\pi/2}\)`, "NOTA"], answer: "A",
     solution: String.raw`Simplifying the given equations yields the following:
-\[f'(x)g'(x)=\frac d{dx}(f(x)g(x))=f'(x)g(x)+f(x)g'(x).\]
+\[\begin{aligned}
+&f'(x)g'(x)=\frac d{dx}(f(x)g(x))\\
+&=f'(x)g(x)+f(x)g'(x).
+\end{aligned}\]
 Before dividing, note that \(f'(x)=-e^{1/x}/x^2\ne0\). Also \(g'(x)\) cannot vanish: if it did at some point, the equation would give \(0=f'(x)g(x)\), contradicting \(f'(x)\ne0\) and \(g(x)>0\).
 
 Dividing by \(f'(x)g'(x)\) is therefore valid and gives
@@ -7136,18 +7796,24 @@ Using the u-substitution \(u=x^2\), so \(\frac12\,du=x\,dx\), we get
 \[\int_0^{\sqrt R}x|\sin(x^2)|\,dx
 =\frac12\int_0^R|\sin u|\,du.\]
 Therefore, the original equation reduces to \(\int_0^R|\sin u|\,du=21/2\). For nonnegative integers \(k\), we have
-\[\int_{k\pi}^{(k+1)\pi}|\sin u|\,du
-=\left|\int_{k\pi}^{(k+1)\pi}\sin u\,du\right|
-=|\cos(k\pi)-\cos((k+1)\pi)|=2.\]
+\[\begin{aligned}
+&\int_{k\pi}^{(k+1)\pi}|\sin u|\,du
+=\left|\int_{k\pi}^{(k+1)\pi}\sin u\,du\right|\\
+&=|\cos(k\pi)-\cos((k+1)\pi)|=2.
+\end{aligned}\]
 This means that
-\[\int_0^{k\pi}|\sin u|\,du
-=\sum_{i=0}^{k-1}\int_{i\pi}^{(i+1)\pi}|\sin u|\,du
-=\sum_{i=0}^{k-1}2=2k.\]
+\[\begin{aligned}
+&\int_0^{k\pi}|\sin u|\,du\\
+&=\sum_{i=0}^{k-1}\int_{i\pi}^{(i+1)\pi}|\sin u|\,du
+=\sum_{i=0}^{k-1}2=2k.
+\end{aligned}\]
 Since \(21/2\) is between \(10\) and \(12\), we know \(R\) must be between \(5\pi\) and \(6\pi\). In particular,
 \[\int_{5\pi}^R|\sin u|\,du=\frac{21}{2}-10=\frac12.\]
 In the interval \((5\pi,6\pi)\), we have \(\sin u<0\), meaning we can simplify the equation significantly:
-\[\frac12=\int_{5\pi}^R-\sin u\,du
-=\cos R-\cos(5\pi)=\cos R+1.\]
+\[\begin{aligned}
+&\frac12=\int_{5\pi}^R-\sin u\,du\\
+&=\cos R-\cos(5\pi)=\cos R+1.
+\end{aligned}\]
 This means that \(\cos R=-1/2\), and the only value of \(R\) in the interval \((5\pi,6\pi)\) that satisfies this is \(5\pi+\pi/3=16\pi/3\). Using \(\pi\approx3.14\), we get
 \[R\approx\frac{16(3.14)}3=16+\frac{16(0.14)}3
 =16+\frac{2.24}{3}.\]
@@ -7174,9 +7840,11 @@ Each differentiation lowers the exponent by one and multiplies by the old expone
 \[\lim_{x\to2}\frac{x^3-x^2-x-2}{x^3+x^2-4x-4}.\]`,
     choices: [String.raw`\(\frac5{12}\)`, String.raw`\(\frac12\)`, String.raw`\(\frac7{12}\)`, String.raw`\(\frac23\)`, "NOTA"], answer: "C",
     solution: String.raw`The given limit is indeterminate since direct substitution yields \(0/0\). One approach is to factor:
-\[\lim_{x\to2}\frac{x^3-x^2-x-2}{x^3+x^2-4x-4}
-=\lim_{x\to2}\frac{(x-2)(x^2+x+1)}{(x-2)(x^2+3x+2)}
-=\lim_{x\to2}\frac{x^2+x+1}{x^2+3x+2}=\frac7{12}.\]
+\[\begin{aligned}
+&\lim_{x\to2}\frac{x^3-x^2-x-2}{x^3+x^2-4x-4}\\
+&=\lim_{x\to2}\frac{(x-2)(x^2+x+1)}{(x-2)(x^2+3x+2)}\\
+&=\lim_{x\to2}\frac{x^2+x+1}{x^2+3x+2}=\frac7{12}.
+\end{aligned}\]
 For the cancellation, \(x\ne2\) in a punctured neighborhood of the limit point. The remaining denominator at \(2\) is \(4+6+2=12\ne0\), so substitution is now valid. The original quotient need not be defined at \(2\) for its limit to exist.`,
   },
   {
@@ -7186,9 +7854,11 @@ For the cancellation, \(x\ne2\) in a punctured neighborhood of the limit point. 
     question: String.raw`Determine the average rate of change of the function \(f(x)=1+2\sin(x)\) on the interval \([0,\frac\pi2]\).`,
     choices: [String.raw`\(\frac2\pi\)`, String.raw`\(\frac4\pi\)`, String.raw`\(\frac6\pi\)`, String.raw`\(\frac8\pi\)`, "NOTA"], answer: "B",
     solution: String.raw`The average rate of change is given by
-\[\frac{f(\frac\pi2)-f(0)}{\frac\pi2-0}
-=\frac{(1+2\sin(\frac\pi2))-(1+2\sin(0))}{\frac\pi2}
-=\frac{3-1}{\frac\pi2}=\frac4\pi.\]
+\[\begin{aligned}
+&\frac{f(\frac\pi2)-f(0)}{\frac\pi2-0}
+=\frac{(1+2\sin(\frac\pi2))-(1+2\sin(0))}{\frac\pi2}\\
+&=\frac{3-1}{\frac\pi2}=\frac4\pi.
+\end{aligned}\]
 This is the slope of the secant through the interval endpoints: change in output divided by change in input. It is not the average value of the function, and it does not ask for an instantaneous derivative. The endpoint values are \(3\) and \(1\), so the output change is \(2\).`,
   },
   {
@@ -7198,8 +7868,10 @@ This is the slope of the secant through the interval endpoints: change in output
     question: String.raw`Let \(f(x)=\frac{3x^2-2}{4x+1}\). What is \(f'(-1)\)?`,
     choices: [String.raw`\(-\frac{14}3\)`, String.raw`\(\frac{14}9\)`, String.raw`\(\frac32\)`, String.raw`\(\frac{22}9\)`, "NOTA"], answer: "B",
     solution: String.raw`Use the Quotient Rule:
-\[f'(x)=\frac{6x(4x+1)-4(3x^2-2)}{(4x+1)^2}
-=\frac{12x^2+6x+8}{(4x+1)^2}.\]
+\[\begin{aligned}
+&f'(x)=\frac{6x(4x+1)-4(3x^2-2)}{(4x+1)^2}\\
+&=\frac{12x^2+6x+8}{(4x+1)^2}.
+\end{aligned}\]
 Then \(f'(-1)=\frac{12-6+8}{(-3)^2}=\frac{14}9\).
 
 The denominator is squared, so its value is \(9\), not \(-3\). The subtraction of \(4(3x^2-2)\) contributes \(+8\) to the numerator. Since \(4(-1)+1=-3\ne0\), the function and derivative are defined at the requested input.`,
@@ -7216,9 +7888,8 @@ The denominator is squared, so its value is \(9\), not \(-3\). The subtraction o
 By the initial condition, \(y(-1)=5\) and at \(x=-1\),
 \[\frac{dy}{dx}=\frac15(-1\cdot5^2+4\cdot5)^2=5.\]
 Thus, at \(x=-1\),
-\[\frac{d^2y}{dx^2}
-=\frac25(-1\cdot5^2+4\cdot5)
-(5^2+2\cdot(-1)\cdot5\cdot5+4\cdot5).\]
+\[\begin{aligned}&\frac{d^2y}{dx^2}
+=\frac25(-1\cdot5^2+4\cdot5)\\&\quad\cdot(5^2+2\cdot(-1)\cdot5\cdot5+4\cdot5).\end{aligned}\]
 This simplifies to \(10\): the two parenthetical factors are both \(-5\), giving \((2/5)(-5)(-5)=10\).
 
 The derivative of \(xy^2\) uses both the Product Rule and the fact that \(y\) depends on \(x\), giving \(y^2+2xyy'\). First compute \(y'\) from the original equation, then substitute it into the differentiated equation; treating \(y\) as a constant would lose the last two terms.`,
@@ -7230,9 +7901,12 @@ The derivative of \(xy^2\) uses both the Product Rule and the fact that \(y\) de
     question: String.raw`For continuous functions \(f\) and \(g\), it is given that \(\int_{-1}^1f(x)\,dx=7\) and \(\int_{-1}^1g(x)\,dx=-9\). What is the value of \(\int_{-1}^1(2f(x)-g(x))\,dx\)?`,
     choices: ["5", "16", "25", "32", "NOTA"], answer: "E",
     solution: String.raw`Write
-\[\int_{-1}^1(2f(x)-g(x))\,dx
-=2\int_{-1}^1f(x)\,dx-\int_{-1}^1g(x)\,dx
-=2(7)-(-9)=23\]
+\[\begin{aligned}
+&\int_{-1}^1(2f(x)-g(x))\,dx
+=2\int_{-1}^1f(x)\,dx\\
+&-\int_{-1}^1g(x)\,dx
+=2(7)-(-9)=23
+\end{aligned}\]
 using integral properties.
 
 Linearity allows the constant \(2\) to come outside the integral and the subtraction to split into two integrals over the same interval. Subtracting the given negative value adds \(9\). Since \(23\) is not among choices A through D, the answer is E, NOTA.`,
@@ -7267,8 +7941,11 @@ Let \(L\) be the left Riemann sum approximation of the integral \(\int_2^{11}f(x
       "NOTA",
     ], answer: "B",
     solution: String.raw`The left Riemann sum approximation is
-\[\int_2^{11}f(x)\,dx\approx
-0.7(4-2)+1.1(6-4)+1.9(7-6)+2.5(11-7)=15.5.\]
+\[\begin{aligned}
+&\int_2^{11}f(x)\,dx\approx
+0.7(4-2)+1.1(6-4)\\
+&+1.9(7-6)+2.5(11-7)=15.5.
+\end{aligned}\]
 Since \(f\) is increasing, a left approximation is an underestimate.
 
 The four interval widths are \(2,2,1,4\), not a common width. Use the left-endpoint heights \(0.7,1.1,1.9,2.5\); the final value \(5.3\) is not a left-endpoint height for this partition. The contributions are \(1.4+2.2+1.9+10=15.5\). On each interval, the increasing function is at least as high as its value at the left endpoint, so the left rectangles lie below the graph. This establishes both parts of choice B.`,
@@ -7295,9 +7972,11 @@ Here \(\Delta x=4/n\) and \(x_k=1+4k/n\) are right endpoints of the partition of
 \[\lim_{x\to0}\frac{\sqrt[20]{1+24x}-1}{x}.\]`,
     choices: [String.raw`\(\frac65\)`, String.raw`\(\frac56\)`, String.raw`\(\frac{23}{20}\)`, String.raw`\(\frac{20}{23}\)`, "NOTA"], answer: "A",
     solution: String.raw`The limit is indeterminate since direct substitution yields \(0/0\). By L'Hopital's Rule,
-\[\lim_{x\to0}\frac{(1+24x)^{1/20}-1}{x}
-=\lim_{x\to0}\frac{\frac1{20}(1+24x)^{-19/20}\cdot24}{1}
-=\frac{24}{20}\cdot1=\frac65.\]
+\[\begin{aligned}
+&\lim_{x\to0}\frac{(1+24x)^{1/20}-1}{x}\\
+&=\lim_{x\to0}\frac{\frac1{20}(1+24x)^{-19/20}\cdot24}{1}
+=\frac{24}{20}\cdot1=\frac65.
+\end{aligned}\]
 The inside quantity \(1+24x\) is positive in a neighborhood of \(0\), so this real-valued root and its derivative are defined there. Equivalently, the limit is the derivative at \(0\) of \((1+24x)^{1/20}\). The factor \(24\) comes from the Chain Rule and must not be omitted.`,
   },
   {
@@ -7317,8 +7996,10 @@ The derivative requested is of \(x\) with respect to \(y\), twice. It is not the
     question: String.raw`Let \(f(x)=(x-b)^2(x-c)\) for constants \(b\) and \(c\) where \(b<c\). Let \(r\) and \(s\) be the \(x\)-coordinates of the relative extrema of \(f\) and let \(t\) be the \(x\)-coordinate of the point of inflection of \(f\). What is \(r+s+t\)?`,
     choices: [String.raw`\(2b+c\)`, String.raw`\(c-2b\)`, String.raw`\(b+c\)`, String.raw`\(2b+2c\)`, "NOTA"], answer: "A",
     solution: String.raw`Expand
-\[f(x)=(x-b)^2(x-c)
-=x^3-2bx^2+b^2x-cx^2+2bcx-b^2c.\]
+\[\begin{aligned}
+&f(x)=(x-b)^2(x-c)\\
+&=x^3-2bx^2+b^2x-cx^2+2bcx-b^2c.
+\end{aligned}\]
 Simplify to \(f(x)=x^3+(-2b-c)x^2+(b^2+2bc)x-b^2c\). Then
 \[f'(x)=3x^2+2(-2b-c)x+b^2+2bc.\]
 Set \(f'(x)=0\) and solve using the Quadratic Formula, noting \(b<c\):
@@ -7326,7 +8007,10 @@ Set \(f'(x)=0\) and solve using the Quadratic Formula, noting \(b<c\):
 This simplifies to \(x=b\) and \(x=(b+2c)/3\). When \(x<b\) or when \(x>(b+2c)/3\), \(f'(x)>0\), and when \(b<x<(b+2c)/3\), \(f'(x)<0\), showing that there are relative extrema at both \(x\)-values.
 
 Next,
-\[f''(x)=6x+2(-2b-c)=0\quad\hbox{when}\quad x=\frac{2b+c}{3}.\]
+\[\begin{aligned}
+&f''(x)=6x+2(-2b-c)\\
+&=0\quad\hbox{when}\quad x=\frac{2b+c}{3}.
+\end{aligned}\]
 When \(x<(2b+c)/3\), \(f''(x)<0\), and when \(x>(2b+c)/3\), \(f''(x)>0\), showing that there is a point of inflection there. Thus,
 \[r+s+t=b+\frac{b+2c}{3}+\frac{2b+c}{3}=2b+c.\]
 A shorter way to obtain the same two stationary points is to factor \(f'(x)=(x-b)(3x-b-2c)\). The condition \(b<c\) makes them distinct, ensuring that both derivative sign changes really occur. Choice B is the already-corrected distractor \(c-2b\), not the duplicate \(c+2b\) mentioned in the source dispute note.`,
@@ -7383,17 +8067,24 @@ The solution is \(y(x)=-2/(x^2+1)\), which is defined and nonzero for every real
     question: String.raw`There is a line through the origin that divides the region bounded by the graph of \(y=4x-x^2\) and the \(x\)-axis into two regions of equal area. What is the slope of this line?`,
     choices: [String.raw`\(4-2\sqrt[3]4\)`, String.raw`\(4-\sqrt[3]4\)`, String.raw`\(2-\sqrt[3]4\)`, String.raw`\(8-4\sqrt[3]4\)`, "NOTA"], answer: "A",
     solution: String.raw`\(y=4x-x^2=0\) when \(x=0,4\). The total area of the region is
-\[\int_0^4(4x-x^2)\,dx=\left[2x^2-\frac13x^3\right]_0^4
-=32-\frac{64}{3}=\frac{32}{3},\]
+\[\begin{aligned}
+&\int_0^4(4x-x^2)\,dx=\left[2x^2-\frac13x^3\right]_0^4\\
+&=32-\frac{64}{3}=\frac{32}{3},
+\end{aligned}\]
 so half the area is \(16/3\).
 
 Let the slope of the line through the origin be \(k\). Solve \(kx=4x-x^2\) to find \(x=0\) and \(x=4-k\). The region above the line and below the parabola has area
-\[\int_0^{4-k}(4x-x^2-kx)\,dx
-=\left[-\frac13x^3+\frac{4-k}{2}x^2\right]_0^{4-k}
-=\frac{(4-k)^3}{6}.\]
+\[\begin{aligned}
+&\int_0^{4-k}(4x-x^2-kx)\,dx\\
+&=\left[-\frac13x^3+\frac{4-k}{2}x^2\right]_0^{4-k}
+=\frac{(4-k)^3}{6}.
+\end{aligned}\]
 Set this equal to \(16/3\):
-\[\frac{(4-k)^3}{6}=\frac{16}{3},\qquad
-(4-k)^3=32,\qquad k=4-\sqrt[3]{32}=4-2\sqrt[3]4.\]
+\[\begin{aligned}
+&\frac{(4-k)^3}{6}=\frac{16}{3},\qquad
+(4-k)^3=32,\\
+&\qquad k=4-\sqrt[3]{32}=4-2\sqrt[3]4.
+\end{aligned}\]
 This value lies between \(0\) and \(4\), so the second intersection lies inside the original region. In that range the area \((4-k)^3/6\) strictly decreases as \(k\) increases, ensuring that the bisection slope is unique. The other part of the region then has the same area because the total is \(32/3\).`,
   },
   {
@@ -7405,10 +8096,16 @@ This value lies between \(0\) and \(4\), so the second intersection lies inside 
     solution: String.raw`The position is
 \[x(t)=\int v(t)\,dt=\int6t\sin(t^2)\,dt.\]
 Use substitution with \(u=t^2\), where \(du/dt=2t\). Then
-\[x(t)=3\int\sin u\,du=-3\cos u+C=-3\cos(t^2)+C.\]
+\[\begin{aligned}
+&x(t)=3\int\sin u\,du\\
+&=-3\cos u+C=-3\cos(t^2)+C.
+\end{aligned}\]
 Use the initial condition: \(4=-3\cos0+C\), so \(C=7\). Thus,
-\[x(t)=-3\cos(t^2)+7,\qquad
-x(3\sqrt\pi)=-3\cos(9\pi)+7=10.\]
+\[\begin{aligned}
+&x(t)=-3\cos(t^2)+7,\\
+&\qquad
+x(3\sqrt\pi)=-3\cos(9\pi)+7=10.
+\end{aligned}\]
 Since \(9\pi\) is an odd multiple of \(\pi\), its cosine is \(-1\). The change in position is \(6\), and adding the initial position \(4\) gives \(10\). This is position, not total distance traveled; there is no absolute value on the velocity integral.`,
   },
   {
@@ -7423,12 +8120,16 @@ Since \(9\pi\) is an odd multiple of \(\pi\), its cosine is \(-1\). The change i
 \[f'''(x)=-3!2^3(1+2x)^{-4},\]
 \[f''''(x)=4!2^4(1+2x)^{-5}.\]
 With this pattern continuing, it is reasonable to conjecture that
-\[f^{(n)}(x)=(-1)^nn!2^n(1+2x)^{-(n+1)}
-=\frac{(-1)^n n!2^n}{(1+2x)^{n+1}}.\]
+\[\begin{aligned}
+&f^{(n)}(x)=(-1)^nn!2^n(1+2x)^{-(n+1)}\\
+&=\frac{(-1)^n n!2^n}{(1+2x)^{n+1}}.
+\end{aligned}\]
 This can formally be proven by induction. When \(n=0\), the formula is \(1/(1+2x)\), as required. Assume it is true for \(n=k\). Differentiating gives
-\[f^{(k+1)}(x)
-=(-1)^kk!2^k[-(k+1)](1+2x)^{-(k+2)}\cdot2
-=\frac{(-1)^{k+1}(k+1)!2^{k+1}}{(1+2x)^{k+2}}.\]
+\[\begin{aligned}
+&f^{(k+1)}(x)\\
+&=(-1)^kk!2^k[-(k+1)](1+2x)^{-(k+2)}\cdot2\\
+&=\frac{(-1)^{k+1}(k+1)!2^{k+1}}{(1+2x)^{k+2}}.
+\end{aligned}\]
 Thus the statement holds for every nonnegative integer \(n\), in particular every \(n\ge1\). The domain excludes \(x=-1/2\). The source's first-derivative display accidentally repeats exponent \(-3\); the correct exponent there is \(-2\), as used above and in the general formula.`,
   },
   {
@@ -7438,8 +8139,11 @@ Thus the statement holds for every nonnegative integer \(n\), in particular ever
     question: String.raw`For the function \(f(x)=\frac4\pi\tan^{-1}(x^3)+4\), let \(L=\lim_{x\to\infty}f(x)\) and \(M=\lim_{x\to-\infty}f(x)\). What is \(L+M\)?`,
     choices: ["4", "6", "8", "−4", "NOTA"], answer: "C",
     solution: String.raw`Recall that \(\lim_{u\to\infty}\tan^{-1}u=\pi/2\) and \(\lim_{u\to-\infty}\tan^{-1}u=-\pi/2\). Thus,
-\[L=\frac4\pi\left(\frac\pi2\right)+4=6,\qquad
-M=\frac4\pi\left(-\frac\pi2\right)+4=2.\]
+\[\begin{aligned}
+&L=\frac4\pi\left(\frac\pi2\right)+4=6,\\
+&\qquad
+M=\frac4\pi\left(-\frac\pi2\right)+4=2.
+\end{aligned}\]
 Then \(L+M=6+2=8\).
 
 The argument is \(x^3\), which tends to positive infinity with \(x\) and negative infinity as \(x\to-\infty\). Here \(\tan^{-1}\) denotes arctangent, not the reciprocal of tangent. The two limiting arctangent contributions cancel in the sum, leaving the two copies of the vertical shift \(4\).`,
@@ -7504,8 +8208,10 @@ subject to the initial condition \(f(\ln4)=6\). Find \(f(\ln8)\).
 Assume \(f\) is infinitely differentiable and the displayed series of derivatives converges locally uniformly.`,
     choices: [String.raw`\(4\sqrt2\)`, String.raw`\(6\sqrt2\)`, String.raw`\(-2\sqrt2\)`, String.raw`\(-6\sqrt2\)`, "NOTA"], answer: "B",
     solution: String.raw`With the stated convergence condition, we may write
-\[y=y'+\frac d{dx}(y'+y''+y'''+\cdots)
-=y'+\frac d{dx}(y)=y'+y'=2y'.\]
+\[\begin{aligned}
+&y=y'+\frac d{dx}(y'+y''+y'''+\cdots)\\
+&=y'+\frac d{dx}(y)=y'+y'=2y'.
+\end{aligned}\]
 Thus \(y=2y'\), or \(dy/y=\frac12\,dx\). Integrate to find \(\ln|y|=x/2+C\), or \(y=Ce^{x/2}\). Use the initial condition:
 \[6=Ce^{\frac12\ln4}=Ce^{\ln2}=2C,\qquad C=3.\]
 Thus \(f(x)=3e^{x/2}\), and
@@ -7530,14 +8236,15 @@ This geometric series converges uniformly on each compact interval. Hence the so
     choices: ["1", String.raw`\(\frac12\)`, String.raw`\(\frac13\)`, String.raw`\(\frac16\)`, "NOTA"], answer: "D",
     solution: String.raw`Factor \(\cos^3x\) from the sum in the denominator:
 \[\begin{aligned}
-\int\frac{\sin^2x\cos^2x}{(\sin^3x+\cos^3x)^2}\,dx
-&=\int\frac{\sin^2x\cos^2x}{\cos^6x(\tan^3x+1)^2}\,dx\\
+&\int\frac{\sin^2x\cos^2x}{(\sin^3x+\cos^3x)^2}\,dx\\&=\int\frac{\sin^2x\cos^2x}{\cos^6x(\tan^3x+1)^2}\,dx\\
 &=\int\frac{\tan^2x\sec^2x}{(\tan^3x+1)^2}\,dx.
 \end{aligned}\]
 Let \(u=\tan x\), where \(du/dx=\sec^2x\). This gives \(\int u^2/(u^3+1)^2\,du\). Let \(v=u^3+1\), with \(dv/du=3u^2\). This gives
-\[\frac13\int\frac1{v^2}\,dv
-=-\frac1{3v}+C=-\frac1{3(u^3+1)}+C
-=-\frac1{3(\tan^3x+1)}+C.\]
+\[\begin{aligned}
+&\frac13\int\frac1{v^2}\,dv
+=-\frac1{3v}+C=-\frac1{3(u^3+1)}+C\\
+&=-\frac1{3(\tan^3x+1)}+C.
+\end{aligned}\]
 Now evaluate from \(x=0\) to \(x=\pi/4\):
 \[-\frac1{3(2)}+\frac13=\frac16.\]
 All substitutions are valid on this interval because \(\cos x>0\) and \(\sin^3x+\cos^3x>0\). Tracking the bounds instead gives \(u:0\to1\), then \(v:1\to2\), and the same value \(\frac13[-1/v]_1^2=1/6\). This is ordinary u-substitution using a trigonometric function, rather than an inverse trigonometric substitution for a radical.`,
@@ -7554,9 +8261,11 @@ All substitutions are valid on this interval because \(\cos x>0\) and \(\sin^3x+
 \[2024!\sum_{i=0}^n\frac{(2024+i)!}{i!\,2024!}
 =2024!\sum_{i=0}^n\binom{2024+i}{2024}.\]
 By the hockey-stick identity, the inner sum is \(\binom{2025+n}{2025}\), so the earlier sum is
-\[2024!\binom{2025+n}{2025}
-=\frac1{2025}\frac{(2025+n)!}{n!}
-=\frac{(n+1)(n+2)\cdots(n+2025)}{2025}.\]
+\[\begin{aligned}
+&2024!\binom{2025+n}{2025}
+=\frac1{2025}\frac{(2025+n)!}{n!}\\
+&=\frac{(n+1)(n+2)\cdots(n+2025)}{2025}.
+\end{aligned}\]
 The desired limit is therefore
 \[\frac1{2025}\lim_{n\to\infty}
 \prod_{j=1}^{2025}\left(1+\frac jn\right)=\frac1{2025}.\]
@@ -7565,7 +8274,10 @@ There are a fixed number, \(2025\), of factors, each tending to \(1\).
 To justify the identity without assuming it, let
 \[F(i)=\frac{(i+1)(i+2)\cdots(i+2025)}{2025}.\]
 Factoring out the \(2024\) common factors shows that
-\[F(i)-F(i-1)=(i+1)\cdots(i+2024)=\frac{(2024+i)!}{i!}.\]
+\[\begin{aligned}
+&F(i)-F(i-1)\\
+&=(i+1)\cdots(i+2024)=\frac{(2024+i)!}{i!}.
+\end{aligned}\]
 Summing telescopes to \(F(n)-F(-1)=F(n)\), since \(F(-1)=0\). Thus the exact factorial sum, including its \(i=0\) term \(2024!\), has the closed form used above.`,
   },
   {
@@ -7577,9 +8289,11 @@ Summing telescopes to \(F(n)-F(-1)=F(n)\), since \(F(-1)=0\). Thus the exact fac
     solution: String.raw`The cylindrical hole reaches a height of \(\sqrt{2^2-1^2}=\sqrt3\) vertically from the center of the sphere. Consider revolving the region inside the circle \(x^2+y^2=4\) and to the right of \(x=1\) about the \(y\)-axis, from \(y=-\sqrt3\) to \(y=\sqrt3\). At height \(y\), the sphere's radius is \(\sqrt{4-y^2}\).
 
 Using washers, the desired volume is
-\[V=\pi\int_{-\sqrt3}^{\sqrt3}
-\left((\sqrt{4-y^2})^2-1^2\right)\,dy
-=\pi\int_{-\sqrt3}^{\sqrt3}(3-y^2)\,dy.\]
+\[\begin{aligned}
+&V=\pi\int_{-\sqrt3}^{\sqrt3}
+\left((\sqrt{4-y^2})^2-1^2\right)\,dy\\
+&=\pi\int_{-\sqrt3}^{\sqrt3}(3-y^2)\,dy.
+\end{aligned}\]
 The integrand is even, so
 \[V=2\pi\left[3y-\frac{y^3}{3}\right]_0^{\sqrt3}
 =2\pi(3\sqrt3-\sqrt3)=4\pi\sqrt3.\]
@@ -7592,7 +8306,10 @@ The cross section of the remaining solid is an annulus: the outer disk comes fro
     question: String.raw`Let \(k(x)=(\sin x+\csc x)^2+(\cos x+\sec x)^2+(\tan x+\cot x)^2\). Find \(k'(\frac{5\pi}{6})\).`,
     choices: [String.raw`\(\frac{56\sqrt3}9\)`, String.raw`\(\frac{64\sqrt3}9\)`, String.raw`\(\frac{100\sqrt3}9\)`, String.raw`\(\frac{128\sqrt3}9\)`, "NOTA"], answer: "D",
     solution: String.raw`Expand to write
-\[k(x)=\sin^2x+\csc^2x+\cos^2x+\sec^2x+\tan^2x+\cot^2x+6.\]
+\[\begin{aligned}
+&k(x)=\sin^2x+\csc^2x+\cos^2x\\
+&+\sec^2x+\tan^2x+\cot^2x+6.
+\end{aligned}\]
 Use Pythagorean identities to write \(k(x)=9+2\tan^2x+2\cot^2x\). Then
 \[k'(x)=4\tan x\sec^2x-4\cot x\csc^2x.\]
 At the requested angle,
@@ -7619,13 +8336,19 @@ Consider the configuration shown, in which the crease joins the top and right ed
     solution: String.raw`Label the diagram as shown below.
 [[solution-diagram:mu-502]]
 Let \(x\) be the upper segment of the right edge, ending at the crease. Folding preserves lengths, so the segment from that crease endpoint to the folded corner also has length \(x\). Let \(z\) be the other reflected edge, and let \(y\) be the bottom gap between the folded corner and the bottom right corner. Then
-\[z=\sqrt{L^2-x^2},\qquad
-y=\sqrt{x^2-(8-x)^2}=4\sqrt{x-4}.\]
+\[\begin{aligned}
+&z=\sqrt{L^2-x^2},\\
+&\qquad
+y=\sqrt{x^2-(8-x)^2}=4\sqrt{x-4}.
+\end{aligned}\]
 By similar triangles,
 \[\frac8{\sqrt{L^2-x^2}}=\frac{4\sqrt{x-4}}x.\]
 Cross-multiply and then square both sides to get
-\[4x^2=(x-4)(L^2-x^2),\qquad
-L^2=x^2+\frac{4x^2}{x-4}=\frac{x^3}{x-4}.\]
+\[\begin{aligned}
+&4x^2=(x-4)(L^2-x^2),\\
+&\qquad
+L^2=x^2+\frac{4x^2}{x-4}=\frac{x^3}{x-4}.
+\end{aligned}\]
 Using implicit differentiation,
 \[2L\frac{dL}{dx}
 =2x+\frac{8x(x-4)-4x^2}{(x-4)^2}
@@ -7671,8 +8394,10 @@ The recurrence is applied only at \(s=5/2\) and \(s=3/2\), where the boundary ca
     solution: String.raw`The given limit is of the form \(0/0\), so it is indeterminate. This limit can be determined with Taylor Series. Note that the Maclaurin series is
 \[\cos u=1-\frac{u^2}{2!}+\frac{u^4}{4!}-\frac{u^6}{6!}+\cdots.\]
 Let \(u=4x\). Then
-\[\cos(4x)=1-\frac{(4x)^2}{2!}+\frac{(4x)^4}{4!}+O(x^6)
-=1-8x^2+\frac{32}{3}x^4+O(x^6).\]
+\[\begin{aligned}
+&\cos(4x)=1-\frac{(4x)^2}{2!}+\frac{(4x)^4}{4!}+O(x^6)\\
+&=1-8x^2+\frac{32}{3}x^4+O(x^6).
+\end{aligned}\]
 Therefore, the numerator is
 \[1-kx^2-\cos(4x)
 =(8-k)x^2-\frac{32}{3}x^4+O(x^6).\]
@@ -7693,10 +8418,12 @@ If \(j(0)=k(0)\) and \(f(x)\) and \(g(x)\) are continuous over the reals, evalua
 Assume \(g(x)\ne0\) for all sufficiently small nonzero \(x\).`,
     choices: [String.raw`\(-1\)`, String.raw`\(0\)`, String.raw`\(1\)`, "DNE", "NOTA"], answer: "A",
     solution: String.raw`Since the real logarithm defining \(g\) exists, \(k(x)\) and \(j(x)\) are nonzero and have the same sign. The integration interval therefore does not cross the singularity at \(z=0\). Using the antiderivative \(\ln|z|\),
-\[f(x)=\int_{k(x)}^{j(x)}\frac1z\,dz
-=\ln|j(x)|-\ln|k(x)|
-=\ln\left(\frac{j(x)}{k(x)}\right)
-=-\ln\left(\frac{k(x)}{j(x)}\right)=-g(x).\]
+\[\begin{aligned}
+&f(x)=\int_{k(x)}^{j(x)}\frac1z\,dz
+=\ln|j(x)|-\ln|k(x)|\\
+&=\ln\left(\frac{j(x)}{k(x)}\right)
+=-\ln\left(\frac{k(x)}{j(x)}\right)=-g(x).
+\end{aligned}\]
 Thus \(f(x)/g(x)=-1\) wherever the quotient is defined. The added nonzero-denominator assumption guarantees a punctured neighborhood on which it is defined, so its limit is \(-1\), even though both \(f(0)\) and \(g(0)\) equal \(0\).
 
 The source's logarithm calculation is valid directly for positive endpoints; the absolute values above also cover negative endpoints. Without the added assumption, \(j=k=1\) identically would leave the quotient undefined everywhere, so the original hypotheses would not guarantee the requested limit.`,
@@ -7725,10 +8452,13 @@ However, you may notice that you do not have enough information to evaluate all 
 II has limit \(-\infty\), because its numerator tends to \(-\infty\) and its denominator tends to the positive number \(1\). IV also tends to \(-\infty\), because \(l(x)\) is eventually negative with arbitrarily large magnitude while \(e(x)\) is eventually positive and unbounded. VII tends to \(+\infty\): eventually \(e(x)>1\) and \(y(x)>1/2\), so
 \[e(x)^{y(x)}\ge\sqrt{e(x)}\longrightarrow+\infty.\]
 The other four forms are indeterminate:
-\[\mathrm{I}:\ 0\cdot(-\infty),\qquad
-\mathrm{III}:\ \infty^0,\qquad
+\[\begin{aligned}
+&\mathrm{I}:\ 0\cdot(-\infty),\qquad
+\mathrm{III}:\ \infty^0,\\
+&\qquad
 \mathrm{V}:\ 1^\infty,\qquad
-\mathrm{VI}:\ -\infty+\infty.\]
+\mathrm{VI}:\ -\infty+\infty.
+\end{aligned}\]
 To see why they are not determined, put \(t=1/|x-2024|\), so \(t\to\infty\). For I, let \(l=-t\); the choices \(a=1/t\) and \(a=1/t^2\) give limits \(-1\) and \(0\). For III, take \(e=t\); the choices \(a=0\) and \(a=1/\ln t\) give limits \(1\) and \(\exp(1)\). For V, take \(e=t\); \(y=1\) gives \(1\), whereas \(y=1+1/t\) gives \(\exp(1)\). For VI, \(l=-t,e=t\) gives \(0\), whereas \(l=-t,e=2t\) gives \(+\infty\).
 
 Thus precisely I, III, V, and VI cannot be determined, which is choice B. In particular, V must not be omitted from the final list as it is in the supplied explanation.`,
@@ -7744,12 +8474,16 @@ If \(m\) is non-negative, find the sum of the digits of \(m\). If \(m\) is negat
     solution: String.raw`The errata corrects both the alternating factor to \((-1)^n\) and the radical to a square root; those corrections are already present in the supplied fixed test.
 
 Pair consecutive terms before taking any limits:
-\[\sum_{n=1}^{10000}(-1)^n\sqrt{x^2+nx}
-=\sum_{k=1}^{5000}\left(\sqrt{x^2+2kx}-\sqrt{x^2+(2k-1)x}\right).\]
+\[\begin{aligned}
+&\sum_{n=1}^{10000}(-1)^n\sqrt{x^2+nx}\\
+&=\sum_{k=1}^{5000}\left(\sqrt{x^2+2kx}-\sqrt{x^2+(2k-1)x}\right).
+\end{aligned}\]
 Rationalize each difference. For \(x>0\),
-\[\sqrt{x^2+2kx}-\sqrt{x^2+(2k-1)x}
-=\frac{x}{\sqrt{x^2+2kx}+\sqrt{x^2+(2k-1)x}}
-=\frac1{\sqrt{1+2k/x}+\sqrt{1+(2k-1)/x}}.\]
+\[\begin{aligned}
+&\sqrt{x^2+2kx}-\sqrt{x^2+(2k-1)x}\\
+&=\frac{x}{\sqrt{x^2+2kx}+\sqrt{x^2+(2k-1)x}}\\
+&=\frac1{\sqrt{1+2k/x}+\sqrt{1+(2k-1)/x}}.
+\end{aligned}\]
 For every fixed \(k\), this tends to \(1/2\). There are only finitely many pairs, so we may now add their finite limits:
 \[m=\sum_{k=1}^{5000}\frac12=2500.\]
 The sum of the digits of \(2500\) is \(2+5+0+0=7\).
@@ -7858,9 +8592,11 @@ The assumptions \(p>0\) and \(m\ne0\) remove degeneracies omitted in the source:
 Then
 \[\tan\theta=\frac{8/d-3/d}{1+(8/d)(3/d)}=\frac{5d}{d^2+24}.\]
 Since \(0<\theta<\pi/2\), tangent is strictly increasing, so maximizing this expression maximizes \(\theta\). Differentiate:
-\[\frac{d}{dd}\left(\frac{5d}{d^2+24}\right)
-=\frac{5(d^2+24)-10d^2}{(d^2+24)^2}
-=\frac{5(24-d^2)}{(d^2+24)^2}.\]
+\[\begin{aligned}
+&\frac{d}{dd}\left(\frac{5d}{d^2+24}\right)\\
+&=\frac{5(d^2+24)-10d^2}{(d^2+24)^2}
+=\frac{5(24-d^2)}{(d^2+24)^2}.
+\end{aligned}\]
 The derivative is positive for \(0<d<\sqrt{24}\) and negative for \(d>\sqrt{24}\). The function therefore has its global maximum at \(d=\sqrt{24}=2\sqrt6\) feet. The viewing angle tends to zero both as \(d\to0^+\) and as \(d\to\infty\), consistent with this maximum.`,
   },
   {
@@ -7886,7 +8622,10 @@ The normal line slope is the negative reciprocal of the tangent slope, hence \(-
 guarantees that \(\lim_{x\to0}f(x)\) exists as a finite real number. What is the greater value of \(c\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"], answer: "B",
     solution: String.raw`Let \(g(x)=f(x)+1/f(x)\). Then
-\[g(x)f(x)=f(x)^2+1,\qquad f(x)^2-g(x)f(x)+1=0.\]
+\[\begin{aligned}
+&g(x)f(x)=f(x)^2+1,\\
+&\qquad f(x)^2-g(x)f(x)+1=0.
+\end{aligned}\]
 Solving for \(f(x)\) gives
 \[f(x)=\frac{g(x)\pm\sqrt{g(x)^2-4}}2.\]
 The choice of sign is allowed to depend on \(x\), since no continuity of \(f\) is assumed. For nonzero real \(u\), \(u+1/u\) belongs to \((-\infty,-2]\cup[2,\infty)\). Consequently an attainable finite limit \(c\) must satisfy \(|c|\ge2\).
@@ -7911,23 +8650,30 @@ Let \(\theta\) be the angle formed by the segments \(PO\) and \(QO\). Let \(A\) 
 \[\frac{dA}{d\theta}.\]`,
     choices: [String.raw`\(\frac{\tan\theta}{1-\tan^2\theta}\)`, String.raw`\(\frac{\sec\theta}{1-\sec^2\theta}\)`, String.raw`\(\tan(2\theta)\)`, String.raw`\(\sec(2\theta)\)`, "NOTA"], answer: "D",
     solution: String.raw`First find the area in terms of \(a\). The ray \(OP\) lies on \(y=x\), and \(OQ\) lies on \(y=x/a^2\). The upper boundary is \(y=x\) from \(x=0\) to \(x=1\), and \(y=1/x\) from \(x=1\) to \(x=a\). Thus
-\[A=\int_0^1\left(x-\frac{x}{a^2}\right)dx
-+\int_1^a\left(\frac1x-\frac{x}{a^2}\right)dx
-=\ln a.\]
+\[\begin{aligned}
+&A=\int_0^1\left(x-\frac{x}{a^2}\right)dx\\
+&+\int_1^a\left(\frac1x-\frac{x}{a^2}\right)dx
+=\ln a.
+\end{aligned}\]
 The two triangular correction terms cancel.
 
 Next relate \(a\) and \(\theta\). Since \(P=(1,1)\), the angle of \(OP\) above the positive \(x\)-axis is \(\pi/4\). The slope of \(OQ\) is \((1/a)/a=1/a^2\), so
 \[\theta=\frac\pi4-\arctan\left(\frac1{a^2}\right),\qquad 0<\theta<\frac\pi4.\]
 Therefore
-\[\frac1{a^2}=\tan\left(\frac\pi4-\theta\right)=\frac{1-\tan\theta}{1+\tan\theta},\qquad
-a=\sqrt{\frac{1+\tan\theta}{1-\tan\theta}}.\]
+\[\begin{aligned}
+&\frac1{a^2}=\tan\left(\frac\pi4-\theta\right)=\frac{1-\tan\theta}{1+\tan\theta},\\
+&\qquad
+a=\sqrt{\frac{1+\tan\theta}{1-\tan\theta}}.
+\end{aligned}\]
 Hence
 \[A=\frac12\ln\left(\frac{1+\tan\theta}{1-\tan\theta}\right).\]
 Differentiate:
-\[\frac{dA}{d\theta}
-=\frac12\left(\frac{\sec^2\theta}{1+\tan\theta}+\frac{\sec^2\theta}{1-\tan\theta}\right)
-=\frac{\sec^2\theta}{1-\tan^2\theta}
-=\sec(2\theta).\]
+\[\begin{aligned}
+&\frac{dA}{d\theta}
+=\frac12\left(\frac{\sec^2\theta}{1+\tan\theta}+\frac{\sec^2\theta}{1-\tan\theta}\right)\\
+&=\frac{\sec^2\theta}{1-\tan^2\theta}
+=\sec(2\theta).
+\end{aligned}\]
 The condition \(a>1\) makes the source's assumed first-quadrant branch explicit and excludes coincident rays. Negative \(a\) would not define the intended bounded region.`,
   },
   {
@@ -7954,9 +8700,11 @@ The absolute value selects the positive tangent of the acute angle rather than t
 \[\lim_{x\to\infty}\left(\sqrt[3]{5x^2+8x^3}-2x\right)?\]`,
     choices: [String.raw`\(6\)`, String.raw`\(\frac53\)`, String.raw`\(\frac56\)`, String.raw`\(\frac5{12}\)`, "NOTA"], answer: "D",
     solution: String.raw`Rewrite using \(x=1/u\). Since \(x\to+\infty\), \(u\to0^+\), and
-\[\sqrt[3]{5x^2+8x^3}-2x
-=x\left(\sqrt[3]{8+\frac5x}-2\right)
-=\frac{(5u+8)^{1/3}-2}{u}.\]
+\[\begin{aligned}
+&\sqrt[3]{5x^2+8x^3}-2x
+=x\left(\sqrt[3]{8+\frac5x}-2\right)\\
+&=\frac{(5u+8)^{1/3}-2}{u}.
+\end{aligned}\]
 This is the difference quotient for \(F(u)=(5u+8)^{1/3}\) at \(u=0\), because \(F(0)=2\). Since
 \[F'(u)=\frac53(5u+8)^{-2/3},\]
 we get
@@ -7972,9 +8720,11 @@ The function is differentiable near \(0\), so its right-hand difference quotient
 evaluated at \(x=4\).`,
     choices: [String.raw`\(2\sqrt{15}\)`, String.raw`\(\frac{2\sqrt{15}}{15}\)`, String.raw`\(\frac{4\sqrt{15}}{15}\)`, String.raw`\(\frac{35-9\sqrt{15}}{10}\)`, "NOTA"], answer: "E",
     solution: String.raw`The argument of the logarithm is positive for every real \(x\), since \(\sqrt{x^2+1}>|x|\). By the chain rule,
-\[\frac{d}{dx}\ln\left(x+\sqrt{x^2+1}\right)
-=\frac{1+x/\sqrt{x^2+1}}{x+\sqrt{x^2+1}}
-=\frac1{\sqrt{x^2+1}}.\]
+\[\begin{aligned}
+&\frac{d}{dx}\ln\left(x+\sqrt{x^2+1}\right)\\
+&=\frac{1+x/\sqrt{x^2+1}}{x+\sqrt{x^2+1}}
+=\frac1{\sqrt{x^2+1}}.
+\end{aligned}\]
 The numerator equals \((\sqrt{x^2+1}+x)/\sqrt{x^2+1}\), so the common factor cancels. At \(x=4\), the derivative is \(1/\sqrt{17}\). This is not one of the listed choices, so the answer is E.`,
   },
   {
@@ -7989,8 +8739,11 @@ What is the side length of the hexagon at the instant the volume and the surface
 \[V=\left(\frac{3\sqrt3}{2}s^2\right)h=\frac{3\sqrt3}{2}s^3,\qquad
 V'=\frac{9\sqrt3}{2}s^2s'.\]
 The surface area includes the six rectangular lateral faces and both hexagonal bases:
-\[S=6sh+3\sqrt3s^2=(6+3\sqrt3)s^2,\qquad
-S'=(12+6\sqrt3)ss'.\]
+\[\begin{aligned}
+&S=6sh+3\sqrt3s^2=(6+3\sqrt3)s^2,\\
+&\qquad
+S'=(12+6\sqrt3)ss'.
+\end{aligned}\]
 Set the numerical rates equal:
 \[\frac{9\sqrt3}{2}s^2s'=(12+6\sqrt3)ss'.\]
 Cancel \(ss'\), which is positive for a nondegenerate growing prism:
@@ -8012,7 +8765,10 @@ What is the greatest possible value of the \(y\)-intercept of the cubic?`,
 for all real \(x\). Its leading coefficient is positive, so this is equivalent to its discriminant being nonpositive:
 \[(2b)^2-4(3)c\le0\quad\Longrightarrow\quad b^2-3c\le0.\]
 The concavity changes at \(x=2\), so
-\[f''(x)=6x+2b,\qquad f''(2)=12+2b=0\quad\Longrightarrow\quad b=-6.\]
+\[\begin{aligned}
+&f''(x)=6x+2b,\\
+&\qquad f''(2)=12+2b=0\quad\Longrightarrow\quad b=-6.
+\end{aligned}\]
 Then \(36-3c\le0\), hence \(c\ge12\). Also \((2,4)\) lies on the curve:
 \[8-24+2c+d=4\quad\Longrightarrow\quad 2c+d=20.\]
 To maximize \(d\), minimize \(c\), so \(c=12\). Hence \(d=20-24=-4\).
@@ -8049,9 +8805,15 @@ This is the rate of change of distance from the origin, not the particle's path 
 and \(g=f^{-1}\) denotes the local inverse branch with \(g(-5)=-1\), then find \(g'(-5)\).`,
     choices: [String.raw`\(-1\)`, String.raw`\(-\frac15\)`, String.raw`\(\frac1{26}\)`, String.raw`\(26\)`, "NOTA"], answer: "C",
     solution: String.raw`First find the corresponding input of \(f\). Since
-\[f(-1)=3(-1)^7+2(-1)^3-(-1)-1=-3-2+1-1=-5,\]
+\[\begin{aligned}
+&f(-1)=3(-1)^7+2(-1)^3-(-1)-1\\
+&=-3-2+1-1=-5,
+\end{aligned}\]
 the specified branch satisfies \(g(-5)=-1\). Now
-\[f'(x)=21x^6+6x^2-1,\qquad f'(-1)=21+6-1=26.\]
+\[\begin{aligned}
+&f'(x)=21x^6+6x^2-1,\\
+&\qquad f'(-1)=21+6-1=26.
+\end{aligned}\]
 Because \(f'(-1)\ne0\), \(f\) has a differentiable local inverse there. Differentiating \(f(g(y))=y\) gives \(f'(g(y))g'(y)=1\). Therefore
 \[g'(-5)=\frac1{f'(g(-5))}=\frac1{26}.\]
 The local-branch qualification repairs the source's global inverse claim. In fact \(f'(0)=-1\), while \(f'(\pm1)=26>0\), so \(f\) is not one-to-one on the entire real line. A global \(f^{-1}\) cannot be assumed without restricting its domain, even though this local derivative is well-defined.`,
@@ -8065,7 +8827,10 @@ The local-branch qualification repairs the source's global inverse claim. In fac
     solution: String.raw`Let \(f(x)=\sqrt[3]x\). Use the linear approximation at \(a=64\) to estimate \(f(63)\):
 \[f'(x)=\frac13x^{-2/3},\qquad f'(64)=\frac13\cdot\frac1{16}=\frac1{48}.\]
 The change in input is \(dx=63-64=-1\), so the differential is \(df=f'(64)dx=-1/48\). Then
-\[f(63)\approx f(64)+f'(64)(63-64)=4-\frac1{48}=\frac{191}{48}.\]
+\[\begin{aligned}
+&f(63)\approx f(64)+f'(64)(63-64)\\
+&=4-\frac1{48}=\frac{191}{48}.
+\end{aligned}\]
 This is the requested differential approximation, not an exact equality with the cube root.`,
   },
   {
@@ -8076,12 +8841,17 @@ This is the requested differential approximation, not an exact equality with the
 \[f(x)=xe^{-x}.\]`,
     choices: [String.raw`\(-2024e^{-x}+xe^{-x}\)`, String.raw`\(2024e^{-x}-xe^{-x}\)`, String.raw`\(-2023e^{-x}+xe^{-x}\)`, String.raw`\(2023e^{-x}-xe^{-x}\)`, "NOTA"], answer: "A",
     solution: String.raw`The errata changes \(xe^x\) to \(xe^{-x}\), as already printed in the fixed test. Differentiate a few times:
-\[f'(x)=(1-x)e^{-x},\qquad f''(x)=(-2+x)e^{-x},\qquad f'''(x)=(3-x)e^{-x}.\]
+\[\begin{aligned}
+&f'(x)=(1-x)e^{-x},\qquad f''(x)=(-2+x)e^{-x},\\
+&\qquad f'''(x)=(3-x)e^{-x}.
+\end{aligned}\]
 The pattern is
 \[f^{(n)}(x)=(-1)^n(x-n)e^{-x}.\]
 To verify it, suppose the formula holds at \(n\). By the product rule its derivative is
-\[(-1)^n\bigl(1-(x-n)\bigr)e^{-x}
-=(-1)^{n+1}(x-(n+1))e^{-x},\]
+\[\begin{aligned}
+&(-1)^n\bigl(1-(x-n)\bigr)e^{-x}\\
+&=(-1)^{n+1}(x-(n+1))e^{-x},
+\end{aligned}\]
 which is the same formula with \(n+1\). The formula holds initially at \(n=0\), so induction proves it for every nonnegative integer \(n\).
 
 Thus, for even \(n=2024\),
@@ -8120,8 +8890,10 @@ Find
 Thus the defining limit gives \(f(t)=n\) for every \(t\) in that open interval. In particular, \(f\) is constant on a whole neighborhood of \(n\), not just at the single point \(n\). Therefore
 \[f(n)=n,\qquad f'(n)=0,\qquad f''(n)=0.\]
 The derivatives contribute \(0\) at these points. Consequently
-\[\sum_{n=1}^{100}\bigl(f(n)+f'(n)+f''(n)\bigr)
-=\sum_{n=1}^{100}n=\frac{100\cdot101}{2}=5050.\]
+\[\begin{aligned}
+&\sum_{n=1}^{100}\bigl(f(n)+f'(n)+f''(n)\bigr)\\
+&=\sum_{n=1}^{100}n=\frac{100\cdot101}{2}=5050.
+\end{aligned}\]
 At half-integers the defining two-sided limit fails to exist, but none of those points is used in the sum, and they do not affect differentiability in a neighborhood of any integer.`,
   },
   {
@@ -8131,13 +8903,18 @@ At half-integers the defining two-sided limit fails to exist, but none of those 
     question: String.raw`Evaluate the following limit:
 \[\lim_{x\to\infty}\left(\sqrt{2x^2+x+7}-\sqrt{2x^2-x}\right).\]`,
     choices: [String.raw`\(0\)`, String.raw`\(2\)`, String.raw`\(\sqrt2\)`, String.raw`\(\frac{\sqrt2}{2}\)`, "NOTA"], answer: "D",
-    solution: String.raw`Rationalize:
-\[\sqrt{2x^2+x+7}-\sqrt{2x^2-x}
-=\frac{(2x^2+x+7)-(2x^2-x)}{\sqrt{2x^2+x+7}+\sqrt{2x^2-x}}
-=\frac{2x+7}{\sqrt{2x^2+x+7}+\sqrt{2x^2-x}}.\]
+    solution: String.raw`The two square roots both grow without bound. Multiplying and dividing by their sum lets us use \((a-b)(a+b)=a^2-b^2\). The \(2x^2\) terms then cancel, and subtracting \(-x\) from \(x\) leaves \(2x\), which suggests scaling the whole fraction by \(1/x\).
+Rationalize:
+\[\begin{aligned}
+&\sqrt{2x^2+x+7}-\sqrt{2x^2-x}\\
+&=\frac{(2x^2+x+7)-(2x^2-x)}{\sqrt{2x^2+x+7}+\sqrt{2x^2-x}}\\
+&=\frac{2x+7}{\sqrt{2x^2+x+7}+\sqrt{2x^2-x}}.
+\end{aligned}\]
 For large positive \(x\), both radicals are real, the denominator is nonzero, and \(\sqrt{x^2}=x\). Divide numerator and denominator by \(x\):
-\[\lim_{x\to\infty}\frac{2+7/x}{\sqrt{2+1/x+7/x^2}+\sqrt{2-1/x}}
-=\frac2{2\sqrt2}=\frac1{\sqrt2}=\frac{\sqrt2}{2}.\]`,
+\[\begin{aligned}
+&\lim_{x\to\infty}\frac{2+7/x}{\sqrt{2+1/x+7/x^2}+\sqrt{2-1/x}}\\
+&=\frac2{2\sqrt2}=\frac1{\sqrt2}=\frac{\sqrt2}{2}.
+\end{aligned}\]`,
   },
   {
     id: 10529, number: 406, division: "Mu",
@@ -8145,13 +8922,20 @@ For large positive \(x\), both radicals are real, the denominator is nonzero, an
     topic: "Linear Approximation", difficulty: 2, methods: [],
     question: String.raw`Use two iterations of Newton's Method, starting with the initial guess \(x_0=-1\), to approximate the root of the function \(f(x)=x^3-x+1\).`,
     choices: [String.raw`\(-\frac{31}{23}\)`, String.raw`\(-\frac{58}{23}\)`, String.raw`\(-\frac{27}{23}\)`, String.raw`\(\frac{29}{23}\)`, "NOTA"], answer: "A",
-    solution: String.raw`Newton's Method is
+    solution: String.raw`Newton’s method uses the zero of the tangent line as the next approximation. Solving \(0=f(x_n)+f'(x_n)(x_{n+1}-x_n)\) for \(x_{n+1}\) gives the update formula. Each new step needs a fresh function value and slope at the previous estimate.
+Newton's Method is
 \[x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.\]
 For \(f(x)=x^3-x+1\), we have \(f'(x)=3x^2-1\). Starting with \(x_0=-1\),
-\[f(-1)=1,\qquad f'(-1)=2,\qquad x_1=-1-\frac12=-\frac32.\]
+\[\begin{aligned}
+&f(-1)=1,\qquad f'(-1)=2,\\
+&\qquad x_1=-1-\frac12=-\frac32.
+\end{aligned}\]
 Now
-\[f\left(-\frac32\right)=-\frac{27}{8}+\frac32+1=-\frac78,\qquad
-f'\left(-\frac32\right)=\frac{27}{4}-1=\frac{23}{4}.\]
+\[\begin{aligned}
+&f\left(-\frac32\right)=-\frac{27}{8}+\frac32+1=-\frac78,\\
+&\qquad
+f'\left(-\frac32\right)=\frac{27}{4}-1=\frac{23}{4}.
+\end{aligned}\]
 Therefore
 \[x_2=-\frac32-\frac{-7/8}{23/4}
 =-\frac32+\frac7{46}=-\frac{31}{23}.\]
@@ -8166,8 +8950,11 @@ Both derivative denominators are nonzero, so the two updates are valid. Two iter
 At what rate is the distance between the foci changing at this time?`,
     choices: [String.raw`\(\frac38\)`, String.raw`\(\frac34\)`, String.raw`\(\frac78\)`, String.raw`\(\frac74\)`, "NOTA"], answer: "D",
     solution: String.raw`The ellipse has semiaxes \(a=5\), \(b=3\). The full major axis has length \(2a\), and the full minor axis has length \(2b\). Thus
-\[(2a)'=1\quad\Longrightarrow\quad a'=\frac12,\qquad
-(2b)'=-\frac23\quad\Longrightarrow\quad b'=-\frac13.\]
+\[\begin{aligned}
+&(2a)'=1\quad\Longrightarrow\quad a'=\frac12,\\
+&\qquad
+(2b)'=-\frac23\quad\Longrightarrow\quad b'=-\frac13.
+\end{aligned}\]
 For an ellipse, the distance from its center to either focus is \(c\), where \(c^2=a^2-b^2\). At this instant \(c=\sqrt{25-9}=4\). Differentiate:
 \[2cc'=2aa'-2bb',\qquad cc'=aa'-bb'.\]
 Thus
@@ -8218,8 +9005,11 @@ A decreasing function has left sums above its integral and right sums below it; 
 Here is a smooth positive counterexample on \([1,2]\). Put \(t=x-1\), and define
 \[f(x)=3-2t+t^2+\frac1{10}\sin(4\pi t).\]
 It is positive, since \(3-2t+t^2=(t-1)^2+2\ge2\), and the sine term has magnitude at most \(1/10\). Use one subinterval of width \(1\). Then
-\[f(1)=3,\qquad f(2)=2,\qquad
-\int_1^2f(x)\,dx=3-1+\frac13=\frac73.\]
+\[\begin{aligned}
+&f(1)=3,\qquad f(2)=2,\\
+&\qquad
+\int_1^2f(x)\,dx=3-1+\frac13=\frac73.
+\end{aligned}\]
 The sine term has integral \(0\) over its two full periods. Thus the approximations are
 \[R=2<\frac73<L=3,\qquad T=\frac{L+R}{2}=\frac52>\frac73.\]
 All the stated approximation inequalities hold. Nevertheless,
@@ -8238,9 +9028,11 @@ None of A-D must be true, so the answer is E. The fixed-partition wording makes 
 \[\lim_{x\to\infty}\frac{|x^2+2|-|x^2+1|}{|x-3|-|x-2|}.\]`,
     choices: ["DNE", String.raw`\(\infty\)`, String.raw`\(-1\)`, String.raw`\(1\)`, "NOTA"], answer: "C",
     solution: String.raw`As \(x\to+\infty\), all expressions inside the absolute value signs are positive. Specifically, for every \(x>3\),
-\[\frac{|x^2+2|-|x^2+1|}{|x-3|-|x-2|}
-=\frac{x^2+2-(x^2+1)}{x-3-(x-2)}
-=\frac1{-1}=-1.\]
+\[\begin{aligned}
+&\frac{|x^2+2|-|x^2+1|}{|x-3|-|x-2|}\\
+&=\frac{x^2+2-(x^2+1)}{x-3-(x-2)}
+=\frac1{-1}=-1.
+\end{aligned}\]
 The denominator is exactly \(-1\) for all sufficiently large \(x\), so it is nonzero there. The expression is eventually constant, and its limit is therefore \(-1\), choice C.`,
   },
   {
@@ -8251,7 +9043,8 @@ The denominator is exactly \(-1\) for all sufficiently large \(x\), so it is non
     choices: [String.raw`\(0\)`, String.raw`\(6\)`, String.raw`\(12\)`, String.raw`\(2024\)`, "NOTA"], answer: "C",
     solution: String.raw`Note that since the leading term of \(f(x)\) has degree \(3\), when we take the third derivative all the smaller terms vanish. The leading term is \(x(2x)x=2x^3\), so
 \[f'''(x)=2\cdot3!=12.\]
-This third derivative is constant, and therefore \(f'''(2024)=12\). There is no need to substitute \(2024\) into the original cubic or expand its lower-degree terms.`,
+This third derivative is constant, and therefore \(f'''(2024)=12\). There is no need to substitute \(2024\) into the original cubic or expand its lower-degree terms.
+For the surviving term the successive derivatives are \(2x^3\to6x^2\to12x\to12\). Every other product term has at most two factors of \(x\), so after three derivatives each contributes zero.`,
   },
   {
     id: 10536, number: 413, division: "Mu",
@@ -8326,9 +9119,11 @@ The last term tends to \(0\). A finite limit forces \(1+a=0\), and that finite l
     topic: "Analytic Geometry", difficulty: 1, methods: ["Tangency"],
     question: String.raw`Let \(L\) be the line tangent to the graph of \(y=x^2+2x+2\) at \(x=3\). Find the \(y\)-intercept of \(L\).`,
     choices: [String.raw`\(-7\)`, String.raw`\(-4\)`, String.raw`\(7\)`, String.raw`\(4\)`, "NOTA"], answer: "A",
-    solution: String.raw`Note that \(y=(x+1)^2+1\), and that \(y'=2(x+1)\). Hence, at \(x=3\), the point is \((3,17)\) and the slope is \(8\). The equation for our line is
+    solution: String.raw`A tangent line passes through the given point on the curve and has slope equal to the derivative there. Completing the square makes the height at \(3\) easy to evaluate, since \((3+1)^2+1=17\).
+Note that \(y=(x+1)^2+1\), and that \(y'=2(x+1)\). Hence, at \(x=3\), the point is \((3,17)\) and the slope is \(8\). The equation for our line is
 \[y-17=8(x-3),\qquad y=8x-7.\]
-Thus, our \(y\)-intercept is the constant term of this line, which is \(-7\).`,
+Thus, our \(y\)-intercept is the constant term of this line, which is \(-7\).
+Equivalently, moving from \(x=3\) back to the vertical axis changes the height by \(8(0-3)=-24\). Adding this to \(17\) gives \(-7\).`,
   },
   {
     id: 10542, number: 419, division: "Mu",
@@ -8354,10 +9149,18 @@ The source's finite-limit contradiction alone does not prove divergence to \(+\i
     topic: "Functions", difficulty: 1, methods: [],
     question: String.raw`Let \(f(x)=3x^2-2x+1\). Find \(f(a+1)-f(a)\) in terms of \(a\).`,
     choices: [String.raw`\(6a-2\)`, String.raw`\(6a+1\)`, String.raw`\(3a-2\)`, String.raw`\(3a+1\)`, "NOTA"], answer: "B",
-    solution: String.raw`Directly computing \(f(a+1)-f(a)\) yields \(6a+1\):
-\[f(a+1)=3(a+1)^2-2(a+1)+1=3a^2+4a+2,\]
-\[f(a+1)-f(a)=(3a^2+4a+2)-(3a^2-2a+1)=6a+1.\]
-This is a finite difference over an input increment of \(1\), not the derivative \(f'(a)=6a-2\).`,
+    solution: String.raw`Expand the shifted square as \((a+1)^2=a^2+2a+1\). The linear part also changes, from \(-2a\) to \(-2a-2\). When subtracting the original value, distribute the minus sign to all three terms in the second parentheses.
+Directly computing \(f(a+1)-f(a)\) yields \(6a+1\):
+\[\begin{aligned}
+&f(a+1)=3(a+1)^2-2(a+1)+1\\
+&=3a^2+4a+2,
+\end{aligned}\]
+\[\begin{aligned}
+&f(a+1)-f(a)\\
+&=(3a^2+4a+2)-(3a^2-2a+1)=6a+1.
+\end{aligned}\]
+This is a finite difference over an input increment of \(1\), not the derivative \(f'(a)=6a-2\).
+The \(3a^2\) terms cancel, the linear terms give \(4a+2a\), and the constants give \(2-1\).`,
   },
   {
     id: 10544, number: 421, division: "Mu",
@@ -8365,10 +9168,12 @@ This is a finite difference over an input increment of \(1\), not the derivative
     topic: "Derivatives", difficulty: 1, methods: ["Quotient Rule"],
     question: String.raw`Evaluate the derivative of \(\frac{\cos(\pi x)}{x^2+1}\) at \(x=1\).`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(-\frac12\)`, String.raw`\(\frac14\)`, String.raw`\(-\frac14\)`, "NOTA"], answer: "A",
-    solution: String.raw`Using quotient rule yields that the derivative is equal to
+    solution: String.raw`Both the numerator and denominator vary. For \(u=\cos(\pi x)\) and \(v=x^2+1\), the chain rule gives \(u'=-\pi\sin(\pi x)\) and the power rule gives \(v'=2x\). Substitute these into \((u'v-uv')/v^2\).
+Using quotient rule yields that the derivative is equal to
 \[\frac{-\pi\sin(\pi x)(x^2+1)-2x\cos(\pi x)}{(x^2+1)^2}.\]
 At \(x=1\), \(\sin\pi=0\) and \(\cos\pi=-1\). Direct substitution gives
-\[\frac{0-2(1)(-1)}{(1+1)^2}=\frac24=\frac12.\]`,
+\[\frac{0-2(1)(-1)}{(1+1)^2}=\frac24=\frac12.\]
+The first product vanishes at \(1\). In the second product, subtracting a negative value makes the numerator positive.`,
   },
   {
     id: 10545, number: 422, division: "Mu",
@@ -8391,7 +9196,8 @@ The source substitutes a truncated sine expression into the logarithm and then u
     topic: "Function Analysis", difficulty: 1, methods: ["Second Derivative Test"],
     question: String.raw`On what interval is the graph \(y=x^3-3x^2+3x\) concave up?`,
     choices: [String.raw`\((-\infty,\infty)\)`, String.raw`\((-\infty,1)\)`, String.raw`\((1,\infty)\)`, String.raw`\((-1,1)\)`, "NOTA"], answer: "C",
-    solution: String.raw`We see that
+    solution: String.raw`Concave up means the tangent slopes increase as \(x\) increases. To check that behavior, differentiate the slope itself. The first differentiation uses the power rule on each term, and the second turns the constant \(3\) into zero.
+We see that
 \[y'=3x^2-6x+3,\qquad y''=6x-6=6(x-1).\]
 The second derivative is positive precisely when \(x>1\). Hence the graph is concave up on \((1,\infty)\), choice C. At \(x=1\), the second derivative changes sign, so it is an inflection point rather than part of an open concavity interval.`,
   },
@@ -8402,7 +9208,8 @@ The second derivative is positive precisely when \(x>1\). Hence the graph is con
     question: String.raw`Define a fixed point as an ordered pair of the form \((a,a)\), such that the \(x\) coordinate and the \(y\) coordinate are equivalent real numbers. Find how many distinct fixed points are on the graph
 \[y=x^3-3x^2+4x-1.\]`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, "NOTA"], answer: "B",
-    solution: String.raw`To find fixed points, we simply find all solutions to \(y=x\). In this case, the equation simplifies into
+    solution: String.raw`A fixed point is an input that the function sends back to itself. Graphically it is an intersection with the diagonal \(y=x\). Subtracting \(x\) changes the linear coefficient from \(4\) to \(3\), which exposes the coefficients of a perfect cube.
+To find fixed points, we simply find all solutions to \(y=x\). In this case, the equation simplifies into
 \[x^3-3x^2+3x-1=0\quad\Longrightarrow\quad(x-1)^3=0.\]
 Clearly there is only one solution, \(x=1\), so the only distinct fixed point is \((1,1)\). Its algebraic multiplicity of three does not create three distinct points. The answer is B.`,
   },
@@ -8447,17 +9254,21 @@ Here \(n\) tends to infinity through the positive integers.`,
     solution: String.raw`The name of the devil fruit is a hint: let's analyze how the integral behaves as \(n\) goes to infinity. When \(0\le x<1\), \(x^n\to0\), and hence the first part of the integral approaches \(\int_0^1\sin(\pi x)\,dx\). When \(x>1\), \(x^n\to\infty\), suggesting that the rest of the integral goes to \(0\).
 
 Pointwise convergence alone does not justify this conclusion on an unbounded interval. Here are explicit error bounds. For integers \(n\ge2\),
-\[\left|\int_0^1\frac{\sin(\pi x)}{1+x^n}\,dx-\int_0^1\sin(\pi x)\,dx\right|
-\le\int_0^1\frac{x^n}{1+x^n}\,dx
-\le\frac1{n+1}.\]
+\[\begin{aligned}
+&\left|\int_0^1\frac{\sin(\pi x)}{1+x^n}\,dx-\int_0^1\sin(\pi x)\,dx\right|\\
+&\le\int_0^1\frac{x^n}{1+x^n}\,dx
+\le\frac1{n+1}.
+\end{aligned}\]
 For the tail,
 \[\left|\int_1^\infty\frac{\sin(\pi x)}{1+x^n}\,dx\right|
 \le\int_1^\infty x^{-n}\,dx=\frac1{n-1}.\]
 Thus the improper integral is absolutely convergent for every \(n\ge2\), and its total error from \(\int_0^1\sin(\pi x)\,dx\) is at most \(1/(n+1)+1/(n-1)\), which tends to \(0\). The initial value \(n=1\) does not affect a limit as \(n\to\infty\).
 
 Hence the answer is
-\[\int_0^1\sin(\pi x)\,dx
-=-\frac1\pi\cos(\pi\cdot1)+\frac1\pi\cos(\pi\cdot0)=\frac2\pi.\]`,
+\[\begin{aligned}
+&\int_0^1\sin(\pi x)\,dx\\
+&=-\frac1\pi\cos(\pi\cdot1)+\frac1\pi\cos(\pi\cdot0)=\frac2\pi.
+\end{aligned}\]`,
   },
   {
     id: 10551, number: 428, division: "Mu",
@@ -8465,13 +9276,17 @@ Hence the answer is
     topic: "Derivatives", difficulty: 2, methods: ["Logarithmic Differentiation"],
     question: String.raw`Evaluate the derivative of \(y=\sqrt{(x-1)(x-2)^3(x+1)^5}\) at \(x=3\).`,
     choices: [String.raw`\(76\)`, String.raw`\(76\sqrt2\)`, String.raw`\(32\)`, String.raw`\(32\sqrt2\)`, "NOTA"], answer: "B",
-    solution: String.raw`Observe that near \(x=3\), every factor inside the radical is positive. Thus
+    solution: String.raw`The square root applies to the entire product. Taking the logarithm changes that square root into a factor of \(1/2\) and turns multiplication into addition. In each resulting term the inside linear function has derivative \(1\), so the derivative is just its reciprocal times the coefficient.
+Observe that near \(x=3\), every factor inside the radical is positive. Thus
 \[\ln y=\frac12\ln(x-1)+\frac32\ln(x-2)+\frac52\ln(x+1).\]
 We can then proceed by implicitly differentiating to solve for \(y'\), which saves a lot of arithmetic. We get
 \[y'=y\left(\frac1{2(x-1)}+\frac3{2(x-2)}+\frac5{2(x+1)}\right).\]
 At \(x=3\),
-\[y=\sqrt{2\cdot1^3\cdot4^5}=32\sqrt2,\qquad
-\frac1{2(2)}+\frac3{2(1)}+\frac5{2(4)}=\frac{19}{8}.\]
+\[\begin{aligned}
+&y=\sqrt{2\cdot1^3\cdot4^5}=32\sqrt2,\\
+&\qquad
+\frac1{2(2)}+\frac3{2(1)}+\frac5{2(4)}=\frac{19}{8}.
+\end{aligned}\]
 Therefore \(y'(3)=32\sqrt2\cdot19/8=76\sqrt2\).`,
   },
   {
@@ -8499,9 +9314,13 @@ We are differentiating the minimum surface-path length between the two opposite 
     question: String.raw`While undergoing Marine training, Koby was taking a class in Limits and Summations. He was able to solve all the problems on his homework except one. Help Koby finish his homework by evaluating the following sum:
 \[\sum_{n=1}^{\infty}\frac{1+2+\cdots+n}{1^3+2^3+\cdots+n^3}.\]`,
     choices: [String.raw`\(\frac12\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(4\)`, "NOTA"], answer: "C",
-    solution: String.raw`Note that
-\[1+2+\cdots+n=\frac{n(n+1)}2,\qquad
-1^3+2^3+\cdots+n^3=\left(\frac{n(n+1)}2\right)^2.\]
+    solution: String.raw`The sum of cubes is the square of the sum of the first \(n\) integers. One copy of that sum cancels against the numerator. The remaining reciprocal involves consecutive factors \(n\) and \(n+1\), so splitting it into fractions will make adjacent terms cancel.
+Note that
+\[\begin{aligned}
+&1+2+\cdots+n=\frac{n(n+1)}2,\\
+&\qquad
+1^3+2^3+\cdots+n^3=\left(\frac{n(n+1)}2\right)^2.
+\end{aligned}\]
 Hence the summand simplifies to
 \[\frac2{n(n+1)}=2\left(\frac1n-\frac1{n+1}\right).\]
 The \(N\)th partial sum is
@@ -8538,8 +9357,12 @@ The outward-axis wording makes explicit the configuration in the source figure. 
     topic: "Derivatives", difficulty: 2, methods: ["Logarithmic Differentiation"],
     question: String.raw`Evaluate the derivative of \(y=x^x\) at \(x=e\).`,
     choices: [String.raw`\(1\)`, String.raw`\(2(e+1)\)`, String.raw`\(e^e\)`, String.raw`\(2e^e\)`, "NOTA"], answer: "D",
-    solution: String.raw`Taking the natural log of both sides yields \(\ln y=x\ln x\), valid for \(x>0\). Differentiating both sides,
-\[\frac{y'}y=\ln x+1,\qquad y'=y(\ln x+1)=x^x(\ln x+1).\]
+    solution: String.raw`The logarithm moves the variable exponent down as a multiplier. On the left the chain rule gives \(y'/y\). On the right the product rule gives \(1\cdot\ln x+x(1/x)\), so the extra \(1\) comes from differentiating the logarithm.
+Taking the natural log of both sides yields \(\ln y=x\ln x\), valid for \(x>0\). Differentiating both sides,
+\[\begin{aligned}
+&\frac{y'}y=\ln x+1,\\
+&\qquad y'=y(\ln x+1)=x^x(\ln x+1).
+\end{aligned}\]
 Substituting in \(x=e\) yields that the derivative is \(e^e(1+1)=2e^e\). Ordinary power rule with a constant exponent does not apply directly, since both the base and the exponent vary.`,
   },
   {
@@ -8551,7 +9374,8 @@ Substituting in \(x=e\) yields that the derivative is \(e^e(1+1)=2e^e\). Ordinar
 Evaluate the following expression:
 \[1-\frac{\pi^2}{2!}+\frac{\pi^4}{4!}-\frac{\pi^6}{6!}+\cdots.\]`,
     choices: [String.raw`\(-1\)`, String.raw`\(1\)`, String.raw`\(0\)`, String.raw`\(\frac{\pi^2}{6}\)`, "NOTA"], answer: "A",
-    solution: String.raw`Observe that taking the derivative of the known sum yields
+    solution: String.raw`For each term of the sine series, differentiating \((-1)^kx^{2k+1}/(2k+1)!\) cancels the factor \(2k+1\) in the factorial. This leaves \((-1)^kx^{2k}/(2k)!\), preserving the alternating signs while changing the powers to even integers.
+Observe that taking the derivative of the known sum yields
 \[\cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\frac{x^6}{6!}+\cdots.\]
 Term-by-term differentiation is valid because the sine power series has infinite radius of convergence. We achieve the desired sum by letting \(x=\pi\), and hence the sum evaluates to \(\cos\pi=-1\).`,
   },
@@ -8569,8 +9393,10 @@ Now, observe that the Taylor series for
 This can be derived by integrating the infinite geometric series with common ratio \(-x\). Hence,
 \[\ln y=1-\frac x2+O(x^2),\]
 so
-\[y=e\exp\left(-\frac x2+O(x^2)\right)
-=e\left(1-\frac x2+O(x^2)\right).\]
+\[\begin{aligned}
+&y=e\exp\left(-\frac x2+O(x^2)\right)\\
+&=e\left(1-\frac x2+O(x^2)\right).
+\end{aligned}\]
 Substituting into the requested quotient gives
 \[\frac{y-e}{x}=-\frac e2+O(x)\longrightarrow-\frac e2.\]
 The source's intermediate exponential has a positive \(x/2\) where a negative \(x/2\) is needed. That sign is corrected here; the source's final answer C is correct. Keeping the remainder also makes the use of the approximation rigorous on both sides of \(0\).`,
@@ -8655,15 +9481,22 @@ where \(x_n,y_n\) are real numbers for all \(n=0,1,2,3,\ldots\). Evaluate the li
 \[\lim_{n\to\infty}4^{2n}\left(x_{n+1}x_{n-1}+y_{n+1}y_{n-1}\right).\]`,
     choices: [String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, String.raw`\(-\frac{\sqrt3}{2}\)`, String.raw`\(\frac{\sqrt3}{2}\)`, "NOTA"], answer: "B",
     solution: String.raw`First observe that
-\[\left(\frac{\sqrt3}{8}-\frac i8\right)^n
-=\frac1{4^n}\left(\frac{\sqrt3}{2}-\frac i2\right)^n
-=\frac1{4^n}\operatorname{cis}\left(\frac{11\pi n}{6}\right),\]
+\[\begin{aligned}
+&\left(\frac{\sqrt3}{8}-\frac i8\right)^n
+=\frac1{4^n}\left(\frac{\sqrt3}{2}-\frac i2\right)^n\\
+&=\frac1{4^n}\operatorname{cis}\left(\frac{11\pi n}{6}\right),
+\end{aligned}\]
 where \(\operatorname{cis}\theta=\cos\theta+i\sin\theta\). Hence,
-\[x_n=\frac1{4^n}\cos\left(\frac{11\pi n}{6}\right),\qquad
-y_n=\frac1{4^n}\sin\left(\frac{11\pi n}{6}\right).\]
+\[\begin{aligned}
+&x_n=\frac1{4^n}\cos\left(\frac{11\pi n}{6}\right),\\
+&\qquad
+y_n=\frac1{4^n}\sin\left(\frac{11\pi n}{6}\right).
+\end{aligned}\]
 Substituting these into the expression, the powers of \(4\) cancel exactly, because \((n+1)+(n-1)=2n\). The expression simplifies to
-\[\cos\left(\frac{11\pi(n+1)}6\right)\cos\left(\frac{11\pi(n-1)}6\right)
-+\sin\left(\frac{11\pi(n+1)}6\right)\sin\left(\frac{11\pi(n-1)}6\right).\]
+\[\begin{aligned}
+&\cos\left(\frac{11\pi(n+1)}6\right)\cos\left(\frac{11\pi(n-1)}6\right)\\
+&+\sin\left(\frac{11\pi(n+1)}6\right)\sin\left(\frac{11\pi(n-1)}6\right).
+\end{aligned}\]
 By the angle-difference identity this equals
 \[\cos\left(\frac{11\pi}3\right)=\cos\left(\frac{5\pi}3\right)=\frac12.\]
 It is constant for every positive integer \(n\), so its limit is \(1/2\), choice B. The source's last cosine evaluation has the wrong sign, leading it to the incorrect key A.
@@ -8705,8 +9538,11 @@ We may define the \(x\) and \(y\) coordinates of our graph parametrically this w
 The vertical direction \(\theta=\pi/2\) is supplied by the limiting point \((0,1)\). Now, since \(x=\cot\theta\) and \(\sin\theta>0\), the identity \(1+\cot^2\theta=\csc^2\theta\) gives
 \[y=\frac1{\sqrt{x^2+1}}.\]
 Thus \(f(x)=1/\sqrt{x^2+1}\), and hence
-\[f'(x)=-\frac{x}{(x^2+1)^{3/2}},\qquad
-f'(1)=-\frac1{2^{3/2}}=-\frac{\sqrt2}{4}.\]
+\[\begin{aligned}
+&f'(x)=-\frac{x}{(x^2+1)^{3/2}},\\
+&\qquad
+f'(1)=-\frac1{2^{3/2}}=-\frac{\sqrt2}{4}.
+\end{aligned}\]
 The positive square root is essential, because \(A\) was chosen with positive \(y\)-coordinate. The source's construction includes \(m=0\), but that horizontal line has neither a positive-\(y\) circle intersection nor an intersection with \(L\). Excluding \(m=0\) repairs this, and the continuous extension at \(x=0\) completes the intended graph without changing the derivative at \(1\).`,
   },
   {
@@ -8742,7 +9578,10 @@ The source uses \(\ln g(x)=\sum\ln(x-a_n)\), which is not a valid real-log ident
     question: String.raw`Use differentials to approximate the value of \(\sqrt[3]{8.24}\).`,
     choices: ["2.06", "2.04", "2.02", "2.019", "NOTA"], answer: "C",
     solution: String.raw`Let \(f(x)=x^{1/3}\), so \(f'(x)=\frac13x^{-2/3}\). Use the nearby perfect cube \(x=8\), with \(dx=8.24-8=0.24\). The differential is
-\[df=f'(8)\,dx=\frac13(8)^{-2/3}(0.24)=\frac1{12}(0.24)=0.02.\]
+\[\begin{aligned}
+&df=f'(8)\,dx=\frac13(8)^{-2/3}(0.24)\\
+&=\frac1{12}(0.24)=0.02.
+\end{aligned}\]
 Therefore,
 \[f(8.24)\approx f(8)+df=2+0.02=2.02.\]
 Hence the answer is C. The source labels the differential \(df\) as \(f'(x)\) and the final approximation as \(f(8)\); the correct notation is used here. The derivative is a rate, while \(df\) is the approximated change in the function value.`,
@@ -8753,7 +9592,8 @@ Hence the answer is C. The source labels the differential \(df\) as \(f'(x)\) an
     topic: "Parametric", difficulty: 2, methods: ["Chain Rule"],
     question: String.raw`Compute \(\left.\frac{dy}{dx}\right|_{x=6}\), where \(x=t^2+4\), \(y=t-8\), and \(t\ge0\).`,
     choices: [String.raw`\(\frac1{28}\)`, String.raw`\(\frac{\sqrt2}{2}\)`, String.raw`\(\frac{\sqrt{10}}{20}\)`, String.raw`\(\frac{\sqrt2}{8}\)`, "NOTA"], answer: "E",
-    solution: String.raw`Differentiate both coordinates with respect to \(t\):
+    solution: String.raw`The specified value \(6\) is the horizontal coordinate. First express the slope as a ratio of parameter rates. Provided \(dx/dt\ne0\), the chain rule \(dy/dt=(dy/dx)(dx/dt)\) lets us divide by the horizontal rate. Then solve for the time that gives the required coordinate.
+Differentiate both coordinates with respect to \(t\):
 \[\frac{dx}{dt}=2t,\qquad \frac{dy}{dt}=1,\qquad
 \frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac1{2t}.\]
 At \(x=6\), \(6=t^2+4\), so \(t=\sqrt2\), using \(t\ge0\). Thus
@@ -8776,13 +9616,19 @@ Integrating gives
 or, after multiplying by \(2\) and renaming the constant,
 \[\arctan\left(\frac{y+2}{2}\right)=2\ln|x|+c.\]
 The initial condition yields \(\arctan1=2\ln1+c\), so \(c=\pi/4\). The solution branch through \(x=1\) has \(x>0\). At \(y=-4\),
-\[-\frac\pi4=2\ln x+\frac\pi4,\qquad
-\ln x=-\frac\pi4,\qquad x=e^{-\pi/4}.\]
+\[\begin{aligned}
+&-\frac\pi4=2\ln x+\frac\pi4,\\
+&\qquad
+\ln x=-\frac\pi4,\qquad x=e^{-\pi/4}.
+\end{aligned}\]
 Hence the answer is A.
 
 The value is on the initial-value solution's actual branch: explicitly,
-\[y(x)=2\tan\left(2\ln x+\frac\pi4\right)-2,\qquad
-e^{-3\pi/8}<x<e^{\pi/8}.\]
+\[\begin{aligned}
+&y(x)=2\tan\left(2\ln x+\frac\pi4\right)-2,\\
+&\qquad
+e^{-3\pi/8}<x<e^{\pi/8}.
+\end{aligned}\]
 The value \(e^{-\pi/4}\) lies in this interval. On it \(dy/dx>0\), so the solution has a well-defined inverse. The source asks for "\(x(-4)\)" without defining that inverse notation; the question now explicitly asks for \(x\) at \(y=-4\), preserving the intended calculation.`,
   },
   {
@@ -8792,7 +9638,8 @@ The value \(e^{-\pi/4}\) lies in this interval. On it \(dy/dx>0\), so the soluti
     question: String.raw`Evaluate:
 \[\lim_{x\to4}\frac{x^3-27}{x^2+5x-24}.\]`,
     choices: [String.raw`\(-\frac{37}{28}\)`, String.raw`\(\frac{37}{12}\)`, String.raw`\(\frac94\)`, String.raw`\(\frac{27}{28}\)`, "NOTA"], answer: "B",
-    solution: String.raw`The denominator at \(x=4\) is \(16+20-24=12\ne0\). The rational function is therefore continuous at \(4\), and direct substitution gives
+    solution: String.raw`The fraction has two different potential issues. A zero in the numerator alone would give a zero value, whereas a zero in the denominator would require a separate limit analysis. Check the denominator first, then use \(4^3=64\) to evaluate the numerator as \(64-27=37\).
+The denominator at \(x=4\) is \(16+20-24=12\ne0\). The rational function is therefore continuous at \(4\), and direct substitution gives
 \[\lim_{x\to4}\frac{x^3-27}{x^2+5x-24}
 =\frac{4^3-27}{4^2+5(4)-24}=\frac{37}{12}.\]
 Hence the answer is B. The limit is not an indeterminate form, so no factoring or L'Hopital's rule is needed.`,
@@ -8808,8 +9655,10 @@ for real numbers \(a<b\). A pdf must be nonnegative and have total area \(1\).
 Suppose we consider the function \(f(x)=8x^3-3x^2+2\) defined on the real interval \([0,c]\), and \(f(x)=0\) outside that interval, as a valid probability density function. Find the value of \(c\) given that \(f(x)\) is a valid probability density function.`,
     choices: [String.raw`\(\frac18\)`, String.raw`\(\frac4{10}\)`, String.raw`\(\frac12\)`, String.raw`\(1\)`, "NOTA"], answer: "C",
     solution: String.raw`A probability density must integrate to \(1\) over its support. Thus \(c>0\) and
-\[\int_0^c(8x^3-3x^2+2)\,dx
-=\left[2x^4-x^3+2x\right]_0^c=2c^4-c^3+2c=1.\]
+\[\begin{aligned}
+&\int_0^c(8x^3-3x^2+2)\,dx\\
+&=\left[2x^4-x^3+2x\right]_0^c=2c^4-c^3+2c=1.
+\end{aligned}\]
 Factoring,
 \[2c^4-c^3+2c-1=(2c-1)(c^3+1)=0.\]
 Since \(c>0\), \(c^3+1>0\), so \(c=1/2\).
@@ -8829,11 +9678,15 @@ Suppose we consider the function \(f(x)=8x^3-3x^2+2\) defined on the real interv
     solution: String.raw`Normalization gives
 \[2c^4-c^3+2c=1,\qquad (2c-1)(c^3+1)=0.\]
 Since \(c>0\), \(c=1/2\), so the entire interval \([0,1/4]\) lies within the support. Therefore
-\[P\left(0<X\le\frac14\right)=\int_0^{1/4}(8x^3-3x^2+2)\,dx
-=\left[2x^4-x^3+2x\right]_0^{1/4}.\]
+\[\begin{aligned}
+&P\left(0<X\le\frac14\right)=\int_0^{1/4}(8x^3-3x^2+2)\,dx\\
+&=\left[2x^4-x^3+2x\right]_0^{1/4}.
+\end{aligned}\]
 Substituting the upper endpoint,
-\[2\left(\frac14\right)^4-\left(\frac14\right)^3+2\left(\frac14\right)
-=\frac1{128}-\frac1{64}+\frac12=\frac{63}{128}.\]
+\[\begin{aligned}
+&2\left(\frac14\right)^4-\left(\frac14\right)^3+2\left(\frac14\right)\\
+&=\frac1{128}-\frac1{64}+\frac12=\frac{63}{128}.
+\end{aligned}\]
 Hence the answer is D. Because \(X\) is continuous, including or excluding either endpoint does not change this probability.`,
   },
   {
@@ -8842,11 +9695,16 @@ Hence the answer is D. Because \(X\) is continuous, including or excluding eithe
     topic: "Analytic Geometry", difficulty: 1, methods: ["Tangency"],
     question: String.raw`Find the equation of the normal line to the curve \(f(x)=3x^3-10x^2\) at the point \((2,-16)\).`,
     choices: [String.raw`\(y=-4x-8\)`, String.raw`\(y=\frac x4-\frac{33}{2}\)`, String.raw`\(y=4x-24\)`, String.raw`\(y=\frac x4-\frac{31}{2}\)`, "NOTA"], answer: "B",
-    solution: String.raw`Differentiate:
-\[f'(x)=9x^2-20x,\qquad f'(2)=9(2^2)-20(2)=-4.\]
+    solution: String.raw`The derivative gives the tangent slope. A normal line goes through the same point at right angles to the tangent, so the product of their slopes must be \(-1\) when both are finite.
+Differentiate:
+\[\begin{aligned}
+&f'(x)=9x^2-20x,\\
+&\qquad f'(2)=9(2^2)-20(2)=-4.
+\end{aligned}\]
 The normal line has the negative reciprocal slope \(1/4\). It passes through \((2,-16)\), so
 \[y+16=\frac14(x-2),\qquad y=\frac x4-\frac{33}{2}.\]
-Hence the answer is B. The point does lie on the curve, since \(3(2^3)-10(2^2)=-16\).`,
+Hence the answer is B. The point does lie on the curve, since \(3(2^3)-10(2^2)=-16\).
+Expanding the line gives \(y=x/4-1/2-16\), which explains the constant \(-33/2\).`,
   },
   {
     id: 10572, number: 449, division: "Mu",
@@ -8868,9 +9726,15 @@ Hence the answer is D. The integrand is continuous on the integration interval f
     question: String.raw`Find the maximum value of the function \(f(x)=2x^3+x^2-48x-72\) on the interval \([-4,4]\).`,
     choices: [String.raw`\(27\)`, String.raw`\(0\)`, String.raw`\(-9\)`, String.raw`\(-153\)`, "NOTA"], answer: "A",
     solution: String.raw`Differentiate and factor:
-\[f'(x)=6x^2+2x-48=2(3x^2+x-24)=2(x+3)(3x-8).\]
+\[\begin{aligned}
+&f'(x)=6x^2+2x-48\\
+&=2(3x^2+x-24)=2(x+3)(3x-8).
+\end{aligned}\]
 The interior critical points are \(x=-3\) and \(x=8/3\). Since \(f\) is continuous on the closed interval, an absolute maximum occurs at a critical point or an endpoint. Evaluate all four candidates:
-\[f(-4)=8,\qquad f(-3)=27,\qquad f(8/3)=-\frac{4184}{27},\qquad f(4)=-120.\]
+\[\begin{aligned}
+&f(-4)=8,\qquad f(-3)=27,\\
+&\qquad f(8/3)=-\frac{4184}{27},\qquad f(4)=-120.
+\end{aligned}\]
 The largest value is \(27\), so the answer is A.
 
 The source correctly locates the local maximum at \(-3\), but then writes \(f(-3)=-9\), an arithmetic error. The correct value is \(27\). Checking the endpoints is also necessary to establish an absolute maximum, not merely a local one.`,
@@ -8888,9 +9752,11 @@ This identity holds throughout the entire interval of integration. Hence
 \[\int_{1/4}^{1/2}\left(\sum_{n=1}^{\infty}4x^n\right)\,dx
 =\left[-4x-4\ln(1-x)\right]_{1/4}^{1/2}.\]
 The result is
-\[(-2-4\ln(1/2))-(-1-4\ln(3/4))
-=-1+4\ln\left(\frac32\right)
-=-1+\ln\left(\frac{81}{16}\right).\]
+\[\begin{aligned}
+&(-2-4\ln(1/2))-(-1-4\ln(3/4))\\
+&=-1+4\ln\left(\frac32\right)
+=-1+\ln\left(\frac{81}{16}\right).
+\end{aligned}\]
 None of A-D equals this value, so the corrected answer is E.
 
 The source uses \(-4\ln x\) instead of \(-4\ln(1-x)\). Differentiating shows the error: the antiderivative of \(4/(1-x)\) is \(-4\ln(1-x)\). Its printed negative result is also impossible because every term in the integrand is positive on the given interval.`,
@@ -8926,8 +9792,10 @@ and \(f(2)=60\).`,
     solution: String.raw`Integrating the polynomial gives
 \[f(x)=\frac b5x^5-\frac12x^4-2x^3-6x.\]
 There is no additional constant because this is the definite integral from \(0\) to \(x\), and the antiderivative displayed vanishes at \(0\). Substitute \(x=2\):
-\[60=\frac b5(2)^5-\frac12(2)^4-2(2)^3-6(2)
-=\frac{32b}{5}-8-16-12.\]
+\[\begin{aligned}
+&60=\frac b5(2)^5-\frac12(2)^4-2(2)^3-6(2)\\
+&=\frac{32b}{5}-8-16-12.
+\end{aligned}\]
 Therefore \(96=32b/5\), so \(b=96(5/32)=15\). Hence the answer is C. The dummy variable in the defining integral is written as \(t\) to distinguish it from the upper limit \(x\).`,
   },
   {
@@ -8963,8 +9831,10 @@ Determine the value of \(\lim_{n\to\infty}(a_n)^n\).`,
     solution: String.raw`Write \(a_n=xn^2(e/10)^n\), where \(x\) is fixed. If \(x=0\), every term and every requested power is \(0\).
 
 For \(x\ne0\), observe how the values change term by term:
-\[\frac{a_{n+1}}{a_n}=\frac{(n+1)^2e}{10n^2}
-=\frac e{10}+\frac e{5n}+\frac e{10n^2}\longrightarrow\frac e{10}<1.\]
+\[\begin{aligned}
+&\frac{a_{n+1}}{a_n}=\frac{(n+1)^2e}{10n^2}\\
+&=\frac e{10}+\frac e{5n}+\frac e{10n^2}\longrightarrow\frac e{10}<1.
+\end{aligned}\]
 The same ratio holds for absolute values, so \(|a_n|\to0\). Equivalently,
 \[\ln|a_n|=\ln|x|+2\ln n+n(1-\ln10)\longrightarrow-\infty.\]
 For all sufficiently large \(n\), \(|a_n|\le1/2\). Consequently,
@@ -8981,8 +9851,11 @@ The source informally substitutes \(0\) into a varying power and cancels \(x\) i
 \[\int_0^4|x^2+4x-12|\,dx.\]`,
     choices: ["64", "32", "8", "4", "NOTA"], answer: "B",
     solution: String.raw`Factor \(x^2+4x-12=(x-2)(x+6)\). On \([0,2]\) this expression is nonpositive, and on \([2,4]\) it is nonnegative. Thus
-\[\int_0^4|x^2+4x-12|\,dx
-=-\int_0^2(x^2+4x-12)\,dx+\int_2^4(x^2+4x-12)\,dx.\]
+\[\begin{aligned}
+&\int_0^4|x^2+4x-12|\,dx\\
+&=-\int_0^2(x^2+4x-12)\,dx\\
+&+\int_2^4(x^2+4x-12)\,dx.
+\end{aligned}\]
 Using \(F(x)=x^3/3+2x^2-12x\),
 \[F(0)=0,\qquad F(2)=-\frac{40}{3},\qquad F(4)=\frac{16}{3}.\]
 The integral is
@@ -9016,9 +9889,11 @@ because \(\sin x>0\) throughout this interval.
 For four equal subintervals, the step size is
 \[h=\frac{5\pi/6-\pi/6}{4}=\frac\pi6,\qquad \frac h3=\frac\pi{18}.\]
 Let \(F(x)=\csc x\). The five nodes are \(\pi/6,\pi/3,\pi/2,2\pi/3,5\pi/6\), with function values \(2,2/\sqrt3,1,2/\sqrt3,2\). Composite Simpson's rule gives
-\[S=\frac\pi{18}\left[2+4\left(\frac2{\sqrt3}\right)+2(1)+4\left(\frac2{\sqrt3}\right)+2\right]
-=\frac\pi{18}\left(6+\frac{16}{\sqrt3}\right)
-=\frac{18+16\sqrt3}{54}\pi.\]
+\[\begin{aligned}
+&S=\frac\pi{18}\left[2+4\left(\frac2{\sqrt3}\right)+2(1)+4\left(\frac2{\sqrt3}\right)+2\right]\\
+&=\frac\pi{18}\left(6+\frac{16}{\sqrt3}\right)
+=\frac{18+16\sqrt3}{54}\pi.
+\end{aligned}\]
 This is not any of A-D, so the corrected answer is E.
 
 The source uses the entire interval width \(2\pi/3\) as its step size, forgetting to divide by four, and later loses another factor in the radical term. Both errors are corrected above. As a reasonableness check, the exact arc length is \(2\ln(2+\sqrt3)\approx2.634\), and the Simpson approximation is about \(2.659\), not the much larger printed D value.`,
@@ -9099,7 +9974,8 @@ The source's differential calculation initially has the correct \(y\,dx\) term o
     question: String.raw`Evaluate:
 \[\lim_{x\to\infty}\left(1+\frac1{10x}\right)^{5x}.\]`,
     choices: [String.raw`\(e^2\)`, String.raw`\(\sqrt e\)`, String.raw`\(e^5\)`, String.raw`\(e^{10}\)`, "NOTA"], answer: "B",
-    solution: String.raw`Set \(u=10x\), so \(u\to\infty\) and \(5x=u/2\). Then
+    solution: String.raw`The base tends to \(1\) and the exponent grows without bound. To use the limit defining \(e\), first match the exponent to the denominator of the small fraction. Here that denominator is \(10x\), twice the given exponent, so a square root will remain.
+Set \(u=10x\), so \(u\to\infty\) and \(5x=u/2\). Then
 \[\left(1+\frac1{10x}\right)^{5x}
 =\left[\left(1+\frac1u\right)^u\right]^{1/2}\longrightarrow e^{1/2}=\sqrt e.\]
 Hence the answer is B. The exponent multiplier and reciprocal coefficient combine as \(5/10=1/2\), not \(5\) or \(10\).`,
@@ -9112,9 +9988,11 @@ Hence the answer is B. The exponent multiplier and reciprocal coefficient combin
 \[\int\frac2{64+16x^2}\,dx.\]`,
     choices: [String.raw`\(\frac1{64}\arctan\left(\frac x2\right)+C\)`, String.raw`\(\frac1{16}\arctan\left(\frac x4\right)+C\)`, String.raw`\(\frac18\arctan\left(\frac x4\right)+C\)`, String.raw`\(\frac1{16}\arctan\left(\frac x2\right)+C\)`, "NOTA"], answer: "D",
     solution: String.raw`Factor the denominator and use \(u=x/2\), so \(dx=2\,du\):
-\[\int\frac2{64+16x^2}\,dx
-=\frac1{32}\int\frac{dx}{1+(x/2)^2}
-=\frac1{16}\int\frac{du}{1+u^2}.\]
+\[\begin{aligned}
+&\int\frac2{64+16x^2}\,dx\\
+&=\frac1{32}\int\frac{dx}{1+(x/2)^2}
+=\frac1{16}\int\frac{du}{1+u^2}.
+\end{aligned}\]
 The antiderivative is
 \[\frac1{16}\arctan u+C=\frac1{16}\arctan\left(\frac x2\right)+C.\]
 Hence the answer is D. Differentiating gives \((1/32)/(1+x^2/4)=2/(64+16x^2)\), confirming the factor. This is an ordinary \(u\)-substitution into an inverse-tangent antiderivative, not a trigonometric substitution.`,
@@ -9128,11 +10006,16 @@ Hence the answer is D. Differentiating gives \((1/32)/(1+x^2/4)=2/(64+16x^2)\), 
 Here \(\lceil x\rceil\) is the least integer greater than or equal to \(x\).`,
     choices: ["88", "78", "99", "57", "NOTA"], answer: "A",
     solution: String.raw`On each open interval between consecutive integers, the ceiling function is constant. It equals \(3\) on \((2,3)\), \(4\) on \((3,4)\), and \(5\) on \((4,5)\). Thus
-\[\int_2^5 2x\lceil x\rceil\,dx
-=\int_2^3 6x\,dx+\int_3^4 8x\,dx+\int_4^5 10x\,dx.\]
+\[\begin{aligned}
+&\int_2^5 2x\lceil x\rceil\,dx\\
+&=\int_2^3 6x\,dx+\int_3^4 8x\,dx+\int_4^5 10x\,dx.
+\end{aligned}\]
 Evaluating,
-\[\left[3x^2\right]_2^3+\left[4x^2\right]_3^4+\left[5x^2\right]_4^5
-=(27-12)+(64-36)+(125-80)=15+28+45=88.\]
+\[\begin{aligned}
+&\left[3x^2\right]_2^3+\left[4x^2\right]_3^4+\left[5x^2\right]_4^5\\
+&=(27-12)+(64-36)+(125-80)\\
+&=15+28+45=88.
+\end{aligned}\]
 Hence the answer is A. The ceiling takes different values at some integer endpoints, but changing a function at finitely many points does not change these integrals. The added definition distinguishes the ceiling from the floor function.`,
   },
   {
@@ -9144,11 +10027,15 @@ Hence the answer is A. The ceiling takes different values at some integer endpoi
     solution: String.raw`Both curves are positive on \([1,2]\), and
 \[h(x)-g(x)=7x-(2x^2-x)=2x(4-x)>0.\]
 The outer radius of each annular cross section is \(R=7x\), and the inner radius is \(r=2x^2-x\). Its area is \(\pi(R^2-r^2)\), not \(\pi(R-r)^2\). Therefore,
-\[V=\pi\int_1^2\left[(7x)^2-(2x^2-x)^2\right]dx
-=\pi\int_1^2(48x^2+4x^3-4x^4)\,dx.\]
+\[\begin{aligned}
+&V=\pi\int_1^2\left[(7x)^2-(2x^2-x)^2\right]dx\\
+&=\pi\int_1^2(48x^2+4x^3-4x^4)\,dx.
+\end{aligned}\]
 Integrating,
-\[V=\pi\left[16x^3+x^4-\frac45x^5\right]_1^2
-=\pi\left(\frac{592}{5}-\frac{81}{5}\right)=\frac{511\pi}{5}.\]
+\[\begin{aligned}
+&V=\pi\left[16x^3+x^4-\frac45x^5\right]_1^2\\
+&=\pi\left(\frac{592}{5}-\frac{81}{5}\right)=\frac{511\pi}{5}.
+\end{aligned}\]
 This is not among A-D, so the corrected answer is E.
 
 The source squares the difference between the two radii. That would make a disk of radius \(R-r\), whereas the rotated region is a washer with a hole. Its printed B value correctly evaluates that different, incorrect integral; it is not the volume of this solid. The interval endpoints \(x=1\) and \(x=2\) supply the remaining boundaries of the region.`,
@@ -9164,11 +10051,16 @@ at the point \(\left(\frac\pi4,\frac\pi4\right)\).`,
     solution: String.raw`First verify the point: \(\sin(\pi/4)\cos(\pi/4)=1/2\), while \(\sec(\pi/4)\csc(\pi/4)=2\), so their sum is \(5/2\).
 
 Differentiate implicitly:
-\[\cos y\cos x\,y'-\sin y\sin x
-+\sec x\tan x\csc y-\sec x\csc y\cot y\,y'=0.\]
+\[\begin{aligned}
+&\cos y\cos x\,y'-\sin y\sin x\\
+&+\sec x\tan x\csc y-\sec x\csc y\cot y\,y'=0.
+\end{aligned}\]
 At \((\pi/4,\pi/4)\), this becomes
-\[\frac12y'-\frac12+2-2y'=0,\qquad
--\frac32y'=-\frac32,\qquad y'=1.\]
+\[\begin{aligned}
+&\frac12y'-\frac12+2-2y'=0,\\
+&\qquad
+-\frac32y'=-\frac32,\qquad y'=1.
+\end{aligned}\]
 Hence the answer is D, and the coefficient of \(y'\) is nonzero, so this is a well-defined local derivative.
 
 The source's right-hand side is \(1\), but the supplied point is not on that level curve. More strongly, the original equation has no real solutions: with \(z=\sin y\cos x\ne0\), it becomes \(z+1/z=1\), or \(z^2-z+1=0\), whose discriminant is \(-3\). Replacing the constant by \(5/2\) is an explicit editorial repair that preserves the stated point, all derivative calculations, and the intended source answer; it is not the original equation.`,
@@ -9182,11 +10074,17 @@ The source's right-hand side is \(1\), but the supplied point is not on that lev
     solution: String.raw`Integrate acceleration:
 \[v(t)=\int a(t)\,dt=2t^3-6t^2+C_1.\]
 Use the specified velocity \(v(4)=14\):
-\[14=2(4)^3-6(4)^2+C_1=32+C_1,\qquad C_1=-18.\]
+\[\begin{aligned}
+&14=2(4)^3-6(4)^2+C_1=32+C_1,\\
+&\qquad C_1=-18.
+\end{aligned}\]
 Integrate again:
 \[s(t)=\frac12t^4-2t^3-18t+C_2.\]
 There is no constant term since the particle begins from the zero position: \(s(0)=0\), so \(C_2=0\). Thus
-\[s(4)=\frac12(4)^4-2(4)^3-18(4)=128-128-72=-72\text{ m}.\]
+\[\begin{aligned}
+&s(4)=\frac12(4)^4-2(4)^3-18(4)\\
+&=128-128-72=-72\text{ m}.
+\end{aligned}\]
 Hence the answer is A.
 
 The original prompt also says the particle begins "from rest," which contradicts \(v(4)=14\): rest would force \(C_1=0\), giving \(v(4)=32\), not \(14\). The phrase "from rest" is removed as an explicit repair, preserving the velocity condition and the source's working. The repaired particle starts with velocity \(-18\text{ m/s}\). The source also labels its final substitution \(s(3)\), although it substitutes \(4\); the correct label is \(s(4)\).`,
@@ -9198,14 +10096,20 @@ The original prompt also says the particle begins "from rest," which contradicts
     question: String.raw`Evaluate:
 \[\int_0^1\frac{x}{(1+x)^4}\,dx.\]`,
     choices: [String.raw`\(\frac16\)`, String.raw`\(\frac14\)`, String.raw`\(\frac1{12}\)`, String.raw`\(\frac23\)`, "NOTA"], answer: "C",
-    solution: String.raw`Let \(u=1+x\), so \(du=dx\) and \(x=u-1\). The bounds \(x=0,1\) become \(u=1,2\). Therefore,
-\[\int_0^1\frac{x}{(1+x)^4}\,dx
-=\int_1^2\frac{u-1}{u^4}\,du
-=\int_1^2(u^{-3}-u^{-4})\,du.\]
+    solution: String.raw`Choosing the whole denominator base as \(u\) lets us express the numerator as \(u-1\). Dividing each term by \(u^4\) leaves two powers that can be integrated separately. The exponents \(-3\) and \(-4\) become \(-2\) and \(-3\), respectively, with the negative divisors accounting for the signs below.
+Let \(u=1+x\), so \(du=dx\) and \(x=u-1\). The bounds \(x=0,1\) become \(u=1,2\). Therefore,
+\[\begin{aligned}
+&\int_0^1\frac{x}{(1+x)^4}\,dx
+=\int_1^2\frac{u-1}{u^4}\,du\\
+&=\int_1^2(u^{-3}-u^{-4})\,du.
+\end{aligned}\]
 Integrating,
-\[\left[-\frac12u^{-2}+\frac13u^{-3}\right]_1^2
-=\left(-\frac18+\frac1{24}\right)-\left(-\frac12+\frac13\right)
-=-\frac1{12}+\frac16=\frac1{12}.\]
+\[\begin{aligned}
+&\left[-\frac12u^{-2}+\frac13u^{-3}\right]_1^2
+=\left(-\frac18+\frac1{24}\right)\\
+&-\left(-\frac12+\frac13\right)
+=-\frac1{12}+\frac16=\frac1{12}.
+\end{aligned}\]
 Hence the answer is C.`,
   },
   {
@@ -9243,10 +10147,17 @@ The source computes the two one-sided limits correctly but then labels the answe
     topic: "Derivatives", difficulty: 1, methods: ["Product Rule"],
     question: String.raw`If \(f(x)=(x-1)(x-2)(x-3)\), evaluate \(f'(4)\).`,
     choices: ["9", "10", "11", "12", "NOTA"], answer: "C",
-    solution: String.raw`By generalized product rule,
-\[f'(x)=(x-1)(x-2)+(x-1)(x-3)+(x-2)(x-3).\]
+    solution: String.raw`Write the product as \(uvw\). Applying the ordinary product rule first to \((uv)w\) and then to \(uv\) gives \(u'vw+uv'w+uvw'\). Here \(u,v,w\) all have slope \(1\), so each contribution is the product of the other two factors.
+By generalized product rule,
+\[\begin{aligned}
+&f'(x)=(x-1)(x-2)\\
+&+(x-1)(x-3)+(x-2)(x-3).
+\end{aligned}\]
 Each term differentiates one of the three linear factors and leaves the other two unchanged. Letting \(x=4\) yields
-\[f'(4)=(3)(2)+(3)(1)+(2)(1)=6+3+2=11.\]
+\[\begin{aligned}
+&f'(4)=(3)(2)+(3)(1)+(2)(1)\\
+&=6+3+2=11.
+\end{aligned}\]
 Thus the answer is C.`,
   },
   {
@@ -9278,7 +10189,8 @@ The area is increasing at \(6\pi\text{ units}^2\) per second, giving D. The sour
     question: String.raw`Evaluate:
 \[\lim_{x\to1}\frac{x^3-3x+2}{x-1}.\]`,
     choices: ["0", "1", "2", "D.N.E", "NOTA"], answer: "A",
-    solution: String.raw`The numerator factors as \((x-1)^2(x+2)\). For \(x\ne1\),
+    solution: String.raw`Substitution gives \(1-3+2=0\) in the numerator and zero in the denominator. Dividing the cubic by \(x-1\) gives \(x^2+x-2\). Factoring this again gives \((x-1)(x+2)\), so one copy of \(x-1\) will remain after cancellation.
+The numerator factors as \((x-1)^2(x+2)\). For \(x\ne1\),
 \[\frac{x^3-3x+2}{x-1}=(x-1)(x+2).\]
 We may cancel because a limit depends on nearby points, not on the undefined quotient at \(x=1\). The remaining polynomial is continuous, so its limit is \((1-1)(1+2)=0\). Thus the answer is A.`,
   },
@@ -9288,7 +10200,8 @@ We may cancel because a limit depends on nearby points, not on the undefined quo
     topic: "Derivatives", difficulty: 2, methods: ["Product Rule", "Chain Rule"],
     question: String.raw`If \(f(x)=x\sin(\cos(x))\), find \(f'(x)\).`,
     choices: [String.raw`\(\sin(\cos x)+x\cos(\cos x)\sin x\)`, String.raw`\(\sin(\cos x)-x\cos(\cos x)\sin x\)`, String.raw`\(\sin(\cos x)+x\cos(\cos x)\)`, String.raw`\(\sin(\cos x)-x\cos(\cos x)\)`, "NOTA"], answer: "B",
-    solution: String.raw`By product rule the derivative is equal to
+    solution: String.raw`The expression combines a product and a composition. First separate the factors \(x\) and \(\sin(\cos x)\). Within the second one, the outer operation is sine and its input is itself the function \(\cos x\).
+By product rule the derivative is equal to
 \[(x)'\sin(\cos x)+x(\sin(\cos x))'.\]
 For the second factor, apply the chain rule: the derivative of sine is cosine evaluated at the inside \(\cos x\), then multiply by \((\cos x)'=-\sin x\). Hence
 \[f'(x)=\sin(\cos x)-x\cos(\cos x)\sin x.\]
@@ -9312,7 +10225,8 @@ The source labels the solution paragraph A but ends with B; the printed key and 
     topic: "Derivatives", difficulty: 2, methods: ["Absolute Value"],
     question: String.raw`If \(f(x)=|3-x|+|5+x|+|7-2x|\), find \(f'(5)\).`,
     choices: [String.raw`\(-1\)`, "1", "2", "4", "NOTA"], answer: "D",
-    solution: String.raw`For \(x=5\), \(3-x<0\), \(x+5>0\), and \(7-2x<0\). These signs hold throughout a neighborhood of \(5\), since none of the expressions is zero there. Hence, locally,
+    solution: String.raw`The expressions inside the absolute values vanish at \(3\), \(-5\), and \(7/2\). The input \(5\) is larger than all three breakpoints. Thus one linear formula applies on an entire open interval containing \(5\).
+For \(x=5\), \(3-x<0\), \(x+5>0\), and \(7-2x<0\). These signs hold throughout a neighborhood of \(5\), since none of the expressions is zero there. Hence, locally,
 \[f(x)=(x-3)+(x+5)+(2x-7)=4x-5.\]
 Therefore \(f'(5)=4\), choice D. Resolving each absolute value before differentiating prevents a missed minus sign.`,
   },
@@ -9325,7 +10239,10 @@ Therefore \(f'(5)=4\), choice D. Resolving each absolute value before differenti
     solution: String.raw`The area of a triangle with two sides and their included angle is half their product times the sine of that angle. Here
 \[A(x)=\frac12(AB)(BC)\sin B=\frac14x(1-x)^2.\]
 The source's symbols \(\frac12AC\sin(b)\) are corrected to the actual side lengths and included angle. Differentiating,
-\[A'(x)=\frac14\bigl((1-x)^2-2x(1-x)\bigr)=\frac14(1-x)(1-3x).\]
+\[\begin{aligned}
+&A'(x)=\frac14\bigl((1-x)^2-2x(1-x)\bigr)\\
+&=\frac14(1-x)(1-3x).
+\end{aligned}\]
 On \((0,1)\), the only stationary point is \(x=1/3\). The derivative is positive before this point and negative after it, proving a maximum. Its value is
 \[A(1/3)=\frac14\left(\frac13\right)\left(\frac23\right)^2=\frac1{27}.\]
 Thus the answer is A.`,
@@ -9347,7 +10264,10 @@ At an \(x\)-intercept the vertical coordinate is zero. Setting \(L=0\) gives \(5
     question: String.raw`Evaluate \(\displaystyle\int_0^1x(1-x^2)^{10}\,dx\).`,
     choices: [String.raw`\(\frac\pi2\)`, String.raw`\(\frac17\)`, String.raw`\(\frac1{22}\)`, String.raw`\(\frac1{27}\)`, "NOTA"], answer: "C",
     solution: String.raw`While trig substitution will work, simply doing the u-sub \(u=1-x^2\) is enough. Then \(du=-2x\,dx\). The bounds \(x=0,1\) become \(u=1,0\), respectively, so
-\[\int_0^1x(1-x^2)^{10}\,dx=-\frac12\int_1^0u^{10}\,du=\frac12\int_0^1u^{10}\,du.\]
+\[\begin{aligned}
+&\int_0^1x(1-x^2)^{10}\,dx\\
+&=-\frac12\int_1^0u^{10}\,du=\frac12\int_0^1u^{10}\,du.
+\end{aligned}\]
 Therefore,
 \[\frac12\left[\frac{u^{11}}{11}\right]_0^1=\frac1{22}.\]
 The answer is C. The minus sign from \(du\) cancels when reversing the transformed bounds. This method is ordinary U-Substitution, not Trigonometric Substitution.`,
@@ -9383,7 +10303,11 @@ Equating this to the specified rate \(12\pi\) yields \(r=8\), giving A. Keeping 
     question: String.raw`If \(f(x)=\sin^4(x)-\cos^4(x)\), find \(f'(x)\).`,
     choices: [String.raw`\(-2\sin x\cos x\)`, String.raw`\(2\sin(2x)\)`, String.raw`\(4(\sin^3x-\cos^3x)\)`, String.raw`\(4(\sin^3x+\cos^3x)\)`, "NOTA"], answer: "B",
     solution: String.raw`Factor the difference of squares and use the Pythagorean identity:
-\[\sin^4x-\cos^4x=(\sin^2x+\cos^2x)(\sin^2x-\cos^2x)=\sin^2x-\cos^2x=-\cos(2x).\]
+\[\begin{aligned}
+&\sin^4x-\cos^4x\\
+&=(\sin^2x+\cos^2x)(\sin^2x-\cos^2x)\\
+&=\sin^2x-\cos^2x=-\cos(2x).
+\end{aligned}\]
 The derivative is just \(2\sin(2x)\), since differentiating \(-\cos(2x)\) gives \(\sin(2x)\) times the inside derivative \(2\). Hence the answer is B. This simplification avoids separately differentiating both fourth powers.`,
   },
   {
@@ -9423,7 +10347,10 @@ Its logarithm is \(-2n\ln(1-1/n)\), which tends to \(2\), since \(\ln(1-t)/t\to-
     question: String.raw`For \(x\ge6\), define \(f'(3x^2+6)=6x^2+4\). Find \(f(3x^2+6)\), given that \(C\) is a real constant.`,
     choices: [String.raw`\(2x^3+4x+C\)`, String.raw`\(9x^4-108x^2+C\)`, String.raw`\(9x^4+12x^2+C\)`, String.raw`\(x^2-8x+C\)`, "NOTA"], answer: "C",
     solution: String.raw`Let \(F(x)=f(3x^2+6)\). The given expression is \(f'\) evaluated at \(3x^2+6\), not the derivative of the whole composition. By the chain rule,
-\[F'(x)=f'(3x^2+6)(6x)=(6x^2+4)(6x)=36x^3+24x.\]
+\[\begin{aligned}
+&F'(x)=f'(3x^2+6)(6x)\\
+&=(6x^2+4)(6x)=36x^3+24x.
+\end{aligned}\]
 Integrating on the given interval yields
 \[f(3x^2+6)=9x^4+12x^2+C,\]
 so the answer is C.
@@ -9448,7 +10375,8 @@ or \(2x-y+4=0\). The answer is B. The point and tangent slope are both defined b
     topic: "Derivatives", difficulty: 2, methods: ["Logarithmic Differentiation"],
     question: String.raw`Let \(f(x)=(\ln(x))^{e^x}\). Evaluate \(f'(e)\).`,
     choices: [String.raw`\(2e^e\)`, String.raw`\(e^{e-1}(e+1)\)`, String.raw`\(e^e\)`, String.raw`\(e^{e-1}\)`, "NOTA"], answer: "D",
-    solution: String.raw`Near \(x=e\), \(\ln x>0\), so logarithmic differentiation is valid:
+    solution: String.raw`The base \(\ln x\) happens to equal \(1\) at the evaluation point, but it varies nearby. Keep both base and exponent variable during differentiation. Taking a logarithm changes the power into a product, whose two derivative terms account for these separate changes.
+Near \(x=e\), \(\ln x>0\), so logarithmic differentiation is valid:
 \[\ln(f(x))=e^x\ln(\ln x).\]
 Implicitly differentiating yields
 \[\frac{f'(x)}{f(x)}=e^x\ln(\ln x)+e^x\frac1{\ln x}\frac1x.\]
@@ -9462,7 +10390,10 @@ At \(x=e\), \(\ln e=1\) and \(\ln1=0\), so the right side is \(e^e/e=e^{e-1}\). 
 \[f(x)=\begin{cases}6x+2,&x<2,\\24,&x=2,\\3x^2+x,&x>2.\end{cases}\]`,
     choices: ["2", "14", "24", "the limit does not exist", "NOTA"], answer: "B",
     solution: String.raw`As we approach from the left and right, the values of \(f\) approach \(14\). Specifically,
-\[\lim_{x\to2^-}f(x)=6(2)+2=14,\qquad\lim_{x\to2^+}f(x)=3(2)^2+2=14.\]
+\[\begin{aligned}
+&\lim_{x\to2^-}f(x)=6(2)+2=14,\\
+&\qquad\lim_{x\to2^+}f(x)=3(2)^2+2=14.
+\end{aligned}\]
 Since both one-sided limits exist and agree, the two-sided limit is \(14\). At \(x=2\) we have a value of \(24\), but the limit need not equal \(f(2)\): changing the value at just the approached point does not change nearby behavior. Thus the answer is B.`,
   },
   {
@@ -9476,7 +10407,10 @@ Since both one-sided limits exist and agree, the two-sided limit is \(14\). At \
 Write \(H_n=1+1/2+\cdots+1/n\). We claim
 \[\frac{d^n}{dx^n}(x^n\ln x)=n!(\ln x+H_n).\]
 For \(n=1\), the derivative of \(x\ln x\) is \(\ln x+1\). Assuming the formula at \(n\), first differentiate \(x^{n+1}\ln x\) once to get \((n+1)x^n\ln x+x^n\), then differentiate \(n\) more times. This gives
-\[(n+1)n!(\ln x+H_n)+n!=(n+1)!(\ln x+H_{n+1}).\]
+\[\begin{aligned}
+&(n+1)n!(\ln x+H_n)+n!\\
+&=(n+1)!(\ln x+H_{n+1}).
+\end{aligned}\]
 The claim follows by induction. Differentiating it once more gives
 \[\frac{d^{n+1}}{dx^{n+1}}(x^n\ln x)=\frac{n!}x,\]
 choice D.
@@ -9490,7 +10424,7 @@ The integer restriction makes derivative order and factorial meaningful. We spec
     question: String.raw`The tenth derivative, with respect to \(x\), of \(y=f(x)\) is \(-\cos x\). Which could be an expression for \(f\)?`,
     choices: [String.raw`\(-\cos x\)`, String.raw`\(\cos x\)`, String.raw`\(-\sin x\)`, String.raw`\(\sin x\)`, "NOTA"], answer: "B",
     solution: String.raw`The derivatives of cosine repeat every four steps:
-\[\cos x\ \longrightarrow\ -\sin x\ \longrightarrow\ -\cos x\ \longrightarrow\ \sin x\ \longrightarrow\ \cos x.\]
+\[\begin{aligned}&\cos x\ \longrightarrow\ -\sin x\ \longrightarrow\ -\cos x\\&\longrightarrow\ \sin x\ \longrightarrow\ \cos x.\end{aligned}\]
 Since \(10\equiv2\pmod4\), the tenth derivative of \(\cos x\) is \(-\cos x\). Hence \(f(x)=\cos x\) could be the original function, and the answer is B.
 
 The phrase "could be" matters: the original function is not uniquely determined. Adding any polynomial of degree at most \(9\) also leaves its tenth derivative unchanged. This does not prevent B from being the unique valid printed choice.`,
@@ -9532,7 +10466,10 @@ Letting \(u=-x\), reversing the transformed bounds, and using \(\cos(-u)=\cos u\
 Adding these two yields
 \[2I=\int_{-\pi/2}^{\pi/2}\cos x\left(\frac1{1+e^x}+\frac1{1+e^{-x}}\right)dx.\]
 The parenthesis is \(1\), since its second term equals \(e^x/(1+e^x)\). Hence
-\[2I=\int_{-\pi/2}^{\pi/2}\cos x\,dx=\sin(\pi/2)-\sin(-\pi/2)=2.\]
+\[\begin{aligned}
+&2I=\int_{-\pi/2}^{\pi/2}\cos x\,dx\\
+&=\sin(\pi/2)-\sin(-\pi/2)=2.
+\end{aligned}\]
 Thus \(I=1\), choice B. This is reflection symmetry of a definite integral, not the elementary interval-additivity method labeled Integral Properties.`,
   },
   {
@@ -9544,9 +10481,11 @@ Thus \(I=1\), choice B. This is reflection symmetry of a definite integral, not 
     solution: String.raw`Utilizing the Taylor series \(-\ln(1-x)=\sum_{n=1}^{\infty}x^n/n\), we make the substitution
 \[\ln(1-x^{12})=-\sum_{n=1}^{\infty}\frac{x^{12n}}n\qquad(0\le x<1).\]
 For \(0<x<1\), divide by \(x\). The negative of the integrand is a sum of nonnegative terms, so monotone convergence justifies integrating the series up to the improper endpoint:
-\[\int_0^1\frac{\ln(1-x^{12})}{x}\,dx
-=-\sum_{n=1}^{\infty}\int_0^1\frac{x^{12n-1}}n\,dx
-=-\sum_{n=1}^{\infty}\frac1{12n^2}.\]
+\[\begin{aligned}
+&\int_0^1\frac{\ln(1-x^{12})}{x}\,dx\\
+&=-\sum_{n=1}^{\infty}\int_0^1\frac{x^{12n-1}}n\,dx
+=-\sum_{n=1}^{\infty}\frac1{12n^2}.
+\end{aligned}\]
 Note that this is just the Basel summation, hence the answer is
 \[-\frac1{12}\cdot\frac{\pi^2}6=-\frac{\pi^2}{72},\]
 choice C. At \(0\), the integrand tends to \(0\) like \(-x^{11}\). At \(1\), the logarithmic singularity is integrable; the finite series sum above also proves convergence. This fills in the source's unproved exchange of summation and integration.`,
@@ -9559,13 +10498,21 @@ choice C. At \(0\), the integrand tends to \(0\) like \(-x^{11}\). At \(1\), the
 \[\int_0^1\frac{\sqrt{\sin^4(x)+4\cos^2(x)}+\sqrt{\cos^4(x)+4\sin^2(x)}}{\sqrt{1-x^2}}\,dx.\]`,
     choices: ["0", String.raw`\(\frac\pi2\)`, String.raw`\(\pi\)`, String.raw`\(\frac{3\pi}2\)`, "NOTA"], answer: "D",
     solution: String.raw`First, note that
-\[\sin^4x+4\cos^2x=\sin^4x-4\sin^2x+4=(\sin^2x-2)^2,\]
+\[\begin{aligned}
+&\sin^4x+4\cos^2x\\
+&=\sin^4x-4\sin^2x+4=(\sin^2x-2)^2,
+\end{aligned}\]
 and similarly \(\cos^4x+4\sin^2x=(\cos^2x-2)^2\). Taking square roots requires absolute values. Since \(0\le\sin^2x,\cos^2x\le1\),
-\[\sqrt{(\sin^2x-2)^2}=2-\sin^2x,\qquad
-\sqrt{(\cos^2x-2)^2}=2-\cos^2x.\]
+\[\begin{aligned}
+&\sqrt{(\sin^2x-2)^2}=2-\sin^2x,\\
+&\qquad
+\sqrt{(\cos^2x-2)^2}=2-\cos^2x.
+\end{aligned}\]
 Their sum is \(4-(\sin^2x+\cos^2x)=3\), not \(1\). Hence, treating the upper endpoint as improper,
-\[\lim_{b\to1^-}3\int_0^b\frac{dx}{\sqrt{1-x^2}}
-=3\lim_{b\to1^-}(\arcsin b-\arcsin0)=\frac{3\pi}2.\]
+\[\begin{aligned}
+&\lim_{b\to1^-}3\int_0^b\frac{dx}{\sqrt{1-x^2}}\\
+&=3\lim_{b\to1^-}(\arcsin b-\arcsin0)=\frac{3\pi}2.
+\end{aligned}\]
 The answer is D, agreeing with the errata. The source's simplification to \(1\) misses the signs introduced by the square roots and is the reason its original B is incorrect.`,
   },
   {
@@ -9604,7 +10551,8 @@ The other functions are continuous on this whole interval: \(x+1>0\) for the log
     topic: "Derivatives", difficulty: 1, methods: ["Chain Rule"],
     question: String.raw`Let \(f(x)=\ln(e^x+1)\). Which of the following is equal to \(f'(x)\)?`,
     choices: ["1", String.raw`\(\frac1{e^x+1}\)`, "0", String.raw`\(\frac{e^x}{e^x+1}\)`, "NOTA"], answer: "D",
-    solution: String.raw`Using the Chain Rule,
+    solution: String.raw`One way to track the two layers is to let \(u=e^x+1\). Then \(d(\ln u)/du=1/u\) and \(du/dx=e^x+0\). Multiply these rates because a change in \(x\) acts on the logarithm through \(u\).
+Using the Chain Rule,
 \[f'(x)=\frac1{e^x+1}\cdot e^x=\frac{e^x}{e^x+1}.\]
 The outer logarithm contributes the reciprocal of its input, while the inside \(e^x+1\) has derivative \(e^x\). Since the inside is positive for every real \(x\), the calculation is valid everywhere. The answer is D.`,
   },
@@ -9671,9 +10619,11 @@ The answer is B. The added clarification rules out the uninformative stationary 
     topic: "Derivatives", difficulty: 2, methods: ["Quotient Rule"],
     question: String.raw`How many points on the graph of \(f(x)=x/(x-2)\) have an instantaneous slope equal to \(-2\)?`,
     choices: ["0", "1", "2", "3", "NOTA"], answer: "C",
-    solution: String.raw`For \(f(x)=x/(x-2)\),
+    solution: String.raw`The requested slope is a derivative value, so solve \(f'(x)=-2\) on the domain \(x\ne2\). The square in the derivative allows two inputs on opposite sides of the excluded value to have the same slope.
+For \(f(x)=x/(x-2)\),
 \[f'(x)=\frac{(x-2)-x}{(x-2)^2}=-\frac2{(x-2)^2}\]
-by the Quotient Rule. Setting this equal to \(-2\) requires \((x-2)^2=1\), so \(x=2\pm1=3\) or \(1\). Both values belong to the domain, since neither is \(2\), and they give two distinct points on \(f\) with this slope. Thus the answer is C.`,
+by the Quotient Rule. Setting this equal to \(-2\) requires \((x-2)^2=1\), so \(x=2\pm1=3\) or \(1\). Both values belong to the domain, since neither is \(2\), and they give two distinct points on \(f\) with this slope. Thus the answer is C.
+Substitution into the original function gives the points \((1,-1)\) and \((3,3)\).`,
   },
   {
     id: 10630, number: 507, division: "Mu",
@@ -9803,7 +10753,10 @@ Thus III diverges. The correct combination, I and II only, is missing from A-D, 
     question: String.raw`Which correctly describes the Riemann Sum \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\left(3+\frac{4k}{n}\right)\left(\frac4n\right)\)?`,
     choices: [String.raw`The sum is equivalent to \(\int_3^7x\,dx=4\).`, String.raw`The sum is equivalent to \(\int_3^7x\,dx=20\).`, String.raw`The sum is equivalent to \(\int_0^4x\,dx=8\).`, String.raw`The sum is equivalent to \(\int_0^4(3+x)\,dx=32\).`, "NOTA"], answer: "B",
     solution: String.raw`The Riemann sum represents the right sum approximation with \(\Delta x=4/n\), so the interval has width \(4\). The factor \(3+4k/n\) is the right endpoint starting at \(3\); the sampled function is \(f(x)=x\). Therefore,
-\[\lim_{n\to\infty}\sum_{k=1}^n\left(3+\frac{4k}{n}\right)\frac4n=\int_3^7x\,dx=\frac{7^2}2-\frac{3^2}2=20.\]
+\[\begin{aligned}
+&\lim_{n\to\infty}\sum_{k=1}^n\left(3+\frac{4k}{n}\right)\frac4n\\
+&=\int_3^7x\,dx=\frac{7^2}2-\frac{3^2}2=20.
+\end{aligned}\]
 The answer is B. A shifted description \(\int_0^4(3+x)\,dx\) is also valid, but it equals \(20\), not the \(32\) printed in D. The full statement in a choice must be correct.`,
   },
   {
@@ -9832,7 +10785,8 @@ Since \(f\) is strictly decreasing, a left approximation is an overestimate: eac
     topic: "Derivatives", difficulty: 2, methods: ["Product Rule"], illustration: marchRegional2024Table,
     question: String.raw`Use the table for strictly decreasing, differentiable function \(f\). If \(p(x)=xf(x)\), what is the slope of the normal line to \(p\) at \(x=2\)?`,
     choices: [String.raw`\(-4\)`, String.raw`\(-\frac14\)`, String.raw`\(\frac14\)`, "4", "NOTA"], answer: "B",
-    solution: String.raw`For \(p(x)=xf(x)\), \(p'(x)=f(x)+xf'(x)\) by the Product Rule. When \(x=2\),
+    solution: String.raw`The product \(xf(x)\) can change because \(x\) changes, because \(f(x)\) changes, or both. At \(x=2\), the derivative of the first factor contributes \(1\cdot16\), while differentiating the other factor contributes \(2\cdot(-6)\). Adding gives the slope along the graph.
+For \(p(x)=xf(x)\), \(p'(x)=f(x)+xf'(x)\) by the Product Rule. When \(x=2\),
 \[p'(2)=f(2)+2f'(2)=16+2(-6)=4.\]
 This is the tangent slope. The normal line is perpendicular to the tangent, so its slope is the opposite reciprocal, \(-1/4\), giving B. The tangent slope is nonzero, so this reciprocal is defined.`,
   },
@@ -9843,10 +10797,13 @@ This is the tangent slope. The normal line is perpendicular to the tangent, so i
     question: String.raw`Use the table for strictly decreasing, differentiable function \(f\). On which of the following open intervals does applying the Mean Value Theorem to \(f\) on the corresponding closed interval, using its tabulated endpoint values, directly guarantee a \(c\) such that \(f'(c)=-3\)?`,
     choices: [String.raw`\((2,6)\)`, String.raw`\((2,8)\)`, String.raw`\((0,4)\)`, String.raw`\((6,8)\)`, "NOTA"], answer: "C",
     solution: String.raw`Check the average rate of change of \(f\) on each provided interval. In order A-D, the secant slopes are
-\[\frac{2-16}{6-2}=-\frac72,\qquad
-\frac{0-16}{8-2}=-\frac83,\qquad
+\[\begin{aligned}
+&\frac{2-16}{6-2}=-\frac72,\qquad
+\frac{0-16}{8-2}=-\frac83,\\
+&\qquad
 \frac{8-20}{4-0}=-3,\qquad
-\frac{0-2}{8-6}=-1.\]
+\frac{0-2}{8-6}=-1.
+\end{aligned}\]
 Since \(f\) is differentiable, it is continuous, so the Mean Value Theorem applies on each corresponding closed interval. On \((0,4)\), the theorem directly guarantees a value \(c\) with \(f'(c)=-3\). Thus C is the unique answer to the clarified prompt.
 
 The original asks only where such a \(c\) must exist, which also makes A and B true: derivatives have the intermediate value property even without continuous derivatives. Here \(f'(2)=-6\) and \(f'(6)=-2\) straddle \(-3\), so there is such a point in \((2,6)\), and hence in \((2,8)\). It is not valid to reject those intervals merely because their secant slopes differ from \(-3\). Specifying the direct endpoint-value MVT conclusion repairs the ambiguity while preserving the intended C and all choices.`,
@@ -9858,8 +10815,10 @@ The original asks only where such a \(c\) must exist, which also makes A and B t
     question: String.raw`The base of a solid is the region bounded by the \(x\)-axis and the graph \(y=\sqrt{4-x^2}\). Each cross-section perpendicular to the \(x\)-axis is a square. What is the volume of this solid?`,
     choices: [String.raw`\(\frac{16}3\)`, String.raw`\(\frac{32}3\)`, String.raw`\(\frac{32\pi}3\)`, String.raw`\(\frac{64}3\)`, "NOTA"], answer: "B",
     solution: String.raw`The square at a fixed \(x\) has side length equal to the vertical span of the base, \(\sqrt{4-x^2}\). Its area is therefore \((\sqrt{4-x^2})^2=4-x^2\). The base extends from \(-2\) to \(2\), so the volume is
-\[\int_{-2}^2(4-x^2)\,dx=2\int_0^2(4-x^2)\,dx
-=2\left[4x-\frac{x^3}3\right]_0^2=\frac{32}3.\]
+\[\begin{aligned}
+&\int_{-2}^2(4-x^2)\,dx=2\int_0^2(4-x^2)\,dx\\
+&=2\left[4x-\frac{x^3}3\right]_0^2=\frac{32}3.
+\end{aligned}\]
 Thus B. There is no factor of \(\pi\): the perpendicular cross-sections are squares, not circular disks.`,
   },
   {
@@ -9879,8 +10838,10 @@ Which of the limits above evaluate to \(0\)?`,
 I. For \(x\ne0\), \(-1\le\cos(1/x^2)\le1\), so \(-x^2\le x^2\cos(1/x^2)\le x^2\). Taking limits gives \(0\) by the Squeeze Theorem.
 
 II. For sufficiently large \(x\), cancel the common nonzero factors:
-\[\frac{2x^2(1-x)^3(1+x)}{x(1+x)^2(1-x)^4}
-=\frac{2x}{(1+x)(1-x)}=\frac{2x}{1-x^2}\longrightarrow0.\]
+\[\begin{aligned}
+&\frac{2x^2(1-x)^3(1+x)}{x(1+x)^2(1-x)^4}\\
+&=\frac{2x}{(1+x)(1-x)}=\frac{2x}{1-x^2}\longrightarrow0.
+\end{aligned}\]
 Equivalently, the printed numerator has degree \(6\) and denominator degree \(7\), not equal degrees as the source claims. Its value \(-2\) is incorrect.
 
 III. Divide numerator and denominator by \(e^x\):
@@ -9910,11 +10871,17 @@ These conditions are also sufficient: with \(a=1\), the right difference quotien
 where \(a\) and \(b\) are real constants. What is the value of \(\displaystyle\int_{-1}^{\pi}f(x)\,dx\)?`,
     choices: [String.raw`\(\frac{1+3\pi}3\)`, String.raw`\(\frac{1-3\pi}3\)`, String.raw`\(\frac{1+\pi}3\)`, String.raw`\(\frac{1+2\pi}2\)`, "NOTA"], answer: "A",
     solution: String.raw`Differentiability at the joining point first forces continuity, \(1=a\), and then equality of the left and right derivatives, \(2=b\). Thus
-\[\int_{-1}^{\pi}f(x)\,dx=\int_{-1}^0(x+1)^2\,dx+\int_0^{\pi}(\sin(2x)+1)\,dx.\]
+\[\begin{aligned}
+&\int_{-1}^{\pi}f(x)\,dx\\
+&=\int_{-1}^0(x+1)^2\,dx+\int_0^{\pi}(\sin(2x)+1)\,dx.
+\end{aligned}\]
 The first integral evaluates to
 \[\left[\frac{(x+1)^3}3\right]_{-1}^0=\frac13.\]
 The second is
-\[\left[-\frac12\cos(2x)+x\right]_0^{\pi}=\left(-\frac12+\pi\right)-\left(-\frac12\right)=\pi.\]
+\[\begin{aligned}
+&\left[-\frac12\cos(2x)+x\right]_0^{\pi}\\
+&=\left(-\frac12+\pi\right)-\left(-\frac12\right)=\pi.
+\end{aligned}\]
 The sum is \(1/3+\pi=(1+3\pi)/3\), giving A. Repeating the shared differentiability conditions makes this question self-contained instead of relying on an answer to the previous item.`,
   },
   {
@@ -9969,7 +10936,8 @@ The source's final \(60\)th-degree term has a minus sign inconsistent with its o
     topic: "Limits", difficulty: 1, methods: [],
     question: String.raw`Evaluate \(\displaystyle\lim_{n\to\infty}\left(1-\frac1n\right)\).`,
     choices: [String.raw`\(-1\)`, "0", "1", "DNE", "NOTA"], answer: "C",
-    solution: String.raw`As \(n\to\infty\), \(1/n\to0\). By the subtraction rule for limits,
+    solution: String.raw`The distance between \(1-1/n\) and \(1\) is exactly \(1/n\). For any tolerance \(\varepsilon>0\), taking \(n>1/\varepsilon\) makes this distance less than \(\varepsilon\). The terms approach \(1\) from below.
+As \(n\to\infty\), \(1/n\to0\). By the subtraction rule for limits,
 \[\lim_{n\to\infty}\left(1-\frac1n\right)=1-0=1.\]
 Thus the answer is C. There is no exponent \(n\) on the parentheses, so this is not the exponential limit \((1-1/n)^n\to e^{-1}\).`,
   },
@@ -9979,7 +10947,8 @@ Thus the answer is C. There is no exponent \(n\) on the parentheses, so this is 
     topic: "Indefinite Integrals", difficulty: 1, methods: [],
     question: String.raw`Which of the following is an antiderivative of \(\sin x\)?`,
     choices: [String.raw`\(\sin x\)`, String.raw`\(-\sin x\)`, String.raw`\(\cos x\)`, String.raw`\(-\cos x\)`, "NOTA"], answer: "D",
-    solution: String.raw`An antiderivative is a function whose derivative equals the given integrand. Since
+    solution: String.raw`Start with the identity \((\cos x)'=-\sin x\). To produce positive sine, multiply cosine by \(-1\). Differentiation keeps that constant multiplier and the two negatives cancel.
+An antiderivative is a function whose derivative equals the given integrand. Since
 \[\frac{d}{dx}(-\cos x)=\sin x,\]
 \(-\cos x\) is an antiderivative, giving D. The full family is \(-\cos x+C\), but the question asks for one member, so the choice with \(C=0\) is sufficient.`,
   },
@@ -9989,8 +10958,12 @@ Thus the answer is C. There is no exponent \(n\) on the parentheses, so this is 
     topic: "Derivatives", difficulty: 1, methods: ["Chain Rule"],
     question: String.raw`Find \(f'(x)\) if \(f(x)=\sqrt{x^2-x+1}\).`,
     choices: [String.raw`\(\frac{x-1}{\sqrt{x^2-x+1}}\)`, String.raw`\(\frac{2x-1}{2\sqrt{x^2-x+1}}\)`, String.raw`\(\frac{2x}{\sqrt{x^2-x+1}}\)`, String.raw`\(\frac{x-1}{2\sqrt{x^2-x+1}}\)`, "NOTA"], answer: "B",
-    solution: String.raw`Write \(f(x)=(x^2-x+1)^{1/2}\). The Chain Rule gives
-\[f'(x)=\frac12(x^2-x+1)^{-1/2}(2x-1)=\frac{2x-1}{2\sqrt{x^2-x+1}}.\]
+    solution: String.raw`Take the square root as the outer operation. Its derivative at a positive input \(u\) is \(1/(2\sqrt u)\). The inner expression \(u=x^2-x+1\) changes at rate \(2x-1\), so this factor must multiply the outer derivative.
+Write \(f(x)=(x^2-x+1)^{1/2}\). The Chain Rule gives
+\[\begin{aligned}
+&f'(x)=\frac12(x^2-x+1)^{-1/2}(2x-1)\\
+&=\frac{2x-1}{2\sqrt{x^2-x+1}}.
+\end{aligned}\]
 This is B. The expression under the root is \((x-1/2)^2+3/4>0\) for every real \(x\), so the denominator never vanishes and the derivative is valid everywhere.`,
   },
   {
@@ -9999,7 +10972,8 @@ This is B. The expression under the root is \((x-1/2)^2+3/4>0\) for every real \
     topic: "Rate of Change", difficulty: 2, methods: [],
     question: String.raw`The height (in feet) of a stone dropped from a bridge \(64\) feet above a river at \(t=0\) seconds is given by \(s(t)=-16t^2+64\). Find the speed of the stone when it hits the water.`,
     choices: ["64 ft/s", "-64 ft/s", "0 ft/s", "32 ft/s", "NOTA"], answer: "A",
-    solution: String.raw`The rock hits the water when \(s(t)=0\) and \(t>0\). Thus
+    solution: String.raw`The function \(s\) measures height above the water, so impact corresponds to a height of zero. Solving \(16t^2=64\) gives \(t^2=4\) and algebraic roots \(\pm2\). Only the positive time describes the fall after release.
+The rock hits the water when \(s(t)=0\) and \(t>0\). Thus
 \[-16t^2+64=0\quad\Longrightarrow\quad t=2.\]
 Next, compute the velocity \(v(t)=s'(t)=-32t\) and the speed \(|v(t)|\) at \(t=2\). The velocity is \(v(2)=-64\text{ ft/s}\), so the speed is \(|v(2)|=64\text{ ft/s}\), choice A. The negative velocity indicates downward motion; speed is nonnegative.`,
   },
@@ -10009,7 +10983,8 @@ Next, compute the velocity \(v(t)=s'(t)=-32t\) and the speed \(|v(t)|\) at \(t=2
     topic: "Derivatives", difficulty: 2, methods: ["Chain Rule"], illustration: nsuMarchStatewide2024Table,
     question: String.raw`Use the table of function and derivative values. Let \(h(x)=f(g(x))\). Find \(h'(2)\).`,
     choices: ["2", "25", "-10", "-100", "NOTA"], answer: "D",
-    solution: String.raw`By the Chain Rule,
+    solution: String.raw`Start with the \(x=2\) column. Two entries matter there. The value of \(g\) determines the next column to visit, while the slope of \(g\) supplies the inner rate that multiplies the outside derivative.
+By the Chain Rule,
 \[h'(2)=f'(g(2))g'(2).\]
 The table gives \(g(2)=5\) and \(g'(2)=10\). The outside derivative must therefore be evaluated at \(5\), where \(f'(5)=-10\). Hence
 \[h'(2)=f'(5)\cdot10=-10\cdot10=-100,\]
@@ -10021,11 +10996,13 @@ choice D. Using \(f'(2)\) would miss the composition's inside value.`,
     topic: "Derivatives", difficulty: 2, methods: ["Product Rule"], illustration: nsuMarchStatewide2024Table,
     question: String.raw`Use the table of function and derivative values. Let \(p(x)=f(x)g(x)\). Find \(p'(4)\).`,
     choices: ["5", "-9", "0", "-15", "NOTA"], answer: "B",
-    solution: String.raw`By the Product Rule,
+    solution: String.raw`For a product the two functions share the same input. Stay in the \(x=4\) column for all four lookups, pairing the slope of each factor with the value of the other.
+By the Product Rule,
 \[p'(4)=f'(4)g(4)+f(4)g'(4).\]
 The table gives \(f'(4)=-8\), \(g(4)=3\), \(f(4)=1\), and \(g'(4)=15\). Substituting,
 \[p'(4)=-8\cdot3+1\cdot15=-24+15=-9.\]
-Thus B. Differentiating a product requires both terms; multiplying just the two derivatives would not be the Product Rule.`,
+Thus B. Differentiating a product requires both terms; multiplying just the two derivatives would not be the Product Rule.
+The negative contribution has magnitude \(24\), larger than the positive contribution \(15\), which explains the negative result.`,
   },
   {
     id: 10658, number: 535, division: "Mu",
@@ -10088,8 +11065,10 @@ The answer is C. The given rate is the rate of change of the straight-line dista
     solution: String.raw`The curves intersect when \(4-2\cos\theta=6+2\cos\theta\), or \(\cos\theta=-1/2\). Thus the relevant angles are \(2\pi/3\) and \(4\pi/3\). Both radii are positive for all angles, and the first curve is outside the second exactly between these angles.
 
 The area is therefore
-\[\frac12\int_{2\pi/3}^{4\pi/3}\bigl((4-2\cos\theta)^2-(6+2\cos\theta)^2\bigr)\,d\theta
-=\int_{2\pi/3}^{4\pi/3}(-10-20\cos\theta)\,d\theta.\]
+\[\begin{aligned}
+&\frac12\int_{2\pi/3}^{4\pi/3}\bigl((4-2\cos\theta)^2-(6+2\cos\theta)^2\bigr)\,d\theta\\
+&=\int_{2\pi/3}^{4\pi/3}(-10-20\cos\theta)\,d\theta.
+\end{aligned}\]
 Evaluating gives
 \[[-10\theta-20\sin\theta]_{2\pi/3}^{4\pi/3}=20\sqrt3-\frac{20\pi}3.\]
 Hence \(A=20\), \(B=3\), \(C=20/3\), and \(ABC=400\), choice A. The source omits the necessary factor \(1/2\) in its polar-area setup but gives the value obtained with that factor. The coefficient domains in the prompt make the requested representation precise; \(C\) is rational, not necessarily an integer.`,
@@ -10103,8 +11082,11 @@ Hence \(A=20\), \(B=3\), \(C=20/3\), and \(ABC=400\), choice A. The source omits
     solution: String.raw`Let \(I=\int_{-24}^{24}f(x)/g(x)\,dx\). Make the substitution \(u=-x\); the reversed bounds cancel the negative differential, so
 \[I=\int_{-24}^{24}\frac{f(-x)}{g(-x)}\,dx.\]
 Using the two given identities,
-\[\frac{f(-x)}{g(-x)}=\frac{g(x)-1}{g(-x)}=(g(x)-1)\frac{f(x)}{g(x)}
-=f(x)-\frac{f(x)}{g(x)}.\]
+\[\begin{aligned}
+&\frac{f(-x)}{g(-x)}=\frac{g(x)-1}{g(-x)}\\
+&=(g(x)-1)\frac{f(x)}{g(x)}
+=f(x)-\frac{f(x)}{g(x)}.
+\end{aligned}\]
 Therefore \(I=48-I\), giving \(2I=48\) and \(I=24\), choice C. The source's last line replaces the supplied integral \(48\) by \(24\), incorrectly halving the answer again.
 
 As an independent check, the pointwise conditions force \(f(x)=1\) and \(g(x)=2\). Indeed \(f(x)f(-x)=1\), \(g(x)=1+1/f(x)\), and \(g(-x)=1+f(x)\), so the ratio identity also gives \(f(x)=1/f(x)\). Positivity forces \(f=1\). The desired integral is then \(48\cdot(1/2)=24\).`,
@@ -10115,7 +11097,8 @@ As an independent check, the pointwise conditions force \(f(x)=1\) and \(g(x)=2\
     topic: "Derivatives", difficulty: 2, methods: ["Logarithmic Differentiation"],
     question: String.raw`Find the derivative of \(y=x^x\) with respect to \(x\), for \(x>0\).`,
     choices: [String.raw`\(x^{x-1}\)`, String.raw`\(x^{\ln x+1}\)`, String.raw`\(x^x(\ln x+1)\)`, String.raw`\(x^x\ln x\)`, "NOTA"], answer: "C",
-    solution: String.raw`Since \(x>0\), \(y=x^x>0\), so take natural logarithms:
+    solution: String.raw`Logarithms convert the exponent into a multiplier, making both occurrences of \(x\) accessible to differentiation. In the step \(\frac{d}{dx}\ln y=y'/y\), the factor \(y'\) appears because \(y\) is itself a function of \(x\).
+Since \(x>0\), \(y=x^x>0\), so take natural logarithms:
 \[\ln y=x\ln x.\]
 Differentiate using the Product Rule on the right:
 \[\frac{y'}y=\ln x+x\frac1x=\ln x+1.\]
@@ -10167,10 +11150,15 @@ Factoring the absolute value gives \(4900=2^2\cdot5^2\cdot7^2\). Its largest pri
     solution: String.raw`First, \(f(x)=0\) satisfies the equation and contributes zero to the final sum. A constant or linear polynomial has \(f''=0\), so the equation forces it to be identically zero. For a nonzero polynomial of degree \(n\ge2\), the left side has degree \(n\), and the right side has degree \((n-1)+(n-2)=2n-3\). Thus \(n=3\).
 
 Write \(f(x)=ax^3+bx^2+cx+d\), with \(a\ne0\). Then
-\[8ax^3+4bx^2+2cx+d
-=(3ax^2+2bx+c)(6ax+2b).\]
+\[\begin{aligned}
+&8ax^3+4bx^2+2cx+d\\
+&=(3ax^2+2bx+c)(6ax+2b).
+\end{aligned}\]
 Equating coefficients gives
-\[8a=18a^2,\quad4b=18ab,\quad2c=6ac+4b^2,\quad d=2bc.\]
+\[\begin{aligned}
+&8a=18a^2,\quad4b=18ab,\\
+&\quad2c=6ac+4b^2,\quad d=2bc.
+\end{aligned}\]
 The first equation gives \(a=4/9\). The second becomes \(4b=8b\), so \(b=0\); the third becomes \(2c=(8/3)c\), so \(c=0\), and then \(d=0\). Thus the only nonzero solution is \(f(x)=4x^3/9\), giving \(f(3)=12\). Including the zero solution yields the sum \(12\), choice C. Substitution verifies both solutions, and the degree argument rules out all others.`,
   },
   {
@@ -10194,7 +11182,10 @@ Both signs do satisfy the original equation: \(2024+\int_0^x2C^2e^{2t}\,dt=C^2e^
     question: String.raw`Find values of \(a\) and \(b\) such that the function \(f(x)=(ax+b)/(x^2-1)\) has a local extreme value of \(1\) at \(x=3\).`,
     choices: [String.raw`\(a=-6\) and \(b=26\)`, String.raw`\(a=1\) and \(b=1\)`, String.raw`\(a=6\) and \(b=-10\)`, "no real values of a and b make the statement true", "NOTA"], answer: "C",
     solution: String.raw`The value condition is \(f(3)=1\), giving \(3a+b=8\). Since \(3\) is an interior point of the domain, a local extremum also requires \(f'(3)=0\). By the Quotient Rule,
-\[f'(x)=\frac{a(x^2-1)-2x(ax+b)}{(x^2-1)^2}=\frac{-ax^2-2bx-a}{(x^2-1)^2}.\]
+\[\begin{aligned}
+&f'(x)=\frac{a(x^2-1)-2x(ax+b)}{(x^2-1)^2}\\
+&=\frac{-ax^2-2bx-a}{(x^2-1)^2}.
+\end{aligned}\]
 Thus \(-10a-6b=0\). Solving this together with \(3a+b=8\) gives \(a=6\), \(b=-10\), choice C.
 
 These necessary conditions are sufficient here. With these parameters the numerator of \(f'\) is \(N(x)=-6x^2+20x-6\). Since \(N(3)=0\), differentiating the quotient at \(3\) gives \(f''(3)=N'(3)/(3^2-1)^2=-16/64=-1/4<0\). Therefore a local maximum really occurs. The source's general second-derivative numerator incorrectly differentiates \(-2bx\) as \(-2bx\), rather than \(-2b\); the calculation above avoids that typo.`,
@@ -10205,9 +11196,11 @@ These necessary conditions are sufficient here. With these parameters the numera
     topic: "Optimization", difficulty: 2, methods: ["Second Derivative Test"],
     question: String.raw`The function \(f(x)=(ax+b)/(x^2-1)\) has a local extreme value of \(1\) at \(x=3\). Is this extreme value a local maximum or a local minimum?`,
     choices: ["local maximum", "local minimum", "not a local maximum nor a local minimum", "cannot be determined", "NOTA"], answer: "A",
-    solution: String.raw`The conditions \(f(3)=1\) and \(f'(3)=0\) give \(3a+b=8\) and \(-10a-6b=0\), so \(a=6\) and \(b=-10\). For these parameters,
+    solution: String.raw`For \(f(x)=(ax+b)/(x^2-1)\), the derivative has numerator \(a(x^2-1)-2x(ax+b)=-ax^2-2bx-a\). At \(x=3\) the denominator of \(f\) is \(8\) and this derivative numerator becomes \(-10a-6b\). Eliminating \(b\) using \(b=8-3a\) gives \(8a=48\).
+The conditions \(f(3)=1\) and \(f'(3)=0\) give \(3a+b=8\) and \(-10a-6b=0\), so \(a=6\) and \(b=-10\). For these parameters,
 \[f'(x)=\frac{-6x^2+20x-6}{(x^2-1)^2}.\]
-At \(3\) the numerator vanishes, and its derivative is \(-12(3)+20=-16\). Thus \(f''(3)=-16/64=-1/4<0\). By the Second Derivative Test, \((3,f(3))=(3,1)\) is a local maximum, giving A. The prompt repeats the previous item's conditions so the question is independently usable in the bank.`,
+At \(3\) the numerator vanishes, and its derivative is \(-12(3)+20=-16\). Thus \(f''(3)=-16/64=-1/4<0\). By the Second Derivative Test, \((3,f(3))=(3,1)\) is a local maximum, giving A. The prompt repeats the previous item's conditions so the question is independently usable in the bank.
+When differentiating \(f'\) at \(3\), the term involving the derivative of its denominator vanishes because the numerator of \(f'\) is zero there.`,
   },
   {
     id: 10673, number: 550, division: "Mu",
@@ -10302,7 +11295,10 @@ because \(|\sin u-\sin v|\le|u-v|\). The comparison error is absolutely integrab
 For the lower endpoint use \(u=a/x\). A finite lower piece transforms as
 \[\int_{\varepsilon}^bF(x)\,dx=-\int_{a/b}^{a/\varepsilon}F(u)\,du.\]
 Since the transformed upper tail converges, the lower-endpoint limit exists separately as well. We can now apply the same substitution to the convergent integral over \((0,\infty)\):
-\[J=\int_0^{\infty}\frac{\sin(a/u-u)}u\,du=-\int_0^{\infty}\frac{\sin(u-a/u)}u\,du=-J.\]
+\[\begin{aligned}
+&J=\int_0^{\infty}\frac{\sin(a/u-u)}u\,du\\
+&=-\int_0^{\infty}\frac{\sin(u-a/u)}u\,du=-J.
+\end{aligned}\]
 Therefore \(J=0\), so the full integral is \(0\), absent from A-D, giving E.
 
 The source states the final value without showing the substitution or endpoint justification. The scaled reciprocal \(u=2024/x\) supplies both; alternatively first rescale \(x=\sqrt{2024}\,t\), then use \(t\mapsto1/t\). This establishes an ordinary improper value, not merely a principal value.`,

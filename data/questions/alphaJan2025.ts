@@ -12,7 +12,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`What is \(f(\frac\pi3)\) if \(f(x)=\cos(2x)\)?`,
     choices: [String.raw`\(-\frac12\)`, String.raw`\(\frac12\)`, String.raw`\(\frac{\sqrt3}2\)`, String.raw`\(-\frac{\sqrt3}2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`\(f(\frac\pi3)=\cos(\frac{2\pi}3)=-\frac12\).`,
+    solution: String.raw`Substitute \(\pi/3\) for the input before evaluating cosine. Doubling gives \(2\pi/3\), or \(120^\circ\), in Quadrant II. Its reference angle is \(\pi/3\), where cosine has magnitude \(1/2\). The horizontal coordinate is negative in this quadrant.
+\(f(\frac\pi3)=\cos(\frac{2\pi}3)=-\frac12\).`,
   },
   {
     id: 20392,
@@ -25,7 +26,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Which of the following equations defines \(y\) as a function of \(x\)?`,
     choices: [String.raw`\(x^2+y^3=3\)`, String.raw`\(x^3+y^2=3\)`, String.raw`\(x^2+y^2=3x\)`, String.raw`\(x^2+y^4=3x\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Write \(x^2+y^3=3\) as \(y=(3-x^2)^{1/3}\), which defines \(y\) as a function of \(x\). For each of the other equations, \(x=1\) gives two different real values of \(y\).`,
+    solution: String.raw`Write \(x^2+y^3=3\) as \(y=(3-x^2)^{1/3}\), which defines \(y\) as a function of \(x\). For each of the other equations, \(x=1\) gives two different real values of \(y\).
+Specifically, B and C both give \(y^2=2\) at \(x=1\), and D gives \(y^4=2\). Each allows both a positive and a negative value. In A every real number has exactly one real cube root.`,
   },
   {
     id: 20393,
@@ -38,7 +40,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Which of the following is an identity for all \(x\), where defined?`,
     choices: [String.raw`\(1-\sin x=\cos x\)`, String.raw`\(1+\sec^2 x=\tan^2 x\)`, String.raw`\(\csc^2 x-\cot^2 x=1\)`, String.raw`\(\cos^2 x-\sin^2 x=1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(\csc^2x-\cot^2x=1\) is equivalent to \(\frac{1-\cos^2x}{\sin^2x}=\frac{\sin^2x}{\sin^2x}=1\) wherever \(\sin x\ne0\).`,
+    solution: String.raw`Replace cosecant and cotangent by \(1/\sin x\) and \(\cos x/\sin x\). They then have the same denominator, so subtracting their squares brings the identity \(\sin^2x+\cos^2x=1\) into the numerator.
+\(\csc^2x-\cot^2x=1\) is equivalent to \(\frac{1-\cos^2x}{\sin^2x}=\frac{\sin^2x}{\sin^2x}=1\) wherever \(\sin x\ne0\).`,
   },
   {
     id: 20394,
@@ -51,7 +54,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`What is the area enclosed by the circle defined by \(x^2+y^2+12y=6x\)?`,
     choices: [String.raw`\(15\pi\)`, String.raw`\(25\pi\)`, String.raw`\(36\pi\)`, String.raw`\(45\pi\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Complete the square to write the given equation as \((x-3)^2+(y+6)^2=45\). Thus, the radius \(r\) satisfies \(r^2=45\) so the area is \(\pi r^2=45\pi\).`,
+    solution: String.raw`Move \(6x\) to the left. Adding \((-6/2)^2=9\) completes the \(x\) square and adding \((12/2)^2=36\) completes the \(y\) square. Add both constants on the right to keep equality.
+Complete the square to write the given equation as \((x-3)^2+(y+6)^2=45\). Thus, the radius \(r\) satisfies \(r^2=45\) so the area is \(\pi r^2=45\pi\).`,
   },
   {
     id: 20395,
@@ -64,7 +68,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Which of the following real numbers \(x\) is in the domain of the function \(f(x)=\frac{\sqrt{-2x^2-3x+20}}{2x^2-5x+3}\)?`,
     choices: [String.raw`\(\frac32\)`, String.raw`\(1\)`, String.raw`\(3\)`, String.raw`\(\frac52\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Factor to write \(f(x)=\frac{\sqrt{(5-2x)(x+4)}}{(2x-3)(x-1)}\). To make the numerator defined, \(-4\le x\le\frac52\). The denominator is zero at \(x=1\), \(x=\frac32\). Thus, the domain is \([-4,1)\cup(1,\frac32)\cup(\frac32,\frac52]\). Of the choices, \(x=\frac52\) is the only given value in the domain of \(f\).`,
+    solution: String.raw`The numerator contains a square root, so its factored radicand must be nonnegative. The two factors have opposite signs outside their zeros and are both positive between them. The endpoints are allowed if the denominator stays nonzero. Remove the denominator's two zeros separately.
+Factor to write \(f(x)=\frac{\sqrt{(5-2x)(x+4)}}{(2x-3)(x-1)}\). To make the numerator defined, \(-4\le x\le\frac52\). The denominator is zero at \(x=1\), \(x=\frac32\). Thus, the domain is \([-4,1)\cup(1,\frac32)\cup(\frac32,\frac52]\). Of the choices, \(x=\frac52\) is the only given value in the domain of \(f\).`,
   },
   {
     id: 20396,
@@ -77,7 +82,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Find the sum of all solutions to \(2\cos(3x)\cos(x)+2\sin(x)\sin(3x)=-1\) on the interval \(0\le x<2\pi\).`,
     choices: [String.raw`\(6\pi\)`, String.raw`\(4\pi\)`, String.raw`\(2\pi\)`, String.raw`\(\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Notice \(\cos(A)\cos(B)+\sin(A)\sin(B)=\cos(A-B)\). So, the given equation can be written as \(\cos(2x)=-\frac12\). Thus, \(2x=\frac{2\pi}3+2\pi k\) or \(\frac{4\pi}3+2\pi k\) for some integer \(k\) and \(x=\frac\pi3+\pi k\) or \(\frac{2\pi}3+\pi k\). The solutions on the given interval are \(\frac\pi3,\frac{2\pi}3,\frac{4\pi}3,\frac{5\pi}3\) whose sum is \(4\pi\).`,
+    solution: String.raw`Factor out the common \(2\) on the left and use the cosine difference formula with angles \(3x\) and \(x\). The doubled angle \(2x\) travels through two full turns, so each of the two possible positions on the unit circle occurs twice.
+Notice \(\cos(A)\cos(B)+\sin(A)\sin(B)=\cos(A-B)\). So, the given equation can be written as \(\cos(2x)=-\frac12\). Thus, \(2x=\frac{2\pi}3+2\pi k\) or \(\frac{4\pi}3+2\pi k\) for some integer \(k\) and \(x=\frac\pi3+\pi k\) or \(\frac{2\pi}3+\pi k\). The solutions on the given interval are \(\frac\pi3,\frac{2\pi}3,\frac{4\pi}3,\frac{5\pi}3\) whose sum is \(4\pi\).`,
   },
   {
     id: 20397,
@@ -90,7 +96,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`In triangle \(ABC\), angle \(A\) is three times angle \(C\). The ratio of the side opposite \(A\) to the side opposite \(C\) is 5:2. What is \(\sin(C)\)?`,
     choices: [String.raw`\(\frac{\sqrt2}2\)`, String.raw`\(\frac{\sqrt2}4\)`, String.raw`\(\frac18\)`, String.raw`\(\frac14\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(a\) and \(c\) be the sides opposite angles \(A\) and \(C\) where \(A=3C\) and \(a=\frac52c\). By the Law of Sines, \(\frac{\sin A}{\sin C}=\frac ac\) or \(\frac{\sin3C}{\sin C}=\frac52\). Write \(\sin3x=\sin2x\cos x+\sin x\cos2x=2\sin x\cos^2x+\sin x(1-2\sin^2x)\). Using \(\cos^2x=1-\sin^2x\) and expanding gives \(\sin3x=3\sin x-4\sin^3x\). Substituting, \(3-4\sin^2C=\frac52\). Rewriting, \(\sin^2C=\frac18\) so \(\sin C=\frac{\sqrt2}4\), choosing the positive root since \(0<C<\pi\) radians.`,
+    solution: String.raw`The Law of Sines converts the given length ratio into an angle ratio involving only \(C\). Since \(A=3C\) and \(B>0\), we have \(4C<\pi\). This puts \(C\) in the first quadrant and ensures that dividing by \(\sin C\) is valid.
+Let \(a\) and \(c\) be the sides opposite angles \(A\) and \(C\) where \(A=3C\) and \(a=\frac52c\). By the Law of Sines, \(\frac{\sin A}{\sin C}=\frac ac\) or \(\frac{\sin3C}{\sin C}=\frac52\). Write \(\sin3x=\sin2x\cos x+\sin x\cos2x=2\sin x\cos^2x+\sin x(1-2\sin^2x)\). Using \(\cos^2x=1-\sin^2x\) and expanding gives \(\sin3x=3\sin x-4\sin^3x\). Substituting, \(3-4\sin^2C=\frac52\). Rewriting, \(\sin^2C=\frac18\) so \(\sin C=\frac{\sqrt2}4\), choosing the positive root since \(0<C<\pi\) radians.`,
   },
   {
     id: 20398,
@@ -103,7 +110,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Let \(m\) and \(n\) be the least and greatest integers that are solutions to the inequality \(\log_9 x^2+\log_3 x<6\). What is the value of \(m+n\)?`,
     choices: [String.raw`\(27\)`, String.raw`\(26\)`, String.raw`\(25\)`, String.raw`\(21\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Using Change of Base, write \(\log_9 x^2+\log_3 x\) as \(\log_3 x+\log_3 x=2\log_3 x<6\) so \(\log_3 x<3\). Thus, \(x<3^3=27\) so \(n=26\). Also, due to the domain, \(x>0\) so \(m=1\). Thus, \(m+n=27\).`,
+    solution: String.raw`Using Change of Base, write \(\log_9 x^2+\log_3 x\) as \(\log_3 x+\log_3 x=2\log_3 x<6\) so \(\log_3 x<3\). Thus, \(x<3^3=27\) so \(n=26\). Also, due to the domain, \(x>0\) so \(m=1\). Thus, \(m+n=27\).
+The simplification uses \(\log_9(x^2)=2\log_3 x/\log_3 9\). The factor of two cancels because \(9=3^2\). The upper bound stays strict when exponentiating because \(3>1\).`,
   },
   {
     id: 20399,
@@ -116,7 +124,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`A parabola has focus \((-4,4)\) and directrix \(y=x\). Find \(k\) if its equation is \((x+y)^2=k(y-x-4)\).`,
     choices: [String.raw`\(8\)`, String.raw`\(4\)`, String.raw`\(2\)`, String.raw`\(-4\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`The parabola in question is the locus of all points \((x,y)\) in the plane that are equidistant from the focus \((-4,4)\) and the directrix \(y=x\). The distance to the focus is \(\sqrt{(x+4)^2+(y-4)^2}\) and the distance to the directrix is \(\frac{|x-y|}{\sqrt2}\). Then, equating these distances and squaring both sides, \((x+4)^2+(y-4)^2=\frac{x^2-2xy+y^2}{2}\). Expanding and clearing denominators yields \(x^2+2xy+y^2=16y-16x-64\). This can be written as \((x+y)^2=16(y-x-4)\) showing that \(k=16\). No listed value equals 16.`,
+    solution: String.raw`Write the directrix as \(x-y=0\). The distance to it is \(|x-y|/\sqrt2\), since its normal vector \((1,-1)\) has length \(\sqrt2\). Both distances are nonnegative, so squaring their equality preserves exactly the points of the parabola.
+The parabola in question is the locus of all points \((x,y)\) in the plane that are equidistant from the focus \((-4,4)\) and the directrix \(y=x\). The distance to the focus is \(\sqrt{(x+4)^2+(y-4)^2}\) and the distance to the directrix is \(\frac{|x-y|}{\sqrt2}\). Then, equating these distances and squaring both sides, \((x+4)^2+(y-4)^2=\frac{x^2-2xy+y^2}{2}\). Expanding and clearing denominators yields \(x^2+2xy+y^2=16y-16x-64\). This can be written as \((x+y)^2=16(y-x-4)\) showing that \(k=16\). No listed value equals 16.`,
   },
   {
     id: 20400,
@@ -129,7 +138,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`How many real solutions are there to the equation \(16^x+32=33(8^x-4^x+2^x)\)?`,
     choices: [String.raw`\(4\)`, String.raw`\(3\)`, String.raw`\(2\)`, String.raw`\(1\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Let \(u=2^x\) so that \(u^4+32=33(u^3-u^2+u)\) or \(u^4-33u^3+33u^2-33u+32=0\). By inspection, \(u=1\) is a root. Factoring yields \((u-1)(u^3-32u^2+u-32)=(u-1)(u-32)(u^2+1)=0\). Thus, \(2^x=1\) for \(x=0\) and \(2^x=32\) for \(x=5\). There are two real solutions.`,
+    solution: String.raw`Every exponential is a power of \(u=2^x\), which is strictly positive. After dividing the quartic by \(u-1\), group the cubic as \(u^2(u-32)+(u-32)\). The resulting factor \(u^2+1\) has no real zeros, and each positive root determines exactly one real \(x\).
+Let \(u=2^x\) so that \(u^4+32=33(u^3-u^2+u)\) or \(u^4-33u^3+33u^2-33u+32=0\). By inspection, \(u=1\) is a root. Factoring yields \((u-1)(u^3-32u^2+u-32)=(u-1)(u-32)(u^2+1)=0\). Thus, \(2^x=1\) for \(x=0\) and \(2^x=32\) for \(x=5\). There are two real solutions.`,
   },
   {
     id: 20401,
@@ -142,7 +152,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`A rectangle is formed by the intersection points of the curves whose equations are \(x^2+y^2=25\) and \(\frac{x^2}{27}+\frac{y^2}{24}=1\). What is the length of the diagonal of this rectangle?`,
     choices: [String.raw`\(25\)`, String.raw`\(12\)`, String.raw`\(10\)`, String.raw`\(5\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Write the second equation as \(24x^2+27y^2=648\) and the first as \(24x^2+24y^2=600\). Subtract to find \(3y^2=48\) so \(y^2=16\) and hence, \(x^2=9\). Then half the diagonal, \(d\), satisfies \(x^2+y^2=d^2\) so \(d^2=25\). Thus, \(4d^2=100\) so \(2d=10\), the length of a diagonal.`,
+    solution: String.raw`Write the second equation as \(24x^2+27y^2=648\) and the first as \(24x^2+24y^2=600\). Subtract to find \(3y^2=48\) so \(y^2=16\) and hence, \(x^2=9\). Then half the diagonal, \(d\), satisfies \(x^2+y^2=d^2\) so \(d^2=25\). Thus, \(4d^2=100\) so \(2d=10\), the length of a diagonal.
+The four vertices are \((\pm3,\pm4)\) since the equations contain only squared coordinates. Opposite vertices have midpoint \((0,0)\), explaining why the distance from the origin is half a diagonal.`,
   },
   {
     id: 20402,
@@ -155,7 +166,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Find the smallest value of \(\log_{16}x\) if the determinant \(\begin{vmatrix}\log_2 x&\log_4 x\\\log_2 x&\log_x 256\end{vmatrix}=0\).`,
     choices: [String.raw`\(-4\)`, String.raw`\(-1\)`, String.raw`\(1\)`, String.raw`\(16\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The determinant equals \(\log_2x\cdot\log_x256-\log_2x\cdot\log_4x=0\). Using Change of Base, write the equation as \(\log_2x\cdot\frac{\log_2 256}{\log_2x}-\log_2x\cdot\frac{\log_2x}{\log_24}=0\) which simplifies to \(8-\frac{(\log_2x)^2}{2}=0\). Thus, \(\log_2x=\pm4\) so \(x=16\) or \(x=\frac1{16}\). Thus, \(\log_{16}x=1\) or \(-1\), the smaller of which is \(-1\).`,
+    solution: String.raw`The logarithm with base \(x\) requires \(x>0\) and \(x\ne1\). Therefore \(\log_2x\) is nonzero and may cancel in the first product of the determinant. The second product is quadratic in \(\log_2x\), so we must keep both signs when solving for that logarithm.
+The determinant equals \(\log_2x\cdot\log_x256-\log_2x\cdot\log_4x=0\). Using Change of Base, write the equation as \(\log_2x\cdot\frac{\log_2 256}{\log_2x}-\log_2x\cdot\frac{\log_2x}{\log_24}=0\) which simplifies to \(8-\frac{(\log_2x)^2}{2}=0\). Thus, \(\log_2x=\pm4\) so \(x=16\) or \(x=\frac1{16}\). Thus, \(\log_{16}x=1\) or \(-1\), the smaller of which is \(-1\).`,
   },
   {
     id: 20403,
@@ -168,7 +180,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Determine the value of \(\sin\left(\arccos\left(-\frac35\right)+\arctan\left(\frac43\right)\right)\).`,
     choices: [String.raw`\(0\)`, String.raw`\(\frac{24}{25}\)`, String.raw`\(-\frac{24}{25}\)`, String.raw`\(\frac{24}5\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Let \(A=\arccos(-\frac35)\) and \(B=\arctan(\frac43)\). Then, \(\sin(A+B)=\sin A\cos B+\sin B\cos A\). The principal angles are in quadrants II and I respectively, so \(\sin A=4/5\), \(\cos B=3/5\), and \(\sin B=4/5\). Thus, \(\sin(A+B)=\frac45(\frac35)+\frac45(-\frac35)=0\).`,
+    solution: String.raw`Both angles come from the same \(3\)-\(4\)-\(5\) reference triangle. The first has a negative horizontal coordinate and the second a positive one. Their vertical coordinates agree, making the angles supplementary. This predicts a sine of zero for the sum.
+Let \(A=\arccos(-\frac35)\) and \(B=\arctan(\frac43)\). Then, \(\sin(A+B)=\sin A\cos B+\sin B\cos A\). The principal angles are in quadrants II and I respectively, so \(\sin A=4/5\), \(\cos B=3/5\), and \(\sin B=4/5\). Thus, \(\sin(A+B)=\frac45(\frac35)+\frac45(-\frac35)=0\).`,
   },
   {
     id: 20404,
@@ -181,7 +194,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`A sinusoid is modeled by \(f(x)=A\cos(\pi Bx)+C\) where \(A,B\), and \(C\) are all positive real numbers. If \(f\) has a range of \([-8,13]\) and least positive period \(\frac16\), find \(A+B+C\).`,
     choices: [String.raw`\(16\)`, String.raw`\(20\)`, String.raw`\(22\)`, String.raw`\(25\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The amplitude \(A=\frac{13+8}2=\frac{21}2\) and the vertical shift is \(C=\frac{13-8}2=\frac52\). Also \(\frac{2\pi}{\pi B}=\frac16\) so \(B=12\). Hence, \(A+B+C=\frac{21}2+12+\frac52=25\).`,
+    solution: String.raw`The cosine term varies from \(-A\) to \(A\), so the maximum and minimum are \(C+A\) and \(C-A\). Their average is the midline, and half their separation is the amplitude. Each period advances the angle by \(2\pi\).
+The amplitude \(A=\frac{13+8}2=\frac{21}2\) and the vertical shift is \(C=\frac{13-8}2=\frac52\). Also \(\frac{2\pi}{\pi B}=\frac16\) so \(B=12\). Hence, \(A+B+C=\frac{21}2+12+\frac52=25\).`,
   },
   {
     id: 20405,
@@ -194,7 +208,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`If \(\sin A=\frac35\) and \(\cot A<0\), find the value of \(\sin(A+20\pi)-\sin(A-23\pi)-\sin(\frac\pi2-A)\).`,
     choices: [String.raw`\(2\)`, String.raw`\(\frac25\)`, String.raw`\(\frac45\)`, String.raw`\(-\frac45\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Since the period of sine is \(2\pi\), then \(\sin(A+20\pi)=\sin A=\frac35\) and \(\sin(A-23\pi)=-\frac35\). Also, \(\sin(\frac\pi2-A)=\sin(\frac\pi2)\cos A-\sin A\cos(\frac\pi2)=\cos A=-\sqrt{1-(\frac35)^2}=-\frac45\), choosing the negative case since \(\cot A<0\). The given expression has value \(\frac35-(-\frac35)-(-\frac45)=2\).`,
+    solution: String.raw`Adding \(20\pi\) advances ten complete turns, while subtracting \(23\pi\) leaves an extra half-turn after removing eleven full turns. That half-turn reverses the sine. Also, \(\cot A=\cos A/\sin A\) is negative while sine is positive, so cosine must be negative.
+Since the period of sine is \(2\pi\), then \(\sin(A+20\pi)=\sin A=\frac35\) and \(\sin(A-23\pi)=-\frac35\). Also, \(\sin(\frac\pi2-A)=\sin(\frac\pi2)\cos A-\sin A\cos(\frac\pi2)=\cos A=-\sqrt{1-(\frac35)^2}=-\frac45\), choosing the negative case since \(\cot A<0\). The given expression has value \(\frac35-(-\frac35)-(-\frac45)=2\).`,
   },
   {
     id: 20406,
@@ -207,7 +222,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`If \(f(x)=\frac{2x-1}{x+3}\), find the value of \(f(1)+f^{-1}(1)\).`,
     choices: [String.raw`\(\frac{15}4\)`, String.raw`\(-\frac{15}4\)`, String.raw`\(\frac{17}4\)`, String.raw`\(\frac54\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`\(f(1)=\frac{2\cdot1-1}{1+3}=\frac14\). Also, \(f(x)=1\) when \(\frac{2x-1}{x+3}=1\) or \(x=4\), so \(f^{-1}(1)=4\). Therefore, the desired sum is \(4+\frac14=\frac{17}4\).`,
+    solution: String.raw`The inverse value \(f^{-1}(1)\) asks which input produces output \(1\). Clearing the denominator in that equation gives \(2x-1=x+3\). Its solution is allowed because \(x\ne-3\).
+\(f(1)=\frac{2\cdot1-1}{1+3}=\frac14\). Also, \(f(x)=1\) when \(\frac{2x-1}{x+3}=1\) or \(x=4\), so \(f^{-1}(1)=4\). Therefore, the desired sum is \(4+\frac14=\frac{17}4\).`,
   },
   {
     id: 20407,
@@ -220,7 +236,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Let \(f(x)\) be the unique quadratic function where \(f(0)=-5\), \(f(1)=-6\), and \(f(2)=-3\). Find \(f(-1)\).`,
     choices: [String.raw`\(-2\)`, String.raw`\(0\)`, String.raw`\(3\)`, String.raw`\(5\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Write \(f(x)=ax^2+bx+c\) to form the equations \(c=-5\), \(a+b-5=-6\), \(4a+2b-5=-3\). Solve to find \(a=2,b=-3\). So \(f(x)=2x^2-3x-5\) and \(f(-1)=2+3-5=0\).`,
+    solution: String.raw`Write \(f(x)=ax^2+bx+c\) to form the equations \(c=-5\), \(a+b-5=-6\), \(4a+2b-5=-3\). Solve to find \(a=2,b=-3\). So \(f(x)=2x^2-3x-5\) and \(f(-1)=2+3-5=0\).
+For the coefficient step, the last two equations reduce to \(a+b=-1\) and \(2a+b=1\). Subtraction gives \(a=2\), and then \(b=-1-2=-3\).`,
   },
   {
     id: 20408,
@@ -233,7 +250,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`The values \(a\) and \(b\) are chosen without replacement from \(\{1,2,3,4,5,6\}\). How many ordered pairs \((a,b)\) exist so that \(64^{a/b}\) is an integer?`,
     choices: [String.raw`\(24\)`, String.raw`\(20\)`, String.raw`\(18\)`, String.raw`\(15\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Since \(64^{a/b}=2^{6a/b}\), integrality requires \(b\mid6a\) by unique prime factorization. For \(b=1,2,3,6\), all five other choices of \(a\) work. For \(b=4\), \(a\) must be even, giving \(2\) or \(6\). For \(b=5\), the only multiple of \(5\) available is forbidden by the no-replacement rule. The count is \(4(5)+2=22\), so the answer is NOTA.`,
+    solution: String.raw`If the value is an integer \(N\), then \(N^b=2^{6a}\). Every prime dividing \(N\) must be two, so write \(N=2^j\) for an integer \(j\). Matching exponents gives \(bj=6a\). This explains why a divisibility condition on the ordered pair is sufficient and necessary.
+Since \(64^{a/b}=2^{6a/b}\), integrality requires \(b\mid6a\) by unique prime factorization. For \(b=1,2,3,6\), all five other choices of \(a\) work. For \(b=4\), \(a\) must be even, giving \(2\) or \(6\). For \(b=5\), the only multiple of \(5\) available is forbidden by the no-replacement rule. The count is \(4(5)+2=22\), so the answer is NOTA.`,
   },
   {
     id: 20409,
@@ -246,7 +264,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Which equation will have the greatest number of solutions on the interval \([0,2\pi)\)?`,
     choices: [String.raw`\(\sin^2(4x)=\frac34\)`, String.raw`\(\cos(10x)=\sqrt2\)`, String.raw`\(\tan(3x)=\sqrt3\)`, String.raw`\(\csc(2x)=-2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`For A, \(\sin(4x)=\pm\sqrt3/2\) has four solutions per full cycle, and \(4x\) runs through four cycles: 16 solutions. B is impossible, C has six solutions, and D becomes \(\sin(2x)=-1/2\), giving four. Thus A has the greatest number.`,
+    solution: String.raw`For A, \(\sin(4x)=\pm\sqrt3/2\) has four solutions per full cycle, and \(4x\) runs through four cycles: 16 solutions. B is impossible, C has six solutions, and D becomes \(\sin(2x)=-1/2\), giving four. Thus A has the greatest number.
+In B cosine cannot reach \(\sqrt2\). In C the angle \(3x\) ranges over \([0,6\pi)\), giving six periods of tangent with one solution each. In D the angle \(2x\) covers two full sine cycles with two solutions each.`,
   },
   {
     id: 20410,
@@ -259,7 +278,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`What is the inverse of the matrix \(A=\begin{pmatrix}\sin2\alpha&\cos2\alpha\\\cos2\alpha&-\sin2\alpha\end{pmatrix}\)?`,
     choices: [String.raw`\(\begin{pmatrix}\sin2\alpha&-\cos2\alpha\\\cos2\alpha&\sin2\alpha\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}-\sin2\alpha&\cos2\alpha\\\cos2\alpha&\sin2\alpha\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}-\sin2\alpha&\cos2\alpha\\-\cos2\alpha&-\sin2\alpha\end{pmatrix}\)`, String.raw`\(\begin{pmatrix}\sin2\alpha&\cos2\alpha\\\cos2\alpha&-\sin2\alpha\end{pmatrix}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The determinant is \(-\sin^2(2\alpha)-\cos^2(2\alpha)=-1\). The inverse is then \(A^{-1}=\frac1{-1}\begin{pmatrix}-\sin2\alpha&-\cos2\alpha\\-\cos2\alpha&\sin2\alpha\end{pmatrix}=\begin{pmatrix}\sin2\alpha&\cos2\alpha\\\cos2\alpha&-\sin2\alpha\end{pmatrix}\).`,
+    solution: String.raw`For a two-by-two inverse, swap the diagonal entries, change the signs of both off-diagonal entries and divide by the determinant. Here the first two operations negate the matrix, and division by \(-1\) restores it.
+The determinant is \(-\sin^2(2\alpha)-\cos^2(2\alpha)=-1\). The inverse is then \(A^{-1}=\frac1{-1}\begin{pmatrix}-\sin2\alpha&-\cos2\alpha\\-\cos2\alpha&\sin2\alpha\end{pmatrix}=\begin{pmatrix}\sin2\alpha&\cos2\alpha\\\cos2\alpha&-\sin2\alpha\end{pmatrix}\).`,
   },
   {
     id: 20411,
@@ -272,7 +292,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`In \(\triangle ABC\), let the sides opposite the angles \(A,B,C\) be denoted by \(a,b,c\), respectively. If \(a=3,b=5\), and \(c=6\), what is the value of \(ab\cos C+ac\cos B+bc\cos A\)?`,
     choices: [String.raw`\(32\)`, String.raw`\(35\)`, String.raw`\(42\)`, String.raw`\(70\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`By the Law of Cosines, write the following three equations: \(a^2=b^2+c^2-2bc\cos A\), \(b^2=a^2+c^2-2ac\cos B\), \(c^2=a^2+b^2-2ab\cos C\). Add all three equations to get \(a^2+b^2+c^2=2(a^2+b^2+c^2-(bc\cos A+ac\cos B+ab\cos C))\) or \(a^2+b^2+c^2=2(bc\cos A+ac\cos B+ab\cos C)\). Observe \(a^2+b^2+c^2=9+25+36=70\), so the value of the desired expression is 35.`,
+    solution: String.raw`Each product in the question corresponds to half of a cross term in the cosine rule. When the three cosine rules are added, each squared side occurs once on the left and twice on the right. Moving the left side across leaves one copy of each square.
+By the Law of Cosines, write the following three equations: \(a^2=b^2+c^2-2bc\cos A\), \(b^2=a^2+c^2-2ac\cos B\), \(c^2=a^2+b^2-2ab\cos C\). Add all three equations to get \(a^2+b^2+c^2=2(a^2+b^2+c^2-(bc\cos A+ac\cos B+ab\cos C))\) or \(a^2+b^2+c^2=2(bc\cos A+ac\cos B+ab\cos C)\). Observe \(a^2+b^2+c^2=9+25+36=70\), so the value of the desired expression is 35.`,
   },
   {
     id: 20412,
@@ -285,7 +306,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`A triangle has two sides of length 8 and 4. What is the maximum area of this triangle?`,
     choices: [String.raw`\(8\)`, String.raw`\(16\)`, String.raw`\(24\)`, String.raw`\(32\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Let \(x\) denote the angle between the two sides of known side length. The area of the triangle is \(A=\frac12(8)(4)\sin x=16\sin x\). Since \(\sin x\le1\), then the maximum value of the area is 16, specifically when \(x=\frac\pi2\).`,
+    solution: String.raw`Let \(x\) denote the angle between the two sides of known side length. The area of the triangle is \(A=\frac12(8)(4)\sin x=16\sin x\). Since \(\sin x\le1\), then the maximum value of the area is 16, specifically when \(x=\frac\pi2\).
+The equality condition matters. A right angle between the two given sides is possible and gives height \(4\) on base \(8\). This realizes the bound rather than merely approaching it.`,
   },
   {
     id: 20413,
@@ -298,7 +320,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Which function has even symmetry over its domain?`,
     choices: [String.raw`\(a(x)=\cos(\sin(\tan x))\)`, String.raw`\(b(x)=\sin(\tan(2x))\)`, String.raw`\(c(x)=\sin x+\cos x\)`, String.raw`\(d(x)=\csc x+\sec x\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`A function is even if \(f(-x)=f(x)\) for all \(x\) in the domain. Notice that for \(a(x)=\cos(\sin(\tan x))\), \(a(-x)=\cos(\sin(-\tan x))=\cos(-\sin(\tan x))=\cos(\sin(\tan x))=a(x)\), showing that \(a\) is an even function, since cosine is even.`,
+    solution: String.raw`A function is even if \(f(-x)=f(x)\) for all \(x\) in the domain. Notice that for \(a(x)=\cos(\sin(\tan x))\), \(a(-x)=\cos(\sin(-\tan x))=\cos(-\sin(\tan x))=\cos(\sin(\tan x))=a(x)\), showing that \(a\) is an even function, since cosine is even.
+The excluded inputs of tangent also come in opposite pairs. In B the composition of two odd functions is odd and nonzero. In C the sine changes sign while cosine stays fixed. In D cosecant changes sign while secant stays fixed.`,
   },
   {
     id: 20414,
@@ -311,7 +334,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`What is the least positive period of the function \(f(x)=\sin(\frac18x)\cos(\frac14x)\cos(\frac12x)\cos(x)\)?`,
     choices: [String.raw`\(32\pi\)`, String.raw`\(16\pi\)`, String.raw`\(8\pi\)`, String.raw`\(4\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Put \(u=x/8\). The product is \(\sin u\cos2u\cos4u\cos8u\), so \(2\pi\) is a period in \(u\). To see why no shorter period works, consider where the product equals \(-1\). Each factor has absolute value at most \(1\), so we need \(|\sin u|=1\). At \(u=\pi/2+k\pi\), the three cosine factors are \(-1,1,1\). Thus the product equals \(-1\) exactly when \(\sin u=1\), at \(u=\pi/2+2k\pi\). Consecutive occurrences are \(2\pi\) apart, so the least positive period in \(x\) is \(8(2\pi)=16\pi\).`,
+    solution: String.raw`A period of a product can be shorter than a period shared by its factors because sign changes can cancel. To test the smallest possible period here, track a height where every factor is forced to have absolute value one.
+Put \(u=x/8\). The product is \(\sin u\cos2u\cos4u\cos8u\), so \(2\pi\) is a period in \(u\). To see why no shorter period works, consider where the product equals \(-1\). Each factor has absolute value at most \(1\), so we need \(|\sin u|=1\). At \(u=\pi/2+k\pi\), the three cosine factors are \(-1,1,1\). Thus the product equals \(-1\) exactly when \(\sin u=1\), at \(u=\pi/2+2k\pi\). Consecutive occurrences are \(2\pi\) apart, so the least positive period in \(x\) is \(8(2\pi)=16\pi\).`,
   },
   {
     id: 20415,
@@ -324,7 +348,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`In \(\triangle ABC\), \(AB=12\), \(m\angle A=30^\circ\), and \(BC=k\). Which of the following values of \(k\) would yield two different triangles \(ABC\)?`,
     choices: [String.raw`\(5\)`, String.raw`\(6\)`, String.raw`\(9\)`, String.raw`\(13\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The perpendicular height from \(B\) to ray \(AC\) is \(12\sin30^\circ=6\). A circle centered at \(B\) with radius \(k\) intersects the ray twice when \(6<k<12\). Of the listed lengths, only \(9\) lies strictly between these bounds.`,
+    solution: String.raw`The perpendicular height from \(B\) to ray \(AC\) is \(12\sin30^\circ=6\). A circle centered at \(B\) with radius \(k\) intersects the ray twice when \(6<k<12\). Of the listed lengths, only \(9\) lies strictly between these bounds.
+At \(k=6\) the circle just touches the ray, so there is only one triangle. At \(k=12\) one intersection coincides with \(A\), producing a degenerate triangle. For \(k>12\) one intersection lies behind the ray's starting point.`,
   },
   {
     id: 20416,
@@ -337,7 +362,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`A car’s value depreciates continuously and exponentially through time. After every four years, the car is worth half its value. What is the least whole number of years to elapse so that a $32,000 car is worth strictly less than $2000?`,
     choices: [String.raw`\(8\)`, String.raw`\(12\)`, String.raw`\(16\)`, String.raw`\(17\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The value of the car, \(A\), after \(t\) years, can be represented by \(A=32000(\frac12)^{t/4}\). We want \(32000(\frac12)^{t/4}<2000\) so that \((\frac12)^{t/4}<\frac1{16}\). Since \((\frac12)^4=\frac1{16}\), the strict inequality requires \(t>16\). The least whole number of years is 17.`,
+    solution: String.raw`The value of the car, \(A\), after \(t\) years, can be represented by \(A=32000(\frac12)^{t/4}\). We want \(32000(\frac12)^{t/4}<2000\) so that \((\frac12)^{t/4}<\frac1{16}\). Since \((\frac12)^4=\frac1{16}\), the strict inequality requires \(t>16\). The least whole number of years is 17.
+At year \(16\) the car has gone through four half-lives and is worth exactly \(2000\) dollars. The inequality is strict, so that anniversary is too early. Since depreciation is continuous and strictly decreasing, the next whole year qualifies.`,
   },
   {
     id: 20417,
@@ -350,7 +376,8 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`Let \(f(x)=\ln(1-x)-\ln(1+x)\). What is the range of the function \(y=f^{-1}(x)\)?`,
     choices: [String.raw`\([-1,1]\)`, String.raw`\((0,1)\)`, String.raw`\((0,1]\)`, String.raw`\((-1,1)\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Write \(f(x)=\ln(\frac{1-x}{1+x})\). The original logarithms require both \(1-x>0\) and \(1+x>0\), so \(-1<x<1\). On \((-1,1)\) the numerator \(1-x\) decreases and the positive denominator \(1+x\) increases, so the ratio and its logarithm strictly decrease. The inverse therefore exists, and its range is the original domain \((-1,1)\).`,
+    solution: String.raw`Write \(f(x)=\ln(\frac{1-x}{1+x})\). The original logarithms require both \(1-x>0\) and \(1+x>0\), so \(-1<x<1\). On \((-1,1)\) the numerator \(1-x\) decreases and the positive denominator \(1+x\) increases, so the ratio and its logarithm strictly decrease. The inverse therefore exists, and its range is the original domain \((-1,1)\).
+For a direct check, solve \(y=f(x)\) for the original input. Exponentiating gives \(e^y=(1-x)/(1+x)\), so \(x=(1-e^y)/(1+e^y)\). Since \(e^y\) ranges over all positive numbers, this quotient approaches either endpoint but reaches neither.`,
   },
   {
     id: 20418,
@@ -363,6 +390,7 @@ export const alphaJan2025Questions: Question[] = [
     question: String.raw`What is the area enclosed by the graph of the equation \(25x^2-14xy+25y^2=1152\)?`,
     choices: [String.raw`\(96\pi\)`, String.raw`\(48\pi\)`, String.raw`\(36\pi\)`, String.raw`\(24\pi\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`With \(A=25\), \(B=-14\), and \(C=25\), observe \(\cot(2\theta)=\frac{A-C}{B}=0\) so \(\theta=\frac\pi4\). Let \(x=\frac{x'-y'}{\sqrt2}\) and \(y=\frac{x'+y'}{\sqrt2}\). Substitute to get \(25(\frac{x'-y'}{\sqrt2})^2-14(\frac{x'-y'}{\sqrt2})(\frac{x'+y'}{\sqrt2})+25(\frac{x'+y'}{\sqrt2})^2=1152\). This simplifies into the following equation: \(36x'^2+64y'^2=2304\) or \(\frac{x'^2}{64}+\frac{y'^2}{36}=1\), the equation of an ellipse with \(a=8\) and \(b=6\). The area of this ellipse is \(\pi ab=48\pi\).`,
+    solution: String.raw`Equal coefficients on the squared terms suggest using the two diagonal directions. Under a \(45^\circ\) rotation the sum \(x^2+y^2\) stays fixed and the product \(xy\) becomes \((x'^2-y'^2)/2\). Thus the mixed term disappears. Rotation preserves area, so the semiaxes in these new coordinates are sufficient.
+With \(A=25\), \(B=-14\), and \(C=25\), observe \(\cot(2\theta)=\frac{A-C}{B}=0\) so \(\theta=\frac\pi4\). Let \(x=\frac{x'-y'}{\sqrt2}\) and \(y=\frac{x'+y'}{\sqrt2}\). Substitute to get \(25(\frac{x'-y'}{\sqrt2})^2-14(\frac{x'-y'}{\sqrt2})(\frac{x'+y'}{\sqrt2})+25(\frac{x'+y'}{\sqrt2})^2=1152\). This simplifies into the following equation: \(36x'^2+64y'^2=2304\) or \(\frac{x'^2}{64}+\frac{y'^2}{36}=1\), the equation of an ellipse with \(a=8\) and \(b=6\). The area of this ellipse is \(\pi ab=48\pi\).`,
   },
 ];

@@ -83,3 +83,20 @@ test("all FAMAT State Convention 2026 formulas compile with KaTeX", () => {
     }
   }
 });
+
+test("Theta 206 counts the unused bars in the actual seven-segment drawing", () => {
+  const q = questions.find(q => q.number === 206);
+  const svg = readFileSync(new URL("../public" + q.illustration.src, import.meta.url), "utf8");
+  // Each bar in a digit is one SVG move followed by a line. The 8 uses all seven.
+  const unused = [...svg.matchAll(/<g transform="translate\(\d+\)"[^>]*>(.*?)<\/g>/gs)].map(([, digit]) => {
+    const bars = digit.match(/M/g) ?? [];
+    assert.equal(bars.length, 7);
+    const unlit = digit.match(/class="off" d="([^"]+)"/)?.[1] ?? "";
+    return (unlit.match(/M/g) ?? []).length;
+  });
+  assert.deepEqual(unused, [1, 5, 2, 2, 3, 2, 1, 4, 0, 2]);
+  const total = unused.reduce((sum, count) => sum + count, 0);
+  assert.ok(q.solution.includes(unused.join("&")));
+  assert.equal(q.answer, "D");
+  assert.equal(q.choices[3], "\\(\\frac{" + total + "}{7}\\)");
+});

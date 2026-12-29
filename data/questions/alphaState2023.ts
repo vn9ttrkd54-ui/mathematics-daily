@@ -12,7 +12,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Simplify \(\left(\frac{1+i}{1-i}-\frac{1-i}{1+i}\right)^5\) if \(i=\sqrt{-1}\).`,
     choices: [String.raw`\(-32\)`, String.raw`\(0\)`, String.raw`\(2\)`, String.raw`\(-32i\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`Multiply each fraction by the conjugate of its denominator over itself. The two fractions become \((1+i)^2/2=i\) and \((1-i)^2/2=-i\). Their difference raised to the fifth power is \((2i)^5=32i\), so none of A through D works.`,
+    solution: String.raw`Multiply each fraction by the conjugate of its denominator over itself. The two fractions become \((1+i)^2/2=i\) and \((1-i)^2/2=-i\). Their difference raised to the fifth power is \((2i)^5=32i\), so none of A through D works.
+In both fractions the new denominator is \((1+i)(1-i)=1-i^2=2\). The real terms in each squared numerator cancel because \(i^2=-1\). Finally \(i^5=i^4i=i\).`,
   },
   {
     id: 20722,
@@ -25,7 +26,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`If \(\sin^4x+\cos^4x=\frac K{625}\) when \(\cos2x=\frac7{25}\), what is \(K\)?`,
     choices: [String.raw`\(144\)`, String.raw`\(337\)`, String.raw`\(576\)`, String.raw`\(625\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Expanding \((\sin^2x+\cos^2x)^2=1\) gives \(\sin^4x+\cos^4x=1-2\sin^2x\cos^2x\). Since \(\sin^22x=1-49/625=576/625\), subtract half of this from \(1\) to get \(337/625\). Thus \(K=337\).`,
+    solution: String.raw`Expanding \((\sin^2x+\cos^2x)^2=1\) gives \(\sin^4x+\cos^4x=1-2\sin^2x\cos^2x\). Since \(\sin^22x=1-49/625=576/625\), subtract half of this from \(1\) to get \(337/625\). Thus \(K=337\).
+The factor of one half comes from squaring \(\sin2x=2\sin x\cos x\). Thus \(2\sin^2x\cos^2x=\sin^2(2x)/2\), and the numerator after subtraction is \(625-576/2=337\).`,
   },
   {
     id: 20723,
@@ -38,7 +40,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Find the number of lattice points in the region defined by \(x>0\), \(y>0\), \(2x-y<8\), and \(4x+5y<30\).`,
     choices: [String.raw`\(14\)`, String.raw`\(15\)`, String.raw`\(16\)`, String.raw`\(17\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`We need \(2x-8<y<6-4x/5\), so \(x<5\). For \(x=1\), \(y\) runs from \(1\) to \(5\). For \(x=2,3,4\), the positive integer values run up to \(4,3,2\), respectively. This gives \(5+4+3+2=14\).`,
+    solution: String.raw`For a fixed integer \(x\), the lower bound for \(y\) must be strictly less than the upper bound. Combining them gives \(10x-40<30-4x\), or \(14x<70\). Since \(x\) is positive, only columns \(1\) through \(4\) can contribute.
+We need \(2x-8<y<6-4x/5\), so \(x<5\). For \(x=1\), \(y\) runs from \(1\) to \(5\). For \(x=2,3,4\), the positive integer values run up to \(4,3,2\), respectively. This gives \(5+4+3+2=14\).`,
   },
   {
     id: 20724,
@@ -51,7 +54,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`What is the radius of the circle that passes through the points \((5,3),(-2,2)\), and \((-1,-5)\)?`,
     choices: [String.raw`\(5\)`, String.raw`\(4\sqrt2\)`, String.raw`\(6\)`, String.raw`\(4\sqrt3\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`From \((-2,2)\) the vectors to the other points are \((7,1)\) and \((1,-7)\). Their dot product is zero, so the opposite chord is a diameter. Its length is \(\sqrt{6^2+8^2}=10\), giving radius \(5\).`,
+    solution: String.raw`From \((-2,2)\) the vectors to the other points are \((7,1)\) and \((1,-7)\). Their dot product is zero, so the opposite chord is a diameter. Its length is \(\sqrt{6^2+8^2}=10\), giving radius \(5\).
+The dot product is \(7(1)+1(-7)=0\), so the angle at \((-2,2)\) is a right angle. An inscribed angle measures half its intercepted arc, making that arc a semicircle.`,
   },
   {
     id: 20725,
@@ -64,7 +68,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`What is the sum of the elements in \(XY^{-1}\) if \(X=\begin{bmatrix}-1&3\\2&5\\0&-4\end{bmatrix}\) and \(Y=\begin{bmatrix}2&5\\-2&-4\end{bmatrix}\)?`,
     choices: [String.raw`\(0.5\)`, String.raw`\(3.5\)`, String.raw`\(18\)`, String.raw`\(33\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The determinant of \(Y\) is \(-8+10=2\). Thus \(Y^{-1}=\frac12\begin{bmatrix}-4&-5\\2&2\end{bmatrix}\). Multiplying each row of \(X\) by this matrix gives \(XY^{-1}=\frac12\begin{bmatrix}10&11\\2&0\\-8&-8\end{bmatrix}\). The sum is \((10+11+2-8-8)/2=3.5\).`,
+    solution: String.raw`The determinant of \(Y\) is \(-8+10=2\). Thus \(Y^{-1}=\frac12\begin{bmatrix}-4&-5\\2&2\end{bmatrix}\). Multiplying each row of \(X\) by this matrix gives \(XY^{-1}=\frac12\begin{bmatrix}10&11\\2&0\\-8&-8\end{bmatrix}\). The sum is \((10+11+2-8-8)/2=3.5\).
+For example, after taking the \(1/2\) outside, the first row gives \((-1)(-4)+3(2)=10\) and \((-1)(-5)+3(2)=11\). The same row-by-column rule gives the other four entries.`,
   },
   {
     id: 20726,
@@ -77,7 +82,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Quadrilateral \(SNOW\) is inscribed in a circle with diameter of \(25\). If angle \(S\) is a right angle and all sides of \(SNOW\) are distinct integers, what is the perimeter of \(SNOW\)?`,
     choices: [String.raw`\(65\)`, String.raw`\(66\)`, String.raw`\(67\)`, String.raw`\(71\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The diagonal \(NW\) subtends a right angle, so it is a diameter. This creates two right triangles with hypotenuse \(25\). Checking \(625-a^2\) for a perfect square for smaller legs \(1\le a\le17\) gives only \(7^2+24^2\) and \(15^2+20^2\) as representations of \(625\). Distinct sides require both pairs, so \(7+24+15+20=66\).`,
+    solution: String.raw`The diagonal \(NW\) subtends a right angle, so it is a diameter. This creates two right triangles with hypotenuse \(25\). Checking \(625-a^2\) for a perfect square for smaller legs \(1\le a\le17\) gives only \(7^2+24^2\) and \(15^2+20^2\) as representations of \(625\). Distinct sides require both pairs, so \(7+24+15+20=66\).
+It suffices to check through \(17\) because the shorter leg \(a\) satisfies \(2a^2\le25^2\). Two legs at least \(18\) would already have squared lengths summing to \(648\).`,
   },
   {
     id: 20727,
@@ -90,7 +96,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Given \(\log_b(x^2-x)=1\), find \(b^2\) if \(b\) is a valid real logarithm base such that there is only one possible real value of \(x\).`,
     choices: [String.raw`\(\frac1{16}\)`, String.raw`\(\frac18\)`, String.raw`\(\frac14\)`, String.raw`\(\frac12\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`We have \(x^2-x=b\). A repeated root would require discriminant \(1+4b=0\), or \(b=-1/4\), an invalid base. For every valid base \(b>0\), \(b\ne1\), the discriminant is positive and both roots give positive argument \(b\). There is no such base.`,
+    solution: String.raw`By the definition of a logarithm, the argument must equal \(b^1\). Since that is positive for every allowable base, solving the resulting quadratic cannot introduce an invalid logarithm argument.
+We have \(x^2-x=b\). A repeated root would require discriminant \(1+4b=0\), or \(b=-1/4\), an invalid base. For every valid base \(b>0\), \(b\ne1\), the discriminant is positive and both roots give positive argument \(b\). There is no such base.`,
   },
   {
     id: 20728,
@@ -103,7 +110,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`How many times do the graphs of \(y=\cos x\) and \(y=\sin x\) intersect where \(x\in[0,100]\) in radians?`,
     choices: [String.raw`\(15\)`, String.raw`\(16\)`, String.raw`\(31\)`, String.raw`\(32\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`At an intersection \(\cos x\ne0\), so \(\tan x=1\). Thus \(x=\pi/4+k\pi\). The bounds give \(0\le k\le\lfloor100/\pi-1/4\rfloor=31\) for integer \(k\), or \(32\) intersections.`,
+    solution: String.raw`Set \(\sin x=\cos x\). If both were zero their squares would sum to zero, contradicting \(\sin^2x+\cos^2x=1\). Division by cosine is therefore safe. Tangent first equals \(1\) at \(\pi/4\) and repeats every \(\pi\).
+At an intersection \(\cos x\ne0\), so \(\tan x=1\). Thus \(x=\pi/4+k\pi\). The bounds give \(0\le k\le\lfloor100/\pi-1/4\rfloor=31\) for integer \(k\), or \(32\) intersections.`,
   },
   {
     id: 20729,
@@ -116,7 +124,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Evaluate \(\begin{vmatrix}30&20&51\\15&10&24\\-46&-29&28\end{vmatrix}\).`,
     choices: [String.raw`\(-75\)`, String.raw`\(-25\)`, String.raw`\(25\)`, String.raw`\(75\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Subtract twice row two from row one, leaving the determinant unchanged. The first row becomes \((0,0,3)\). Expanding along it gives \(3(15(-29)-10(-46))=3(-435+460)=75\).`,
+    solution: String.raw`Subtract twice row two from row one, leaving the determinant unchanged. The first row becomes \((0,0,3)\). Expanding along it gives \(3(15(-29)-10(-46))=3(-435+460)=75\).
+For the entry \(3\) in position \((1,3)\) the sign is \((-1)^{1+3}=+1\). Deleting that row and column leaves the two-by-two matrix with rows \((15,10)\) and \((-46,-29)\).`,
   },
   {
     id: 20730,
@@ -129,7 +138,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Two perpendicular chords of a circle intersect with one chord divided into segments of \(3\) and \(4\) and the other chord divided into segments of \(2\) and \(6\). What is the area of the circle?`,
     choices: [String.raw`\(\frac{59\pi}4\)`, String.raw`\(\frac{61\pi}4\)`, String.raw`\(\frac{65\pi}4\)`, String.raw`\(\frac{75\pi}4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Put the intersection at the origin with chord endpoints \((-3,0),(4,0),(0,-2),(0,6)\). The perpendicular bisectors meet at \((1/2,2)\). The squared radius to \((0,6)\) is \((1/2)^2+4^2=65/4\), so the area is \(65\pi/4\).`,
+    solution: String.raw`Put the intersection at the origin with chord endpoints \((-3,0),(4,0),(0,-2),(0,6)\). The perpendicular bisectors meet at \((1/2,2)\). The squared radius to \((0,6)\) is \((1/2)^2+4^2=65/4\), so the area is \(65\pi/4\).
+The horizontal chord has midpoint \(((4-3)/2,0)\), so its bisector is \(x=1/2\). The vertical chord has midpoint \((0,(6-2)/2)\), so its bisector is \(y=2\). Both lines pass through the center.`,
   },
   {
     id: 20731,
@@ -142,7 +152,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Evaluate \(\sum_{n=2}^{\infty}\frac3{n(n+2)}\).`,
     choices: [String.raw`\(0.8\)`, String.raw`\(1.25\)`, String.raw`\(1.75\)`, String.raw`\(2.4\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`Write each term as \(\frac32(1/n-1/(n+2))\). Summing to \(N\) cancels all interior terms, leaving \(\frac32(1/2+1/3-1/(N+1)-1/(N+2))\). The last two fractions tend to zero, giving \(5/4=1.25\).`,
+    solution: String.raw`Subtracting the two unit fractions gives numerator \((n+2)-n=2\), explaining the multiplier \(3/2\). The negative fraction at index \(n\) cancels the positive fraction two indices later.
+Write each term as \(\frac32(1/n-1/(n+2))\). Summing to \(N\) cancels all interior terms, leaving \(\frac32(1/2+1/3-1/(N+1)-1/(N+2))\). The last two fractions tend to zero, giving \(5/4=1.25\).`,
   },
   {
     id: 20732,
@@ -155,7 +166,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`You buy \(2\) gallons of gas every day of the month that is divisible by \(3\), and the price per gallon of gas increases by \(2\) cents each day. How much money will you spend on gas during the month of April if gas costs \(4\) dollars per gallon on April 1st?`,
     choices: [String.raw`\(\text{\$}51.55\)`, String.raw`\(\text{\$}63.10\)`, String.raw`\(\text{\$}84.62\)`, String.raw`\(\text{\$}86.20\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`There are ten purchases on April \(3,6,\ldots,30\). The per-gallon prices form an arithmetic sequence from \(4+2(0.02)=4.04\) to \(4+29(0.02)=4.58\) dollars. The average price is \(4.31\) dollars, so \(20\) gallons cost \(86.20\) dollars.`,
+    solution: String.raw`The price on day \(d\) is \(4+0.02(d-1)\) because the first increase happens on April 2. Consecutive purchases are three days apart, so their prices increase by six cents each time.
+There are ten purchases on April \(3,6,\ldots,30\). The per-gallon prices form an arithmetic sequence from \(4+2(0.02)=4.04\) to \(4+29(0.02)=4.58\) dollars. The average price is \(4.31\) dollars, so \(20\) gallons cost \(86.20\) dollars.`,
   },
   {
     id: 20733,
@@ -168,7 +180,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`What is the sum of the solutions to \(\frac{\sin3x-\sin x}{\cos x+\cos3x}+1=0\) over the range \([0,2\pi]\)? The sum over an empty set is \(0\).`,
     choices: [String.raw`\(0\)`, String.raw`\(\pi\)`, String.raw`\(2\pi\)`, String.raw`\(\frac{5\pi}2\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The numerator is \(2\cos2x\sin x\) and the denominator is \(2\cos2x\cos x\). Wherever defined, the equation reduces to \(\tan x=-1\). The candidates in the interval are \(3\pi/4\) and \(7\pi/4\). Both have \(\cos2x=0\), making the original denominator zero. There are no solutions, so the sum is \(0\).`,
+    solution: String.raw`Move the \(1\) to the right. The sum-to-product formulas use half the sum of \(3x\) and \(x\), namely \(2x\), and half their difference, \(x\). Record the zeros of the denominator before canceling any factor.
+The numerator is \(2\cos2x\sin x\) and the denominator is \(2\cos2x\cos x\). Wherever defined, the equation reduces to \(\tan x=-1\). The candidates in the interval are \(3\pi/4\) and \(7\pi/4\). Both have \(\cos2x=0\), making the original denominator zero. There are no solutions, so the sum is \(0\).`,
   },
   {
     id: 20734,
@@ -181,7 +194,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Find the length of the conjugate axis of the hyperbola \(x^2-4y^2+10x+24y+25=0\).`,
     choices: [String.raw`\(3\)`, String.raw`\(6\)`, String.raw`\(12\)`, String.raw`\(24\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Completing squares gives \((x+5)^2-4(y-3)^2=-36\). Thus \((y-3)^2/9-(x+5)^2/36=1\). The negative term has denominator \(b^2=36\), so the conjugate axis has length \(2b=12\).`,
+    solution: String.raw`Group \(x^2+10x+25\) into one square. For the other variable use \(-4(y^2-6y)=-4(y-3)^2+36\). Move the extra \(36\) across and divide by \(-36\) to normalize the equation.
+Completing squares gives \((x+5)^2-4(y-3)^2=-36\). Thus \((y-3)^2/9-(x+5)^2/36=1\). The negative term has denominator \(b^2=36\), so the conjugate axis has length \(2b=12\).`,
   },
   {
     id: 20735,
@@ -194,7 +208,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Given regular polygon \(RSNOWMAD\) with side length \(1\), what is the area of \(WARN\)?`,
     choices: [String.raw`\(\sqrt2\)`, String.raw`\(2\sqrt2\)`, String.raw`\(\sqrt2+2\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`The vertices of \(WARN\) are alternate vertices of the regular octagon, forming a square. Each side spans two unit sides with included angle \(135^\circ\). By the Law of Cosines the squared side is \(1+1-2\cos135^\circ=2+\sqrt2\). This is the area of the square.`,
+    solution: String.raw`The vertices of \(WARN\) are alternate vertices of the regular octagon, forming a square. Each side spans two unit sides with included angle \(135^\circ\). By the Law of Cosines the squared side is \(1+1-2\cos135^\circ=2+\sqrt2\). This is the area of the square.
+Each step between alternate vertices subtends \(2(360^\circ/8)=90^\circ\) at the center. This gives four equally spaced vertices. The included angle at each skipped vertex is the octagon's interior angle \(180^\circ-45^\circ\).`,
   },
   {
     id: 20736,
@@ -207,7 +222,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Wiggie’s infinitely small pet ant moves across the coordinate plane to visit every point such that the sum of the distances from his ant to \((5,3)\) and \((5,-1)\) is always \(8\). If the area the ant encloses is \(L\pi\sqrt3\), find \(L\).`,
     choices: [String.raw`\(16\)`, String.raw`\(32\)`, String.raw`\(24\)`, String.raw`\(8\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`This is an ellipse with \(2a=8\) and focal separation \(2c=4\), so \(a=4,c=2\). Then \(b^2=4^2-2^2=12\), giving \(b=2\sqrt3\). Its area is \(\pi ab=8\pi\sqrt3\), so \(L=8\).`,
+    solution: String.raw`A fixed sum of distances to two foci defines an ellipse. The foci here are on the same vertical line and are \(3-(-1)=4\) units apart. Half their separation is \(c\), and half the distance sum is \(a\).
+This is an ellipse with \(2a=8\) and focal separation \(2c=4\), so \(a=4,c=2\). Then \(b^2=4^2-2^2=12\), giving \(b=2\sqrt3\). Its area is \(\pi ab=8\pi\sqrt3\), so \(L=8\).`,
   },
   {
     id: 20737,
@@ -220,7 +236,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Snow’s Mu-Goo is decaying exponentially. He started with \(12\) ounces and \(2\) years later its mass is now \(9\) ounces. What is the half-life of the substance, in years?`,
     choices: [String.raw`\(\ln\frac{32}9\)`, String.raw`\(\ln\sqrt3\)`, String.raw`\(\frac{\ln2}{\ln2-0.5\ln3}\)`, String.raw`\(\frac{\ln3}{\ln3-0.5\ln2}\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Every two years the mass is multiplied by \(9/12=3/4\). The half-life \(t\) satisfies \(1/2=(3/4)^{t/2}\). Take logarithms to obtain \(t=-2\ln2/(\ln3-\ln4)=\ln2/(\ln2-0.5\ln3)\).`,
+    solution: String.raw`Every two years the mass is multiplied by \(9/12=3/4\). The half-life \(t\) satisfies \(1/2=(3/4)^{t/2}\). Take logarithms to obtain \(t=-2\ln2/(\ln3-\ln4)=\ln2/(\ln2-0.5\ln3)\).
+The exponent counts two-year periods, including fractional periods. Taking natural logs gives \(-\ln2=(t/2)(\ln3-\ln4)\). Both sides are negative, so the resulting time is positive.`,
   },
   {
     id: 20738,
@@ -233,7 +250,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`If \(K^5+K^{10}=2^{10}+2^5\), what is the sum of the possible values of \(K^5\) for real \(K\)?`,
     choices: [String.raw`\(-1\)`, String.raw`\(1\)`, String.raw`\(32\)`, String.raw`\(33\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Set \(u=K^5\). Then \(u^2+u-1056=(u-32)(u+33)=0\). Both roots are possible since every real value has a real fifth root. The sum is \(32-33=-1\).`,
+    solution: String.raw`The larger power is the square of the quantity we want. Evaluate the right side as \(1024+32=1056\) and look for two numbers with product \(-1056\) and sum \(1\).
+Set \(u=K^5\). Then \(u^2+u-1056=(u-32)(u+33)=0\). Both roots are possible since every real value has a real fifth root. The sum is \(32-33=-1\).`,
   },
   {
     id: 20739,
@@ -246,7 +264,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Find the constant term in the expansion of \((\log(x^{\log x})-\log_{x^2}100)^{12}\) in powers of \(\log x\), where \(\log\) is base ten and \(x>0,x\ne1\).`,
     choices: [String.raw`\(495\)`, String.raw`\(924\)`, String.raw`\(59136\)`, String.raw`\(100\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Set \(u=\log x\). Then \(\log(x^{\log x})=u^2\) and \(\log_{x^2}100=2/(2u)=1/u\). In \((u^2-1/u)^{12}\) choosing the first term \(k\) times yields exponent \(2k-(12-k)=3k-12\). This is zero at \(k=4\), so the coefficient is \(\binom{12}4(-1)^8=495\).`,
+    solution: String.raw`Set \(u=\log x\). Then \(\log(x^{\log x})=u^2\) and \(\log_{x^2}100=2/(2u)=1/u\). In \((u^2-1/u)^{12}\) choosing the first term \(k\) times yields exponent \(2k-(12-k)=3k-12\). This is zero at \(k=4\), so the coefficient is \(\binom{12}4(-1)^8=495\).
+The coefficient counts which four of the twelve factors supply \(u^2\). The other eight must each supply \(-1/u\), so their eight negative signs cancel and their powers of \(u\) cancel the \(u^8\).`,
   },
   {
     id: 20740,
@@ -259,7 +278,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Given \(g(x)=\frac{2x^2-5x-1}{x-3}\) for real \(x\ne3\), how many integers are not in the range of \(g(x)\)?`,
     choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(7\)`, "Infinitely many", "NOTA"],
     answer: "C",
-    solution: String.raw`Set \(g(x)=y\). Rearranging gives \(2x^2-(5+y)x+3y-1=0\). At \(x=3\) the left side is \(2\), so no root is excluded. No real root exists when \((5+y)^2-8(3y-1)=(y-3)(y-11)<0\). Thus the missing integers are \(4\) through \(10\), seven in all.`,
+    solution: String.raw`A proposed output \(y\) is in the range exactly when some allowed input produces it. Treat \(y\) as fixed and test for real \(x\) using the discriminant. A zero discriminant still gives an output, since one input suffices.
+Set \(g(x)=y\). Rearranging gives \(2x^2-(5+y)x+3y-1=0\). At \(x=3\) the left side is \(2\), so no root is excluded. No real root exists when \((5+y)^2-8(3y-1)=(y-3)(y-11)<0\). Thus the missing integers are \(4\) through \(10\), seven in all.`,
   },
   {
     id: 20741,
@@ -272,7 +292,8 @@ export const alphaState2023Questions: Question[] = [
     question: "A bag contains two red marbles, three green marbles, and four blue marbles. When three marbles are drawn simultaneously at random, what is the probability that exactly two of them are the same color?",
     choices: [String.raw`\(\frac{55}{84}\)`, String.raw`\(\frac{17}{28}\)`, String.raw`\(\frac{43}{84}\)`, String.raw`\(\frac{25}{42}\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`Choose a pair from one color and the third marble from another. Red pairs give \(\binom22(7)=7\) hands, green pairs give \(\binom32(6)=18\) and blue pairs give \(\binom42(5)=30\). The \(\binom93=84\) hands are equally likely, so the probability is \((7+18+30)/84=55/84\).`,
+    solution: String.raw`Choose a pair from one color and the third marble from another. Red pairs give \(\binom22(7)=7\) hands, green pairs give \(\binom32(6)=18\) and blue pairs give \(\binom42(5)=30\). The \(\binom93=84\) hands are equally likely, so the probability is \((7+18+30)/84=55/84\).
+Counting by the repeated color avoids double counting because any qualifying hand has just one pair. Choosing the last marble outside that color excludes all three-of-a-kind hands.`,
   },
   {
     id: 20742,
@@ -285,7 +306,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`In how many points do the following graphs intersect? \(3x^2-y=12x-10\) and \(x^2+y^2=4x+6y+12\).`,
     choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Solve for \(x^2-4x\) and set the expressions equal. \((y-10)/3=6y+12-y^2\) gives \((3y-23)(y+2)=0\). Now \((x-2)^2=(y+2)/3\). At \(y=-2\) only \(x=2\) works. At \(y=23/3\) there are two distinct real roots, for three points total.`,
+    solution: String.raw`Solve for \(x^2-4x\) and set the expressions equal. \((y-10)/3=6y+12-y^2\) gives \((3y-23)(y+2)=0\). Now \((x-2)^2=(y+2)/3\). At \(y=-2\) only \(x=2\) works. At \(y=23/3\) there are two distinct real roots, for three points total.
+Both equations contain \(x^2-4x=(x-2)^2-4\). Once \(y\) is known, a positive value for \((x-2)^2\) gives two points reflected across \(x=2\), whereas zero gives just the vertex.`,
   },
   {
     id: 20743,
@@ -298,7 +320,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Evaluate \(\lim_{h\to0}\frac{f(x+h)-f(x)}h\) given that \(f(x+1)=2x^2+6x+3\).`,
     choices: [String.raw`\(3\)`, String.raw`\(4x+2\)`, String.raw`\(4x+6\)`, "DNE", "NOTA"],
     answer: "B",
-    solution: String.raw`Replace \(x\) by \(x-1\) to get \(f(x)=2(x-1)^2+6(x-1)+3=2x^2+2x-1\). Then \(f(x+h)-f(x)=4xh+2h^2+2h\). Divide by \(h\ne0\) and let \(h\) tend to zero to get \(4x+2\).`,
+    solution: String.raw`Replace \(x\) by \(x-1\) to get \(f(x)=2(x-1)^2+6(x-1)+3=2x^2+2x-1\). Then \(f(x+h)-f(x)=4xh+2h^2+2h\). Divide by \(h\ne0\) and let \(h\) tend to zero to get \(4x+2\).
+In the difference, the constant and the terms involving only \(x\) cancel. The remaining numerator is \(h(4x+2h+2)\). A limit permits cancellation for \(h\ne0\) before evaluating the resulting expression at zero.`,
   },
   {
     id: 20744,
@@ -311,7 +334,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Find the number of integer solutions to \(|k+10|>|2k+1|\).`,
     choices: [String.raw`\(8\)`, String.raw`\(9\)`, String.raw`\(11\)`, String.raw`\(12\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Both sides are nonnegative, so square and factor the difference. This gives \((9-k)(3k+11)>0\), hence \(-11/3<k<9\). The integers from \(-3\) through \(8\) give \(12\) solutions.`,
+    solution: String.raw`Both sides are nonnegative, so square and factor the difference. This gives \((9-k)(3k+11)>0\), hence \(-11/3<k<9\). The integers from \(-3\) through \(8\) give \(12\) solutions.
+The factors come from subtracting and adding \(k+10\) and \(2k+1\). They are both positive between the roots and have opposite signs outside. Count the integers inclusively as \(8-(-3)+1\).`,
   },
   {
     id: 20745,
@@ -324,7 +348,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`What is the positive difference between the largest and smallest solutions of the equation \(2-x=\sqrt[3]{2x^2-11x+14}\)?`,
     choices: [String.raw`\(1\)`, String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(5\)`, "NOTA"],
     answer: "C",
-    solution: String.raw`Cubing both sides is reversible over the reals. Expanding \((2-x)^3=2x^2-11x+14\) gives \(x^3-4x^2+x+6=0\). Factor as \((x-3)(x+1)(x-2)=0\). The desired difference is \(3-(-1)=4\).`,
+    solution: String.raw`Cubing both sides is reversible over the reals. Expanding \((2-x)^3=2x^2-11x+14\) gives \(x^3-4x^2+x+6=0\). Factor as \((x-3)(x+1)(x-2)=0\). The desired difference is \(3-(-1)=4\).
+To locate the factors, try \(x=2\) first since both sides of the original equation then vanish. Dividing the cubic by \(x-2\) leaves \(x^2-2x-3=(x-3)(x+1)\).`,
   },
   {
     id: 20746,
@@ -337,7 +362,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`A regular right hexagonal pyramid has a slant height of \(5\) and a height of \(\sqrt{13}\). What is the volume of the pyramid?`,
     choices: [String.raw`\(8\sqrt{39}\)`, String.raw`\(6\sqrt{39}\)`, String.raw`\(16\sqrt{13}\)`, String.raw`\(39\sqrt3\)`, "NOTA"],
     answer: "A",
-    solution: String.raw`The base apothem is the other leg of a right triangle, so it is \(\sqrt{25-13}=2\sqrt3\). The regular hexagon consists of six equilateral triangles of this altitude, each of side \(4\). The base area is \(6(4^2\sqrt3/4)=24\sqrt3\). Thus \(V=\frac13(24\sqrt3)\sqrt{13}=8\sqrt{39}\).`,
+    solution: String.raw`Draw a cross section through the apex, base center and midpoint of a base edge. The slant height \(5\) is the hypotenuse, and the vertical height is \(\sqrt{13}\). In each equilateral base triangle the altitude equals \(\sqrt3/2\) times the side.
+The base apothem is the other leg of a right triangle, so it is \(\sqrt{25-13}=2\sqrt3\). The regular hexagon consists of six equilateral triangles of this altitude, each of side \(4\). The base area is \(6(4^2\sqrt3/4)=24\sqrt3\). Thus \(V=\frac13(24\sqrt3)\sqrt{13}=8\sqrt{39}\).`,
   },
   {
     id: 20747,
@@ -350,7 +376,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`If \(MRLU\) is a square and \(W\) and \(F\) are the midpoints of \(\overline{RL}\) and \(\overline{LU}\), respectively, find \(\csc(\angle WMF)\).`,
     choices: [String.raw`\(\frac35\)`, String.raw`\(\frac45\)`, String.raw`\(\frac54\)`, String.raw`\(\frac53\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`Call the side of the square \(2\). By the Pythagorean theorem \(MW=MF=\sqrt5\) and \(WF=\sqrt2\). By the Law of Cosines, \(\cos\angle WMF=(5+5-2)/(2\sqrt5\sqrt5)=4/5\). Thus the sine is \(3/5\), giving cosecant \(5/3\).`,
+    solution: String.raw`Scaling preserves angles. Place \(M=(0,0)\), \(R=(2,0)\), \(L=(2,2)\) and \(U=(0,2)\). Then the midpoints are \(W=(2,1)\) and \(F=(1,2)\), so all three required lengths follow by the distance formula.
+Call the side of the square \(2\). By the Pythagorean theorem \(MW=MF=\sqrt5\) and \(WF=\sqrt2\). By the Law of Cosines, \(\cos\angle WMF=(5+5-2)/(2\sqrt5\sqrt5)=4/5\). Thus the sine is \(3/5\), giving cosecant \(5/3\).`,
   },
   {
     id: 20748,
@@ -363,7 +390,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`What is the remainder when \((x-3)(x-4)\cdots(x-2023)\) is divided by \(x-1\)?`,
     choices: [String.raw`\(\frac{2022!}{24}\)`, String.raw`\(2022!\)`, String.raw`\(\frac{2024!}{24}\)`, String.raw`\(2024!\)`, "NOTA"],
     answer: "E",
-    solution: String.raw`By the Remainder Theorem, plug in \(1\) to get \((-2)(-3)\cdots(-2022)\). There are \(2021\) negative factors, an odd number, so the answer is \(-2022!\).`,
+    solution: String.raw`Write the product as \((x-1)Q(x)+r\). At \(x=1\) the quotient term vanishes and only the constant remainder survives. The absolute values of the factors then run from \(2\) to \(2022\), giving \(2022!\) since the omitted factor is \(1\).
+By the Remainder Theorem, plug in \(1\) to get \((-2)(-3)\cdots(-2022)\). There are \(2021\) negative factors, an odd number, so the answer is \(-2022!\).`,
   },
   {
     id: 20749,
@@ -376,7 +404,8 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Evaluate \((-\sqrt3+i)^9\).`,
     choices: [String.raw`\(-512\)`, String.raw`\(-512i\)`, String.raw`\(512\)`, String.raw`\(512i\)`, "NOTA"],
     answer: "B",
-    solution: String.raw`The modulus is \(\sqrt{3+1}=2\) and the argument is \(150^\circ\). Raising to the ninth power gives modulus \(512\) and argument \(1350^\circ\), equivalent to \(270^\circ\). Thus the result is \(-512i\).`,
+    solution: String.raw`The real part is negative and the imaginary part positive, placing the number in Quadrant II. The reference angle is \(30^\circ\) because its tangent is \(1/\sqrt3\). De Moivre's theorem raises the modulus to the ninth power and multiplies the argument by nine.
+The modulus is \(\sqrt{3+1}=2\) and the argument is \(150^\circ\). Raising to the ninth power gives modulus \(512\) and argument \(1350^\circ\), equivalent to \(270^\circ\). Thus the result is \(-512i\).`,
   },
   {
     id: 20750,
@@ -389,6 +418,7 @@ export const alphaState2023Questions: Question[] = [
     question: String.raw`Evaluate \(\csc(\operatorname{arccot}(-4))\), taking \(\operatorname{arccot}\) in \((0,\pi)\).`,
     choices: [String.raw`\(-\sqrt{17}\)`, String.raw`\(-\frac{\sqrt{17}}{17}\)`, String.raw`\(\frac{\sqrt{17}}{17}\)`, String.raw`\(\sqrt{17}\)`, "NOTA"],
     answer: "D",
-    solution: String.raw`The angle lies in Quadrant II, so its sine is positive. Use a reference triangle with horizontal leg \(4\), vertical leg \(1\) and hypotenuse \(\sqrt{17}\). The sine is \(1/\sqrt{17}\), giving cosecant \(\sqrt{17}\).`,
+    solution: String.raw`If \(u=\operatorname{arccot}(-4)\), then \(\cot u=\cos u/\sin u=-4\). In the specified interval sine is positive, so the ratio of horizontal to vertical displacement can be represented by \(-4\) to \(1\).
+The angle lies in Quadrant II, so its sine is positive. Use a reference triangle with horizontal leg \(4\), vertical leg \(1\) and hypotenuse \(\sqrt{17}\). The sine is \(1/\sqrt{17}\), giving cosecant \(\sqrt{17}\).`,
   },
 ];
