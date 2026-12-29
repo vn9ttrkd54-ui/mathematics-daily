@@ -237,6 +237,68 @@ try {
     await scalar("select finalize_multiplayer_match($1)",[v2.r]);
     await assert.rejects(accept(old.r,old.ids[2],null),/valid answer/);
   });
+  const clockFunctions=()=>db.query(`select proname,prosrc from pg_proc where pronamespace='public'::regnamespace
+    and proname in ('accept_multiplayer_answer','advance_multiplayer_round_state','tick_multiplayer_rooms',
+      'read_multiplayer_snapshot','finalize_multiplayer_match') order by proname`);
+  const beforeBatching=(await clockFunctions()).rows;
+  await db.exec(await migration("20261229144507_batch_multiplayer_submission_signals"));
+  await check("batching leaves receipt, deadline, snapshot, worker and finalization functions intact",async()=>{
+    assert.equal(beforeBatching.length,5);
+    assert.deepEqual((await clockFunctions()).rows,beforeBatching);
+    for(const role of ["anon","authenticated"]) {
+      assert.equal(await scalar("select has_function_privilege($1,'signal_multiplayer_submission()','EXECUTE')",[role]),false);
+    }
+  });
+  const eventsFor=async r=>(await db.query(`select payload from realtime.test_events
+    where payload->>'roomId'=$1 order by (payload->>'stateVersion')::bigint`,[r])).rows.map(e=>e.payload);
+  await check("a burst invalidates each snapshot, keeps separate times and points, and closes immediately",async()=>{
+    const {r,ids}=await setup({players:25,count:1});
+    const initial=await snapshot(r,ids[0]);
+    await db.exec("truncate realtime.test_events");
+    // One SQL call per player, with the final answer held back to check the open round.
+    for(const id of ids.slice(0,-1))await accept(r,id,"A",true);
+    const hints=await eventsFor(r);
+    assert.ok(hints.length>0 && hints.length<24);
+    for(const hint of hints) {
+      assert.equal(hint.kind,"submissions_changed");
+      assert.deepEqual(Object.keys(hint).sort(),["intermissionEndsAt","kind","questionNumber","roomId","stateVersion"]);
+    }
+    const latest=await scalar("select read_multiplayer_snapshot($1,$2,$3)",[r,ids[0],hints[0].stateVersion]);
+    assert.equal(latest.stateVersion,initial.stateVersion+24);
+    assert.equal(latest.players.filter(p=>p.has_submitted_current_question).length,24);
+    assert.ok(latest.players.every(p=>p.score===0 && p.round_result===null));
+    await accept(r,ids[0],"B",false);
+    assert.deepEqual(await eventsFor(r),hints);
+    await accept(r,ids.at(-1),"A",true);
+    const end=(await eventsFor(r)).at(-1);
+    assert.equal(end.kind,"match_completed");
+    assert.equal(end.stateVersion,(await snapshot(r,ids[0])).stateVersion);
+    const saved=(await db.query(`select s.answer_time_ms, s.points_earned,
+      floor(extract(epoch from (s.submitted_at-q.started_at))*1000)::int as actual_ms
+      from multiplayer_submissions s join multiplayer_match_questions q using(room_id,question_number)
+      where s.room_id=$1`,[r])).rows;
+    assert.equal(saved.length,25);
+    for(const s of saved){
+      assert.equal(s.answer_time_ms,s.actual_ms);
+      assert.equal(s.points_earned,calculateMultiplayerCorrectPoints({answerTimeMs:s.actual_ms,questionDurationMs:90000}));
+    }
+    console.log(`25 submissions and final close: ${(await eventsFor(r)).length} broadcasts`);
+  });
+  await check("independent rooms, expired windows and control messages all wake clients",async()=>{
+    const a=await setup({players:5}),b=await setup();
+    await db.exec("truncate realtime.test_events");
+    await accept(a.r,a.ids[0],"B");
+    await accept(b.r,b.ids[0],null);
+    for(const room of [a,b])assert.equal((await eventsFor(room.r))[0].kind,"submissions_changed");
+    await db.exec("select pg_sleep(0.21)");
+    await accept(a.r,a.ids[1],null);
+    assert.equal((await eventsFor(a.r)).length,2);
+    await db.query("update multiplayer_players set connected=false where id=$1",[a.ids[0]]);
+    assert.equal((await eventsFor(a.r)).length,3);
+    await accept(a.r,a.ids[2],"A",true);
+    assert.equal((await eventsFor(a.r)).length,4);
+    assert.equal((await eventsFor(b.r)).length,1);
+  });
   const setElapsed=async(r,elapsed,duration,q=1)=>db.query(`update multiplayer_match_questions
     set started_at=clock_timestamp()-$2*interval '1 millisecond',
       ends_at=clock_timestamp()+($3*1000-$2+5000)*interval '1 millisecond',

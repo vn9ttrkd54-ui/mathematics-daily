@@ -1,13 +1,40 @@
 # Multiplayer diagrams and live submission status
 
-## Fixes
+## Current submission updates
+
+Deploy the client that handles `submissions_changed` before applying
+[`20261229144507`](../supabase/migrations/20261229144507_batch_multiplayer_submission_signals.sql) after migration 070.
+The rollout and verification query below describe the earlier 067 trigger.
+Reapplying 067 restores one broadcast per submission.
+
+Each accepted answer still gets its own database arrival time, score and
+room version. The first submission sends a hint and opens a 200 ms window
+for that room. Players and spectators schedule a fresh snapshot 220–250 ms
+after receiving the hint, even when they have already read its version.
+Another room update ends the window. Round transitions and results use
+the existing immediate broadcast path. The submitting player still sends
+the answer and checks the result immediately.
+
+Run [the scoring checks](../tests/multiplayerScoring.database.mjs) and
+[the browser checks](../tests/multiplayerRoundFeedback.browser.mjs) to verify
+individual timestamps, points, retries, overlapping windows and round closure.
+The 200 ms window limits answer broadcasts. Network latency, disconnected
+clients and other room traffic can still affect when a display refreshes.
+
+To roll back batching, restore the 067 submission trigger first. Its normal
+version updates leave `submission_version` alone, so the room trigger sends
+each hint immediately. The two nullable columns can stay in place.
+
+## Original 067 rollout
+
+### Fixes
 
 - Question 10238's `/questions/mu-238-240-graph.svg` existed in the question bank. Multiplayer omitted `illustration` from its question payload and never rendered the diagram. Current questions, preloaded questions, spectator views and post-game review now retain it through the existing `QuestionImage` component. Public and private rooms share this path.
 - Individual answers changed submission rows without changing `multiplayer_rooms.state_version`. A versioned read could therefore return `unchanged` even after another player answered. Migration **067** adds one insert trigger on the authoritative submission table, reusing the existing room-version update and small Realtime broadcast.
 
 No existing data, points, timers, permissions or RLS policies are rewritten. No new endpoint or faster polling is introduced. Each new committed submission can now cause an existing authorized snapshot refresh. Simultaneous signals use the client's existing coalescing; duplicate receipts and heartbeats do not produce extra submission signals. This is not a claim of zero additional request load or a live 200-player benchmark.
 
-## Rollout
+### Rollout
 
 1. Apply `supabase/migrations/067_multiplayer_submission_signals.sql` to the production project after the existing migrations through 066. It is transactional, repeatable, and uses a five-second lock timeout. A quiet interval between games is preferable. If it reports an error, do not proceed on the assumption that it applied.
 2. Run the read-only verification below in Supabase SQL Editor. All four values must be true.
@@ -48,7 +75,7 @@ select
     as scoreboard_server_only;
 ```
 
-## Local checks
+### Local checks
 
 ```sh
 npm run lint
@@ -60,6 +87,6 @@ node tests/multiplayerRoundFeedback.database.mjs /absolute/path/to/pglite/dist/i
 
 The database harness reproduces the pre-067 stale snapshot, checks both room types, a 30-player roster, replay/rollback behavior, unchanged data/functions, hidden open-round results and unchanged permissions. The browser harness uses the real 10238 SVG bytes and tests rendering, peer updates, burst coalescing and reconnects. These are isolated checks, not proof of a hosted deployment or multi-connection load capacity.
 
-## Rollback
+### Rollback
 
 The app's optional illustration fields are backward compatible. Reverting the app removes picture rendering but does not alter saved game data. If the new signal causes a production issue, an explicitly approved rollback can drop only `multiplayer_submissions_bump_room_state` on `public.multiplayer_submissions`; this reintroduces delayed status updates. Do not delete submissions or reset rooms to roll back this change.
