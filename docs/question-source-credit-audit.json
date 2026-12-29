@@ -1,5 +1,5 @@
 {
-  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. The five corrected reintroductions use additionalIds so the original ID ranges and existing student progress are preserved.",
+  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot.",
   "publicCatalog": {
     "Mu": {
       "questions": 708,
@@ -12,13 +12,33 @@
       "missing": []
     },
     "Theta": {
-      "questions": 596,
-      "credited": 596,
+      "questions": 598,
+      "credited": 598,
       "missing": []
     },
-    "total": 2051,
+    "total": 2053,
     "missingCount": 0
   },
+  "revisedHistoricalSVGs": {
+    "theta-7-balance-scale.svg": {
+      "before": "aedcf5e3a45128dc55f98ae0f289f0b0bce0dc387845863b7c360e36ce26ff2f",
+      "after": "078382db79f85ebe134422dcaec45dbfd546d57ae2b52f146bcf066dcce91072"
+    },
+    "theta-29-balloons.svg": {
+      "before": "d4000bfcfb43e528321a2c137c4f709cd248175917403866aa812047dc852710",
+      "after": "3d152bc1e70a5c9142e404eee1d0432260fc396e0fe3ec1aa015ca7eab57a65d"
+    }
+  },
+  "restoredQuestions": [
+    {
+      "id": 30009,
+      "division": "Theta",
+      "competition": "2025 Chiles Statewide",
+      "event": "Algebra 2 Individual",
+      "questionNumber": 9,
+      "reviewNotes": "The supplied revised test and solutions replace the withdrawn question with a polynomial quotient evaluated at 8. The answer is 6 (D)."
+    }
+  ],
   "subsequentImports": [
     {
       "division": "Theta",
@@ -45,14 +65,13 @@
     {
       "division": "Theta",
       "competition": "2025 February King Statewide",
-      "reviewNotes": "12 counts positive divisors (D); 18 asks for forbidden locations (20, E); 23 was thrown out and is excluded. The printed problem numbers are preserved.",
+      "reviewNotes": "12 counts positive divisors (D). In 18, 20 cells are forbidden (E). The practice adaptation of withdrawn 23 fixes the input and replaces −16 in B with the worked result −19.",
       "event": "Algebra 2 Individual",
       "first": 30510,
       "last": 30538,
-      "retainedOriginals": "1-22,24-30",
-      "excludedOriginals": [
-        23
-      ],
+      "additionalIds": [30599],
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
       "svgs": [
         "theta-2025-king-speed.svg",
         "theta-2025-king-sudoku.svg",

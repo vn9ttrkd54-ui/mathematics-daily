@@ -1,3 +1,4 @@
+import { thetaCreditSnapshot } from "./thetaCreditSnapshot.mjs";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -10,16 +11,16 @@ const { thetaQuestions } = await import("data:text/javascript;base64," + Buffer.
 const chilesQuestions = thetaQuestions.filter(question => question.number <= 30);
 
 test("Chiles Statewide 2025 updates existing Theta records without duplicating or renumbering them", () => {
-  const expectedNumbers = [...Array.from({ length: 8 }, (_, index) => index + 1), ...Array.from({ length: 21 }, (_, index) => index + 10)];
-  assert.equal(chilesQuestions.length, 29);
+  const expectedNumbers = Array.from({ length: 30 }, (_, index) => index + 1);
+  assert.equal(chilesQuestions.length, 30);
   assert.deepEqual(chilesQuestions.map(question => question.number), expectedNumbers);
   assert.deepEqual(chilesQuestions.map(question => question.id), expectedNumbers.map(number => 30000 + number));
-  assert.equal(chilesQuestions.map(question => question.answer).join(""), "BAABDADCDDACBCBABBACCEBCABDCA");
+  assert.equal(chilesQuestions.map(question => question.answer).join(""), "BAABDADCDDDACBCBABBACCEBCABDCA");
   assert.ok(chilesQuestions.every(question => question.choices.length === 5));
   assert.ok(chilesQuestions.every(question => question.difficulty >= 1 && question.difficulty <= 5));
   assert.equal(new Set(thetaQuestions.map(question => question.id)).size, thetaQuestions.length);
   assert.ok(thetaQuestions.every(question => !question.question.startsWith("[Temporary]")));
-  assert.equal(thetaQuestions.some(question => question.number === 9), false);
+  assert.deepEqual(get(9).choices, ["48", "10", "8", "6", "NOTA"]);
   for (const question of chilesQuestions) {
     assert.deepEqual(question.source, {
       competition: "2025 Chiles Statewide", event: "Algebra 2 Individual", questionNumber: question.number,
@@ -59,10 +60,10 @@ test("source-sensitive details and corrections are retained", () => {
 
 test("valid source stems and choices remain unchanged outside the documented repairs", () => {
   const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
-  assert.equal(hash(chilesQuestions.filter(q=>![1,5,14,16,19,29].includes(q.number)).map(q=>[q.id,q.question])),
+  assert.equal(hash(thetaCreditSnapshot(chilesQuestions).filter(q=>![1,5,14,16,19,29].includes(q.number)).map(q=>[q.id,q.question])),
     "4793fee4ca6edabd26ba787e05b6815f08171574494b020b95208bdac7b525a2");
   assert.match(get(29).question, /last row in the diagram/);
-  assert.equal(hash(chilesQuestions.filter(q=>q.number!==12).map(q=>[q.id,q.choices])),
+  assert.equal(hash(thetaCreditSnapshot(chilesQuestions).filter(q=>q.number!==12).map(q=>[q.id,q.choices])),
     "31e111f086471825412e09d594efc16112b9cb22249cb63733964b5ab51161b4");
 });
 
@@ -70,7 +71,7 @@ test("Theta methods are solving techniques from the established vocabulary", () 
   const methods = [...new Set(chilesQuestions.flatMap(question => question.methods))].sort();
   assert.deepEqual(methods, ["Absolute Value", "Asymptotes", "Change of Base", "Completing the Square", "Determinant", "Difference of Squares", "Modular Arithmetic", "Remainder Theorem", "Tangency"]);
   assert.deepEqual(chilesQuestions.map(q => q.difficulty),
-    [1,2,1,1,2,2,2,2,2,2,3,2,2,2,2,3,1,2,2,1,3,1,3,3,1,3,2,3,2]);
+    [1,2,1,1,2,2,2,2,1,2,2,3,2,2,2,2,3,1,2,2,1,3,1,3,3,1,3,2,3,2]);
 });
 
 const get = n => chilesQuestions.find(q => q.number === n);
@@ -104,6 +105,10 @@ test("independent checks: two-pan weights, rational factorization, integer ratio
     assert.equal(numerator*(x+z-y),denominator*(x+y-z));
   }
   assert.equal(selected(8), String.raw`\(\frac{x+y-z}{x+z-y}\)`);
+  const dividend = x => x**3 + 2*x**2 - 8*x;
+  const divisor = x => x**2 + 4*x;
+  for (const x of [-4, 0, 2, 8]) assert.ok(dividend(x) === divisor(x)*(x-2));
+  answer(9, dividend(8) / divisor(8));
   const minimumK=[1,2,3].find(k=>Number.isInteger(56*k/3)&&Number.isInteger(28*k/3));
   answer(10,56*minimumK);
   assert.equal(Math.sqrt(3*5+1)+Math.sqrt(5-4),5);
@@ -116,6 +121,7 @@ test("independent checks: circle radius, composite domain, principal complex rad
   assert.equal((-6-2)/(-6+5),8);
   assert.equal(selected(13),String.raw`\(-5,-6\)`);
   for(const a of [-1,-7,-20]) assert.ok(Math.abs(-Math.sqrt(8*Math.abs(a))*Math.sqrt(2*Math.abs(a))+4*Math.abs(a))<1e-10);
+  assert.equal(get(14).choices[0], String.raw`\(-2a\)`);
   assert.equal(selected(14),String.raw`\(-4|a|\)`);
   answer(15,Number((3n**21n+4n**22n+5n**23n)%10n));
   assert.equal(2**3-3*2*2,-4); assert.equal(selected(16),String.raw`\(-4\)`);

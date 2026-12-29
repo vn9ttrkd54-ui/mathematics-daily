@@ -80,14 +80,14 @@ try {
     return page;
   }
   for(const width of [1280,320]) {
-    for(const number of Array.from({length:30},(_,i)=>i+1).filter(n=>n!==9)) {
+    for(const number of Array.from({length:30},(_,i)=>i+1)) {
       for(const view of ["trainer","results"]) {
         const page=await open(view,number,width,true);
         if(number===7)await expect(page.locator('img[src="/questions/theta-7-solution.svg"]')).toBeVisible();
         await page.close();
       }
     }
-    for(const number of [5,7,19,23,25,29]) {
+    for(const number of [5,7,9,19,23,25,29]) {
       for(const view of ["bank","play","spectate"]) {
         const page=await open(view,number,width);
         assert.equal(await page.locator('img[src="/questions/theta-7-solution.svg"]').count(),0,"solution table stays hidden");
@@ -121,7 +121,7 @@ try {
     await page.close();
   }
   assert.deepEqual(errors,[]);
-  console.log(`PASS: 29 retained Theta Chiles 2025 solutions in Trainer/results, representative prompts across all views, original-number credits, SVG decoding/nonblank pixels, reveal gating, real KaTeX, and no page overflow at 1280/320px. Screenshots: ${dir}`);
+  console.log(`PASS: 30 Theta Chiles 2025 solutions in Trainer/results, representative prompts across all views, original-number credits, SVG decoding/nonblank pixels, reveal gating, real KaTeX, and no page overflow at 1280/320px. Screenshots: ${dir}`);
 } finally {
   await browser?.close();await new Promise(resolve=>server.close(resolve));
 }

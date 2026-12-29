@@ -5,7 +5,7 @@ const chilesStatewide2025Source = {
   event: "Algebra 2 Individual",
 };
 
-// Chiles Statewide Competition, January 11, 2025. Source #9 was thrown out.
+// Chiles Statewide Competition, January 11, 2025. Source #9 uses the corrected edition.
 export const thetaQuestions: Question[] = [
   {
     id: 30001, number: 1, division: "Theta", topic: "Analytic Geometry", difficulty: 1, methods: ["Tangency"],
@@ -91,6 +91,15 @@ where defined, can be reduced to which of the following?`,
 The second factor cancels because \(x+y+z=x+z+y\). This cancellation is valid only where the original expression is defined: \(x+y+z\ne0\) and \(x+z-y\ne0\). Simplifying does not restore any originally excluded values.`,
   },
   {
+    id: 30009, number: 9, division: "Theta", topic: "Polynomials", difficulty: 1, methods: [],
+    source: { ...chilesStatewide2025Source, questionNumber: 9 },
+    question: String.raw`The binomial \(x^2+4x\) is a factor of \(P=x^3+2x^2-8x\). When \(P\) is divided by \(x^2+4x\), the resulting polynomial is a binomial \(Q\). What is \(Q\) when evaluated at \(x=8\)?`,
+    choices: ["48", "10", "8", "6", "NOTA"], answer: "D",
+    solution: String.raw`Factor \(x\) out of both polynomials. The remaining quadratic in the dividend factors because \(4\) and \(-2\) have product \(-8\) and sum \(2\).
+\[P=x(x^2+2x-8)=x(x+4)(x-2).\]
+The divisor is \(x^2+4x=x(x+4)\), so \(P=(x^2+4x)(x-2)\). The quotient is \(Q(x)=x-2\) with no remainder. At \(x=8\), \(Q(8)=8-2=\boxed{6}\).`,
+  },
+  {
     id: 30010, number: 10, division: "Theta", topic: "Number Theory", difficulty: 2, methods: [],
     source: { ...chilesStatewide2025Source, questionNumber: 10 },
     question: String.raw`The expression \(84k\), for positive integer \(k\), can be divided into three parts which are in the ratio of \(1:\frac13:\frac16\). If each of the parts are integers, then what is the least possible value of the largest part?`,
@@ -139,7 +148,7 @@ For every other real input both stages are defined. Thus the excluded values are
     id: 30014, number: 14, division: "Theta", topic: "Complex Numbers", difficulty: 2, methods: [],
     source: { ...chilesStatewide2025Source, questionNumber: 14 },
     question: String.raw`\(\sqrt{8a}\cdot\sqrt{2a}\), for real \(a<0\), is equal to which of the following expressions? Use principal square roots.`,
-    choices: [String.raw`\(-4a\)`, String.raw`\(-4|a|\)`, String.raw`\(4|a|\)`, String.raw`\(4i|a|\)`, "NOTA"], answer: "B",
+    choices: [String.raw`\(-2a\)`, String.raw`\(-4|a|\)`, String.raw`\(4|a|\)`, String.raw`\(4i|a|\)`, "NOTA"], answer: "B",
     solution: String.raw`Since \(a<0\), \(\sqrt{8a}=i\sqrt{8|a|}\) and \(\sqrt{2a}=i\sqrt{2|a|}\). Their product is
 \[i^2\sqrt{16a^2}=\boxed{-4|a|}.\]
 The identity \(\sqrt{u}\sqrt{v}=\sqrt{uv}\) cannot be applied indiscriminately to negative radicands: here the two factors of \(i\) produce a minus sign. The absolute value is needed because \(\sqrt{a^2}=|a|\). For \(a<0\), choices A and C are positive, while D is nonreal; only B is the required negative real number.`,
@@ -3695,7 +3704,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 4},
     question: String.raw`Determine the value of the coefficient of the quadratic term in the binomial expansion of \((x-4)^4\).`,
     choices: [String.raw`4`, String.raw`16`, String.raw`64`, String.raw`96`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`Using the binomial theorem, \((x-4)^4=x^4-16x^3+96x^2-256x+256\). The coefficient of the quadratic term is \(96\).`,
+    solution: String.raw`To obtain \(x^2\), choose \(x\) from two of the four factors and \(-4\) from the other two. This gives \(\binom42(-4)^2=6\cdot16=96\). Using the binomial theorem, \((x-4)^4=x^4-16x^3+96x^2-256x+256\). The coefficient of the quadratic term is \(96\).`,
   },
   {
     id: 30454, number: 454, division: "Theta", topic: "Functions", difficulty: 1, methods: ["Parity"],
@@ -3723,7 +3732,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 8},
     question: String.raw`Determine the product of the integer solutions of \(x^2=2^x\).`,
     choices: [String.raw`8`, String.raw`16`, String.raw`32`, String.raw`64`, String.raw`NOTA`], answer: "A",
-    solution: String.raw`For negative integers, \(2^x<1\) while \(x^2\ge1\). Checking \(0\) through \(4\) gives exactly \(2\) and \(4\). For \(x\ge4\), \((x+1)^2/x^2\le25/16<2\), so after equality at \(4\) the exponential stays larger. The product is \((2)(4)=8\).`,
+    solution: String.raw`For negative integers, \(2^x<1\) while \(x^2\ge1\). For \(x=0,1,2,3,4\), the squares are \(0,1,4,9,16\) and the powers of \(2\) are \(1,2,4,8,16\). They agree only at \(2\) and \(4\). For \(x\ge4\), \((x+1)^2/x^2\le25/16<2\), so after equality at \(4\) the exponential stays larger. The product is \((2)(4)=8\).`,
   },
   {
     id: 30458, number: 458, division: "Theta", topic: "Algebra", difficulty: 1, methods: [],
@@ -3812,7 +3821,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
   {
     id: 30470, number: 470, division: "Theta", topic: "Combinatorics", difficulty: 3, methods: [],
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 21},
-    question: String.raw`In the distant future, individual FAMAT tests will consist of 30 questions with a scale where you earn 6 points for each correct response, 0 points for each incorrect response, and 1 point for each blank response. What is the lowest positive score that cannot be achieved?`,
+    question: String.raw`In the distant future, individual FAMAT tests will consist of 30 questions with a scale where you earn 6 points for each correct response, 0 points for each incorrect response, and 1 point for each blank response. What is the lowest positive integer score that cannot be achieved?`,
     choices: [String.raw`133`, String.raw`139`, String.raw`141`, String.raw`161`, String.raw`NOTA`], answer: "D",
     solution: String.raw`With \(c\) correct responses, the number of blanks can be any integer from 0 through \(30-c\). Thus every score from \(6c\) through \(5c+30\) is attainable. Consecutive intervals meet or overlap while \(6(c+1)\le5c+31\), or \(c\le25\). They therefore cover every score from 0 through \(5(26)+30=160\). The interval for 27 correct starts at 162, so 161 is the first gap.`,
   },
@@ -3821,7 +3830,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 22},
     question: String.raw`Consider the polynomial \(f(x)=5x^4-3x^2+2x-1337\). Given it has complex roots \(a,b,c,d\), determine the value of \(abc+abd+bcd+acd\). Hint: Think about which quotient of coefficients provides information about the sum of the roots taken 3 at a time.`,
     choices: [String.raw`\(-3/5\)`, String.raw`\(-2/5\)`, String.raw`\(2/5\)`, String.raw`\(3/5\)`, String.raw`NOTA`], answer: "B",
-    solution: String.raw`Vieta’s formulas give the sum of the products of three roots as the negative of the linear coefficient divided by the leading coefficient. Here it is \(-2/5\).`,
+    solution: String.raw`Write \(f(x)=5(x-a)(x-b)(x-c)(x-d)\). To get the linear term, take \(x\) from one factor and the negative roots from the other three. Thus \(-5(abc+abd+bcd+acd)=2\). Equivalently, Vieta’s formulas give the sum of the products of three roots as the negative of the linear coefficient divided by the leading coefficient. Here it is \(-2/5\).`,
   },
   {
     id: 30472, number: 472, division: "Theta", topic: "Polynomials", difficulty: 3, methods: ["Vieta's Formulas"],
@@ -3835,7 +3844,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 24},
     question: String.raw`Consider the polynomial \(f(x)=x^4-2x^3+x^2-2x+1\). Determine the sum of its real roots. Hint: Make use of the symmetry of the polynomial by dividing by \(x^2\) and let \(a=x+1/x\).`,
     choices: [String.raw`\(-2\)`, String.raw`\(1-\sqrt2\)`, String.raw`\(1+\sqrt2\)`, String.raw`2`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`Zero is not a root. Dividing by \(x^2\) and setting \(a=x+1/x\) gives \(a^2-2a-1=0\), so \(a=1\pm\sqrt2\). For real \(x\), the quadratic \(x^2-ax+1=0\) requires \(a^2\ge4\). Only \(1+\sqrt2\) satisfies this, and its two real roots sum to \(1+\sqrt2\).`,
+    solution: String.raw`Zero is not a root. Dividing by \(x^2\) and setting \(a=x+1/x\) gives \(x^2+x^{-2}-2(x+x^{-1})+1=0\). Since \(x^2+x^{-2}=a^2-2\), we obtain \(a^2-2a-1=0\), so \(a=1\pm\sqrt2\). For real \(x\), the quadratic \(x^2-ax+1=0\) requires \(a^2\ge4\). Only \(1+\sqrt2\) satisfies this, and its two real roots sum to \(1+\sqrt2\).`,
   },
   {
     id: 30474, number: 474, division: "Theta", topic: "Complex Numbers", difficulty: 1, methods: [],
@@ -3870,7 +3879,7 @@ Exponentiation takes precedence over an unparenthesized leading minus: \(-2^2=-(
     source: {"competition": "2025 January Regional", "event": "Algebra 2 Individual", "questionNumber": 29},
     question: String.raw`Sanjoy asks Sofiya out on a date. She tells him she might consider it if he can correctly identify the conic section determined by the following equation: \(31x^2+12xy+y^2-50x-125=0\). Help Sanjoy secure that date and identify the conic section.`,
     choices: [String.raw`Parabola`, String.raw`Hyperbola`, String.raw`Circle`, String.raw`Ellipse`, String.raw`NOTA`], answer: "E",
-    solution: String.raw`Complete the square to obtain \((y+6x)^2=5(x+5)^2\). Factoring yields two intersecting lines, \(y+6x=\pm\sqrt5(x+5)\). This degenerate conic is none of the four listed curves.`,
+    solution: String.raw`The terms involving \(y\) are \(y^2+12xy\). Add and subtract \(36x^2\) to write the left side as \((y+6x)^2-5x^2-50x-125\). Complete the square to obtain \((y+6x)^2=5(x+5)^2\). Factoring yields two intersecting lines, \(y+6x=\pm\sqrt5(x+5)\). This degenerate conic is none of the four listed curves.`,
   },
   {
     id: 30479, number: 479, division: "Theta", topic: "Combinatorics", difficulty: 1, methods: [],
@@ -3978,7 +3987,9 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February Regional", "event": "Algebra 2 Individual", "questionNumber": 14},
     question: String.raw`Using Cramer’s Rule, a student correctly set up the following to solve for \(x\): \(x=\dfrac{\begin{vmatrix}-1&-1&1\\10&-2&-1\\-6&1&1\end{vmatrix}}{\begin{vmatrix}2&-1&1\\1&-2&-1\\1&1&1\end{vmatrix}}\). What is the value of \(y\) in the solution for this system?`,
     choices: [String.raw`−2`, String.raw`2`, String.raw`−1`, String.raw`1`, String.raw`NOTA`], answer: "A",
-    solution: String.raw`The coefficient matrix is the denominator, and the replaced first column gives the right-hand sides. The last two equations sum to \(2x-y=4\). Comparing with the first equation \(2x-y+z=-1\) gives \(z=-5\). Then \(x+y=-1\), and solving with \(2x-y=4\) gives \(x=1,y=-2\).`,
+    solution: String.raw`The coefficient matrix is the denominator, and the replaced first column gives the right-hand sides. In order, the three equations are
+\[2x-y+z=-1,\quad x-2y-z=10,\quad x+y+z=-6.\]
+The last two equations sum to \(2x-y=4\). Comparing with the first equation \(2x-y+z=-1\) gives \(z=-5\). Then \(x+y=-1\), and solving with \(2x-y=4\) gives \(x=1,y=-2\).`,
   },
   {
     id: 30494, number: 494, division: "Theta", topic: "Logs and Exponents", difficulty: 2, methods: [],
@@ -3999,7 +4010,7 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February Regional", "event": "Algebra 2 Individual", "questionNumber": 17},
     question: String.raw`Consider the set \(S=\{(x,y):|x|+y\le k,\ |x|-y\le2\}\) in the coordinate plane, where \(k\) is a positive integer. What value of \(k\) is needed for the area of set S to be 72?`,
     choices: [String.raw`6`, String.raw`8`, String.raw`10`, String.raw`12`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`The upper and lower edges are \(y=k-|x|\) and \(y=|x|-2\). They meet where \(|x|=(k+2)/2\). The vertical and horizontal diagonals both have length \(k+2\), so the area is \((k+2)^2/2=72\). Positivity gives \(k=10\).`,
+    solution: String.raw`The upper and lower edges are \(y=k-|x|\) and \(y=|x|-2\). They meet where \(|x|=(k+2)/2\). At \(x=0\), the other two vertices are \((0,k)\) and \((0,-2)\). The first pair are at the same height, so the diagonals are perpendicular. The vertical and horizontal diagonals both have length \(k+2\), so the area is \((k+2)^2/2=72\). Positivity gives \(k=10\).`,
   },
   {
     id: 30497, number: 497, division: "Theta", topic: "Logs and Exponents", difficulty: 2, methods: [],
@@ -4083,7 +4094,7 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February Regional", "event": "Algebra 2 Individual", "questionNumber": 29},
     question: String.raw`Define \(f(x)=(e^{2x}-e^{-2x})/(e^{2x}+e^{-2x})\). If \(f(a)=y\) and \(f(b)=z\), which of the following represents \(f(a+b)\)?`,
     choices: [String.raw`\((y+z)/(yz-1)\)`, String.raw`\((y+z)/(y+z+1)\)`, String.raw`\(yz/(yz-1)\)`, String.raw`\((y+z)/(yz+1)\)`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`Write \(A=e^{4a}, B=e^{4b}\). Then \(A=(1+y)/(1-y)\) and \(B=(1+z)/(1-z)\). Substituting these into \(f(a+b)=(AB-1)/(AB+1)\) and expanding gives \((2y+2z)/(2+2yz)=(y+z)/(1+yz)\).`,
+    solution: String.raw`Write \(A=e^{4a}, B=e^{4b}\). Multiplying the numerator and denominator of \(f(a)\) by \(e^{2a}\) gives \(y=(A-1)/(A+1)\). Solving for \(A\) gives \(A(1-y)=1+y\). Using the same step for \(b\), we have \(A=(1+y)/(1-y)\) and \(B=(1+z)/(1-z)\). Substituting these into \(f(a+b)=(AB-1)/(AB+1)\) and expanding gives \((2y+2z)/(2+2yz)=(y+z)/(1+yz)\).`,
   },
   {
     id: 30509, number: 509, division: "Theta", topic: "Systems of Equations", difficulty: 2, methods: [],
@@ -4098,7 +4109,7 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 1},
     question: String.raw`The graph depicts the speed of a car, \(v(t)\) in kilometers per hour, over time \(t\) in seconds. Which best describes the speed of the car during \(10\le t\le20\)?`,
     choices: [String.raw`The car is not moving`, String.raw`The car is speeding up`, String.raw`The car is slowing down`, String.raw`The car is neither speeding up nor slowing down`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`Since the graph represents the velocity of the car, and \(v(t)=25\) on the interval \(10\le t\le20\), the car is moving at a constant speed of 25 kph on the entire interval. It is neither speeding up nor slowing down.`,
+    solution: String.raw`Since the graph represents the speed of the car, and \(v(t)=25\) on the interval \(10\le t\le20\), the car is moving at a constant speed of 25 kph on the entire interval. It is neither speeding up nor slowing down.`,
     illustration: {"src": "/questions/theta-2025-king-speed.svg", "alt": "Speed in kilometers per hour against elapsed seconds. Labeled points are (0, 0), (10, 25), (20, 25), (35, 52.31), (85, 100) and (185, 0).", "width": 393, "height": 278},
   },
   {
@@ -4112,9 +4123,9 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
   {
     id: 30512, number: 512, division: "Theta", topic: "Quadratics", difficulty: 2, methods: [],
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 3},
-    question: String.raw`The time interval \(85\le t\le185\) follows the model \(f(t)=at^2+bt+c\), where 100 kph is the maximum value of the quadratic, attained at \(t=85\). Find \(a\).`,
+    question: String.raw`On the time interval \(85\le t\le185\), the car’s speed follows the model \(f(t)=at^2+bt+c\). The vertex of the parabola is \((85,100)\), and the car stops at \(t=185\). Find \(a\).`,
     choices: [String.raw`\(−1/100\)`, String.raw`\(−4/17^2\)`, String.raw`\(−4/17\)`, String.raw`\(−1/10\)`, String.raw`NOTA`], answer: "A",
-    solution: String.raw`\(v(85)=100\), so the axis of symmetry of \(f(t)\) is \(t=85\). Since we know that \(f(t)\) has a zero at 185, it must also have a zero at \(t=-15\) (185 is 100 seconds after 85, and −15 is 100 seconds before 85). Thus \(f(t)=a(t+15)(t-185)\). At the vertex, \(100=a(85+15)(85-185)=-10000a\), so \(a=-1/100\).`,
+    solution: String.raw`The vertex is \((85,100)\), so the axis of symmetry of \(f(t)\) is \(t=85\). Since we know that \(f(t)\) has a zero at 185, the full parabola must also have a zero at \(t=-15\) (185 is 100 seconds after 85, and −15 is 100 seconds before 85). Thus \(f(t)=a(t+15)(t-185)\). At the vertex, \(100=a(85+15)(85-185)=-10000a\), so \(a=-1/100\).`,
     illustration: {"src": "/questions/theta-2025-king-speed.svg", "alt": "Speed in kilometers per hour against elapsed seconds. Labeled points are (0, 0), (10, 25), (20, 25), (35, 52.31), (85, 100) and (185, 0).", "width": 393, "height": 278},
   },
   {
@@ -4151,7 +4162,9 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 8},
     question: String.raw`A rational function is given in the form \(r(x)=p(x)/q(x)\). If \(p(x)=6x^2+5x-4\) and \(q(x)=24x^2-6\), what is the range of \(r^{-1}(x)\)?`,
     choices: [String.raw`\((-\infty,-1/2)\cup(-1/2,\infty)\)`, String.raw`\((-\infty,3/2)\cup(3/2,\infty)\)`, String.raw`\((-\infty,-1/2)\cup(-1/2,1/2)\cup(1/2,\infty)\)`, String.raw`\((-1/2,1/2)\cup(1/2,3/2)\)`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`The range of the inverse is the original domain. The denominator is \(6(2x-1)(2x+1)\), excluding both half-integers \(\pm1/2\). Cancelling the common factor leaves a one-to-one linear fractional function but does not restore the removed input.`,
+    solution: String.raw`The range of the inverse is the original domain. The denominator is \(6(2x-1)(2x+1)\), excluding both half-integers \(\pm1/2\). The numerator is \((2x-1)(3x+4)\), so for allowed inputs the quotient simplifies to
+\[\frac{3x+4}{6(2x+1)}=\frac14+\frac{5}{12(2x+1)}.\]
+Distinct inputs give distinct denominators and hence distinct values, so the inverse exists on the range of \(r\). Cancellation leaves the original restrictions in force. Thus the range of \(r^{-1}\) consists of every real number except \(-1/2\) and \(1/2\).`,
   },
   {
     id: 30518, number: 518, division: "Theta", topic: "Logs and Exponents", difficulty: 2, methods: ["Substitution"],
@@ -4202,7 +4215,7 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 15},
     question: String.raw`Xander is growing a garden, and his goal is to maximize the amount of sunlight it receives. He has two options for rectangular plots in his backyard, which he calls the Stubby plot and the Shady plot. The Stubby plot is limited in dimension: he can only use a width of 2 ft (and is not limited in length). The Shady plot is unlimited in dimension, but only receives 2 hr of sunlight a day. If Xander has exactly 24 ft of fencing to make one optimal rectangular plot of his choice, what is the minimum whole number of hours of sunlight the Stubby plot must receive daily to provide more square-foot-hours than the Shady plot?`,
     choices: [String.raw`1 hour`, String.raw`2 hours`, String.raw`3 hours`, String.raw`4 hours`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`The Stubby plot measures 2 by 10, for area 20. For the Shady plot the dimensions sum to 12, so the largest area is \(6^2=36\), attained by the square. This gives 72 area-hours. The Stubby plot needs \(20h>72\), so the smallest whole number is 4 hours.`,
+    solution: String.raw`The Stubby plot measures 2 by 10, for area 20. For the Shady plot the dimensions sum to 12, so for width \(x\) its area is \(x(12-x)=36-(x-6)^2\). The square term is minimized at zero, so the largest area is \(6^2=36\), attained by the square. This gives 72 area-hours. The Stubby plot needs \(20h>72\), so the smallest whole number is 4 hours.`,
   },
   {
     id: 30525, number: 525, division: "Theta", topic: "Simplification", difficulty: 1, methods: [],
@@ -4229,9 +4242,9 @@ Alternatively, use Vieta’s Theorem. Set \(2x^3+3x^2-8x+3=0\) and divide by 2 t
   {
     id: 30528, number: 528, division: "Theta", topic: "Combinatorics", difficulty: 3, methods: [],
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 19},
-    question: String.raw`One 9 has been given in one row of the Sudoku grid. The puzzle writer is about to choose where to put a second 9, but hasn’t decided how much more information she wants to give the puzzler. Which of the locations shown below would give the puzzler the least information (eliminate the smallest number of remaining cells for the last 7 nines)?`,
+    question: String.raw`In Sudoku, each row, column, and outlined \(3\times3\) box must contain exactly one 9. The 9 shown is the only entry given in the grid. The puzzle writer is about to choose where to put a second 9, but hasn’t decided how much more information she wants to give the puzzler. Which of the locations shown below would give the puzzler the least information (eliminate the smallest number of remaining cells for the last 7 nines)?`,
     choices: [String.raw`A`, String.raw`B`, String.raw`C`, String.raw`D`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`The first 9 leaves 60 eligible cells. For A, B or D, the new location occupies one, and its box, row and column exclude 18 more previously eligible cells, leaving 41. For C, in a different box in the same horizontal band, the exclusions overlap more: 5 other eligible cells in its box, 3 more in its row outside the box, and 6 in its column outside the box. That leaves \(60-1-5-3-6=45\). C eliminates the fewest.`,
+    solution: String.raw`The first 9 rules out its own cell, the eight others in its box, and six more each in its row and column. That leaves \(81-9-6-6=60\) eligible cells. For A, B or D, the new location occupies one, and its box excludes eight more, and its row and column each exclude five more outside that box (one of the six in each direction was already excluded by the first 9). That leaves \(60-1-8-5-5=41\). For C, in a different box in the same horizontal band, the exclusions overlap more: 5 other eligible cells in its box, 3 more in its row outside the box, and 6 in its column outside the box. That leaves \(60-1-5-3-6=45\). C eliminates the fewest.`,
     illustration: {"src": "/questions/theta-2025-king-sudoku-locations.svg", "alt": "The 9 is in row 4, column 2. A is at (3, 4), B at (2, 8), C at (6, 5) and D at (8, 4), counting rows and columns from the upper left.", "width": 300, "height": 300},
   },
   {
@@ -4274,7 +4287,7 @@ Based on the information given, what is the positive difference between the smal
 
 Consider the function \(f(x)=x^2+3x-9\). If Tiana followed the steps she understood about her brother’s work, what would be the resulting expression?`,
     choices: [String.raw`\(8x+18\)`, String.raw`0`, String.raw`\(2x^2+6x+3\)`, String.raw`\(2x+3\)`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`The numerator is \(f(x+h)-f(x)=2xh+h^2+3h\). Dividing by nonzero \(h\) gives \(2x+h+3\), which approaches \(2x+3\).`,
+    solution: String.raw`The change in input is \((x+h)-x=h\). Expanding \(f(x+h)\) gives \(x^2+2xh+h^2+3x+3h-9\). The numerator is \(f(x+h)-f(x)=2xh+h^2+3h\). Dividing by nonzero \(h\) gives \(2x+h+3\), which becomes \(2x+3\) when we set \(h=0\) after cancellation.`,
   },
   {
     id: 30533, number: 533, division: "Theta", topic: "Algebra", difficulty: 2, methods: [],
@@ -4309,7 +4322,7 @@ Consider the function \(f(x)=x^2+3x-9\). If Tiana followed the steps she underst
     source: {"competition": "2025 February King Statewide", "event": "Algebra 2 Individual", "questionNumber": 29},
     question: String.raw`Mr. Martin was excited to teach his newborn about nested square roots in the form \(n=\sqrt{k+\sqrt{k+\sqrt{k+\cdots}}}\), but he realized he wasn’t sure how to write them! After some playing, he figured out that the pattern followed a pretty simple sequence. For \(k>0\), which equation models the relationship between \(n\) (the limit of the nested radicals) and \(k\)?`,
     choices: [String.raw`\(n=2k+1\)`, String.raw`\(n=k^2-1\)`, String.raw`\(k=(n/2)(2n+1)\)`, String.raw`\(k=n(n-1)\)`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`The radical beginning at the second level has the same limit \(n\). Hence \(n=\sqrt{k+n}\). Squaring and rearranging gives \(k=n^2-n=n(n-1)\).`,
+    solution: String.raw`To check that the nested radical has a limit, start with \(u_0=0\) and set \(u_{j+1}=\sqrt{k+u_j}\). Since \(u_1>u_0\) and the square root is increasing, each step increases the value. It stays below \(k+1\) because \(u_j<k+1\) implies \(u_{j+1}<\sqrt{2k+1}<k+1\). An increasing, bounded sequence converges. The radical beginning at the second level has the same limit \(n\). Hence \(n=\sqrt{k+n}\). Squaring and rearranging gives \(k=n^2-n=n(n-1)\).`,
   },
   {
     id: 30538, number: 538, division: "Theta", topic: "Statistics", difficulty: 2, methods: [],
@@ -4375,12 +4388,12 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 8},
     question: String.raw`In the plane, what is the area of the region formed by the following system of inequalities? \(2x-y\le1,\quad x-y\ge-3,\quad x+2y\ge-12\).`,
     choices: [String.raw`\(15\sqrt5\)`, String.raw`30`, String.raw`\(30\sqrt5\)`, String.raw`60`, String.raw`NOTA`], answer: "B",
-    solution: String.raw`Intersecting the three boundary lines pairwise gives the vertices \((4,7),(-2,-5),(-6,-3)\). From the middle vertex the edge vectors are \((6,12)\) and \((-4,2)\). Their dot product is zero. The triangle’s area is half the product of the legs, \((6\sqrt5)(2\sqrt5)/2=30\).`,
+    solution: String.raw`Write the bounds as \(y\ge 2x-1\), \(y\le x+3\), and \(y\ge -x/2-6\). The upper line meets the first lower line at \(2x-1=x+3\), giving \(x=4\), and the other at \(x+3=-x/2-6\), giving \(x=-6\). The lower lines meet at \(2x-1=-x/2-6\), or \(x=-2\). Substituting gives the vertices \((4,7),(-2,-5),(-6,-3)\). From the middle vertex the edge vectors are \((6,12)\) and \((-4,2)\). Their dot product is \(6(-4)+12(2)=0\), so they are perpendicular. The triangle’s area is half the product of the legs, \((6\sqrt5)(2\sqrt5)/2=30\).`,
   },
   {
     id: 30547, number: 547, division: "Theta", topic: "Algebra", difficulty: 1, methods: [],
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 9},
-    question: String.raw`Variable \(x\) varies directly with \(y\) and inversely with the square of \(z\). If \(x=5\) when \(y=8\) and \(z=2\), what is the value of \(x\) when \(y=2\) and \(z=5\)?`,
+    question: String.raw`Variable \(x\) varies directly with \(y\) and inversely with the square of \(z\). Thus, \(x=k\frac{y}{z^2}\) for a constant \(k\). If \(x=5\) when \(y=8\) and \(z=2\), what is the value of \(x\) when \(y=2\) and \(z=5\)?`,
     choices: [String.raw`\(1/25\)`, String.raw`\(1/5\)`, String.raw`5`, String.raw`10`, String.raw`NOTA`], answer: "B",
     solution: String.raw`Write \(x=ky/z^2\). The first values give \(5=8k/4\), so \(k=5/2\). The second values give \(x=(5/2)(2/25)=1/5\).`,
   },
@@ -4410,7 +4423,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 13},
     question: String.raw`How many real solutions exist to the equation \(\sqrt{2x+1}+\sqrt{2x+8}=7\)?`,
     choices: [String.raw`3`, String.raw`2`, String.raw`1`, String.raw`0`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`On its domain \(x\ge-1/2\) the left side is strictly increasing, so there is at most one solution. At \(x=4\) the two terms are 3 and 4, giving exactly one.`,
+    solution: String.raw`On its domain \(x\ge-1/2\) the left side is strictly increasing, so there is at most one solution. To find it, let \(a=\sqrt{2x+1}\) and \(b=\sqrt{2x+8}\). Then \((b-a)(b+a)=7\). Since \(b+a=7\), we need \(b-a=1\), giving \(a=3\) and \(b=4\). Solving \(2x+1=9\) gives \(x=4\). At \(x=4\) the two terms are 3 and 4, giving exactly one.`,
   },
   {
     id: 30552, number: 552, division: "Theta", topic: "Matrices", difficulty: 1, methods: [],
@@ -4424,7 +4437,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 15},
     question: String.raw`Let \(A=\begin{pmatrix}3&4\\-2&1\end{pmatrix},\ B=\begin{pmatrix}4&2\\1&-2\end{pmatrix},\ C=\begin{pmatrix}-6&2\\-7&8\end{pmatrix}\). What is the value of \(m-n\) if \(mA+nB=C\) for scalars \(m,n\)?`,
     choices: [String.raw`−1`, String.raw`0`, String.raw`3`, String.raw`5`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`Comparing top-row entries gives \(3m+4n=-6\) and \(4m+2n=2\). Solving yields \(m=2,n=-3\). The lower entries confirm \(-4-3=-7\) and \(2+6=8\). Thus \(m-n=5\).`,
+    solution: String.raw`Comparing top-row entries gives \(3m+4n=-6\) and \(4m+2n=2\). Double the second equation and subtract the first to obtain \(5m=10\). Substitution in \(4m+2n=2\) yields \(m=2,n=-3\). The lower entries confirm \(-4-3=-7\) and \(2+6=8\). Thus \(m-n=5\).`,
   },
   {
     id: 30554, number: 554, division: "Theta", topic: "Polynomials", difficulty: 2, methods: ["Remainder Theorem"],
@@ -4478,7 +4491,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
   {
     id: 30561, number: 561, division: "Theta", topic: "Geometry", difficulty: 2, methods: [],
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 23},
-    question: String.raw`A box with a top has a surface area of 24 square feet. The length of the box is twice its width. What is the volume, \(V\), of the box in terms of its width, \(w\)?`,
+    question: String.raw`A rectangular box with a top has a surface area of 24 square feet. The length of the box is twice its width. What is the volume, \(V\), of the box in terms of its width, \(w\)?`,
     choices: [String.raw`\(4w(6-w^2)/3\)`, String.raw`\(4w^2(12-w^2)/3\)`, String.raw`\(3w(12-w^2)/4\)`, String.raw`\(4w(24-w^2)/3\)`, String.raw`NOTA`], answer: "A",
     solution: String.raw`Call the three dimensions of the box \(w,l,h\) for the width, length and height, respectively. It is given that \(l=2w\) and that the surface area \(2(wh)+2(lh)+2(lw)=24\). Substitute \(l=2w\) and simplify like terms to find \(3wh+2w^2=12\) so that \(h=\frac{12-2w^2}{3w}\). The volume of the box is \(V=lwh=(2w)(w)\frac{12-2w^2}{3w}=\frac{4w(6-w^2)}3\).`,
   },
@@ -4487,7 +4500,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March Regional", "event": "Algebra 2 Individual", "questionNumber": 24},
     question: String.raw`How far is the point \((7,3)\) from the focus of the parabola whose equation is \(2x+1=y^2+2y\)?`,
     choices: [String.raw`\(5/2\)`, String.raw`\(9/2\)`, String.raw`\(17/2\)`, String.raw`\(25/2\)`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`Complete the square to write the given equation as \(2(x+1)=(y+1)^2\) which shows the vertex is \((-1,-1)\). Using the form \(4px=y^2\), the value \(p=\frac12\) so the directrix equation is \(x=-1-\frac12=-\frac32\). The point \((7,3)\) is a distance of \(7+\frac32=\frac{17}{2}\) from the directrix, which is also the distance \((7,3)\) is to the focus.`,
+    solution: String.raw`Complete the square to write the given equation as \(2(x+1)=(y+1)^2\) which shows the vertex is \((-1,-1)\). Using the form \(4px=y^2\), the value \(p=\frac12\) so the directrix equation is \(x=-1-\frac12=-\frac32\). The point lies on the parabola since \(2(7)+1=3^2+2(3)=15\). Every point on a parabola is equidistant from the focus and the directrix. The point \((7,3)\) is a distance of \(7+\frac32=\frac{17}{2}\) from the directrix, which is also the distance \((7,3)\) is to the focus.`,
   },
   {
     id: 30563, number: 563, division: "Theta", topic: "Binomial Expansion", difficulty: 2, methods: ["Binomial Theorem"],
@@ -4565,7 +4578,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March NSU Statewide", "event": "Algebra 2 Individual", "questionNumber": 5},
     question: String.raw`Let \(a,m\) be integers greater than 1. How many expressions are identically equal to \(\log_a(m^2)\) for all such choices? I. \((\log_a m)^2\). II. \(\log_{\sqrt a}m\). III. \(2\log_a m\). IV. \(\log_{a^2}m\). V. \(\log_a(2m)\).`,
     choices: [String.raw`0`, String.raw`1`, String.raw`2`, String.raw`3`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`By the power rule III equals the target. Halving the denominator in the change-of-base formula doubles the logarithm, proving II. IV halves it. For I and V, taking \(a=m=3\) gives 1 and \(\log_3 6\) respectively, neither equal to 2. Exactly two are identities.`,
+    solution: String.raw`By the power rule III equals the target. For II, \(\log_{\sqrt a}m=\ln m/(\frac12\ln a)=2\log_a m\). IV halves it. For I and V, taking \(a=m=3\) gives 1 and \(\log_3 6\) respectively, neither equal to 2. Exactly two are identities.`,
   },
   {
     id: 30574, number: 574, division: "Theta", topic: "Inequalities", difficulty: 1, methods: [],
@@ -4614,7 +4627,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March NSU Statewide", "event": "Algebra 2 Individual", "questionNumber": 12},
     question: String.raw`How many real zeros between 0 and 1 does the function \(f(x)=3x^3+4x^2-7x+2\) have?`,
     choices: [String.raw`0`, String.raw`1`, String.raw`2`, String.raw`3`, String.raw`NOTA`], answer: "C",
-    solution: String.raw`Factoring gives \((3x-2)(x^2+2x-1)\). Its roots are \(2/3,-1+\sqrt2,-1-\sqrt2\). The first two lie strictly between 0 and 1 and the third is negative.`,
+    solution: String.raw`The rational root \(2/3\) gives the factor \(3x-2\), since \(3(2/3)^3+4(2/3)^2-7(2/3)+2=0\). Dividing by that factor gives \(x^2+2x-1=(x+1)^2-2\). Thus the cubic factors as \((3x-2)(x^2+2x-1)\). Its roots are \(2/3,-1+\sqrt2,-1-\sqrt2\). The first two lie strictly between 0 and 1 and the third is negative.`,
   },
   {
     id: 30581, number: 581, division: "Theta", topic: "Polynomial Equations", difficulty: 1, methods: [],
@@ -4649,7 +4662,13 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March NSU Statewide", "event": "Algebra 2 Individual", "questionNumber": 17},
     question: String.raw`Pierre de Fermat (1601–1665) conjectured that \(f(x)=2^{2^x}+1\) would always be prime for positive integer \(x\). Leonhard Euler (1707–1783) showed that the formula fails for some positive integers. How many prime numbers are there among \(f(1),f(2),f(3),f(4)\)?`,
     choices: [String.raw`1`, String.raw`2`, String.raw`3`, String.raw`4`, String.raw`NOTA`], answer: "D",
-    solution: String.raw`The four values are 5, 17, 257, and 65537. To verify the largest, every odd prime divisor of 65537 has the order of 2 modulo that prime equal to 32, since \(2^{16}\equiv-1\). Thus it must be 1 modulo 32. The only primes of this form at most 256 are 97 and 193, and neither divides 65537 (remainders 62 and 110). For 257, a prime divisor must similarly be 1 modulo 16, and none is at most 16. The smaller two are prime by trial division. All four are prime.`,
+    solution: String.raw`The four values are \(5,17,257,65537\). A composite number has a prime factor at most its square root. The first two numbers pass trial division by the primes up to those bounds.
+
+For \(65537\), let \(p\) be any prime divisor. It is odd, and \(2^{16}\equiv-1\pmod p\), so \(2^{32}\equiv1\pmod p\). The smallest positive exponent giving \(1\) must divide \(32\) but cannot divide \(16\). It is therefore \(32\). By Fermat’s little theorem, \(2^{p-1}\equiv1\pmod p\), so \(32\) divides \(p-1\).
+
+The candidates \(32j+1\) between \(2\) and \(256\) are \(33,65,97,129,161,193,225\). Only \(97\) and \(193\) are prime, and the respective remainders of \(65537\) are \(62\) and \(110\). Thus \(65537\) is prime.
+
+For \(257\), use \(2^8\equiv-1\pmod p\) in the same argument. Each prime divisor must be \(1\) modulo \(16\), so none is at most \(16\). Hence all four numbers are prime.`,
   },
   {
     id: 30586, number: 586, division: "Theta", topic: "Logs and Exponents", difficulty: 2, methods: [],
@@ -4670,7 +4689,7 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
     source: {"competition": "2025 March NSU Statewide", "event": "Algebra 2 Individual", "questionNumber": 20},
     question: String.raw`Define the Hankel identity matrix \(H_n\) as the \(n\times n\) matrix with ones on the antidiagonal and zeros elsewhere, for example \(H_3=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\). Which listed value equals \(\det(H_n^{2025})\) for every positive integer \(n\)?`,
     choices: [String.raw`−1`, String.raw`0`, String.raw`1`, String.raw`2025`, String.raw`NOTA`], answer: "E",
-    solution: String.raw`The row reversal has \(n(n-1)/2\) inversions, so its determinant is \((-1)^{n(n-1)/2}\). Raising to the odd power 2025 preserves this sign. It is 1 for \(n=1\) and −1 for \(n=2\), so none of the listed constants works for all sizes.`,
+    solution: String.raw`The antidiagonal reverses the rows of the identity matrix. Every pair of rows is reversed, and each row interchange flips the sign of the determinant. The row reversal has \(n(n-1)/2\) inversions, so its determinant is \((-1)^{n(n-1)/2}\). Raising to the odd power 2025 preserves this sign. It is 1 for \(n=1\) and −1 for \(n=2\), so none of the listed constants works for all sizes.`,
   },
   {
     id: 30589, number: 589, division: "Theta", topic: "Conic Sections", difficulty: 1, methods: [],
@@ -4738,8 +4757,19 @@ In King County, FL, a student’s semester exam is 20% of their semester grade, 
   {
     id: 30598, number: 598, division: "Theta", topic: "Logs and Exponents", difficulty: 2, methods: ["Change of Base"],
     source: {"competition": "2025 March NSU Statewide", "event": "Algebra 2 Individual", "questionNumber": 30},
-    question: String.raw`If \(\log_a 10=\log_b 100\), what is the relation between \(a\) and \(b\), given \(a,b>0\) and \(a,b\ne1\)?`,
+    question: String.raw`If \(\log_a 10=\log_b 100\), which relation must always hold between \(a\) and \(b\), given \(a,b>0\) and \(a,b\ne1\)?`,
     choices: [String.raw`\(b=2a\)`, String.raw`\(b=10a\)`, String.raw`\(b=a^2\)`, String.raw`\(b=\sqrt a\)`, String.raw`NOTA`], answer: "C",
     solution: String.raw`Change of base gives \(\ln10/\ln a=2\ln10/\ln b\). Cancelling and cross-multiplying gives \(\ln b=2\ln a\), hence \(b=a^2\).`,
+  },
+  // King #23 was withdrawn. Keep the previously assigned numbers for #24 onward.
+  {
+    id: 30599, number: 599, division: "Theta", topic: "Rate of Change", difficulty: 1, methods: [],
+    source: { competition: "2025 February King Statewide", event: "Algebra 2 Individual", questionNumber: 23 },
+    question: String.raw`The function \(k\) is linear. For a fixed real number \(a\), \(k(a)=1\) and \(k(a+4)=-7\). What is \(k(a+10)\)?`,
+    choices: [String.raw`\(-20\)`, String.raw`\(-19\)`, String.raw`\(-13\)`, String.raw`\(-10\)`, "NOTA"], answer: "B",
+    solution: String.raw`The points \((a,1)\) and \((a+4,-7)\) lie on the same line. Its slope is
+\[m=\frac{-7-1}{(a+4)-a}=\frac{-8}{4}=-2.\]
+The output decreases by \(2\) for every unit increase in the input. From \(a\) to \(a+10\) the input increases by \(10\), so the output changes by \(-20\). Starting at \(k(a)=1\) gives
+\[k(a+10)=1+10(-2)=\boxed{-19}.\]`,
   },
 ];

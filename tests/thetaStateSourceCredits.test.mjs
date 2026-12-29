@@ -1,3 +1,4 @@
+import { thetaCreditSnapshot } from "./thetaCreditSnapshot.mjs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
@@ -6,7 +7,7 @@ import {thetaQuestions} from "../data/questions/theta.ts";
 
 const hash=value=>createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const states=thetaQuestions.filter(q=>q.id>=30180&&q.id<=30329);
-const reviewedCatalog=thetaQuestions.filter(q=>q.id<=30449);
+const reviewedCatalog=thetaCreditSnapshot(thetaQuestions.filter(q=>q.id<=30449));
 
 test("the five supplied States sets credit all 150 existing questions with original numbers",()=>{
   assert.equal(states.length,150);

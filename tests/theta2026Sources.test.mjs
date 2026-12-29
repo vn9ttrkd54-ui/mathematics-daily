@@ -22,7 +22,7 @@ const sets=[
 ];
 
 test("six supplied 2026 Theta sets have credits, source numbers, complete keys, and no duplicates",()=>{
-  assert.equal(thetaQuestions.filter(q=>q.id<=30449).length,447);
+  assert.equal(thetaQuestions.filter(q=>q.id<=30449).length,448);
   assert.equal(old.length,148);
   assert.equal(added.length,30);
   assert.equal(new Set(thetaQuestions.map(q=>q.id)).size,thetaQuestions.length);

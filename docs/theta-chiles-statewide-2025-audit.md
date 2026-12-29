@@ -6,14 +6,12 @@
 - Solutions: `/path/to/Downloads/Algebra 2 Individual Answers and Solutions - Chiles Statewide 2025.pdf`, five pages, SHA-256 `f4176a7d724811703262a12424b51550832f26fd4733efb1e78b3ec444414dba`.
 - All eleven pages were rendered and visually inspected. The sixth test page contains only its header/footer. Extracted math text has font/ordering corruption; visible rendered formulas are authoritative. No PDF page annotations occur.
 - Test heading: Algebra 2 Individual Test, Chiles Statewide Competition, January 11, 2025. Solution heading: Algebra 2 Individual Test ANSWERS AND SOLUTIONS, Tallahassee Invitational Competition, January 2025. Credit uses the test's competition name, not an invented author.
-- This test already occupied Theta's first 29 records. Update those records in place; do not append duplicates. IDs **30001-30030 except 30009**, existing public numbers **1-30 except 9**, and all stored progress/bookmark/history identities are unchanged. The consecutive-number rule in AGENTS.md is specifically for Mu; do not renumber this unrelated existing Theta catalog.
-- Source solution page 2 explicitly says original **9 was thrown out**, though the supplied revised PDF repairs it. Keep it excluded as requested. No other printed dispute/throw-out notes occur. Do not confuse newly discovered editorial errors with official throw-outs.
-- Each retained record now credits **2025 Chiles Statewide / Algebra 2 Individual / original question number**.
-- All later existing Theta records are unchanged: JSON SHA-256 `6a99e3303007499ea6cf150a0366a63ed7debed35a83d15ad8a1cf57e11f671c`. Mu and Alpha catalogs are not edited. Private national references remain unpublished and unnumbered.
+- The 29 earlier records kept their IDs and display numbers. The corrected problem now fills the gap at ID **30009**, display **9**. All 30 questions credit **2025 Chiles Statewide / Algebra 2 Individual / original question number**.
+- The note on page 2 of the solutions identifies the original #9 as withdrawn and confirms that the supplied test and solution were both revised. The practice bank uses that revision.
 
 ## Per-Question Review
 
-The retained answer key remains **`BAABDADCDDACBCBABBACCEBCABDCA`**. Only originals 1, 5, 14, 16, and 19 need mathematical stem clarification; original 29 needs a layout-dependent figure reference repaired, and original 12 needs a distinct fourth choice. All other existing stems and choices are fingerprint-checked for preservation. Valid source reasoning is retained; skipped steps and faulty explanations are expanded or repaired.
+The revised key is **`BAABDADCDDDACBCBABBACCEBCABDCA`**. Problems 1, 5, 14, 16, and 19 clarify the mathematics. Problem 29 refers to a figure that now appears below the prompt. Problems 12 and 14 each replace a duplicate distractor. The original credit audit still checks the earlier snapshot.
 
 | Original | Answer | Review |
 | --- | --- | --- |
@@ -25,12 +23,12 @@ The retained answer key remains **`BAABDADCDDACBCBABBACCEBCABDCA`**. Only origin
 | 6 | A | Solve 15+(T-20)/3=T/2, giving T=50 and 25 correct; five more reach 60%. Restore detailed algebra with 25/3, correcting the source's 25/6 typo. |
 | 7 | D | Enumerate all nine weights using one each of 1, 3, and 5 pounds on either pan. Restore the source solution table as a solution-only SVG. Explain two subtraction configurations. |
 | 8 | C | Factor both differences of squares. Retain both original restrictions, including the canceled x+y+z factor. |
-| 9 | Excluded | Explicitly documented thrown-out question remains absent even though supplied PDFs contain a corrected version. |
+| 9 | D | In the supplied revision, P = x(x+4)(x−2). The quotient is x−2, so Q(8) = 6. |
 | 10 | D | Derive 56k, 56k/3, 28k/3; divisibility forces k to be a positive multiple of 3, proving the minimum largest part 168. |
 | 11 | D | Explain real domain, isolate and square twice, derive candidates 5 and 40, and substitute back. Reject 40 as extraneous; sum 5. |
 | 12 | A | The paper repeats sqrt(35) in C and D. Keep C and use the chord length 5 sqrt(2) from (0,3) to (5,8) for D. The center is (6,2) and the radius is sqrt(37). |
 | 13 | C | Both stages of the composition must exist. Exclude x=-5 and f(x)=8 at x=-6; cancellation cannot erase the first exclusion. |
-| 14 | B | Explicit real negative parameter and principal roots. Introduce two factors of i to get -4 abs(a). Repair the source's invalid blanket square-root multiplication rule for all real radicands and its claim that A, B, D are positive: A and C are positive and D is nonreal. |
+| 14 | B | Each principal square root contributes a factor of i, giving −4 abs(a). For negative a, −4a and 4 abs(a) coincide. Choice A now reads −2a. Both A and C are positive and D is nonreal. |
 | 15 | C | Explain units-digit cycles 3,9,7,1 and 4,6. Correct source typo that 3^1 ends with 1; it ends with 3. Remainder 4. |
 | 16 | B | Specify complex numbers: no real pair has sum 2 and product 2. Expand (a+b)^3 and subtract 3ab(a+b) to obtain -4; identify 1+i and 1-i as a consistency check. |
 | 17 | A | Show every completing-square sign and constant. Vertical hyperbola has a^2=9, b^2=4 and c^2=13; foci (1,2 +/- sqrt(13)). |
@@ -54,7 +52,7 @@ No new vocabulary. Keep existing topics. Specific operative methods: Tangency (#
 
 Retained-order difficulty:
 
-`1,2,1,1,2,2,2,2,2,2,3,2,2,2,2,3,1,2,2,1,3,1,3,3,1,3,2,3,2`.
+`1,2,1,1,2,2,2,2,1,2,2,3,2,2,2,2,3,1,2,2,1,3,1,3,3,1,3,2,3,2`.
 
 Direct substitutions/definitions are 1; routine multistep algebra and standard techniques are 2; circle reconstruction, hyperbola normalization, divisibility of a function output, factorial valuations, exhaustive power cases, multiple absolute-value branches, and the distinct-pattern puzzle are 3. Compare existing Theta examples (e.g. 30264, 30333, 30378) and offline national work requirements, without inflating by contest position. Recalibrate only #7 from 3 to 2, #25 from 4 to 3, and #30 from 1 to 2. Preserve the old difficulty values inside the pre-refactor Trainer golden-test fixture so its unchanged historical hash still tests the algorithm rather than editorial metadata.
 
@@ -65,7 +63,11 @@ Direct substitutions/definitions are 1; routine multistep algebra and standard t
 - `theta-29-balloons.svg`: reuse all four patterned-balloon equations, positions and totals; improve accessible description without adding the solution values.
 - All three are genuine standalone vector paths, shapes, patterns, and text. No raster assets are added or embedded.
 
-## Verification
+## Verification of the revised edition
+
+The current tests check all 30 original numbers and the revised key. They evaluate the quotient independently at 8 and check the replacement distractor for #14. The enlarged labels on the balance and balloon diagrams are tracked separately from the original SVG fingerprints.
+
+## Historical verification before restoring #9
 
 Dedicated tests cover all retained original numbers, credits, unchanged key, stable IDs, exclusion of #9, preserved valid stems/choices, later-record fingerprint, labels/difficulty, strict KaTeX, source table cells, and independent mathematics for every retained problem. Browser coverage renders every solution in Trainer/results at 1280/320px, representative prompts in Question Bank/play/spectators, solution-table reveal gating, and all three SVGs with XML/decoding/nonblank canvas checks. These are local isolated fixtures, not hosted writes.
 

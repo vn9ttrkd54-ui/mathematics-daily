@@ -74,6 +74,12 @@ export default function CreditsPage() {
             <p>The 2023, 2024, and 2025 Alpha Individual papers and solutions come from the FAMAT State Conventions. The 2024 Precalculus Individual papers come from the January and March FAMAT Regionals, January Invitational, C. Leon King High School Statewide, and March NSU Statewide.</p>
             <p>Mathematics Daily wrote the 2024 January Regional solutions and adapted the other supplied solutions and diagrams for practice. The January Invitational and King errata informed corrections to disputed and withdrawn questions.</p>
             <p>2025 Precalculus Individual questions and solutions are credited to the January, February, and March FAMAT Regionals, Chiles Statewide, C. Leon King High School Statewide, and March NSU Statewide. Each question lists its original paper and number. Mathematics Daily adapted disputed items and expanded solutions for practice.</p>
+            <p>
+              The 2025 Algebra 2 Individual questions and solutions come from the January, February,
+              and March FAMAT Regionals, Chiles Statewide, C. Leon King High School Statewide,
+              and March NSU Statewide. We used the revised Chiles problem 9 and adapted King
+              problem 23 for practice after its withdrawal. Each question credits its original paper and number.
+            </p>
             <p className={styles.independence}>
               Mathematics Daily is an independent educational project and is not
               affiliated with, sponsored by, or endorsed by Mu Alpha Theta.

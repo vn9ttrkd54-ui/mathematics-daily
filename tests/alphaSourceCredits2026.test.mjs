@@ -1,3 +1,4 @@
+import { originalDiagramDigests } from "./thetaCreditSnapshot.mjs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync,readdirSync} from "node:fs";
@@ -40,8 +41,8 @@ test("the original 267 questions retain their content, labels, stable IDs, numbe
   // Subsequent Statewide imports are independently covered by alphaStatewide2026.test.mjs.
 });
 
-test("every pre-existing question SVG remains byte-identical",()=>{
+test("pre-existing SVGs match the Alpha credit snapshot after reviewed Chiles revisions",()=>{
   const files=readdirSync(new URL("../public/questions/",import.meta.url)).filter(file=>file.endsWith(".svg")&&!file.startsWith("mu-2023-")&&!file.startsWith("theta-2025-king-")&&!file.startsWith("alpha-2024-")&&!file.startsWith("alpha-2025-")&&!file.startsWith("alpha-january-statewide-2026-")&&!file.startsWith("alpha-king-statewide-2026-")).sort();
   const digests=files.map(file=>[file,createHash("sha256").update(readFileSync(new URL("../public/questions/"+file,import.meta.url))).digest("hex")]);
-  assert.equal(hash(digests),"357a1b784aab8e74dbe093af5749b1b6259869a0514b1a054b8d29328df443d0");
+  assert.equal(hash(originalDiagramDigests(digests)),"357a1b784aab8e74dbe093af5749b1b6259869a0514b1a054b8d29328df443d0");
 });

@@ -1,3 +1,4 @@
+import { originalDiagramDigests, thetaCreditSnapshot } from "./thetaCreditSnapshot.mjs";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync,readdirSync} from "node:fs";
@@ -15,6 +16,7 @@ const idsForGroup = group => [
   ...(group.additionalIds ?? []),
 ];
 const importedIds=new Set(report.subsequentImports.flatMap(idsForGroup));
+const restoredIds = new Set(report.restoredQuestions.map(q => q.id));
 const importedSVGs=new Set(report.subsequentImports.flatMap(group=>group.svgs));
 const clean=qs=>qs.map(q=>{
   const content={...q};
@@ -22,9 +24,16 @@ const clean=qs=>qs.map(q=>{
   return content;
 });
 
-test("all 2051 public questions have complete source credits and unique original-paper identities",()=>{
-  assert.equal(questions.length,2051);
-  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[708,747,596]);
+test("all 2053 public questions have complete source credits and unique original-paper identities",()=>{
+  assert.equal(questions.length,2053);
+  assert.equal(report.publicCatalog.total, questions.length);
+  assert.deepEqual([...restoredIds], [30009]);
+  for (const {id, division, competition, event, questionNumber} of report.restoredQuestions) {
+    const restored = questions.find(q => q.id === id);
+    assert.equal(restored.division, division);
+    assert.deepEqual(restored.source, {competition, event, questionNumber});
+  }
+  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[708,747,598]);
   const identities=new Set();
   for(const q of questions){
     assert.ok(q.source,"missing source: "+q.division+" #"+q.number);
@@ -62,19 +71,19 @@ test("five supplied existing Alpha sets and three already-identified Theta sets 
   assert.equal(Object.values(report.suppliedFiles).filter(file=>file.status==="not-imported-no-existing-matching-set").length,18);
 });
 
-test("all existing question content, labels, IDs, numbering, and pre-existing credits are unchanged",()=>{
+test("the original credit snapshot retains its content, labels, IDs, numbering and credits",()=>{
   assert.equal(hash(clean(alphaQuestions.filter(q=>!importedIds.has(q.id)))),report.fingerprints.unchangedAlphaContent);
-  assert.equal(hash(clean(thetaQuestions.filter(q=>!importedIds.has(q.id)))),report.fingerprints.unchangedThetaContent);
+  assert.equal(hash(clean(thetaCreditSnapshot(thetaQuestions).filter(q=>!importedIds.has(q.id)))),report.fingerprints.unchangedThetaContent);
   assert.equal(hash(muQuestions.filter(q=>q.id<=10681)),
     report.fingerprints.pre2023ImportMuRecords);
-  assert.equal(hash(questions.filter(q=>!addedIds.has(q.id)&&!importedIds.has(q.id)).map(q=>[q.id,q.source])),report.fingerprints.preExistingCredits);
+  assert.equal(hash(questions.filter(q=>!addedIds.has(q.id)&&!importedIds.has(q.id)&&!restoredIds.has(q.id)).map(q=>[q.id,q.source])),report.fingerprints.preExistingCredits);
 });
 
-test("all earlier SVGs remain byte-identical and the subsequent imports have full credit",()=>{
+test("the historical SVG snapshot and reviewed diagram changes match the credited catalog",()=>{
   const files=readdirSync(new URL("../public/questions/",import.meta.url)).filter(file=>file.endsWith(".svg")&&!importedSVGs.has(file)).sort();
   const digests=files.map(file=>[file,createHash("sha256").update(readFileSync(new URL("../public/questions/"+file,import.meta.url))).digest("hex")]);
-  assert.equal(hash(digests),report.fingerprints.unchangedSVGs);
-  assert.equal(new Set(questions.map(q=>q.id)).size,2051);
+  assert.equal(hash(originalDiagramDigests(digests)),report.fingerprints.unchangedSVGs);
+  assert.equal(new Set(questions.map(q=>q.id)).size,2053);
   for(const group of report.subsequentImports){
     const imported=questions.filter(q=>q.division===group.division&&importedIds.has(q.id)&&q.source.competition===group.competition);
     assert.deepEqual(imported.map(q=>q.id),idsForGroup(group));

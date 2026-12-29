@@ -9,10 +9,10 @@
     <path d="M229 105 H301 Q296 123 265 123 Q234 123 229 105Z" fill="#555"/>
   </g>
   <g fill="#fff" stroke="#151515" stroke-width="3"><rect x="85" y="113" width="32" height="26"/><path d="M85 113 L94 104 H126 L117 113 M117 139 L126 130 V104"/></g>
-  <text x="105" y="94" font-family="Arial, sans-serif" font-size="18" text-anchor="middle" fill="#151515">object</text>
+  <text x="105" y="94" font-family="Arial, sans-serif" font-size="29" text-anchor="middle" fill="#151515">object</text>
   <g font-family="Arial, sans-serif" text-anchor="middle" fill="#151515">
-    <g transform="translate(385)"><text y="45" font-size="18">1 lb</text><path d="M0 53 V112" stroke="#151515" stroke-width="2"/><path d="M-5 105 L0 114 L5 105" fill="#151515"/><path d="M-15 125 V147 A15 5 0 0 0 15 147 V125" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="125" rx="15" ry="5" fill="#fff" stroke="#151515" stroke-width="2"/></g>
-    <g transform="translate(465)"><text y="72" font-size="18">3 lb</text><path d="M0 80 V100" stroke="#151515" stroke-width="2"/><path d="M-5 93 L0 102 L5 93" fill="#151515"/><path d="M-22 114 V146 A22 6 0 0 0 22 146 V114" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="114" rx="22" ry="6" fill="#fff" stroke="#151515" stroke-width="2"/></g>
-    <g transform="translate(550)"><text y="45" font-size="18">5 lb</text><path d="M0 53 V89" stroke="#151515" stroke-width="2"/><path d="M-5 82 L0 91 L5 82" fill="#151515"/><path d="M-29 104 V145 A29 7 0 0 0 29 145 V104" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="104" rx="29" ry="7" fill="#fff" stroke="#151515" stroke-width="2"/></g>
+    <g transform="translate(385)"><text y="45" font-size="29">1 lb</text><path d="M0 53 V112" stroke="#151515" stroke-width="2"/><path d="M-5 105 L0 114 L5 105" fill="#151515"/><path d="M-15 125 V147 A15 5 0 0 0 15 147 V125" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="125" rx="15" ry="5" fill="#fff" stroke="#151515" stroke-width="2"/></g>
+    <g transform="translate(465)"><text y="72" font-size="29">3 lb</text><path d="M0 80 V100" stroke="#151515" stroke-width="2"/><path d="M-5 93 L0 102 L5 93" fill="#151515"/><path d="M-22 114 V146 A22 6 0 0 0 22 146 V114" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="114" rx="22" ry="6" fill="#fff" stroke="#151515" stroke-width="2"/></g>
+    <g transform="translate(550)"><text y="45" font-size="29">5 lb</text><path d="M0 53 V89" stroke="#151515" stroke-width="2"/><path d="M-5 82 L0 91 L5 82" fill="#151515"/><path d="M-29 104 V145 A29 7 0 0 0 29 145 V104" fill="#fff" stroke="#151515" stroke-width="2"/><ellipse cy="104" rx="29" ry="7" fill="#fff" stroke="#151515" stroke-width="2"/></g>
   </g>
 </svg>
