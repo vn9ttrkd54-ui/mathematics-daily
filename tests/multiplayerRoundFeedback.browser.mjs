@@ -15,7 +15,7 @@ const compiler=require("next/dist/compiled/webpack/webpack").webpack({mode:"deve
   output:{path:dir,filename:"client.js"},devtool:false,
   resolve:{extensions:[".tsx",".ts",".js"],alias:{
     "next/navigation":fixture("router.ts"),"next/link":fixture("link.tsx"),"next/image":fixture("googleImage.tsx"),
-    "@/lib/multiplayerRealtime":fixture("realtime.ts"),"@/components/math/MathText":fixture("math.tsx"),"@":root,
+    "@/lib/supabase/client":fixture("roomChannel.ts"),"@/components/math/MathText":fixture("math.tsx"),"@":root,
   }},module:{rules:[{test:/\.tsx?$/,exclude:/node_modules/,use:fixture("loader.cjs")},{test:/\.css$/,use:fixture("css.cjs")}]},
 });
 await new Promise((resolve,reject)=>compiler.run((error,stats)=>error||stats.hasErrors()
@@ -47,9 +47,14 @@ try {
   const close=state=>({...state,stateVersion:state.stateVersion+1,roundClosed:true,players:state.players.map((p,i)=>({...p,
     score:[1250,-300,0,0][i],roundResult:{questionNumber:state.questionNumber,outcome:["correct","incorrect","give-up","blank"][i],
       pointsEarned:[1250,-300,0,0][i],answerTimeMs:[45000,12000,12500,null][i]}}))});
-  async function setup({width=1280,spectator=false,final=false,result=false,illustrated=false}={}) {
+  async function setup({width=1280,spectator=false,final=false,result=false,illustrated=false,frozen=false}={}) {
     const page=await browser.newPage({viewport:{width,height:1000}});
     page.on("pageerror",e=>errors.push(e.message));
+    if(frozen) {
+      const time=Date.now();
+      await page.clock.install({time:time-1000});
+      await page.clock.pauseAt(time);
+    }
     let state=base(),failure=false,reads=0;
     if(illustrated) {
       const q=illustratedQuestion;
@@ -82,7 +87,9 @@ try {
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
     return {page,get:()=>state,set:s=>{state=s;},reads:()=>reads,fail:value=>{failure=value;},
-      signal:()=>page.evaluate(v=>window.dispatchEvent(new CustomEvent("test-room-event",{detail:{stateVersion:v}})),state.stateVersion)};
+      signal:(kind="round_started",version=state.stateVersion)=>page.evaluate(detail=>
+        window.dispatchEvent(new CustomEvent("test-room-event",{detail})),
+        {roomId:"test",questionNumber:state.questionNumber,kind,stateVersion:version})};
   }
   const assertFeedback=async page=>{
     const list=page.getByRole("list",{name:/standings/});
@@ -94,6 +101,58 @@ try {
       "Totals show completed questions. Results appear when this round closes."])
       await expect(page.getByText(text,{exact:true})).toHaveCount(0);
   };
+  // Simulate a submission during a peer batch. Freeze browser timers so a
+  // delayed POST or an immediate batch read cannot pass by chance.
+  const batch=await setup({illustrated:true,frozen:true});
+  const view=batch.page;
+  await view.getByRole("button",{name:"A 3",exact:true}).click();
+  await view.clock.runFor(10); // initialize the saved-answer outbox
+  const submit=view.getByRole("button",{name:"Submit Answer",exact:true});
+  await expect(submit).toBeEnabled();
+  await batch.signal("submissions_changed",2);
+  const [sent]=await Promise.all([
+    view.waitForRequest(req=>req.method()==="POST" && req.url().endsWith("/round"),{timeout:3000}),
+    submit.click(),
+  ]);
+  assert.equal(sent.postDataJSON().selectedAnswer,"A");
+  const answered=view.getByRole("list",{name:"Round standings"}).getByText("Answered",{exact:true});
+  await expect(answered).toHaveCount(1);
+  await expect.poll(batch.reads).toBeGreaterThanOrEqual(2);
+  const initialReads=batch.reads();
+  const withAnswers=(n,version)=>({...batch.get(),stateVersion:version,
+    players:batch.get().players.map((p,i)=>({...p,hasSubmittedCurrentQuestion:i<n}))});
+  // Our own refresh has seen v2, then another player answers silently.
+  await view.clock.runFor(199);
+  assert.equal(batch.reads(),initialReads);
+  batch.set(withAnswers(2,3));
+  await batch.signal("submissions_changed",4);
+  await view.clock.runFor(52);
+  await expect(answered).toHaveCount(2);
+  assert.equal(batch.reads(),initialReads+1);
+  batch.set(withAnswers(3,5));
+  await view.clock.runFor(200);
+  await expect(answered).toHaveCount(3);
+  assert.equal(batch.reads(),initialReads+2);
+  await batch.signal("submissions_changed",6);
+  batch.set(close(withAnswers(4,6)));
+  await batch.signal("round_staged");
+  await view.clock.runFor(500);
+  await assertFeedback(view);
+  assert.equal(batch.reads(),initialReads+3,"a newer round transition supersedes the trailing refresh");
+  await view.close();
+  const audience=await setup({spectator:true,illustrated:true,frozen:true});
+  const audienceCount=audience.page.getByRole("list",{name:"Round standings"}).getByText("Answered",{exact:true});
+  await expect(audience.page.getByRole("list",{name:"Round standings"})).toBeVisible();
+  await expect.poll(audience.reads).toBeGreaterThan(0);
+  const spectatorReads=audience.reads();
+  await audience.signal("submissions_changed",2);
+  await audience.page.clock.runFor(195);
+  assert.equal(audience.reads(),spectatorReads);
+  audience.set({...audience.get(),stateVersion:3,players:withAnswers(2,3).players});
+  await audience.page.clock.runFor(60);
+  await expect(audienceCount).toHaveCount(2);
+  assert.equal(audience.reads(),spectatorReads+1);
+  await audience.page.close();
   for(const width of [1280,390]) {
     // Exact reported diagram, with real SVG bytes and the actual multiplayer UI.
     const live=await setup({width,illustrated:true});
@@ -116,9 +175,10 @@ try {
     assert.equal(await liveList.getByText("Correct",{exact:true}).count(),0);
     const beforeBurst=live.reads();
     live.set({...live.get(),stateVersion:4,players:live.get().players.map((p,i)=>i===2?{...p,hasSubmittedCurrentQuestion:true}:p)});
-    await live.page.evaluate(()=>{for(let i=0;i<30;i++)window.dispatchEvent(new CustomEvent("test-room-event",{detail:{stateVersion:4}}));});
+    await live.page.evaluate(()=>{for(let i=0;i<30;i++)window.dispatchEvent(new CustomEvent("test-room-event",
+      {detail:{roomId:"test",kind:"submissions_changed",questionNumber:1,stateVersion:4}}));});
     await expect(liveList.getByText("Answered",{exact:true})).toHaveCount(3);
-    assert.ok(live.reads()-beforeBurst<=2,"a burst of submission signals must coalesce instead of fetching per signal");
+    assert.equal(live.reads()-beforeBurst,1,"a repeated batch signal triggers one read");
     await live.page.reload();
     await expect(live.page.getByRole("list",{name:"Round standings"}).getByText("Answered",{exact:true})).toHaveCount(3);
     await live.page.close();

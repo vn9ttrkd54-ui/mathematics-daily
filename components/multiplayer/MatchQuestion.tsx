@@ -168,6 +168,12 @@ export default function MatchQuestion({ round: initialRound }: { round: Multipla
     void pollRound();
     let eventTimer: number | null = null;
     const unsubscribe = subscribeToMultiplayerRoom(round.roomId, (event) => {
+      // This hint identifies the first answer in a group. Even if we read
+      // that version after submitting, later answers can have newer versions.
+      if (event?.kind === "submissions_changed") {
+        if (eventTimer === null) refreshRound.current();
+        return;
+      }
       if (event && event.stateVersion <= stateVersion.current) return;
       // Broadcasts are hints, not authority: only authenticated snapshots change state.
       if (eventTimer !== null) return;
