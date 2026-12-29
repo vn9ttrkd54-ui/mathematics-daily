@@ -12,11 +12,11 @@
       "missing": []
     },
     "Theta": {
-      "questions": 598,
-      "credited": 598,
+      "questions": 777,
+      "credited": 777,
       "missing": []
     },
-    "total": 2053,
+    "total": 2232,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -390,6 +390,90 @@
       "svgs": [
         "alpha-2025-state-30-solution.svg"
       ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 January BC / AHS-PB Statewide Invitational",
+      "reviewNotes": "The January 2024 heading identifies the invitational. In 10 the quantifier is explicit. In 15 the remainder is 1 as used in the solution. Removed the false claim about multiples of 8 in 25 and derived the period from the equation.",
+      "event": "Algebra 2 Individual",
+      "first": 30600,
+      "last": 30629,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-2024-bc-10-solution.svg",
+        "theta-2024-bc-26-solution.svg",
+        "theta-2024-bc-27-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 January Regional",
+      "reviewNotes": "Applied the printed correction to 15 (A, 8) and specified positive inputs. Clarified simultaneous variation in 25. Reconstructed the ellipse reflection in 29 and made 30 independent of earlier questions.",
+      "event": "Algebra 2 Individual",
+      "first": 30630,
+      "last": 30659,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-2024-jan-29-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 February Regional",
+      "reviewNotes": "Supplied the rational-root argument in 9 and corrected the axis lengths implicit in the explanation for 21. Added a minimal-degree proof for 29.",
+      "event": "Algebra 2 Individual",
+      "first": 30660,
+      "last": 30689,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 February King Statewide",
+      "reviewNotes": "Applied errata to 4, 16, 25 and 28 (E, E, E, B). Distinguished endpoint change from average output and pooled currencies before rounding. Specified the sideways equation in 13, real radicals in 18 and a possible value in 30. In 27 replaced the ambiguous continuity choice for a finite domain. Redrew the mapping and finite differences table.",
+      "event": "Algebra 2 Individual",
+      "first": 30690,
+      "last": 30719,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-2024-king-13-solution.svg",
+        "theta-2024-king-17-solution.svg",
+        "theta-2024-king-25-solution.svg",
+        "theta-2024-king-27.svg",
+        "theta-2024-king-29-solution.svg",
+        "theta-2024-king-29.svg",
+        "theta-2024-king-6-solution.svg",
+        "theta-2024-king-7-solution.svg",
+        "theta-2024-king-9-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 March Regional",
+      "reviewNotes": "Clarified the inverse domain in 2. Used the revised choices in 22, where only C is 210. Specified integer radicands in 26 and the horizontal coordinate in 30.",
+      "event": "Algebra 2 Individual",
+      "first": 30720,
+      "last": 30749,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2024 March NSU Statewide",
+      "reviewNotes": "For 13 the difference must approach zero, giving E because D lacks the constant −490. In 15 used sampling without replacement. In 20 the roots sum to −4 (C) as in the worked solution. Omitted 22, which has no question or solution in the supplied paper. In 25 corrected the leg sum to 28 (E). Applied the revised 26 and 29 (C and B).",
+      "event": "Algebra 2 Individual",
+      "first": 30750,
+      "last": 30778,
+      "retainedOriginals": "1-21,23-30",
+      "excludedOriginals": [
+        22
+      ],
+      "svgs": []
     }
   ],
   "addedCredits": {

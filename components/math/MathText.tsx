@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:mu-2023-mar-26]]": {
@@ -89,6 +89,61 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
     src: "/questions/alpha-2025-mar-30-solution.svg",
     alt: "Possible sequence lengths n and corresponding first terms a, including zero and negative first terms ruled out by the question.",
     width: 324, height: 151,
+  },
+  "[[solution-diagram:theta-2024-bc-10]]": {
+    src: "/questions/theta-2024-bc-10-solution.svg",
+    alt: "For k equal to 10 the solution is above both lines. The steeper boundary is included and the dashed one is excluded.",
+    width: 310, height: 274,
+  },
+  "[[solution-diagram:theta-2024-bc-26]]": {
+    src: "/questions/theta-2024-bc-26-solution.svg",
+    alt: "The difference f(x) minus one is negative outside −2 and 2, positive between them except at zero, and zero at zero. The endpoints are excluded.",
+    width: 316, height: 126,
+  },
+  "[[solution-diagram:theta-2024-bc-27]]": {
+    src: "/questions/theta-2024-bc-27-solution.svg",
+    alt: "The graph of negative x times (x minus seven) squared crosses the axis at 0 and touches it at 7. Detail near the roots.",
+    width: 330, height: 215,
+  },
+  "[[solution-diagram:theta-2024-jan-29]]": {
+    src: "/questions/theta-2024-jan-29-solution.svg",
+    alt: "The original ellipse and its reflection across y = x/2. The reflected ellipse touches the horizontal line y = −12 at (7, −12).",
+    width: 348, height: 316,
+  },
+  "[[solution-diagram:theta-2024-king-6]]": {
+    src: "/questions/theta-2024-king-6-solution.svg",
+    alt: "The line y = 16 touches the middle peak at x = 0 and crosses both outer branches.",
+    width: 324, height: 215,
+  },
+  "[[solution-diagram:theta-2024-king-7]]": {
+    src: "/questions/theta-2024-king-7-solution.svg",
+    alt: "Shaded trapezoid with vertices (8, 2), (10, 2), (10, 7), (8, 8).",
+    width: 272, height: 238,
+  },
+  "[[solution-diagram:theta-2024-king-9]]": {
+    src: "/questions/theta-2024-king-9-solution.svg",
+    alt: "The region above y = 2 and below the inverted V has vertex (3, 4) and base from (2.5, 2) to (3.5, 2).",
+    width: 302, height: 210,
+  },
+  "[[solution-diagram:theta-2024-king-13]]": {
+    src: "/questions/theta-2024-king-13-solution.svg",
+    alt: "One possible parabola opens left, touches the y-axis at its vertex and passes through A on the negative x-axis.",
+    width: 292, height: 218,
+  },
+  "[[solution-diagram:theta-2024-king-17]]": {
+    src: "/questions/theta-2024-king-17-solution.svg",
+    alt: "The particle moves from the origin to (2, 6), turns at a right angle and reaches (20, 0).",
+    width: 346, height: 168,
+  },
+  "[[solution-diagram:theta-2024-king-25]]": {
+    src: "/questions/theta-2024-king-25-solution.svg",
+    alt: "Counts obtainable using whole packs of four and seven. One is the first gap, and 18 through 21 are consecutive possible totals.",
+    width: 330, height: 196,
+  },
+  "[[solution-diagram:theta-2024-king-29]]": {
+    src: "/questions/theta-2024-king-29-solution.svg",
+    alt: "Values for x = 1 through 6. The completed rows give −9, −6, −5, −6, −9, −14 with constant second difference −2.",
+    width: 348, height: 194,
   },
   "[[solution-diagram:theta-2025-king-14]]": {
     src: "/questions/theta-2025-king-triangle-solution.svg",

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 274" width="310" height="274" role="img">
+<title>For k equal to 10 the solution is above both lines. The steeper boundary is included and the dashed one is excluded.</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#17233d" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#d9ebff" d="M20 106 137.818 140.91 224 26 20 26Z"/>
+<path d="M20 202H286 M164 14V219" stroke="#263951" stroke-width="1.4" fill="none"/>
+<path stroke-dasharray="6 5" d="M20 106L272 180.667" stroke="#08705f" stroke-width="2.6" fill="none"/>
+<path d="M80 218L224 26" stroke="#155ab6" stroke-width="2.6" fill="none"/>
+<circle cx="137.818" cy="140.91" r="5" stroke="#155ab6" stroke-width="2.5" fill="white"/>
+<text x="295" y="208" font-size="15">x</text><text x="150" y="18" font-size="15">y</text><text x="82" y="57" font-size="15">Solution</text><text x="227" y="88" font-size="15">y = 3x + 6</text>
+<path stroke-dasharray="5 5" d="M27 244H61" stroke="#08705f" stroke-width="2.6" fill="none"/>
+<text x="164" y="249" font-size="15">2x + 3y = 10 (excluded)</text>
+</g>
+</svg>

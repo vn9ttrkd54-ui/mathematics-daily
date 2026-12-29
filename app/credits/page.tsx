@@ -80,6 +80,13 @@ export default function CreditsPage() {
               and March NSU Statewide. We used the revised Chiles problem 9 and adapted King
               problem 23 for practice after its withdrawal. Each question credits its original paper and number.
             </p>
+            <p>
+              The 2024 Algebra 2 Individual questions and solutions come from the January, February,
+              and March FAMAT Regionals, the BC / AHS-PB Statewide Invitational, C. Leon King High School
+              Statewide, and March NSU Statewide. We applied the published corrections, expanded the
+              solutions, and redrew the diagrams. NSU problem 22 was withdrawn without a question in
+              the supplied paper, so the original numbering skips from 21 to 23.
+            </p>
             <p className={styles.independence}>
               Mathematics Daily is an independent educational project and is not
               affiliated with, sponsored by, or endorsed by Mu Alpha Theta.
