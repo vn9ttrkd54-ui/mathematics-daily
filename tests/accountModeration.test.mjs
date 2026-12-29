@@ -110,7 +110,9 @@ test("stale versions and changed permissions are useful errors without raw datab
 test("shared server Auth guard blocks restricted accounts before service-role work, without an extra read",async()=>{
   for(const metadata of [{},{requires_name_change:true},{account_suspended:true},{requires_name_change:false,user_metadata:{account_suspended:true}}]) {
     let reads=0;
-    const {createClient}=await load("lib/supabase/server.ts",{
+    const {createClient,getPageUser}=await load("lib/supabase/server.ts",{
+      // All calls in one simulated render share the same promise.
+      react: {cache: fn => { let pending; return () => pending ??= fn(); }},
       "@supabase/ssr":{createServerClient:()=>({auth:{getUser:async()=>{reads++;return {data:{user:{id:ACTOR,app_metadata:metadata}},error:null};}}})},
       "next/headers":{cookies:async()=>({getAll:()=>[],set:()=>{}})},
       "next/navigation":{redirect:path=>{throw new Error(`redirect:${path}`);}},
@@ -122,6 +124,14 @@ test("shared server Auth guard blocks restricted accounts before service-role wo
     assert.equal(reads,1);
     assert.equal((await (await createClient(undefined,{allowRestricted:true})).auth.getUser()).data.user.id,ACTOR);
     assert.equal(reads,2);
+    const navbar = getPageUser({allowRestricted:true});
+    if (metadata.requires_name_change || metadata.account_suspended) {
+      await assert.rejects(getPageUser(),/redirect:\/auth\/resolve/);
+    } else {
+      assert.equal((await getPageUser()).id,ACTOR);
+    }
+    assert.equal((await navbar).id,ACTOR);
+    assert.equal(reads,3, "one verified lookup per render, with the restriction check preserved");
   }
 });
 test("moderation actor checks current authenticated identity and database role, not user-editable metadata",async()=>{

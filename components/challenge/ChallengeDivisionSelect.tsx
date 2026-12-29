@@ -15,7 +15,7 @@ export default function ChallengeDivisionSelect({ division }: { division: Divisi
         {(["Mu", "Alpha", "Theta"] as const).map(value => <button key={value} type="button" aria-pressed={division === value} disabled={pending}
           onClick={() => startTransition(() => router.replace(`/challenge?division=${value}`, { scroll: false }))}>{value.toUpperCase()}</button>)}
       </div>
-      <Link href="/challenge/submit" className={styles.submitQuestion}>
+      <Link prefetch={false} href="/challenge/submit" className={styles.submitQuestion}>
         <FilePlus2 size={15} aria-hidden="true" />Submit Question
       </Link>
     </div>

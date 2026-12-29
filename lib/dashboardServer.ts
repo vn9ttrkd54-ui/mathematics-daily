@@ -6,11 +6,24 @@ import { dashboardObject, parseDashboardSnapshot } from "@/lib/dashboardSnapshot
 import { getMultiplayerSummary } from "@/lib/multiplayerSummary";
 
 const questionNumbers = new Map(questions.map(question => [question.id, question.number]));
-const questionIds = [...questionNumbers.keys()];
+// Encode consecutive published IDs once, keeping every hole in the catalog.
+// PostgreSQL uses half-open intervals, so e.g. 3,4,7 becomes {[3,5),[7,8)}.
+function encodeCatalog(numbers: Iterable<number>) {
+  const ids = [...numbers].sort((a, b) => a - b);
+  const ranges: string[] = [];
+  for (let i = 0; i < ids.length; i++) {
+    const first = ids[i];
+    while (ids[i + 1] === ids[i] + 1) i++;
+    ranges.push("[" + first + "," + (ids[i] + 1) + ")");
+  }
+  return "{" + ranges.join(",") + "}";
+}
+
+const catalog = encodeCatalog(questionNumbers.keys());
 
 export async function readDashboardSnapshot(supabase: SupabaseClient, userId: string, signal: AbortSignal) {
   signal.throwIfAborted();
-  const { data, error } = await supabase.rpc("get_dashboard_snapshot", { p_question_ids: questionIds }).abortSignal(signal);
+  const { data, error } = await supabase.rpc("get_dashboard_for_catalog", { p_catalog: catalog }).abortSignal(signal);
   if (error) throw new Error("Unable to read dashboard snapshot.");
   signal.throwIfAborted();
   const raw = dashboardObject(data);

@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { accountRestriction } from "@/lib/auth/accountAccess";
@@ -44,4 +45,18 @@ export async function createClient(signal?: AbortSignal, options: { allowRestric
     };
   }
   return client;
+}
+
+// React shares this lookup only within one server render. Mutations and
+// deadline-bound API reads continue to verify independently via createClient.
+const pageUser = cache(async () => {
+  const client = await createClient(undefined, { allowRestricted: true });
+  const { data: { user } } = await client.auth.getUser();
+  return user;
+});
+
+export async function getPageUser(options: { allowRestricted?: boolean } = {}) {
+  const user = await pageUser();
+  if (!options.allowRestricted && accountRestriction(user)) redirect("/auth/resolve");
+  return user;
 }

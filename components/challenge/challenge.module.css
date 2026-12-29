@@ -66,3 +66,8 @@
 @media(max-width:560px) { .content { padding:22px 18px 32px; } .header { flex-direction:column; align-items:flex-start; gap:12px; } .title { font-size:28px; } .record { padding:18px; gap:20px 12px; } .streak { padding-left:10px; gap:6px; } .streak strong { font-size:26px; } .streak span { font-size:11px; } .week { grid-column:1 / -1; max-width:none; } .metrics { grid-column:1 / -1; border-left:0; border-top:1px solid #d9e3f2; padding:16px 0 0; } .questionPanel { padding:18px; } .divisions button { padding:12px 16px; } .empty h2 { font-size:20px; } }
 @media(prefers-reduced-motion:reduce) { .page button { transition:none; } }
 @media(max-width:560px) { .date { text-align:left; } }
+
+/* Reserve the record's responsive footprint while the question streams. */
+.recordPlaceholder { display:grid; align-items:center; min-height:150px; margin-bottom:24px; padding:22px; color:#60708a; background:#fff; border:1px solid #d9e3f2; border-radius:8px; }
+@media(max-width:1100px) { .recordPlaceholder { min-height:240px; } }
+@media(max-width:560px) { .recordPlaceholder { min-height:304px; } }

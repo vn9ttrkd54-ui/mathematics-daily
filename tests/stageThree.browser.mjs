@@ -15,10 +15,10 @@ const fixture = name => resolve(import.meta.dirname, "browserFixtures", name);
 const compiler = webpack.webpack({
   mode: "development", entry: fixture("stageThree.tsx"), output: { path: dir, filename: "client.js" }, devtool: false,
   resolve: { extensions: [".tsx", ".ts", ".js"], alias: {
-    "next/navigation": fixture("bankRouter.ts"), "next/link": fixture("bankLink.tsx"),
+    "next/navigation": fixture("bankRouter.ts"), "next/image": fixture("image.tsx"), "next/link": fixture("bankLink.tsx"),
     "@/lib/supabase/client": fixture("bankSupabase.ts"), "@/lib/supabase/browserOwnerHint": fixture("bankSupabase.ts"), "@": root,
   } },
-  module: { rules: [{ test: /\.tsx?$/, exclude: /node_modules/, use: fixture("loader.cjs") }] },
+  module: { rules: [{ test: /\.tsx?$/, exclude: /node_modules/, use: fixture("loader.cjs") }, { test: /\.css$/, use: fixture("css.cjs") }, { test: /\.png$/, type: "asset/inline" }] },
 });
 const stats = await new Promise((resolve, reject) => compiler.run((error, stats) => error || stats.hasErrors()
   ? reject(error ?? new Error(stats.toString())) : compiler.close(() => resolve(stats))));

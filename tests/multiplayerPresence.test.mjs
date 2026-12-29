@@ -34,6 +34,7 @@ function fixture({ players = [player("me", 60_000)], status = "waiting", capacit
     const filters = [];
     let values, columns, head = false;
     const matches = row => filters.every(([op, key, value]) => {
+      if (key === "seats.left_at") return true;
       if (op === "eq" || op === "is") return row[key] === value;
       if (op === "in") return value.includes(row[key]);
       if (op === "lt") return row[key] < value;
@@ -48,14 +49,18 @@ function fixture({ players = [player("me", 60_000)], status = "waiting", capacit
         raced = true;
         players[0].updated_at = timestamp(0);
       }
-      const rows = tables[table].filter(matches);
+      let rows = tables[table].filter(matches);
+      if (columns?.includes("seats:")) {
+        assert.ok(filters.some(([op,key,val]) => op === "is" && key === "seats.left_at" && val === null));
+        rows = rows.map(r => ({...r, seats: [{ count: players.filter(p => p.room_id === r.id && !p.left_at).length }]}));
+      }
       if (values) for (const row of rows) Object.assign(row, values, { updated_at: timestamp(0) });
       return { data: head ? null : single ? rows[0] ?? null : rows, count: rows.length, error: null };
     }
     const query = {
       select(next, options) { columns = next; head = options?.head ?? false; return query; },
       update(next) { values = next; return query; },
-      order() { return query; },
+      order() { return query; }, limit() { return query; },
       maybeSingle() { return Promise.resolve(execute(true)); },
       single() { return Promise.resolve(execute(true)); },
       then(resolve, reject) { return Promise.resolve(execute()).then(resolve, reject); },
@@ -75,7 +80,7 @@ function fixture({ players = [player("me", 60_000)], status = "waiting", capacit
       if (name === "@/lib/security/request") return { RequestBodyError: class extends Error {} };
       if (name === "@/lib/multiplayerTiming") return { QUESTION_PREPARATION_TIMEOUT_MS: 15_000 };
       if (name === "@/lib/supabase/admin") return { createAdminClient: () => admin };
-      if (name === "@/lib/supabase/server") return { createClient: async () => ({ auth: { getUser: async () => ({ data: { user: { id: "me" } } }) } }) };
+      if (name === "@/lib/supabase/server") return { getPageUser: async () => ({ id: "me" }), createClient: async () => ({ auth: { getUser: async () => ({ data: { user: { id: "me" } } }) } }) };
       return require(name);
     },
   });
@@ -97,4 +102,12 @@ test("active matches retain stale members and remain rejoinable", async () => {
   const f = fixture({ status: "in-progress" });
   assert.equal((await f.service.listMyActiveMultiplayerRooms()).length, 1);
   assert.equal(f.calls.some(c => c.values), false);
+});
+
+test("ongoing matches count occupied seats in the room query, even for disconnected members", async () => {
+  const f = fixture({status: "in-progress", players: [player("a"), player("b", 40000, false), {...player("c"), left_at: timestamp(0)}]});
+  assert.equal((await f.service.listOngoingPublicMatches())[0].playerCount, 2);
+  assert.equal(f.calls.length, 1);
+  const empty = fixture({status: "in-progress", players: []});
+  assert.equal((await empty.service.listOngoingPublicMatches()).length, 0);
 });

@@ -178,3 +178,15 @@ test("guest progress/bookmarks remain local and retain solved/attempted status",
   assert.deepEqual(Array.from(result.bookmarkedQuestionIds), [2]);
   assert.equal(state.calls.length, 0);
 });
+
+test("sparse division IDs split into bounded saved-state requests, without filling gaps", async () => {
+  const { state, read } = fixture();
+  state.progress = [1, 55, 5001, 5002, 20001].map(question_id => ({ user_id: "first", question_id, last_result: "correct" }));
+  state.bookmarks = state.progress;
+  const result = await read([5002, 20001, 1, 5001, 5002]);
+  assert.deepEqual(Object.keys(result.statuses), ["1","5001","5002","20001"]);
+  assert.equal(result.statuses[20001], "solved");
+  assert.deepEqual(Array.from(result.bookmarkedQuestionIds), [1,5001,5002,20001]);
+  assert.equal(state.calls.length, 6);
+  assert.ok(state.calls.every(call => call.max - call.min <= 5000));
+});

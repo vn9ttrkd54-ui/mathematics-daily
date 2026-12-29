@@ -22,6 +22,8 @@ type FeedbackRow = {
   created_at: string;
 };
 
+const questionLabels = new Map(questions.map(q => [q.id, q.division + " #" + q.number + " · " + q.topic]));
+
 export default async function AdminFeedbackPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -31,23 +33,33 @@ export default async function AdminFeedbackPage() {
   const { data: ownProfile } = await admin.from("profiles").select("role").eq("id", user.id).maybeSingle<{ role: string }>();
   if (!hasAdminAccess(ownProfile?.role)) redirect("/dashboard");
 
-  const { data } = await admin.from("feedback_requests").select("id, user_id, kind, question_id, division, message, created_at").eq("status", "open").order("created_at", { ascending: false });
-  const rows = (data ?? []) as FeedbackRow[];
-  const userIds = [...new Set(rows.map((row) => row.user_id))];
-  const { data: profiles } = userIds.length
-    ? await admin.from("profiles").select("id, username").in("id", userIds)
-    : { data: [] as { id: string; username: string }[] };
-  const usernames = new Map((profiles ?? []).map((profile) => [profile.id, profile.username]));
+  const rows: FeedbackRow[] = [];
+  for (let offset = 0; ; offset += 200) {
+    const { data, error } = await admin.from("feedback_requests")
+      .select("id, user_id, kind, question_id, division, message, created_at")
+      .eq("status", "open").order("created_at", { ascending: false }).order("id")
+      .range(offset, offset + 199);
+    if (error) throw new Error("Unable to read feedback.");
+    rows.push(...(data ?? []) as FeedbackRow[]);
+    if (!data || data.length < 200) break;
+  }
+  const userIds = [...new Set(rows.map(row => row.user_id))];
+  const usernames = new Map<string, string>();
+  for (let offset = 0; offset < userIds.length; offset += 100) {
+    const { data: profiles, error } = await admin.from("profiles").select("id, username")
+      .in("id", userIds.slice(offset, offset + 100));
+    if (error) throw new Error("Unable to load feedback authors.");
+    for (const profile of profiles ?? []) usernames.set(profile.id, profile.username);
+  }
 
   const requests = rows.map((row) => {
-    const question = row.question_id ? questions.find((item) => item.id === row.question_id) : null;
     return {
       id: row.id,
       kind: row.kind,
       username: usernames.get(row.user_id) ?? "Deleted user",
       questionId: row.question_id,
       division: row.division,
-      questionLabel: question ? `${question.division} #${question.number} · ${question.topic}` : null,
+      questionLabel: row.question_id ? questionLabels.get(row.question_id) ?? null : null,
       message: row.message,
       createdAt: row.created_at,
     };

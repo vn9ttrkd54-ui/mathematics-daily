@@ -3,6 +3,24 @@ import { withRequestTimeout } from "@/lib/requestTimeout";
 import type { QuestionProgress } from "@/types/progress";
 import type { LevelChangeResult } from "@/types/level";
 
+// BroadcastChannel does not notify its own instance. Reuse the listener
+// when saving in Trainer, so only another tab invalidates this snapshot.
+let progressChannel: BroadcastChannel | null = null;
+
+export function watchPracticeChanges(invalidate: () => void) {
+  try {
+    const channel = new BroadcastChannel("practice-progress");
+    progressChannel = channel;
+    channel.onmessage = invalidate;
+    return () => {
+      if (progressChannel === channel) progressChannel = null;
+      channel.close();
+    };
+  } catch {
+    return () => {};
+  }
+}
+
 export type SavedPracticeResult = {
   progress: QuestionProgress;
   levelChange: LevelChangeResult | null;
@@ -89,6 +107,15 @@ export function createPracticeAttempt(questionId: number, trainer: boolean, expe
         if (!payload.progress || typeof payload.isCorrect !== "boolean" || (trainer && !payload.levelChange)) {
           throw new Error("Unable to confirm this result. Please retry.");
         }
+        // Signal other open views only. No account, answer or question data
+        // leaves this tab. A broadcast failure must never retry a saved answer.
+        try {
+          if (typeof BroadcastChannel !== "undefined") {
+            const channel = progressChannel ?? new BroadcastChannel("practice-progress");
+            channel.postMessage("saved");
+            if (!progressChannel) channel.close();
+          }
+        } catch { /* Storage may be disabled in a private browser. */ }
         return payload as SavedPracticeResult;
       })().then((result) => { saved = result; return result; }).finally(() => { saving = undefined; });
     }

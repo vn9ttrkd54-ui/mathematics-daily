@@ -73,11 +73,21 @@ export async function loadTrainerQuestion(selected: TrainerQuestionItem, signal:
   return question;
 }
 
+// Owned by a mounted Trainer session only. Never persist progress or share it
+// with a different account, division, or copy of the question catalog.
+export type TrainerProgressSnapshot = {
+  userId: string;
+  division: Division;
+  items: TrainerQuestionItem[];
+  loadedAt: number;
+  rows: Map<number, TrainerSelectionProgress>;
+};
+
 export async function getNextTrainerSelection(
   items: TrainerQuestionItem[],
   options: TrainerSelectionOptions,
-  request: { signal?: AbortSignal; expectedUserId?: string | null; includeLevel?: boolean; includeBookmarks?: boolean } = {},
-): Promise<{ question: Question | null; userId: string | null; level: LevelProgress; bookmarkIds: Set<number> | null }> {
+  request: { signal?: AbortSignal; expectedUserId?: string | null; includeLevel?: boolean; includeBookmarks?: boolean; snapshot?: TrainerProgressSnapshot | null } = {},
+): Promise<{ question: Question | null; userId: string | null; level: LevelProgress; bookmarkIds: Set<number> | null; snapshot: TrainerProgressSnapshot | null }> {
   return withRequestTimeout(async signal => {
     const supabase = createClient();
     const userId = await readOwner(supabase, signal);
@@ -86,6 +96,10 @@ export async function getNextTrainerSelection(
     const divisionItems = items.filter(item => item.division === options.division);
     const ids = new Set(divisionItems.map(item => item.id));
     const currentTime = Date.now();
+    const cached = request.snapshot;
+    const reusable = userId && cached && !request.includeLevel && cached.userId === userId
+      && cached.division === options.division && cached.items === items
+      && currentTime >= cached.loadedAt && currentTime - cached.loadedAt < 60_000 ? cached : null;
     const reads = new AbortController();
     const cancelReads = () => reads.abort(signal.reason);
     signal.addEventListener("abort", cancelReads, { once: true });
@@ -130,7 +144,7 @@ export async function getNextTrainerSelection(
     let progress: Map<number, TrainerSelectionProgress>, level: LevelProgress, bookmarkIds: Set<number> | null;
     try {
       [progress, level, bookmarkIds] = await Promise.all([
-        readProgress(), readLevel(),
+        reusable?.rows ?? readProgress(), readLevel(),
         request.includeBookmarks ? readBookmarkIds(supabase, ids, userId, reads.signal) : null,
       ]);
     } finally {
@@ -141,9 +155,12 @@ export async function getNextTrainerSelection(
     const selected = selectNextTrainerQuestion(divisionItems, progress, {
       ...options, preferredQuestionIds: bookmarkIds ?? options.preferredQuestionIds,
     }, currentTime);
-    if (!selected) return { question: null, userId, level, bookmarkIds };
+    const snapshot = userId ? reusable ?? {
+      userId, division: options.division, items, loadedAt: currentTime, rows: progress,
+    } : null;
+    if (!selected) return { question: null, userId, level, bookmarkIds, snapshot };
     const question = await loadTrainerQuestion(selected, signal);
     await verifyOwner();
-    return { question, userId, level, bookmarkIds };
+    return { question, userId, level, bookmarkIds, snapshot };
   }, { signal: request.signal, message: "Loading Trainer took too long. Please retry." });
 }

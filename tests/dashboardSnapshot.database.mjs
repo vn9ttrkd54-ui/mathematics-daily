@@ -85,6 +85,21 @@ try {
     values($1,$2,$3,1,1000,true,1000,20,1020,0,1,1,'2026-12-01')`, [room, player, uid(1)]);
 
   const before = await checksums();
+  // At this point the New York function is installed. Compare before the
+  // legacy 052 migration below replaces that version for its original tests.
+  const ranged = (n, ranges) => asUser(n, () => scalar("select get_dashboard_for_catalog($1)", [ranges]));
+  for (const account of [1, 2, 3]) {
+    assert.deepEqual(await ranged(account, "{[1,1107)}"), await snapshot(account));
+    assert.deepEqual(await ranged(account, "{[7,9),[1,3),[2,4)}"), await snapshot(account, [1,2,3,7,8]));
+  }
+  assert.deepEqual(await ranged(1, "{}"), await snapshot(1, []));
+  assert.equal((await ranged(1, "{[1,50001)}")).questionBank.totalQuestions, 50000);
+  assert.equal((await ranged(1, "{[1,50001)}")).questionBank.solved, (await snapshot(1)).questionBank.solved);
+  await assert.rejects(ranged(0, "{[1,9)}"), error => error.code === "42501");
+  await assert.rejects(ranged(1, "{[1,)}"), /Invalid question catalog/);
+  await assert.rejects(ranged(1, null), /Invalid question catalog/);
+  assert.equal(await scalar("select prosecdef from pg_proc where oid='get_dashboard_for_catalog(text)'::regprocedure"), false);
+  assert.deepEqual(await checksums(), before);
   const migration = await readFile(new URL("052_dashboard_snapshot.sql", directory), "utf8");
   await db.exec(migration);
   assert.deepEqual(await checksums(), before, "additive migration must preserve every existing row");

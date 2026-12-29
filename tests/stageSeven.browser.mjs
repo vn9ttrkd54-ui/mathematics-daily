@@ -129,7 +129,7 @@ try {
     await page.getByText("Saving your session history…", { exact: true }).waitFor();
     await state.held[1].route.fulfill({ json: { data: state.held[1].data, error: null } });
     await page.getByText("Session history saved.", { exact: true }).waitFor();
-    assert.deepEqual(state.reads.sort(), ["question_progress", "user_levels"], "finishing never downloads lifetime history");
+    assert.deepEqual(state.reads.sort(), ["bookmarks", "question_progress", "user_levels"], "finishing never downloads lifetime history");
     assert.equal(await page.getByRole("link", { name: "Review question", exact: true }).getAttribute("href"), "/practice/question-bank/10001");
     await page.screenshot({ path: join(dir, "saved-mobile.png"), fullPage: true });
     await page.getByRole("button", { name: "Start New Session", exact: true }).click();

@@ -78,8 +78,8 @@ test("server enriches one compact RPC result using the catalog only on the serve
   });
   const controller = new AbortController();
   assert.deepEqual(JSON.parse(JSON.stringify(await server.readDashboardSnapshot(supabase, dashboardOwner, controller.signal))), dashboardFixture());
-  assert.equal(calls.length, 1); assert.equal(calls[0].name, "get_dashboard_snapshot");
-  assert.equal(JSON.stringify(calls[0].args), JSON.stringify({ p_question_ids: [42,43] }));
+  assert.equal(calls.length, 1); assert.equal(calls[0].name, "get_dashboard_for_catalog");
+  assert.equal(JSON.stringify(calls[0].args), JSON.stringify({ p_catalog: "{[42,44)}" }));
   raw.multiplayer.averagePlacement = 2.55;
   assert.equal((await server.readDashboardSnapshot(supabase, dashboardOwner, controller.signal)).multiplayer.averagePlacement, Number((2.55).toFixed(1)));
   raw.multiplayer.averagePlacement = "2.55";

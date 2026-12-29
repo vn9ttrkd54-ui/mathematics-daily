@@ -26,18 +26,32 @@ export async function getQuestionBankUserData(questionIds: number[], signal?: Ab
       return { userId, statuses, bookmarkedQuestionIds: getMemoryBookmarkIds().filter(id => id in statuses) };
     }
     if (!ids.length) return { userId, statuses, bookmarkedQuestionIds: [] };
-    const min = Math.min(...ids), max = Math.max(...ids);
-    const value = await readQuestionBankState(new URLSearchParams({ min: String(min), max: String(max) }), userId, requestSignal);
-    const data = value as Partial<QuestionBankUserData> | null;
-    if (data?.userId !== userId) throw new QuestionBankReadAccountError();
-    if (!data.statuses || typeof data.statuses !== "object" || Array.isArray(data.statuses)
-      || !Array.isArray(data.bookmarkedQuestionIds)
-      || !data.bookmarkedQuestionIds.every(id => Number.isSafeInteger(id) && id >= min && id <= max)
-      || !Object.entries(data.statuses).every(([id, status]) => /^\d+$/.test(id) && Number(id) >= min && Number(id) <= max
-        && ["new", "attempted", "solved"].includes(status))) {
-      throw new Error("Unable to load saved progress. Please retry. Reference: QB-PROGRESS-INVALID.");
+    // Preserve the API's bounded ID range even for sparse future divisions.
+    const sorted = [...new Set(ids)].sort((a, b) => a - b);
+    const bookmarkedQuestionIds: number[] = [];
+    for (let start = 0; start < sorted.length;) {
+      const min = sorted[start];
+      let end = start;
+      while (end + 1 < sorted.length && sorted[end + 1] - min <= 5000) end++;
+      const max = sorted[end];
+      const value = await readQuestionBankState(new URLSearchParams({ min: String(min), max: String(max) }), userId, requestSignal);
+      const data = value as Partial<QuestionBankUserData> | null;
+      if (data?.userId !== userId) throw new QuestionBankReadAccountError();
+      if (!data.statuses || typeof data.statuses !== "object" || Array.isArray(data.statuses)
+        || !Array.isArray(data.bookmarkedQuestionIds)
+        || !data.bookmarkedQuestionIds.every(id => Number.isSafeInteger(id) && id >= min && id <= max)
+        || !Object.entries(data.statuses).every(([id, status]) => /^\d+$/.test(id) && Number(id) >= min && Number(id) <= max
+          && ["new", "attempted", "solved"].includes(status))) {
+        throw new Error("Unable to load saved progress. Please retry. Reference: QB-PROGRESS-INVALID.");
+      }
+      for (let i = start; i <= end; i++) {
+        const id = sorted[i];
+        if (data.statuses[id]) statuses[id] = data.statuses[id];
+      }
+      for (const id of data.bookmarkedQuestionIds) if (id in statuses) bookmarkedQuestionIds.push(id);
+      start = end + 1;
     }
-    for (const id of ids) if (data.statuses[id]) statuses[id] = data.statuses[id];
-    return { userId, statuses, bookmarkedQuestionIds: data.bookmarkedQuestionIds.filter(id => id in statuses) };
+    return { userId, statuses, bookmarkedQuestionIds };
+
   }, { signal, message: "Loading saved progress took too long. Please retry. Reference: QB-PROGRESS-TIMEOUT." });
 }

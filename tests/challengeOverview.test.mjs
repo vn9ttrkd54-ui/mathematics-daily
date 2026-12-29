@@ -46,3 +46,35 @@ test("unscheduled daily divisions return an empty overview without reading a nul
   }
   assert.deepEqual(requestedDivisions, ["Mu", "Mu", "Alpha", "Theta"]);
 });
+
+test("challenge question and answer status resolve while leaderboard is still pending", async () => {
+  const {promise,resolve} = Promise.withResolvers();
+  let authReads = 0;
+  const db = {
+    from(table) {
+      assert.equal(table, "daily_challenges");
+      return { select(){ return this; }, eq(){ return this; }, async maybeSingle(){
+        return {data:{question_id:"CH-MU",challenge_date:getChallengeDate(new Date())}};
+      }};
+    },
+    rpc(name) { assert.equal(name,"get_challenge_leaderboard"); return promise; },
+  };
+  const exports = {};
+  const deps = {
+    "server-only": {}, "@/lib/supabase/admin": {},
+    "@/lib/supabase/server": {createClient: async () => db, getPageUser: async () => {authReads++; return null;}},
+    "@/lib/challengeWeek": {getChallengeWeekDates}, "@/lib/challengeDate": {getChallengeDate},
+    "@/lib/challengeQuestionCatalog": {requireDailyQuestionById: () => ({division:"Mu"})},
+  };
+  vm.runInNewContext(ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
+  }).outputText, {exports,require: name => deps[name]});
+  const panels = exports.loadChallengePage("Mu");
+  assert.equal((await panels.dailyChallenge).questionId, "CH-MU");
+  assert.equal(await panels.attempt(), null);
+  assert.equal((await panels.statistics).currentStreak, 0);
+  assert.equal(await panels.userLeaderboardEntry, null);
+  assert.equal(authReads, 1);
+  resolve({data:[]});
+  assert.equal((await panels.leaderboard).length, 0);
+});

@@ -6,11 +6,11 @@ export default function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p>&copy; {new Date().getFullYear()} Mathematics Daily</p>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2">
-          <Link className="hover:text-slate-950 hover:underline" href="/privacy">Privacy</Link>
-          <Link className="hover:text-slate-950 hover:underline" href="/terms">Terms</Link>
-          <Link className="hover:text-slate-950 hover:underline" href="/acceptable-use">Acceptable Use</Link>
-          <Link className="hover:text-slate-950 hover:underline" href="/credits">Credits</Link>
-          <Link className="hover:text-slate-950 hover:underline" href="/contact">Contact</Link>
+          <Link prefetch={false} className="hover:text-slate-950 hover:underline" href="/privacy">Privacy</Link>
+          <Link prefetch={false} className="hover:text-slate-950 hover:underline" href="/terms">Terms</Link>
+          <Link prefetch={false} className="hover:text-slate-950 hover:underline" href="/acceptable-use">Acceptable Use</Link>
+          <Link prefetch={false} className="hover:text-slate-950 hover:underline" href="/credits">Credits</Link>
+          <Link prefetch={false} className="hover:text-slate-950 hover:underline" href="/contact">Contact</Link>
         </nav>
       </div>
     </footer>

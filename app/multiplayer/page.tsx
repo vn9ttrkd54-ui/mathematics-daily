@@ -10,7 +10,7 @@ import RatingHelp from "@/components/multiplayer/RatingHelp";
 import PendingSubmitButton from "@/components/multiplayer/PendingSubmitButton";
 import { RankIcon, rankPageClass, rankSecondaryClass, rankThemeClass } from "@/components/multiplayer/RankTheme";
 import { getMultiplayerProfile, getMultiplayerRatingLeaderboard, listMyActiveMultiplayerRooms, listOngoingPublicMatches, listPublicRooms, listRecentMultiplayerMatches } from "@/lib/services/multiplayerService";
-import { createClient } from "@/lib/supabase/server";
+import { getPageUser } from "@/lib/supabase/server";
 
 interface MultiplayerPageProps { searchParams: Promise<{ error?: string }>; }
 
@@ -42,9 +42,9 @@ async function loadMultiplayerData<T>(operation: () => Promise<T>, fallback: T):
 }
 
 export default async function MultiplayerPage({ searchParams }: MultiplayerPageProps) {
-  const [{ error }, supabase, publicRoomsResult, ongoingMatchesResult, activeRoomsResult, profileResult, ratingLeaderboardResult, recentMatchesResult] = await Promise.all([
+  const [{ error }, user, publicRoomsResult, ongoingMatchesResult, activeRoomsResult, profileResult, ratingLeaderboardResult, recentMatchesResult] = await Promise.all([
     searchParams,
-    createClient(),
+    getPageUser(),
     loadMultiplayerData(listPublicRooms, []),
     loadMultiplayerData(listOngoingPublicMatches, []),
     loadMultiplayerData(listMyActiveMultiplayerRooms, []),
@@ -58,7 +58,6 @@ export default async function MultiplayerPage({ searchParams }: MultiplayerPageP
   const profile = profileResult.data;
   const ratingLeaderboard = ratingLeaderboardResult.data;
   const recentMatches = recentMatchesResult.data;
-  const { data: { user } } = await supabase.auth.getUser();
   const activeInProgress = activeRooms.filter((room) => room.status === "in-progress");
   const activeRoomIds = new Set(activeInProgress.map((room) => room.id));
   const combinedOngoingMatches = [...new Map([...ongoingMatches, ...activeInProgress].map((room) => [room.id, room])).values()];

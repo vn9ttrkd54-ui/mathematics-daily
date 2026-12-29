@@ -99,7 +99,7 @@ try {
     state.stall = null;
     await page.getByRole("button", { name: "Start Trainer", exact: true }).click();
     await page.getByText("Fixture question 10001", { exact: true }).waitFor();
-    assert.equal(state.reads.length, 4);
+    await expect.poll(() => [...state.reads].sort()).toEqual(["bookmarks", "question_progress", "question_progress", "user_levels", "user_levels"]);
     await page.getByRole("button", { name: "A One", exact: true }).click();
     await page.clock.runFor(2_000);
     state.failSave = true;
@@ -116,7 +116,7 @@ try {
     await page.getByRole("button", { name: "Loading question…" }).waitFor();
     await page.clock.runFor(12_100);
     await page.getByRole("alert").filter({ hasText: "took too long" }).waitFor();
-    assert.equal(state.reads.length, 5, "next adds one progress read and no level read");
+    assert.equal(state.reads.length, 5, "next reuses the confirmed progress snapshot, bookmarks and level");
     await page.getByText("Fixture question 10001", { exact: true }).waitFor();
     await page.getByText("Fixture solution 10001", { exact: true }).waitFor();
     state.stall = null;

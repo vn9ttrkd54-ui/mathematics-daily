@@ -161,6 +161,7 @@ test("server auth/data deadlines abort work; failures never return empty success
 test("request-scoped server fetch propagates cancellation to Auth and preserves normal client defaults", async () => {
   let options;
   const { createClient } = await load("lib/supabase/server.ts", {
+    react: { cache: fn => fn },
     "@supabase/ssr": { createServerClient: (_url, _key, settings) => { options = settings; return {auth:{getUser:async()=>({data:{user:null}})}}; } },
     "next/headers": { cookies: async () => ({ getAll: () => [], set: () => {} }) },
     "./cookieOptions": { authCookieOptions: {} },

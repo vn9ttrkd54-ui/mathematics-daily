@@ -4,7 +4,7 @@ import { requireDailyQuestionById } from "@/lib/challengeQuestionCatalog";
 import { getChallengeDate } from "@/lib/challengeDate";
 import { getChallengeWeekDates } from "@/lib/challengeWeek";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getPageUser } from "@/lib/supabase/server";
 import type {
   ChallengeAttempt,
   ChallengeLeaderboardEntry,
@@ -121,20 +121,29 @@ export async function getTodayChallengeQuestion(): Promise<
   return (await getTodayChallenge())?.question ?? null;
 }
 
-export async function getUserChallengeAttempt(questionId?: ChallengeQuestionId): Promise<
-  ChallengeAttempt | null
-> {
+async function readViewer() {
   const supabase = await createClient();
-  const { data: authData } = await supabase.auth.getUser();
-  if (!authData.user) return null;
+  const { data: { user } } = await supabase.auth.getUser();
+  return { supabase, user };
+}
+
+type Viewer = ReturnType<typeof readViewer>;
+
+export async function getUserChallengeAttempt(questionId?: ChallengeQuestionId) {
+  return readAttempt(readViewer(), getCurrentChallengeDate(), questionId);
+}
+
+async function readAttempt(viewer: Viewer, today: string, questionId?: ChallengeQuestionId): Promise<ChallengeAttempt | null> {
+  const { supabase, user } = await viewer;
+  if (!user) return null;
 
   let query = supabase
     .from("challenge_attempts")
     .select(
       "id, user_id, challenge_date, question_id, selected_answer, correct, submitted_at"
     )
-    .eq("user_id", authData.user.id)
-    .eq("challenge_date", getCurrentChallengeDate());
+    .eq("user_id", user.id)
+    .eq("challenge_date", today);
   if (questionId) query = query.eq("question_id", questionId);
   const { data, error } = await query.order("submitted_at", { ascending: false }).limit(1).maybeSingle<ChallengeAttemptRow>();
 
@@ -200,13 +209,15 @@ export async function submitChallenge(
   };
 }
 
-export async function getChallengeStatistics(): Promise<ChallengeUserStatistics> {
-  const today = getCurrentChallengeDate();
+export async function getChallengeStatistics() {
+  return readStatistics(readViewer(), getCurrentChallengeDate());
+}
+
+async function readStatistics(viewer: Viewer, today: string): Promise<ChallengeUserStatistics> {
   const weekStart = getChallengeWeekDates(today)[0];
   // These are calendar keys, not instants; do not apply New York's offset twice.
   const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
-  const supabase = await createClient();
-  const { data: authData } = await supabase.auth.getUser();
+  const { supabase, user } = await viewer;
   const emptyStatistics: ChallengeUserStatistics = {
     asOfDate: today,
     completedDates: [],
@@ -217,19 +228,19 @@ export async function getChallengeStatistics(): Promise<ChallengeUserStatistics>
     accuracy: 0,
   };
 
-  if (!authData.user) return emptyStatistics;
+  if (!user) return emptyStatistics;
 
   const [{ data: statistics, error: statisticsError }, { data: recentAttempts, error: attemptError }] =
     await Promise.all([
       supabase
         .from("challenge_user_statistics")
         .select("current_streak, longest_streak, total_completed, total_correct")
-        .eq("user_id", authData.user.id)
+        .eq("user_id", user.id)
         .maybeSingle<ChallengeStatisticsRow>(),
       supabase
         .from("challenge_attempts")
         .select("challenge_date")
-        .eq("user_id", authData.user.id)
+        .eq("user_id", user.id)
         // Include Sunday on Mondays to preserve the existing streak grace day.
         .gte("challenge_date", weekStart < yesterday ? weekStart : yesterday)
         .lte("challenge_date", today)
@@ -288,12 +299,13 @@ export async function getChallengeLeaderboard(): Promise<
   }));
 }
 
-export async function getUserLeaderboardPosition(): Promise<
-  ChallengeLeaderboardEntry | null
-> {
-  const supabase = await createClient();
-  const { data: authData } = await supabase.auth.getUser();
-  if (!authData.user) return null;
+export async function getUserLeaderboardPosition() {
+  return readPosition(readViewer());
+}
+
+async function readPosition(viewer: Viewer): Promise<ChallengeLeaderboardEntry | null> {
+  const { supabase, user } = await viewer;
+  if (!user) return null;
 
   const { data, error } = await supabase.rpc(
     "get_my_challenge_leaderboard_position"
@@ -319,26 +331,30 @@ export async function hasCompletedToday(): Promise<boolean> {
   return (await getUserChallengeAttempt()) !== null;
 }
 
-export async function getChallengeOverview(division: Division = "Mu"): Promise<ChallengeOverview> {
-  const dailyChallenge = await getTodayChallenge(division);
-  const scheduledQuestionId = dailyChallenge?.questionId;
-  const [
-    attempt,
-    statistics,
-    leaderboard,
-    userLeaderboardEntry,
-  ] = await Promise.all([
-    scheduledQuestionId ? getUserChallengeAttempt(scheduledQuestionId) : Promise.resolve(null),
-    getChallengeStatistics(),
-    getChallengeLeaderboard(),
-    getUserLeaderboardPosition(),
-  ]);
-
+// Pin the New York date at the start of the request. The question can stream
+// before a personal result, statistics, or leaderboard becomes available.
+function loadChallengePanels(division: Division, viewer = readViewer()) {
+  const today = getCurrentChallengeDate();
+  const dailyChallenge = getChallengeByDate(today, division);
+  const attempt = () => dailyChallenge.then(challenge =>
+    challenge ? readAttempt(viewer, today, challenge.questionId) : null);
   return {
-    dailyChallenge,
-    attempt,
-    statistics,
-    leaderboard,
-    userLeaderboardEntry,
+    today, dailyChallenge, attempt,
+    statistics: readStatistics(viewer, today),
+    leaderboard: getChallengeLeaderboard(),
+    userLeaderboardEntry: readPosition(viewer),
   };
+}
+
+export function loadChallengePage(division: Division) {
+  const viewer = Promise.all([createClient(), getPageUser()]).then(([supabase, user]) => ({ supabase, user }));
+  return loadChallengePanels(division, viewer);
+}
+
+export async function getChallengeOverview(division: Division = "Mu"): Promise<ChallengeOverview> {
+  const panels = loadChallengePanels(division);
+  const [dailyChallenge, attempt, statistics, leaderboard, userLeaderboardEntry] = await Promise.all([
+    panels.dailyChallenge, panels.attempt(), panels.statistics, panels.leaderboard, panels.userLeaderboardEntry,
+  ]);
+  return { dailyChallenge, attempt, statistics, leaderboard, userLeaderboardEntry };
 }

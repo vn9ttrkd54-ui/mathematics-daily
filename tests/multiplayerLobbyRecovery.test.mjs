@@ -20,7 +20,7 @@ function service({signedIn=true,rpcData="closed",rpcError=null,readError=false}=
     {id:"public-disconnected",visibility:"public",status:"waiting",connected:false,is_host:true},
     {id:"public-stale",visibility:"public",status:"waiting",connected:true,is_host:false},
     {id:"active-game",visibility:"private",status:"in-progress",connected:false,is_host:true},
-  ].map(r=>({...r,created_at:new Date().toISOString(),started_at:r.status==="in-progress"?new Date().toISOString():null,
+  ].map(r=>({...r,seats:[{count:2}],created_at:new Date().toISOString(),started_at:r.status==="in-progress"?new Date().toISOString():null,
     question_count:5,seconds_per_question:90,current_question_number:0,division:"Mu",mode:"unranked",state_version:1}));
   const admin={
     from(table){let columns="";const filters=[];
@@ -36,13 +36,17 @@ function service({signedIn=true,rpcData="closed",rpcError=null,readError=false}=
     "server-only":{},"@/lib/auth/publicNames":{},"next/headers":{},"@/data/questions":{questions:[]},
     "@/lib/security/request":{RequestBodyError:class extends Error{constructor(message,status){super(message);this.status=status;}}},
     "@/lib/supabase/admin":{createAdminClient:()=>admin},
-    "@/lib/supabase/server":{createClient:async()=>({auth:{getUser:async()=>({data:{user:signedIn?{id:userId}:null}})}})},
+    "@/lib/supabase/server":{getPageUser:async()=>signedIn?{id:userId}:null,createClient:async()=>({auth:{getUser:async()=>({data:{user:signedIn?{id:userId}:null}})}})},
   });
   return {api,calls};
 }
 test("disconnected/stale private memberships stay visible, public presence filtering stays intact",async()=>{
   const f=service(),rooms=await f.api.listMyActiveMultiplayerRooms();
   assert.deepEqual(Array.from(rooms,r=>r.id),["private-disconnected","private-stale","active-game"]);
+  assert.equal(rooms[0].playerCount,2);
+  assert.equal(f.calls.length,2);
+  assert.match(f.calls[1].columns,/multiplayer_players_room_id_fkey\(count\)/);
+  assert.deepEqual(f.calls[1].filters,[["seats.left_at",null]]);
   assert.equal(rooms[0].isHost,true);assert.equal(rooms[1].isHost,false);
   assert.deepEqual(f.calls[0].filters,[["user_id",userId],["left_at",null]]);
 });

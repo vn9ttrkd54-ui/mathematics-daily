@@ -29,7 +29,7 @@ import type {
 import {
   calculateTrainerStats,
 } from "@/lib/trainer";
-import { getNextTrainerSelection, loadTrainerQuestion, TrainerAccountChangedError } from "@/lib/services/trainerSelectionService";
+import { getNextTrainerSelection, loadTrainerQuestion, type TrainerProgressSnapshot, TrainerAccountChangedError } from "@/lib/services/trainerSelectionService";
 import { createClient } from "@/lib/supabase/client";
 import {
   applyAdaptiveTrainerResult,
@@ -58,7 +58,7 @@ import EndSessionDialog from "@/components/trainer/EndSessionDialog";
 import TrainerSummary from "@/components/trainer/TrainerSummary";
 import LevelUpBanner from "@/components/trainer/LevelUpBanner";
 
-import { createPracticeAttempt, type PracticeAttempt } from "@/lib/services/practiceAttemptService";
+import { createPracticeAttempt, watchPracticeChanges, type PracticeAttempt } from "@/lib/services/practiceAttemptService";
 import { MAX_TRAINER_SESSION_RESULTS } from "@/lib/trainerSessionSave";
 import { withRequestTimeout } from "@/lib/requestTimeout";
 import { restoreGuestTrainerLevel } from "@/lib/storage/levels/memoryLevelStorage";
@@ -75,6 +75,8 @@ const DEFAULT_LEVEL: LevelProgress = {
 export default function TrainerClient({ items }: { items: TrainerQuestionItem[] }) {
   const router = useRouter();
   const selectionRequest = useRef<AbortController | null>(null);
+  const progressSnapshot = useRef<TrainerProgressSnapshot | null>(null);
+  const progressRevision = useRef(0);
   const sessionOwner = useRef<string | null | undefined>(undefined);
   const [accountChanged, setAccountChanged] = useState(false);
   const attempt = useRef<PracticeAttempt | null>(null);
@@ -187,8 +189,17 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
   ] = useState<LevelProgress>(DEFAULT_LEVEL);
 
   useEffect(() => {
+    const invalidate = () => {
+      progressRevision.current++;
+      progressSnapshot.current = null;
+    };
+    window.addEventListener("focus", invalidate);
+    window.addEventListener("online", invalidate);
+    document.addEventListener("visibilitychange", invalidate);
+    const stopWatching = watchPracticeChanges(invalidate);
     const { data: { subscription } } = createClient().auth.onAuthStateChange((_event, session) => {
       if (sessionOwner.current !== undefined && sessionOwner.current !== (session?.user.id ?? null)) {
+        invalidate();
         selectionRequest.current?.abort();
         selectionRequest.current = null;
         attempt.current = null;
@@ -202,6 +213,11 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     });
     return () => {
       subscription.unsubscribe();
+      window.removeEventListener("focus", invalidate);
+      window.removeEventListener("online", invalidate);
+      document.removeEventListener("visibilitychange", invalidate);
+      stopWatching();
+      invalidate();
       selectionRequest.current?.abort();
       selectionRequest.current = null;
       attempt.current = null;
@@ -338,7 +354,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     setStartError(null);
 
     try {
-      const { question: firstQuestion, level: currentLevel, userId, bookmarkIds } = await getNextTrainerSelection(
+      const revision = progressRevision.current;
+      const { question: firstQuestion, level: currentLevel, userId, bookmarkIds, snapshot } = await getNextTrainerSelection(
         items, { division, previousQuestionId: null, targetDifficulty: startingDifficulty },
         { signal: controller.signal, includeLevel: true, includeBookmarks: prioritizeBookmarks },
       );
@@ -351,6 +368,7 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
         return;
       }
 
+      progressSnapshot.current = revision === progressRevision.current ? snapshot : null;
       sessionOwner.current = userId;
       lastBookmarkPosition.current = bookmarkIds?.has(firstQuestion.id) ? 1 : 0;
       sessionId.current = crypto.randomUUID();
@@ -410,6 +428,11 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     try {
       const savedResult = await saveVerifiedTrainerResult(currentQuestion.id, original.answer, original.time, currentAttempt, currentQuestion);
       if (attempt.current !== currentAttempt) return;
+      const cache = progressSnapshot.current;
+      if (cache && cache.userId === sessionOwner.current && cache.division === division) {
+        const { attempts, correct, lastResult, lastCorrectAt } = savedResult.progress;
+        cache.rows.set(currentQuestion.id, { attempts, correct, lastResult, lastCorrectAt });
+      }
       const levelChange = savedResult.levelChange;
       setLevelProgress({ level: levelChange.level, progress: levelChange.progress });
       if (levelChange.leveledUp) setLevelUpLevel(levelChange.level);
@@ -493,7 +516,8 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
     try {
       const nextQuestionNumber = results.length + 1;
       const forceChallenge = isTrainerChallengeQuestion(nextQuestionNumber);
-      const { question: nextQuestion } =
+      const revision = progressRevision.current;
+      const { question: nextQuestion, snapshot } =
         await getNextTrainerSelection(items, {
           division,
           previousQuestionId:
@@ -503,9 +527,10 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
           preferredQuestionIds: prioritizeBookmarks ? bookmarks.ids ?? undefined : undefined,
           lastBookmarkPosition: lastBookmarkPosition.current,
           forceChallenge,
-        }, { signal: controller.signal, expectedUserId: sessionOwner.current });
+        }, { signal: controller.signal, expectedUserId: sessionOwner.current, snapshot: progressSnapshot.current });
       if (selectionRequest.current !== controller || controller.signal.aborted) return;
 
+      if (revision === progressRevision.current) progressSnapshot.current = snapshot;
       if (!nextQuestion) {
         await finishSession();
         return;
@@ -553,6 +578,7 @@ export default function TrainerClient({ items }: { items: TrainerQuestionItem[] 
   const handleStartNewSession = () => {
     if (pendingSession.current && sessionSaveStatus !== "saved") return;
     clearTrainerDraft();
+    progressSnapshot.current = null;
     sessionOwner.current = undefined;
     setTrainerUser(undefined);
     bookmarks.reset(null);

@@ -378,3 +378,27 @@ test("session history cannot be written to an account different from the Trainer
   await saveTrainerSession({}, "second");
   assert.equal(saves, 1);
 });
+
+test("Trainer reuses only a fresh, same-division, same-owner session snapshot", async () => {
+  const { state, items, read } = await selectionFixture();
+  const pool = items.slice(0, 2);
+  const start = await read(pool, { division: "Mu" }, { includeLevel: true });
+  const { snapshot } = start;
+  assert.equal(snapshot.userId, "first");
+  snapshot.rows.set(1, { attempts: 1, correct: 1, lastResult: "correct", lastCorrectAt: Date.now() });
+  const next = { expectedUserId: "first", snapshot };
+  for (let i = 1; i < 15; i++) {
+    const result = await read(pool, { division: "Mu" }, next);
+    assert.equal(result.question.id, 2);
+    assert.equal(result.snapshot, snapshot);
+  }
+  assert.equal(state.calls.filter(call => call.table === "question_progress").length, 1);
+  assert.equal(state.fetches.length, 15);
+  for (const override of [{ loadedAt: Date.now() - 60_001 }, { userId: "other" }, { division: "Alpha" }, { items: [...pool] }]) {
+    const result = await read(pool, { division: "Mu" }, { ...next, snapshot: { ...snapshot, ...override } });
+    assert.equal(result.snapshot.rows.size, 0);
+  }
+  assert.equal(state.calls.filter(call => call.table === "question_progress").length, 5);
+  state.owner = "second";
+  await assert.rejects(read(pool, { division: "Mu" }, next), /account changed/i);
+});

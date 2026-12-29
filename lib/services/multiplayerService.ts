@@ -7,7 +7,7 @@ import { cookies } from "next/headers";
 import { questions } from "@/data/questions";
 import { RequestBodyError } from "@/lib/security/request";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getPageUser } from "@/lib/supabase/server";
 
 import type {
   CreatePrivateRoomInput,
@@ -766,7 +766,7 @@ export async function acknowledgeMultiplayerResult(roomId: string): Promise<bool
 }
 
 export async function listRecentMultiplayerMatches(): Promise<MultiplayerMatchHistoryEntry[]> {
-  const user = await currentUser();
+  const user = await getPageUser();
   if (!user) return [];
   const admin = createAdminClient();
   const { data, error } = await admin.from("multiplayer_match_history")
@@ -849,22 +849,33 @@ function multiplayerRoomHasNotExpired(room: RoomRow): boolean {
   return Date.now() <= new Date(room.started_at).getTime() + expectedDurationMs + reconnectWindowMs;
 }
 
+// Count inside each parent row. This avoids one request per room without
+// transferring rosters or truncating player totals at the REST row limit.
+const roomWithCounts = "*, seats:multiplayer_players!multiplayer_players_room_id_fkey(count)";
+type CountedRoom = RoomRow & { seats: Array<{ count: number }> };
+
+function seatedPlayers(room: CountedRoom) {
+  const count = room.seats?.[0]?.count;
+  if (!Number.isSafeInteger(count) || count < 0) throw new Error("Unable to count players.");
+  return count;
+}
+
 export async function listOngoingPublicMatches(): Promise<MultiplayerRoom[]> {
   const admin = createAdminClient();
-  const { data, error } = await admin.from("multiplayer_rooms").select("*").eq("visibility", "public").eq("status", "in-progress").order("started_at", { ascending: false }).limit(20);
+  const { data, error } = await admin.from("multiplayer_rooms").select(roomWithCounts).is("seats.left_at", null).eq("visibility", "public").eq("status", "in-progress").order("started_at", { ascending: false }).limit(20);
   if (error) throw new Error("Unable to load ongoing public matches right now.");
-  const rooms = await Promise.all(((data ?? []) as RoomRow[]).map(async (room) => {
+  const rooms = await Promise.all(((data ?? []) as CountedRoom[]).map(async (room) => {
     if (!multiplayerRoomHasNotExpired(room)) {
       await admin.from("multiplayer_rooms").update({ status: "cancelled" }).eq("id", room.id).eq("status", "in-progress");
       return null;
     }
-    const { count } = await admin.from("multiplayer_players").select("id", { count: "exact", head: true }).eq("room_id", room.id).is("left_at", null);
-    return (count ?? 0) > 0 ? mapRoom(room, count ?? 0) : null;
+    const count = seatedPlayers(room);
+    return count > 0 ? mapRoom(room, count) : null;
   }));
   return rooms.filter((room): room is MultiplayerRoom => room !== null);
 }
 export async function listMyActiveMultiplayerRooms(): Promise<MultiplayerActiveRoom[]> {
-  const user = await currentUser();
+  const user = await getPageUser();
   if (!user) return [];
   const admin = createAdminClient();
   const { data: memberships, error: membershipError } = await admin.from("multiplayer_players").select("room_id, is_host, connected, updated_at").eq("user_id", user.id).is("left_at", null);
@@ -872,17 +883,17 @@ export async function listMyActiveMultiplayerRooms(): Promise<MultiplayerActiveR
   const roomIds = [...new Set((memberships ?? []).map((membership) => membership.room_id))];
   if (roomIds.length === 0) return [];
 
-  const { data, error } = await admin.from("multiplayer_rooms").select("*").in("id", roomIds).in("status", ["waiting", "countdown", "in-progress"]).order("created_at", { ascending: false });
+  const { data, error } = await admin.from("multiplayer_rooms").select(roomWithCounts).is("seats.left_at", null).in("id", roomIds).in("status", ["waiting", "countdown", "in-progress"]).order("created_at", { ascending: false });
   if (error) throw new Error("Unable to load active games right now.");
-  const rooms = await Promise.all(((data ?? []) as RoomRow[]).map(async (room) => {
+  const byRoom = new Map(memberships?.map(entry => [entry.room_id, entry]));
+  const rooms = ((data ?? []) as CountedRoom[]).map(room => {
     if (room.status === "in-progress" && !multiplayerRoomHasNotExpired(room)) return null;
-    const membership = memberships?.find((entry) => entry.room_id === room.id);
+    const membership = byRoom.get(room.id);
     if (room.status !== "in-progress" && room.visibility !== "private") {
       if (!membership?.connected || new Date(membership.updated_at).getTime() < Date.now() - LOBBY_PRESENCE_TIMEOUT_MS) return null;
     }
-    const { count } = await admin.from("multiplayer_players").select("id", { count: "exact", head: true }).eq("room_id", room.id).is("left_at", null);
-    return { ...mapRoom(room, count ?? 0), isHost: membership?.is_host === true };
-  }));
+    return { ...mapRoom(room, seatedPlayers(room)), isHost: membership?.is_host === true };
+  });
   return rooms.filter((room): room is MultiplayerActiveRoom => room !== null);
 }
 
@@ -954,7 +965,7 @@ export async function leavePublicSpectator(roomId: string): Promise<void> {
   if (user) await createAdminClient().from("multiplayer_spectators").delete().eq("room_id", roomId).eq("user_id", user.id);
 }
 export async function getMultiplayerProfile(): Promise<MultiplayerProfile | null> {
-  const user = await currentUser();
+  const user = await getPageUser();
   if (!user) return null;
   const admin = createAdminClient();
   await admin.from("multiplayer_profiles").upsert({ user_id: user.id }, { onConflict: "user_id", ignoreDuplicates: true });
