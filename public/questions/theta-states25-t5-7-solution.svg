@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="258" height="237" viewBox="0 0 258 237">
+<title>PT is a radius perpendicular to chord RS at U. PS measures 10 and US measures 8. PU measures 6 and the additional radius TS has length r.</title>
+<rect width="258" height="237" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="129" cy="125" r="100" fill="white" stroke="#172c43" stroke-width="1.8"/>
+<path d="M129 125V97H225Z" fill="#dfedfb" stroke="#1865aa" stroke-width="1.8"/>
+<text x="116" y="64" font-size="16" text-anchor="middle" fill="#1865aa">6</text>
+<text x="181" y="129" font-size="16" text-anchor="middle" fill="#1865aa">r</text>
+<path d="M33 97L129 25L225 97ZM129 25V125" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M129 87h10V97" fill="none" stroke="#1865aa" stroke-width="1.4"/>
+<circle cx="33" cy="97" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="25" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="225" cy="97" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="125" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="20" y="102" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="129" y="17" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="238" y="102" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="116" y="112" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="128" y="145" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="175" y="88" font-size="16" text-anchor="middle" fill="#172c43">8</text>
+<text x="156" y="68" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+</g>
+</svg>

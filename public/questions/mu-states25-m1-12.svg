@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="68" viewBox="0 0 400 68">
+<title>A chain of alternating negative and positive ions</title>
+<rect width="400" height="68" rx="6" fill="white"/>
+<g fill="none" stroke="#14253a" stroke-width="1.5">
+<circle cx="34" cy="34" r="26"/><circle cx="82" cy="34" r="19"/>
+<circle cx="130" cy="34" r="26"/><circle cx="178" cy="34" r="19"/>
+<circle cx="226" cy="34" r="26"/><circle cx="274" cy="34" r="19"/>
+<circle cx="322" cy="34" r="26"/><circle cx="370" cy="34" r="19"/>
+<path d="M27 34h14M75 34h14M82 27v14M123 34h14M171 34h14M178 27v14M219 34h14M267 34h14M274 27v14M315 34h14M363 34h14M370 27v14" stroke-width="1.7"/>
+</g>
+</svg>

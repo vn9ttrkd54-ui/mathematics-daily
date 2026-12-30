@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="155" viewBox="0 0 340 155">
+<title>Isosceles trapezoid RSTU with midpoints M and N joined. RS is 12, UT is 24, and RU is 10.</title>
+<rect width="340" height="155" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 124L98 28H242L314 124Z M62 76H278" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M98 28H242L278 76H62Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="62" cy="76" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="278" cy="76" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="15" y="136" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="85" y="24" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="254" y="24" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="325" y="136" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="46" y="81" font-size="16" text-anchor="middle" fill="#172c43">M</text>
+<text x="292" y="81" font-size="16" text-anchor="middle" fill="#172c43">N</text>
+<text x="170" y="20" font-size="16" text-anchor="middle" fill="#172c43">12</text>
+<text x="170" y="145" font-size="16" text-anchor="middle" fill="#172c43">24</text>
+<text x="60" y="48" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+</g>
+</svg>

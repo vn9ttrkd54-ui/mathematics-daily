@@ -24,16 +24,16 @@ const clean=qs=>qs.map(q=>{
   return content;
 });
 
-test("all 3463 public questions have complete source credits and unique original-paper identities",()=>{
-  assert.equal(questions.length,3463);
+test("all 4003 public questions have complete source credits and unique original-paper identities",()=>{
+  assert.equal(questions.length,4003);
   assert.equal(report.publicCatalog.total, questions.length);
-  assert.deepEqual([...restoredIds], [30009,10982]);
+  assert.deepEqual([...restoredIds], [30009,10982,11163]);
   for (const {id, division, competition, event, questionNumber} of report.restoredQuestions) {
     const restored = questions.find(q => q.id === id);
     assert.equal(restored.division, division);
     assert.deepEqual(restored.source, {competition, event, questionNumber});
   }
-  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[1039,1227,1197]);
+  assert.deepEqual([muQuestions.length,alphaQuestions.length,thetaQuestions.length],[1219,1407,1377]);
   const identities=new Set();
   for(const q of questions){
     assert.ok(q.source,"missing source: "+q.division+" #"+q.number);
@@ -83,7 +83,7 @@ test("the historical SVG snapshot and reviewed diagram changes match the credite
   const files=readdirSync(new URL("../public/questions/",import.meta.url)).filter(file=>file.endsWith(".svg")&&!importedSVGs.has(file)).sort();
   const digests=files.map(file=>[file,createHash("sha256").update(readFileSync(new URL("../public/questions/"+file,import.meta.url))).digest("hex")]);
   assert.equal(hash(originalDiagramDigests(digests)),report.fingerprints.unchangedSVGs);
-  assert.equal(new Set(questions.map(q=>q.id)).size,3463);
+  assert.equal(new Set(questions.map(q=>q.id)).size,4003);
   for(const group of report.subsequentImports){
     const imported=questions.filter(q=>q.division===group.division&&importedIds.has(q.id)&&q.source.competition===group.competition&&q.source.event===group.event);
     assert.deepEqual(imported.map(q=>q.id),idsForGroup(group));

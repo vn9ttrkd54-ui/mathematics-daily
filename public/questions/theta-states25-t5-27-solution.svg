@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="281" height="164" viewBox="0 0 281 164">
+<title>The ceiling and one wall are unfolded into adjacent squares. The diagonal from S to F has horizontal run 3 + 6 and vertical rise 3.</title>
+<rect width="281" height="164" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 32h119v119h-119Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M133 32h119v119h-119Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<clipPath id="shade"><path d="M73.5 91.5V32H252Z"/></clipPath>
+<path d="M73.5 91.5V32H252Z" fill="#dfedfb" stroke="none" stroke-width="1.8"/>
+<g clip-path="url(#shade)">
+<path d="M-168 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-161 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-154 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-147 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-140 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-133 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-126 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-119 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-112 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-105 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-98 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-91 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-84 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-77 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-70 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-63 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-56 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-49 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-42 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-35 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-28 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-21 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-14 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-7 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M0 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M7 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M14 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M21 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M28 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M35 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M42 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M49 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M56 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M63 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M70 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M77 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M84 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M91 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M98 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M105 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M112 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M119 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M126 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M133 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M140 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M147 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M154 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M161 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M168 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M175 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M182 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M189 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M196 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M203 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M210 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M217 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M224 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M231 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M238 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M245 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M252 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M259 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M266 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M273 168l168 -168" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+</g>
+<path d="M73.5 91.5V32H252Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M133 32V151" fill="none" stroke="#172c43" stroke-width="1.4"/>
+<path d="M73.5 91.5L252 32" fill="none" stroke="#1865aa" stroke-width="2.7"/>
+<circle cx="73.5" cy="91.5" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="252" cy="32" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="74" y="111" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="266" y="29" font-size="16" text-anchor="middle" fill="#172c43">F</text>
+<text x="62" y="68" font-size="16" text-anchor="middle" fill="#172c43">3</text>
+<text x="103" y="23" font-size="16" text-anchor="middle" fill="#172c43">3</text>
+<text x="192" y="23" font-size="16" text-anchor="middle" fill="#172c43">6</text>
+</g>
+</svg>

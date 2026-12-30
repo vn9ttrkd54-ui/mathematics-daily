@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="394" height="205" viewBox="0 0 394 205">
+<title>T, P, Q and U lie on a line. RT equals RP, while RS, SP and SQ are equal. Angles RTP and SQU measure 50 and 100 degrees. The base angles of RSP are each 50 degrees, leaving 80 degrees at S.</title>
+<rect width="394" height="205" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 174L383 174" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M383 174l-8.0 3.0l0.0 -6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M4 174l8.0 -3.0l0.0 6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M18 174L137.82 31.204H282.821L308 174M137.82 31.204L257.64 174L282.821 31.204" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M81.74022315246928 105.81593693190895l-7.660446304938565 -6.4278738638178865" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M193.89977684753072 105.81593693190895l7.660446304938565 -6.4278738638178865" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M208.3205 36.204l0.0 -10.0" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M212.3205 36.204l0.0 -10.0" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M274.80719976578257 105.43992516706936l-9.848051435535044 -1.7366297599247063" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M275.50185166975245 101.50070459285536l-9.848051435535044 -1.7366297599247063" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M290.1391632903152 101.50063298890473l9.848075024349924 -1.7364959875494168" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<path d="M290.83376168533493 105.43986299864468l9.848075024349924 -1.7364959875494168" fill="none" stroke="#172c43" stroke-width="1.45"/>
+<text x="138" y="22" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="283" y="22" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="18" y="194" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="256" y="194" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="310" y="194" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="363" y="194" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="57" y="163" font-size="14" text-anchor="middle" fill="#172c43">50°</text>
+<text x="343" y="163" font-size="14" text-anchor="middle" fill="#172c43">100°</text>
+<path d="M32.141 157.147A22 22 0 0 1 40.000 174.000" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M305.222 158.243A16 16 0 0 1 324.000 174.000" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<text x="138" y="70" font-size="13" text-anchor="middle" fill="#1865aa">80°</text>
+<text x="221" y="164" font-size="13" text-anchor="middle" fill="#1865aa">50°</text>
+<text x="242" y="139" font-size="13" text-anchor="middle" fill="#1865aa">50°</text>
+<text x="178" y="52" font-size="13" text-anchor="middle" fill="#1865aa">50°</text>
+<text x="246" y="66" font-size="13" text-anchor="middle" fill="#1865aa">80°</text>
+<text x="283" y="125" font-size="12" text-anchor="middle" fill="#1865aa">20°</text>
+<text x="271" y="167" font-size="11" text-anchor="middle" fill="#1865aa">80°</text>
+<text x="293" y="163" font-size="11" text-anchor="middle" fill="#1865aa">80°</text>
+<path d="M237.640 174.000A20 20 0 0 1 244.784 158.679" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M244.784 158.679A20 20 0 0 1 261.113 154.304" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+</g>
+</svg>

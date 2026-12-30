@@ -13348,4 +13348,1858 @@ The upper lines meet where \(2x-2n=n-x/2\), giving \(x=6n/5\) and \(y=2n/5\). Th
 
 Substitute into the length to get \(\ell=4(P-6)/10+3=(4P+6)/10=2(2P+3)/10\). Multiplying the dimensions yields \(A=w\ell=\frac{2(P-6)(2P+3)}{100}\).`,
   },
+  // Theta Applications, 2025 FAMAT State Convention.
+  {
+    id: 31199, number: 1199, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 1 },
+    topic: "Algebra", difficulty: 1, methods: ["Absolute Value"],
+    question: String.raw`You wake up one morning excited to take off on this journey. But before you can visit the park, you must pay some additional fees, amounting to a value of \(\lvert4782.26-4799.17\rvert\). Find the value of these last-minute fees.`,
+    choices: [String.raw`\(-16.91\)`, String.raw`\(16.91\)`, String.raw`\(17.08\)`, String.raw`\(379.07\)`, "NOTA"], answer: "B",
+    solution: String.raw`The first number is smaller, so the difference inside the absolute value is negative. Taking the absolute value gives the distance between the two numbers. Subtract the smaller from the larger to get \(\lvert4782.26-4799.17\rvert=4799.17-4782.26=16.91\).`,
+  },
+  {
+    id: 31200, number: 1200, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 2 },
+    topic: "Algebra", difficulty: 1, methods: [],
+    question: "After entering the park on May 9th, you encounter your first obstacle. You find yourself at the bottom of a daunting 100 ft well, which you can only climb at a rate of 9 ft per day. Starting your climb at the beginning of the day on May 9th, on what day do you finally exit the well?",
+    choices: ["May 19th", "May 20th", "May 21st", "May 22nd", "NOTA"], answer: "B",
+    solution: String.raw`After \(11\) full days you have climbed \(11\cdot9=99\) ft, leaving just \(1\) ft to go. You finish that last foot on the twelfth day. May 9th is day \(1\), so day \(12\) is \(11\) calendar days later, on May 20th.`,
+  },
+  {
+    id: 31201, number: 1201, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 3 },
+    topic: "Algebra", difficulty: 2, methods: [],
+    question: "Princess D, on the other hand, is not as proficient at climbing. Princess D finds themself at the bottom of a slippery 100 ft well on October 18th, but can only climb at a rate of 5 ft per day. If at the end of every day they also slide down 2 ft, how many days do they take to climb out?",
+    choices: [String.raw`\(31\)`, String.raw`\(32\)`, String.raw`\(33\)`, String.raw`\(34\)`, "NOTA"], answer: "C",
+    solution: String.raw`Each complete day in the well gives a net gain of \(5-2=3\) ft. On the last day Princess D escapes before sliding back, so they must start that day at least \(100-5=95\) ft up. After \(31\) days they are at \(93\) ft, and after \(32\) days they are at \(96\) ft. The next climb carries them out on day \(33\).`,
+  },
+  {
+    id: 31202, number: 1202, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 4 },
+    topic: "Conic Sections", difficulty: 2, methods: ["Eccentricity"],
+    question: String.raw`Once you and Princess D finally escape the wells, you are shocked to see one final countdown to enter! The countdown can be bypassed as long as you are able to answer the clock’s question: “If the range of possible sums of the eccentricities of 4 different parabolas, 3 different circles, and 8 different noncircular ellipses is the open interval \((a,b)\), what is \(ab\)?”`,
+    choices: [String.raw`\(48\)`, String.raw`\(65\)`, String.raw`\(84\)`, String.raw`\(105\)`, "NOTA"], answer: "A",
+    solution: String.raw`The eccentricity of a circle is always \(0\) and the eccentricity of a parabola is always \(1\). Together the parabolas and circles contribute \(4(1)+3(0)=4\). Each noncircular ellipse can have any eccentricity strictly between \(0\) and \(1\).
+
+The eight ellipses can therefore contribute any sum between \(0\) and \(8\), since even distinct ellipses can have the same eccentricity. Adding \(4\) gives \((4,12)\) and \(ab=4\cdot12=48\).`,
+  },
+  {
+    id: 31203, number: 1203, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 5 },
+    topic: "Combinatorics", difficulty: 2, methods: [],
+    question: "When you both finally enter, you are thrilled for the attractions awaiting you. But soon, you both get in a bitter dispute about the number of rides in the park. Princess D argues it is equivalent to the number of permutations for 18 distinct keys in a key chain while you claim it is equivalent to arranging 18 distinct keys in a straight line. Find the ratio of your answer to Princess D’s. Count rotations and flips of the key chain as the same arrangement.",
+    choices: [String.raw`\(\frac1{36}\)`, String.raw`\(\frac1{18}\)`, String.raw`\(18\)`, String.raw`\(36\)`, "NOTA"], answer: "D",
+    solution: String.raw`Arranging \(18\) keys in a straight line results in \(18!\) permutations. On the key chain, fix one key as the starting point to account for rotations. The other \(17\) can appear in \(17!\) orders clockwise.
+
+Flipping the chain reverses each order. Since all the keys are distinct, each arrangement is counted exactly twice, leaving \(17!/2\) arrangements. The ratio is \(\frac{18!}{17!/2}=18\cdot2=36\).`,
+  },
+  {
+    id: 31204, number: 1204, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 6 },
+    topic: "Polynomials", difficulty: 1, methods: ["Vieta's Formulas"],
+    question: String.raw`You and Princess D eventually decide on going separate ways to visit your own attractions. On your first stop, you encounter the famed Notre Dame cathedral, where a mysterious polynomial is etched into the walls: \(P(x)=x^3+7x^2-14x-28\). Let the distinct real roots of this equation be denoted as \(r,s\), and \(t\).
+
+A hunched creature mysteriously creeps behind you. As you turn around, you hear it whisper: “What is the sum of the roots of the polynomial?”`,
+    choices: [String.raw`\(-7\)`, String.raw`\(7\)`, String.raw`\(14\)`, String.raw`\(28\)`, "NOTA"], answer: "A",
+    solution: String.raw`Since the leading coefficient is \(1\), we have \(P(x)=(x-r)(x-s)(x-t)\). The \(x^2\) term comes from taking \(x\) from two factors and the constant from the third. Its coefficient is \(-(r+s+t)\). Comparing this with \(7\) gives \(r+s+t=-7\) by Vieta’s formulas.`,
+  },
+  {
+    id: 31205, number: 1205, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 7 },
+    topic: "Polynomials", difficulty: 3, methods: ["Vieta's Formulas"],
+    question: String.raw`You and Princess D eventually decide on going separate ways to visit your own attractions. On your first stop, you encounter the famed Notre Dame cathedral, where a mysterious polynomial is etched into the walls: \(P(x)=x^3+7x^2-14x-28\). Let the distinct real roots of this equation be denoted as \(r,s\), and \(t\).
+
+After answering the creature’s first question, you follow it deeper into the cathedral’s tunnels. You reach a frighteningly large wooden door, which can only be unlocked with a secret code. The hunched creature asks: “What is the product of \((r+s)(s+t)(r+t)\)?”`,
+    choices: [String.raw`\(28\)`, String.raw`\(49\)`, String.raw`\(70\)`, String.raw`\(98\)`, "NOTA"], answer: "C",
+    solution: String.raw`Vieta’s formulas give \(r+s+t=-7\). Each pair sums to \(-7\) minus the omitted root. This rewrites the product as \((-7-t)(-7-r)(-7-s)\).
+
+Since \(P(x)=(x-r)(x-s)(x-t)\), the product is exactly \(P(-7)\). The cubic and quadratic terms cancel, leaving \(-343+343+98-28=70\).`,
+  },
+  {
+    id: 31206, number: 1206, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 8 },
+    topic: "Polynomials", difficulty: 3, methods: ["Vieta's Formulas"],
+    question: String.raw`You and Princess D eventually decide on going separate ways to visit your own attractions. On your first stop, you encounter the famed Notre Dame cathedral, where a mysterious polynomial is etched into the walls: \(P(x)=x^3+7x^2-14x-28\). Let the distinct real roots of this equation be denoted as \(r,s\), and \(t\).
+
+Pleased by your answer, you both push the wooden door forward revealing a room filled with unimaginable treasures. But in order to take a small piece back home with you, the hunched creature asks one final question regarding the polynomial shown earlier: “Can you find the sum of \(\frac1{r+s}+\frac1{s+t}+\frac1{r+t}\)?”`,
+    choices: [String.raw`\(-\frac12\)`, String.raw`\(-\frac17\)`, String.raw`\(\frac17\)`, String.raw`\(\frac12\)`, "NOTA"], answer: "D",
+    solution: String.raw`By Vieta’s formulas \(r+s+t=-7\), so \(r+s=-(t+7)\), and similarly for the other pairs. Put \(u=r+7\), \(v=s+7\) and \(w=t+7\). We want \(-(1/u+1/v+1/w)\).
+
+These shifted roots solve \(P(x-7)=0\). Expanding gives \(P(x-7)=x^3-14x^2+35x+70\). Thus \(uv+vw+uw=35\) and \(uvw=-70\). Taking a common denominator gives \(-\frac{uv+vw+uw}{uvw}=-\frac{35}{-70}=\frac12\).`,
+  },
+  {
+    id: 31207, number: 1207, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 9 },
+    topic: "Algebra", difficulty: 1, methods: [],
+    question: "You thankfully snag a piece of gold which you hope to store for later. Once you remove it, however, a large fire grows inside the treasure room chasing you and the hunched creature outside. The hunched creature leaves 10 minutes before you, running at a rate of 20 meters per minute. If you catch up to the hunched creature after an hour of running, what was your average speed (in meters per minute) rounded to the nearest integer?",
+    choices: [String.raw`\(22\)`, String.raw`\(23\)`, String.raw`\(24\)`, String.raw`\(25\)`, "NOTA"], answer: "B",
+    solution: String.raw`At the moment you catch up, the two distances are equal. You have run for \(60\) minutes while the creature has run for \(60+10=70\) minutes. The creature covers \(20\cdot70=1400\) meters. Your average speed is \(\frac{1400}{60}=\frac{70}{3}=23\frac13\) meters per minute, which rounds to \(23\).`,
+  },
+  {
+    id: 31208, number: 1208, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 10 },
+    topic: "Polynomials", difficulty: 1, methods: [],
+    question: String.raw`Once finally outside the cathedral, you let out a sigh of relief. Laying down, you notice a strange constellation in the sky, described by the polynomial \(C(x)=x^6-2x^5+x^4-2x^3-2x^2+4x\). Find the number of complex roots of \(C(x)\), counting multiplicity.`,
+    choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"], answer: "E",
+    solution: String.raw`The highest power with a nonzero coefficient is \(x^6\), so the degree is \(6\). The fundamental theorem of algebra gives exactly \(6\) complex roots when multiplicities are counted. Real roots count too, since a real number \(a\) is the complex number \(a+0i\). None of A through D gives \(6\), so choose NOTA.`,
+  },
+  {
+    id: 31209, number: 1209, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 11 },
+    topic: "Quadratics", difficulty: 2, methods: [],
+    question: "Standing up, you notice a mysterious figure in the distance. As he approaches, you notice it is David “Indiana” Jones! He tells you the story of when he was chased by a large boulder falling from the sky, whose height can be modeled by a quadratic equation. He tells you the boulder is thrown from an initial height of 32 feet, and reaches a height of 56 feet at 1 second and 72 feet at 2 seconds. After how many seconds does the boulder eventually reach the ground?",
+    choices: [String.raw`\(3.5\)`, String.raw`\(6\)`, String.raw`\(8\)`, String.raw`\(10\)`, "NOTA"], answer: "C",
+    solution: String.raw`Write the height as \(h(t)=at^2+bt+32\) since \(h(0)=32\). The values at \(1\) and \(2\) seconds give \(a+b=56-32=24\) and \(4a+2b=72-32=40\). Subtract twice the first equation from the second to get \(2a=-8\). Thus \(a=-4\) and \(b=28\).
+
+The boulder reaches the ground when \(0=-4t^2+28t+32=-4(t-8)(t+1)\). The negative time \(-1\) is before the throw, leaving \(8\) seconds.`,
+  },
+  {
+    id: 31210, number: 1210, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 12 },
+    topic: "Systems of Equations", difficulty: 3, methods: ["Substitution"],
+    question: String.raw`After reliving that story, you decide to stop at Gusteau’s famous restaurant for a small treat. You settle on ordering the chef’s famous ratatouille but first must answer the waiter’s request using the following system of equations:
+
+\(\begin{aligned}9y-4x&=xy\\3x-5y&=6xy\end{aligned}\)
+
+The waiter asks: “If \(xy\ne0\) and can be written as \(\frac ab\) for relatively prime positive integers \(a\) and \(b\), find \(a+b\).”`,
+    choices: [String.raw`\(10\)`, String.raw`\(14\)`, String.raw`\(18\)`, String.raw`\(22\)`, "NOTA"], answer: "E",
+    solution: String.raw`Since \(xy\ne0\), divide both equations by \(xy\) to get \(\frac9x-\frac4y=1\) and \(\frac3y-\frac5x=6\). Substitute \(u=1/x\) and \(v=1/y\). The system becomes \(9u-4v=1\) and \(-5u+3v=6\).
+
+Add three times the first equation to four times the second. This eliminates \(v\) and gives \(7u=27\), so \(u=27/7\). Substituting back gives \(v=59/7\). Thus \(xy=\frac{49}{1593}\) and \(a+b=1642\), which is NOTA.`,
+  },
+  {
+    id: 31211, number: 1211, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 13 },
+    topic: "Systems of Equations", difficulty: 2, methods: [],
+    question: String.raw`Before the waiter has a chance to input your order, you make sure to quickly add a side order of fries. Furious at this last minute change, the waiter yells at you to solve an additional system using the information below:
+
+\(\begin{aligned}a+b&=4\\a^3+b^3&=92\end{aligned}\)
+
+Desperate for some fries, you must quickly find \(3(a^2+b^2)\).`,
+    choices: [String.raw`\(26\)`, String.raw`\(31\)`, String.raw`\(52\)`, String.raw`\(62\)`, "NOTA"], answer: "D",
+    solution: String.raw`Cubing the first equation gives \(64=(a+b)^3=a^3+b^3+3ab(a+b)\). Using both given values, we get \(64=92+12ab\), so \(ab=-28/12=-7/3\).
+
+Now \(a^2+b^2=(a+b)^2-2ab\). Multiplying by \(3\) gives \(3(a^2+b^2)=3(16+14/3)=48+14=62\).`,
+  },
+  {
+    id: 31212, number: 1212, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 14 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Absolute Value"],
+    question: String.raw`After finishing with a most scrumptious meal, you quickly pay your tab and continue your journey. Traveling farther into the park, you glimpse a towering castle. Before crossing the moat leading towards this tower, a guard forces you to answer: “How many integer values are in the domain of \(y=\log_{\lvert x\rvert}(3-\sqrt{\lvert x\rvert})\)?”`,
+    choices: [String.raw`\(14\)`, String.raw`\(15\)`, String.raw`\(16\)`, String.raw`\(17\)`, "NOTA"], answer: "A",
+    solution: String.raw`The argument must be positive, so \(\sqrt{\lvert x\rvert}<3\), or \(\lvert x\rvert<9\). This leaves the \(17\) integers from \(-8\) to \(8\). The base \(\lvert x\rvert\) must also be positive and different from \(1\), excluding \(0\) and both \(1\) and \(-1\). There are \(17-3=14\) allowed integers.`,
+  },
+  {
+    id: 31213, number: 1213, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 15 },
+    topic: "Matrices", difficulty: 2, methods: ["Determinant", "Row Operations"],
+    question: String.raw`Once you reach the moat, you have the choice to cross two bridges. On the first bridge post, you see the following matrix with determinant \(2\):
+
+\(M_1=\begin{bmatrix}a&b&c\\d&e&f\\g&h&i\end{bmatrix}\)
+
+Interestingly, you notice the second bridge post has a similar matrix, with a few peculiar changes:
+
+\(M_2=\begin{bmatrix}4g&4h&4i\\4d&4e&4f\\4a+4g&4b+4h&4c+4i\end{bmatrix}\)
+
+Find the determinant of \(M_2\).`,
+    choices: [String.raw`\(-128\)`, String.raw`\(-8\)`, String.raw`\(8\)`, String.raw`\(128\)`, "NOTA"], answer: "A",
+    solution: String.raw`Start with \(M_1\) and add row \(3\) to row \(1\). Adding one row to another leaves the determinant at \(2\). Now swap rows \(1\) and \(3\), which negates the determinant, giving \(-2\).
+
+Multiplying all three rows by \(4\) produces \(M_2\). Each row contributes its own factor of \(4\) to the determinant, so \(\det M_2=-2\cdot4^3=-128\).`,
+  },
+  {
+    id: 31214, number: 1214, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 16 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`Huzzah! You finally reach the castle and begin searching the grounds for a key. The castle grounds can be drawn as a rectangle with a key somewhere in the middle. Starting clockwise from your position in the southwest corner, the key’s distances to each of the ground’s corners are \(x\), \(11\), \(12\), and \(8\). Find \(x^2\).`,
+    choices: [String.raw`\(28\)`, String.raw`\(41\)`, String.raw`\(59\)`, String.raw`\(87\)`, "NOTA"], answer: "B",
+    solution: String.raw`By the British flag theorem, the sum of the squared distances to one pair of opposite corners equals the sum for the other pair. To see why, draw horizontal and vertical lines through the key. By the Pythagorean theorem, either sum counts the square of each of the four distances to the sides exactly once.
+
+The opposite pairs are \(x,12\) and \(11,8\). Hence \(x^2+12^2=11^2+8^2\), giving \(x^2=121+64-144=41\).`,
+  },
+  {
+    id: 31215, number: 1215, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 17 },
+    topic: "Algebra", difficulty: 2, methods: [],
+    question: "Once inside the castle’s catacombs, you notice a pair of hounds, Lady and Tramp, attacking a bowl of spaghetti. Lady can eat a bowl of spaghetti in 4 hours while Tramp takes 6 hours. Seeing as they have half the bowl remaining, you offer to join them. You eat so quick that the three of you working together finish the spaghetti only an hour after you join! Find the number of hours it takes you to eat a bowl by yourself.",
+    choices: [String.raw`\(8\)`, String.raw`\(9\)`, String.raw`\(10\)`, String.raw`\(12\)`, "NOTA"], answer: "D",
+    solution: String.raw`Lady eats \(\frac14\) bowl per hour and Tramp eats \(\frac16\) bowl per hour. Together with you they eat half a bowl in one hour. Your share in that hour is \(\frac12-\frac14-\frac16=\frac{6-3-2}{12}=\frac1{12}\) of a bowl. At this rate you need \(1\div\frac1{12}=12\) hours to finish a full bowl.`,
+  },
+  {
+    id: 31216, number: 1216, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 18 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Logarithms"],
+    question: String.raw`While navigating towards the castle’s hidden treasure, you accidentally fire a booby trap, unleashing a terrifying tsunami barreling towards you. Thankfully, you remember that a tsunami’s damage is only equal to the number of digits in its height. Using the necessary approximations and references, find the damage of a tsunami with a height of \(6^{200}\). For reference, \(\log 2\approx0.301\) and \(\log 3\approx0.477\).`,
+    choices: [String.raw`\(154\)`, String.raw`\(155\)`, String.raw`\(156\)`, String.raw`\(157\)`, "NOTA"], answer: "C",
+    solution: String.raw`A positive integer \(N\) has \(k\) digits exactly when \(10^{k-1}\le N<10^k\). Taking base \(10\) logarithms gives \(k=\lfloor\log N\rfloor+1\).
+
+Here \(\log(6^{200})=200(\log 2+\log 3)\approx200(0.301+0.477)=155.6\). Even allowing \(0.0005\) of rounding error in each given logarithm, the total error is at most \(0.2\). The floor is \(155\), so the damage is \(156\).`,
+  },
+  {
+    id: 31217, number: 1217, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 19 },
+    topic: "Telescoping Series", difficulty: 3, methods: ["Partial Fractions"],
+    question: String.raw`Still soaking wet from the tsunami, you decide to take some rest and wait for your socks to dry. While dreaming of some quadratic sequences, you decide to evaluate the following sum:
+
+\(\frac1{15}+\frac1{24}+\frac1{35}+\frac1{48}+\cdots\)
+
+The denominators follow a quadratic sequence. The sum can be evaluated as \(\frac ab\) for relatively prime positive integers \(a,b\). Find \(a+b\).`,
+    choices: [String.raw`\(15\)`, String.raw`\(19\)`, String.raw`\(31\)`, String.raw`\(38\)`, "NOTA"], answer: "C",
+    solution: String.raw`The denominators are \(4^2-1,5^2-1,6^2-1,7^2-1,\ldots\). The \(n\)th denominator is therefore \((n+3)^2-1=(n+2)(n+4)\). By partial fractions, \(\frac1{(n+2)(n+4)}=\frac12\left(\frac1{n+2}-\frac1{n+4}\right)\).
+
+Each negative fraction cancels the positive one two terms later. The first \(N\) terms sum to \(\frac12\left(\frac13+\frac14-\frac1{N+3}-\frac1{N+4}\right)\). The last two fractions approach zero, leaving \(\frac12\cdot\frac7{12}=\frac7{24}\). Thus \(a+b=31\).`,
+  },
+  {
+    id: 31218, number: 1218, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 20 },
+    topic: "Conic Sections", difficulty: 2, methods: ["Completing the Square"],
+    question: String.raw`As you make your way outside the castle, you accidentally take a detour and stumble into SimpsonsLand! Before you can figure your way out, you are approached by a strangely shaped jelly donut. If the donut can be modeled by the region between \(x^2-6x+y^2-10y+26=0\) and \(25x^2-150x+9y^2-90y+225=0\), find the area of the donut.`,
+    choices: [String.raw`\(5\pi\)`, String.raw`\(7\pi\)`, String.raw`\(8\pi\)`, String.raw`\(15\pi\)`, "NOTA"], answer: "B",
+    solution: String.raw`Complete the squares using \(x^2-6x=(x-3)^2-9\) and \(y^2-10y=(y-5)^2-25\). The first curve becomes \((x-3)^2+(y-5)^2=8\). The second becomes \(25(x-3)^2+9(y-5)^2=225\), or \(\frac{(x-3)^2}{9}+\frac{(y-5)^2}{25}=1\).
+
+Both centers are \((3,5)\). The circle’s radius \(\sqrt8\) is smaller than the ellipse’s shorter semiaxis \(3\), so the entire circle lies inside the ellipse. Subtract the areas to get \(\pi(3)(5)-\pi(\sqrt8)^2=7\pi\).`,
+  },
+  {
+    id: 31219, number: 1219, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 21 },
+    topic: "Complex Numbers", difficulty: 1, methods: ["Conjugates"],
+    question: String.raw`Fleeing from the donut, you enter a fantastic land of Imaginary Numbers (and where to find them). Upon entering this mysterious domain, you hear a mysterious wizard kindly ask you to rationalize the complex number:
+
+\(\frac{10+5i}{3+4i}\)
+
+If the simplified fraction can be written as \(a+bi\) for real numbers \(a\) and \(b\), find \(a^2-b^2\).`,
+    choices: [String.raw`\(3\)`, String.raw`\(5\)`, String.raw`\(8\)`, String.raw`\(10\)`, "NOTA"], answer: "A",
+    solution: String.raw`Multiply the numerator and denominator by the conjugate \(3-4i\). The denominator becomes \(3^2+4^2=25\), and the numerator becomes \(30-40i+15i-20i^2=50-25i\) since \(i^2=-1\). The quotient is \(2-i\), so \(a=2\), \(b=-1\) and \(a^2-b^2=4-1=3\).`,
+  },
+  {
+    id: 31220, number: 1220, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 22 },
+    topic: "Complex Numbers", difficulty: 2, methods: ["Real and Imaginary Parts"],
+    question: String.raw`Not too pleased with your answer, the wizard immediately begins to conjure up a spell. You only have one last chance to save yourself, by finding the magnitude of the sum of all real or purely imaginary values of \(k\) such that:
+
+\(\frac{\lvert k+64i\rvert}{\lvert5+12i\rvert}=5\)`,
+    choices: [String.raw`\(0\)`, String.raw`\(2\sqrt{129}\)`, String.raw`\(128\)`, String.raw`\(129\)`, "NOTA"], answer: "C",
+    solution: String.raw`Since \(\lvert5+12i\rvert=\sqrt{5^2+12^2}=13\), we need \(\lvert k+64i\rvert=65\). For real \(k\), squaring gives \(k^2+64^2=65^2\), so \(k=\pm\sqrt{129}\). These two values sum to zero.
+
+For purely imaginary \(k=bi\) with \(b\) real, we have \(\lvert b+64\rvert=65\). Thus \(b=1\) or \(-129\), giving \(k=i\) or \(-129i\). All four values sum to \(-128i\), whose magnitude is \(128\).`,
+  },
+  {
+    id: 31221, number: 1221, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 23 },
+    topic: "Conic Sections", difficulty: 2, methods: ["Distance Formula"],
+    question: String.raw`The wizard and you finally agree on some relaxation time. The wizard invites you back to his cabin in the Forbidden Forest, where you hope to discuss the definitions of various conic sections. After a brief discussion, you realize the wizard’s cabin can be modeled by the region in the complex plane bounded by:
+
+\(\lvert z+8\rvert+\lvert z-6i\rvert=26\)
+
+Find the area of the wizard’s cabin.`,
+    choices: [String.raw`\(48\pi\)`, String.raw`\(78\pi\)`, String.raw`\(96\pi\)`, String.raw`\(156\pi\)`, "NOTA"], answer: "D",
+    solution: String.raw`The two absolute values are the distances from \(z\) to \(-8\) and \(6i\). Their sum is fixed, so the boundary is an ellipse with those two foci. The distance between the foci is \(\sqrt{8^2+6^2}=10\), giving \(c=5\).
+
+The sum of distances is the length of the major axis, so \(2a=26\) and \(a=13\). The other semiaxis has length \(b=\sqrt{a^2-c^2}=\sqrt{169-25}=12\). The area is \(\pi ab=156\pi\).`,
+  },
+  {
+    id: 31222, number: 1222, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 24 },
+    topic: "Number Theory", difficulty: 2, methods: ["Parity"],
+    question: String.raw`Suddenly, you are both alerted by a swarm of invaders hunting after your stolen piece of gold. The wizard begins to cast a tricky, but protective spell throughout his cabin that would take you to safety, but you can only be protected by answering: “How many positive integers less than \(2025\) have an odd number of factors?”`,
+    choices: [String.raw`\(9\)`, String.raw`\(25\)`, String.raw`\(45\)`, String.raw`\(81\)`, "NOTA"], answer: "E",
+    solution: String.raw`For \(n=p_1^{e_1}\cdots p_k^{e_k}\), each factor can use any exponent from \(0\) to \(e_j\) on prime \(p_j\). The resulting count \((e_1+1)\cdots(e_k+1)\) is odd exactly when every exponent is even. Thus the desired integers are perfect squares, including \(1\) with its single factor.
+
+Since \(2025=45^2\) is excluded, the squares run from \(1^2\) through \(44^2\). There are \(44\), so choose NOTA.`,
+  },
+  {
+    id: 31223, number: 1223, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 25 },
+    topic: "Probability", difficulty: 3, methods: ["Conditional Probability"],
+    question: String.raw`Once you finally recover from the wizard’s spell you find yourself seated at a secret card table. The dealer approaches you and whispers: “Remember, an ace has a value of 1. Also, you win if and only if you are randomly dealt 2 cards from a standard 52 card deck whose values differ by no more than 2.” You nervously sit down, but are relieved to know that the two cards you have chosen are not face cards. If the probability that you win is \(\frac ab\) for relatively prime positive integers \(a,b\), find \(a+b\).`,
+    choices: [String.raw`\(47\)`, String.raw`\(278\)`, String.raw`\(490\)`, String.raw`\(886\)`, "NOTA"], answer: "B",
+    solution: String.raw`Given that neither card is a face card, the hand is equally likely to be any pair among the \(40\) cards with values \(1\) through \(10\). This gives \(\binom{40}{2}=780\) hands.
+
+For a difference of \(0\), choose a value and two suits, giving \(10\binom42=60\) hands. For a difference of \(1\), the lower value can be \(1\) through \(9\) and each card has \(4\) possible suits, giving \(9\cdot4^2=144\). For a difference of \(2\), the lower value can be \(1\) through \(8\), giving \(8\cdot4^2=128\).
+
+The probability is \(\frac{60+144+128}{780}=\frac{332}{780}=\frac{83}{195}\). Thus \(a+b=278\).`,
+  },
+  {
+    id: 31224, number: 1224, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 26 },
+    topic: "Function Analysis", difficulty: 4, methods: [],
+    question: String.raw`Upon exiting, you have an amazing selection of attractions to rate. But with such an endless spread of choices, you can only narrow it down to a select few. Looking at your final notes, it reads: “How many times do the graphs of \(y=x^3+1\) and \(y=3^x\) intersect?”`,
+    choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"], answer: "D",
+    solution: String.raw`Set \(f(x)=3^x-(x^3+1)\). Direct substitution gives \(f(0)=0\) and \(f(2)=0\). Also \(f(-1)=1/3>0\) and \(f(-1/2)=1/\sqrt3-7/8<0\), so continuity gives another zero between \(-1\) and \(-1/2\). Since \(f(3)=-1\) and \(f(4)=16\), a fourth zero lies between \(3\) and \(4\).
+
+To check that there are no more, use Rolle’s theorem. Between consecutive zeros of a differentiable function lies a zero of its derivative. Five distinct zeros of \(f\) would therefore force at least four zeros of \(f'\), three of \(f''\), two of \(f'''\) and one of \(f^{(4)}\). But \(f^{(4)}(x)=(\ln3)^4 3^x>0\) everywhere. Thus there are exactly \(4\) intersections.`,
+  },
+  {
+    id: 31225, number: 1225, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 27 },
+    topic: "Analytic Geometry", difficulty: 3, methods: ["Absolute Value"],
+    question: String.raw`You notice a checklist laying on the ground. Picking it up, you identify a strange symbol which can only be described as the region of \(3x+2y+9\lvert x\rvert+4\lvert y\rvert=36\). Find the area bounded by this region.`,
+    choices: [String.raw`\(72\)`, String.raw`\(84\)`, String.raw`\(96\)`, String.raw`\(108\)`, "NOTA"], answer: "D",
+    solution: String.raw`Within each quadrant the signs of \(x\) and \(y\) are fixed, so the equation gives a line segment joining two intercepts. For \(y=0\) we get \(12x=36\) on the right and \(-6x=36\) on the left. Thus the horizontal intercepts are \(3\) and \(-6\).
+
+For \(x=0\) we get \(6y=36\) above the origin and \(-2y=36\) below it. The vertical intercepts are \(6\) and \(-18\). The horizontal diagonal has length \(9\) and divides the quadrilateral into triangles of heights \(6\) and \(18\). Their areas sum to \(\frac12\cdot9(6+18)=108\).`,
+  },
+  {
+    id: 31226, number: 1226, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 28 },
+    topic: "Analytic Geometry", difficulty: 4, methods: ["Reflection"],
+    question: String.raw`Remember that piece of gold you took earlier? You must now return it at once! You are tasked with polishing it from the water of two different rivers before returning it to the hunched creature. Initially starting at \((3,2)\), you must visit the two rivers defined by \(x+y=2\) and \(x+y=8\) before reaching the hunched creature located at \((-2,7)\). Let the minimum distance you can travel be \(d\). Find \(d^2\).`,
+    choices: [String.raw`\(68\)`, String.raw`\(96\)`, String.raw`\(112\)`, String.raw`\(132\)`, "NOTA"], answer: "E",
+    solution: String.raw`Suppose you visit \(x+y=2\) first. Reflect the start across this river and the finish across \(x+y=8\). Reflection across \(x+y=c\) sends \((x,y)\) to \((c-y,c-x)\), so the reflected endpoints are \((0,-1)\) and \((1,10)\).
+
+Reflection preserves the distances to points on the reflecting line. The route has the same length as one from the first reflected point through the two stops to the second reflected point. The straight segment is shortest and crosses the rivers in order, as \(x+y\) increases from \(-1\) to \(11\). Its squared length is \(1^2+11^2=122\).
+
+Reversing the order gives reflected endpoints \((6,5)\) and \((-5,4)\) and the same squared length \(11^2+1^2=122\). Thus \(d^2=122\), which is NOTA.`,
+  },
+  {
+    id: 31227, number: 1227, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 29 },
+    topic: "Number Theory", difficulty: 5, methods: ["Parity"],
+    question: String.raw`Alas! You have nearly reached the end, and Princess D has returned from their journey with a gift for you. On your 2024th birthday, Princess D gifts you \((1!\cdot2!\cdot3!\cdot\ldots\cdot2023!\cdot2024!)\) wishes. Seeing that the number is too large, you divide your number of wishes by \(n!\), such that the quotient is a perfect square. Find the sum of the digits of the largest possible \(n\).`,
+    choices: [String.raw`\(3\)`, String.raw`\(4\)`, String.raw`\(7\)`, String.raw`\(11\)`, "NOTA"], answer: "B",
+    solution: String.raw`Pair the factorials using \((2j-1)!(2j)!=((2j-1)!)^2(2j)\). The whole product is \((1!\cdot3!\cdots2023!)^2\cdot2^{1012}\cdot1012!\), since the remaining even factors are \(2,4,\ldots,2024\). The first two factors are squares, so \(n=1012\) works.
+
+To prove maximality, use the primes \(1013,1019,2027\) (check by trial division by primes through their square roots). For \(1013\le n\le2025\), the extra product \(1013\cdot1014\cdots n\) contains \(1013\) exactly once, since \(2\cdot1013=2026\). Dividing a square by this product leaves an odd exponent of \(1013\). At \(n=2026\), use \(1019\) instead, since \(2\cdot1019=2038\).
+
+For \(n\ge2027\), the denominator contains the prime \(2027\), absent from every original factorial. The quotient cannot even be an integer. Thus the largest \(n\) is \(1012\) and its digit sum is \(1+0+1+2=4\).`,
+  },
+  {
+    id: 31228, number: 1228, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Applications", questionNumber: 30 },
+    topic: "Combinatorics", difficulty: 2, methods: [],
+    question: String.raw`You finally escape the park, believing that you have succeeded. As a reward, you see the first message:
+
+YOUCOOKED
+
+Let \(P_1\) equal the number of distinguishable permutations for this message. You start celebrating thinking you found the final answer. But as you stand up and leave to enjoy your success, you miss the message changes to:
+
+YOURECOOKED
+
+Let \(P_2\) equal the number of distinguishable permutations for this amended message. Find \(\frac{P_2}{P_1}\).`,
+    choices: [String.raw`\(10\)`, String.raw`\(11\)`, String.raw`\(55\)`, String.raw`\(110\)`, "NOTA"], answer: "C",
+    solution: String.raw`YOUCOOKED has \(9\) letters with three O’s. Permuting the three identical O’s does not change the message, so \(P_1=9!/3!\). YOURECOOKED has \(11\) letters with three O’s and two E’s, giving \(P_2=11!/(3!\cdot2!)\). Canceling the common factors yields \(\frac{P_2}{P_1}=\frac{11!}{3!\cdot2!}\cdot\frac{3!}{9!}=\frac{11\cdot10}{2}=55\).`,
+  },
+  // Theta CPAV, 2025 FAMAT State Convention.
+  {
+    id: 31229, number: 1229, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 1 },
+    topic: "Geometry", difficulty: 1, methods: ["Pythagorean Theorem"],
+    question: String.raw`A triangle with side lengths \(9\) cm, \(12\) cm, and \(15\) cm is inscribed in a circle. Give the circumference of the circle in cm.`,
+    choices: [String.raw`\(24\pi\)`, String.raw`\(18\pi\)`, String.raw`\(15\pi\)`, String.raw`\(12\pi\)`, "NOTA"], answer: "C",
+    solution: String.raw`This is a right triangle, as it satisfies the converse of the Pythagorean Theorem. In fact, \(9^2+12^2=81+144=225=15^2\).
+
+An inscribed right angle intercepts an arc of \(180^\circ\), so the \(15\) cm chord opposite that angle is a diameter. Using the diameter directly, the circumference is \(\pi d=15\pi\) cm.`,
+  },
+  {
+    id: 31230, number: 1230, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 2 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`A non-convex octagon \(RSTUVWXY\) has adjacent sides perpendicular, with \(R,Y,V,U\) collinear as shown. \(RS=10\), \(XW=3\), \(VW=4.5\) and \(VU=4\). If the perimeter of the octagon is \(53\) then find the length of \(\overline{RY}\).`,
+    illustration: { src: "/questions/theta-states25-t2-2.svg", alt: "Octagon RSTUVWXY with a rectangular notch YXWV in the bottom edge. RS is 10, XW is 3, VW is 4.5 and VU is 4.", width: 270, height: 210 },
+    choices: [String.raw`\(3.5\)`, String.raw`\(4\)`, String.raw`\(4.5\)`, String.raw`\(5\)`, "NOTA"], answer: "D",
+    solution: String.raw`The top edge spans all three horizontal pieces along the bottom, including the width of the notch. Thus \(ST=RY+XW+VU=RY+7\).
+
+The two outer vertical sides are each \(10\) and the two sides of the notch are each \(4.5\). Together they contribute \(20+9=29\) to the perimeter. The remaining \(53-29=24\) is twice the top width, so \(ST=12\). Subtracting the two known widths gives \(RY=12-3-4=5\).`,
+  },
+  {
+    id: 31231, number: 1231, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 3 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`The square of the length of the hypotenuse of a right triangle is twice the product of the lengths of the legs. If one leg has length \(8\) cm, then what is the area of the triangle in square cm?`,
+    choices: [String.raw`\(64\)`, String.raw`\(36\)`, String.raw`\(32\)`, String.raw`\(24\)`, "NOTA"], answer: "C",
+    solution: String.raw`Let \(a,b\) be the legs and \(c\) be the hypotenuse length. We are given \(c^2=2ab\). Also, \(a^2+b^2=c^2\) by the Pythagorean Theorem. Equating the two expressions gives \(a^2-2ab+b^2=0\).
+
+The left side is \((a-b)^2\), so \(a=b\). That makes this an isosceles right triangle. Both legs are \(8\) cm long and are perpendicular, so the area is \(\frac12(8)(8)=32\) square cm.`,
+  },
+  {
+    id: 31232, number: 1232, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 4 },
+    topic: "Quadrilaterals", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`A rhombus \(RSTU\) has perimeter \(52\) cm. One diagonal \(\overline{RT}\) has length \(10\) cm. Find the area of the rhombus, in square cm.`,
+    choices: [String.raw`\(240\)`, String.raw`\(120\)`, String.raw`\(115\)`, String.raw`\(110\)`, "NOTA"], answer: "B",
+    solution: String.raw`All four sides have equal length, so each side measures \(52/4=13\) cm. The diagonals bisect each other at right angles, creating four congruent right triangles.
+
+Each has hypotenuse \(13\) and one leg \(10/2=5\). The other leg is \(\sqrt{13^2-5^2}=\sqrt{144}=12\). Thus the full second diagonal is \(24\) cm. The area is half the product of the diagonals, or \(\frac12(10)(24)=120\) square cm.`,
+  },
+  {
+    id: 31233, number: 1233, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 5 },
+    topic: "Quadrilaterals", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`An isosceles trapezoid \(RSTU\) has base lengths \(RS=12\) cm and \(UT=24\) cm. \(RU=10\) cm. \(M\) is the midpoint of leg \(\overline{RU}\) and \(N\) is the midpoint of leg \(\overline{ST}\). Find the area of \(RSNM\) in square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-5.svg", alt: "Isosceles trapezoid RSTU with midpoints M and N joined. RS is 12, UT is 24, and RU is 10.", width: 340, height: 155 },
+    choices: [String.raw`\(144\)`, String.raw`\(72\)`, String.raw`\(64\)`, String.raw`\(60\)`, "NOTA"], answer: "D",
+    solution: String.raw`\(MN\) is the average of the base lengths, so \(MN=(12+24)/2=18\). Now drop two altitudes from \(R\) and \(S\) to base \(\overline{UT}\). Since the legs are equal, the extra \(24-12=12\) cm splits evenly, leaving \(6\) cm on either end.
+
+Each end triangle has hypotenuse \(10\) and horizontal leg \(6\), so the full height is \(\sqrt{100-36}=8\). The midpoints are halfway up the legs, putting \(MN\) exactly \(4\) cm below \(RS\). The area of \(RSNM\) is \(\frac12(4)(12+18)=60\) square cm.`,
+  },
+  {
+    id: 31234, number: 1234, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 6 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`A sphere has volume \(V\) cubic cm and surface area \(S\) square cm. If \(V=S\) then find the length of the radius in cm.`,
+    choices: [String.raw`\(\frac13\)`, String.raw`\(\sqrt[3]{4}\)`, String.raw`\(\sqrt3\)`, String.raw`\(3\)`, "NOTA"], answer: "D",
+    solution: String.raw`For a sphere of radius \(r\) cm, the numerical volume is \(\frac43\pi r^3\) and the numerical surface area is \(4\pi r^2\). Set these expressions equal.
+
+Since the sphere has positive radius, we can divide both sides by \(4\pi r^2\). This leaves \(r/3=1\), giving \(r=3\) cm. Both original expressions then have value \(36\pi\).`,
+  },
+  {
+    id: 31235, number: 1235, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 7 },
+    topic: "Geometry", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`A cube with each edge \(8\) cm has one corner truncated so that the triangular face created has its vertices on the midpoints of three formerly intersecting cube edges. For example, triangle vertex \(M\) is the midpoint of the original cube edge \(\overline{RS}\). The surface area of the truncated cube in square cm is \(a+b\sqrt c\) for positive integers \(a,b\) and prime \(c\). Give \(a+b+c\).`,
+    illustration: { src: "/questions/theta-states25-t2-7.svg", alt: "Cube before and after cutting through three edge midpoints at R. M is halfway along the original edge RS.", width: 344, height: 156 },
+    choices: [String.raw`\(373\)`, String.raw`\(371\)`, String.raw`\(298\)`, String.raw`\(290\)`, "NOTA"], answer: "B",
+    solution: String.raw`The original surface area is \(6(8^2)=384\) square cm. Each of the three faces meeting the cut corner loses a right triangle whose legs are both \(4\) cm, half an edge. This leaves \(384-3\cdot\frac12(4)(4)=360\) square cm of the original faces.
+
+Finally we add the area of the new triangle. Each pair of midpoints is separated by a hypotenuse of length \(\sqrt{4^2+4^2}=4\sqrt2\), so it is equilateral. Its area is \(\frac{\sqrt3}{4}(4\sqrt2)^2=8\sqrt3\). The total is \(360+8\sqrt3\), giving \(a+b+c=360+8+3=371\).`,
+  },
+  {
+    id: 31236, number: 1236, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 8 },
+    topic: "Geometry", difficulty: 2, methods: ["Tangency"],
+    question: String.raw`A sphere has radius \(4\) cm. The sphere is inscribed in a cylinder, so that the sphere is tangent to the planes of each base, and its equator lies on the cylinder’s lateral face. Find the cylinder’s total surface area in square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-8.svg", alt: "A sphere fits snugly inside a cylinder, touching both circular bases and the curved surface at the equator.", width: 186, height: 203 },
+    choices: [String.raw`\(96\pi\)`, String.raw`\(84\pi\)`, String.raw`\(64\pi\)`, String.raw`\(54\pi\)`, "NOTA"], answer: "A",
+    solution: String.raw`The equator fits exactly inside the cylinder, so its base radius is \(4\) cm. The two bases touch opposite poles of the sphere, so the height is the diameter, \(8\) cm.
+
+Unrolling the lateral face gives a rectangle with width \(2\pi(4)=8\pi\) and height \(8\). Its area is \(64\pi\). Each circular base adds \(\pi(4^2)=16\pi\), giving \(64\pi+2(16\pi)=96\pi\) square cm.`,
+  },
+  {
+    id: 31237, number: 1237, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 9 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`The radius of a circle is increased by \(8\) cm. What is the ratio of the new circumference to the new radius?`,
+    choices: [String.raw`\(\pi+4\)`, String.raw`\(2\pi\)`, String.raw`\(\pi\)`, String.raw`\(\frac{\pi}{2}\)`, "NOTA"], answer: "B",
+    solution: String.raw`The circumference divided by the diameter is always equal to \(\pi\). Since the diameter is twice the radius, dividing the circumference by the radius gives twice that ratio.
+
+Explicitly, if the old radius is \(r\), the new circumference is \(2\pi(r+8)\). Dividing by the new radius \(r+8\) cancels the entire factor, leaving \(2\pi\).`,
+  },
+  {
+    id: 31238, number: 1238, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 10 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`Square \(RSTU\) has each side \(4\) cm. It has vertices \(S\) and \(T\) on the semicircle shown. \(R\) and \(U\) are on the diameter of the semicircle. The midpoint of \(\overline{RU}\) is the midpoint of the diameter. Find the area of the semicircle in square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-10.svg", alt: "Square RSTU of side 4 with RU centered on the diameter and S and T on the arc.", width: 248, height: 160 },
+    choices: [String.raw`\(40\pi\)`, String.raw`\(2\pi\sqrt{10}\)`, String.raw`\(20\pi\)`, String.raw`\(10\pi\)`, "NOTA"], answer: "D",
+    solution: String.raw`Call the center of the semicircle \(C\). Then \(TU=RU=4\) and \(CU=2\) since \(C\) bisects \(RU\). Segment \(CT\) reaches the circular arc, so it is a radius.
+
+Triangle \(CUT\) has a right angle at \(U\). The Pythagorean Theorem gives \(CT^2=2^2+4^2=20\). The full circle has area \(\pi CT^2=20\pi\). Taking half gives \(10\pi\) square cm.
+[[solution-diagram:theta-states25-t2-10]]`,
+  },
+  {
+    id: 31239, number: 1239, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 11 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`Minor arc \(\widehat{RS}\) has measure \(100^\circ\) and length \(\frac{20}{3}\pi\) cm. Find the circumference in cm.`,
+    illustration: { src: "/questions/theta-states25-t2-11.svg", alt: "The highlighted minor arc runs from R to S through a central angle of 100 degrees.", width: 210, height: 197 },
+    choices: [String.raw`\(8\pi\)`, String.raw`\(9\pi\)`, String.raw`\(24\pi\)`, String.raw`\(30\pi\)`, "NOTA"], answer: "C",
+    solution: String.raw`The arc covers \(100/360=5/18\) of a full turn, so its length is the same fraction of the circumference \(C\). That gives \(\frac5{18}C=\frac{20\pi}{3}\).
+
+Multiply both sides by \(18/5\) to recover the whole circle. We obtain \(C=\frac{20\pi}{3}\cdot\frac{18}{5}=24\pi\) cm.`,
+  },
+  {
+    id: 31240, number: 1240, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 12 },
+    topic: "Geometry", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`A polygonal net is created by a regular hexagon which has each side length \(6\) cm, and six isosceles triangles of side lengths \(6\), \(10\), and \(10\) cm. The base of each triangle is a side of the hexagon. If the net is folded to create a regular hexagonal pyramid, find the volume of the pyramid, in cubic cm.`,
+    illustration: { src: "/questions/theta-states25-t2-12.svg", alt: "A regular hexagon of side 6 with one 6–10–10 triangle attached to each side, making a six-pointed net.", width: 280, height: 280 },
+    choices: [String.raw`\(132\sqrt3\)`, String.raw`\(144\sqrt3\)`, String.raw`\(154\sqrt3\)`, String.raw`\(180\sqrt3\)`, "NOTA"], answer: "B",
+    solution: String.raw`Join the center of the hexagon to its vertices to get six equilateral triangles of side \(6\). Each has area \(\frac{\sqrt3}{4}(6^2)=9\sqrt3\), so the base area is \(54\sqrt3\).
+
+When the net is folded, a side of length \(10\) becomes a lateral edge from the apex to a base vertex. The vertical height \(h\) and the hexagon’s radius \(6\) form the legs of a right triangle with this edge as hypotenuse. Thus \(h=\sqrt{10^2-6^2}=8\). The volume is \(\frac13(54\sqrt3)(8)=144\sqrt3\) cubic cm.`,
+  },
+  {
+    id: 31241, number: 1241, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 13 },
+    topic: "Quadrilaterals", difficulty: 1, methods: ["Pythagorean Theorem"],
+    question: String.raw`Rectangle \(RSTU\) has one side length \(8\) cm and one diagonal \(17\) cm. Find the perimeter of \(RSTU\) in cm.`,
+    choices: [String.raw`\(46\)`, String.raw`\(48\)`, String.raw`\(50\)`, String.raw`\(60\)`, "NOTA"], answer: "A",
+    solution: String.raw`The diagonal separates the rectangle into two right triangles. In either triangle the diagonal is the hypotenuse, so the missing side \(x\) satisfies \(8^2+x^2=17^2\).
+
+Subtracting gives \(x^2=289-64=225\). Take the positive root to get \(x=15\) cm. The rectangle has two sides of each length, so its perimeter is \(2(8+15)=46\) cm.`,
+  },
+  {
+    id: 31242, number: 1242, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 14 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Two similar cones have radii which are \(3\) cm and \(9\) cm respectively. If the volume of the smaller cone is \(50\) cubic cm, then what is the volume of the larger cone in cubic cm?`,
+    choices: [String.raw`\(4500\)`, String.raw`\(1700\)`, String.raw`\(1350\)`, String.raw`\(1200\)`, "NOTA"], answer: "C",
+    solution: String.raw`The ratio of the larger radius to the smaller radius is \(9/3=3\). Since the cones are similar, the height also triples.
+
+In \(V=\frac13\pi r^2h\), the radius contributes a factor of \(3^2=9\) and the height contributes another factor of \(3\). The total volume scale factor is \(27\), giving \(50\cdot27=1350\) cubic cm.`,
+  },
+  {
+    id: 31243, number: 1243, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 15 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`A regular pentagon has each side \(8\) cm. Use \(\frac{40}{7}\) cm as an approximation of the apothem of the pentagon. Using this approximation, what is the area of the pentagon to the nearest whole square cm?`,
+    choices: [String.raw`\(229\)`, String.raw`\(227\)`, String.raw`\(116\)`, String.raw`\(114\)`, "NOTA"], answer: "D",
+    solution: String.raw`Joining the center to all five vertices gives five triangles, each with base \(8\) cm and height equal to the apothem. Their bases add up to the perimeter \(5\cdot8=40\) cm.
+
+Use the specified approximation for the height. The total area is approximately \(\frac12(\frac{40}{7})(40)=\frac{800}{7}\) square cm. This is \(114+\frac27\), which rounds to \(114\).`,
+  },
+  {
+    id: 31244, number: 1244, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 16 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`A sphere has a great circle of area \(30\pi\) square cm. What is the surface area of the sphere in square cm?`,
+    choices: [String.raw`\(60\pi\)`, String.raw`\(80\pi\)`, String.raw`\(90\pi\)`, String.raw`\(120\pi\)`, "NOTA"], answer: "D",
+    solution: String.raw`A great circle passes through the center of the sphere, so its radius equals the sphere’s radius \(r\). The given area tells us that \(\pi r^2=30\pi\).
+
+The surface area of the sphere is four times the area of the great circle. Substitute directly into \(4\pi r^2\) to obtain \(4(30\pi)=120\pi\) square cm.`,
+  },
+  {
+    id: 31245, number: 1245, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 17 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Seven congruent squares share a side with each adjacent square, as shown. If the side length of one square is \(2\) cm then find the area of the shaded region, a non-convex pentagon, in square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-17.svg", alt: "Five squares form a row with two more above the left end. In square units from the lower left, the shaded vertices are (0,1), (2,2), (2,1), (5,1), (4,0).", width: 330, height: 148 },
+    choices: [String.raw`\(14\)`, String.raw`\(16\)`, String.raw`\(18\)`, String.raw`\(20\)`, "NOTA"], answer: "A",
+    solution: String.raw`Each square has area \(2^2=4\) square cm. Look at the bottom left four squares. Together they form a rectangle of area \(16\). Its diagonal cuts it in half, so the shaded part there has area \(8\).
+
+The top two squares form another rectangle cut in half by a diagonal, giving \(\frac12(2\cdot4)=4\) more. The last square on the right is also half shaded, adding \(2\). Thus the shaded area is \(8+4+2=14\) square cm.`,
+  },
+  {
+    id: 31246, number: 1246, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 18 },
+    topic: "Geometry", difficulty: 3, methods: ["Tangency", "Pythagorean Theorem"],
+    question: String.raw`Two concentric circles have chord \(\overline{RS}\) of the larger circle tangent to the smaller circle. \(\overline{RS}\) has length \(8\) cm. Find the area of the annulus (the region outside of the smaller circle and inside of the larger circle) in square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-18.svg", alt: "Two concentric circles with the ring shaded. Chord RS touches the smaller circle.", width: 240, height: 212 },
+    choices: [String.raw`\(64\pi\)`, String.raw`\(32\pi\)`, String.raw`\(16\pi\)`, String.raw`\(8\pi\)`, "NOTA"], answer: "C",
+    solution: String.raw`Let \(C\) be the common center and \(D\) the point of tangency. The radius \(CD\) is perpendicular to the tangent chord, so it also bisects the chord of the larger circle. Hence \(DS=8/2=4\).
+
+In right triangle \(CDS\), \(CS\) is the larger radius and \(CD\) the smaller. By the Pythagorean Theorem, \(CS^2-CD^2=DS^2=16\). Subtract the two disk areas to get \(\pi(CS^2-CD^2)=16\pi\) square cm.
+[[solution-diagram:theta-states25-t2-18]]`,
+  },
+  {
+    id: 31247, number: 1247, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 19 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`A solid right circular cylinder has height \(10\) cm and base diameter \(4\) cm. A right circular cylinder “hole” of diameter \(1\) cm is drilled through the solid, so that both the solid and the “hole” have the same base centers. Give the volume of the remaining solid, in cubic cm, after the “hole” is removed.`,
+    illustration: { src: "/questions/theta-states25-t2-19.svg", alt: "A narrow cylindrical hole follows the axis of a taller solid cylinder from one base to the other.", width: 122, height: 258 },
+    choices: [String.raw`\(50\pi\)`, String.raw`\(37.5\pi\)`, String.raw`\(30\pi\)`, String.raw`\(18.5\pi\)`, "NOTA"], answer: "B",
+    solution: String.raw`Halve the two diameters to get an outer radius of \(2\) cm and an inner radius of \(\frac12\) cm. A cross section perpendicular to the axis is a ring.
+
+Its area is the outer disk’s area minus the hole’s area, \(\pi(2^2-(\frac12)^2)=\frac{15\pi}{4}\). The hole extends through the full height. Multiplying the ring area by \(10\) gives \(\frac{150\pi}{4}=37.5\pi\) cubic cm.`,
+  },
+  {
+    id: 31248, number: 1248, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 20 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Region \(R\) is bounded by the graph of \(y=30-3x\), and the \(x\)- and \(y\)-axes, in Quadrant I. \(R\) is rotated \(360^\circ\) about the \(y\)-axis. Find the volume of the resultant shape.`,
+    illustration: { src: "/questions/theta-states25-t2-20.svg", alt: "The line y = 30 − 3x and both positive coordinate axes enclose the shaded triangle R.", width: 196, height: 264 },
+    choices: [String.raw`\(4000\pi\)`, String.raw`\(3000\pi\)`, String.raw`\(2000\pi\)`, String.raw`\(1000\pi\)`, "NOTA"], answer: "D",
+    solution: String.raw`At \(x=0\), the line meets the \(y\)-axis at \(30\). At \(y=0\), solving \(30-3x=0\) gives \(x=10\). These intercepts determine the legs of the right triangle.
+
+The rotation creates a cone. The vertical leg stays fixed as its height, \(30\), while the horizontal leg sweeps out a base of radius \(10\). Thus \(V=\frac13\pi(10^2)(30)=1000\pi\) cubic units.`,
+  },
+  {
+    id: 31249, number: 1249, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 21 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Three congruent rectangles each share part or all of a side with adjacent rectangle(s), as shown. Each side of a rectangle is either horizontal or vertical. If the perimeter of one rectangle is \(24\) cm, then give the perimeter in cm of the entire figure, a non-convex octagon.`,
+    illustration: { src: "/questions/theta-states25-t2-21.svg", alt: "Two horizontal rectangles share a vertical edge, and a third spans their join on top.", width: 318, height: 168 },
+    choices: [String.raw`\(36\)`, String.raw`\(48\)`, String.raw`\(54\)`, String.raw`\(60\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let the width of a rectangle be \(x\) and its height be \(y\). Then \(2x+2y=24\), so \(x+y=12\). Trace only the outside edges, leaving out the shared sides.
+
+The bottom contributes \(2x\) and the top contributes \(x\). The two exposed horizontal ledges together have length \(2x-x=x\), regardless of how far the top rectangle is shifted. The four vertical edges each have length \(y\). Thus the perimeter is \(4x+4y=4(12)=48\) cm.
+[[solution-diagram:theta-states25-t2-21]]`,
+  },
+  {
+    id: 31250, number: 1250, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 22 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`A regular decagon has side length \(8\) cm. Which is equal to the area of the decagon in square cm?`,
+    choices: [String.raw`\(\frac{160}{\tan18^\circ}\)`, String.raw`\(\frac{80}{\tan36^\circ}\)`, String.raw`\(10\tan18^\circ\)`, String.raw`\(10\tan36^\circ\)`, "NOTA"], answer: "A",
+    solution: String.raw`Draw segments from the center to each vertex, and then draw the apothems to the midpoint of each side. That gives \(20\) congruent right triangles. Each angle at the center measures \(360^\circ/20=18^\circ\).
+
+The side opposite this angle is half a side of the decagon, or \(4\). The adjacent leg is the apothem \(a\), so \(\tan18^\circ=4/a\). Hence \(a=4/\tan18^\circ\). The perimeter is \(80\), and multiplying half the perimeter by the apothem gives \(40a=160/\tan18^\circ\) square cm.`,
+  },
+  {
+    id: 31251, number: 1251, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 23 },
+    topic: "Geometry", difficulty: 3, methods: ["Triangle Inequality", "Pythagorean Theorem"],
+    question: String.raw`\(\triangle RST\) has side lengths which are all integers. Its perimeter is \(8\) cm. Find the area of \(\triangle RST\) in square cm.`,
+    choices: [String.raw`\(4\sqrt3\)`, String.raw`\(4\sqrt2\)`, String.raw`\(2\sqrt3\)`, String.raw`\(2\sqrt2\)`, "NOTA"], answer: "D",
+    solution: String.raw`The longest side must be shorter than the other two combined, so it is less than half the perimeter, or \(4\). Each side is therefore at most \(3\). Three sides of length \(3\) would total \(9\), so to total \(8\) we must reduce just one of them by \(1\). The only possible side lengths are \(3,3,2\).
+
+Drop the altitude from the vertex between the equal sides. It bisects the base into two lengths of \(1\), giving \(h=\sqrt{3^2-1^2}=2\sqrt2\). The area is \(\frac12(2)(2\sqrt2)=2\sqrt2\) square cm.`,
+  },
+  {
+    id: 31252, number: 1252, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 24 },
+    topic: "Geometry", difficulty: 4, methods: [],
+    question: String.raw`Gary the Goat (\(G\)) is outside of a regular octagonal building, with dimensions \(60\) ft per side/wall. Gary’s leash is attached to vertex \(P\) as shown. The leash is \(72\) ft in length and can wrap around the building’s corners. Assume that Gary has no dimensions. Find the number of square feet outside of the building that Gary can roam.`,
+    illustration: { src: "/questions/theta-states25-t2-24.svg", alt: "A leash is attached at P, the lower end of the left vertical wall of a regular octagon with sides of 60 feet. Gary stands outside to the left.", width: 322, height: 222 },
+    choices: [String.raw`\(2200\pi\)`, String.raw`\(3240\pi\)`, String.raw`\(3276\pi\)`, String.raw`\(3448\pi\)`, "NOTA"], answer: "C",
+    solution: String.raw`A regular octagon has exterior angles of \(360^\circ/8=45^\circ\), hence interior angles of \(135^\circ\). With the leash extending directly from \(P\), the outside angle Gary can roam is \(360^\circ-135^\circ=225^\circ\). That sector has area \(\frac{225}{360}\pi(72)^2=3240\pi\).
+
+Gary can also go around either adjacent corner. The leash uses \(60\) ft reaching it, leaving a radius of \(12\) ft. Each turn exposes an extra \(45^\circ\) sector beyond the original region. The leash cannot reach another corner. The two extra sectors add \(\frac{90}{360}\pi(12)^2=36\pi\), for a total of \(3276\pi\) square ft.
+[[solution-diagram:theta-states25-t2-24]]`,
+  },
+  {
+    id: 31253, number: 1253, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 25 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Right \(\triangle PQR\) has \(PQ=6\), \(PR=8\), \(\angle QPR=90^\circ\), and \(S\) is on \(\overline{QR}\) so that \(\overline{PS}\perp\overline{QR}\). Give the ratio of the area of \(\triangle SPR\) to the area of \(\triangle SQP\).`,
+    illustration: { src: "/questions/theta-states25-t2-25.svg", alt: "Right triangle PQR with legs PQ = 6 and PR = 8. Altitude PS meets the hypotenuse at S.", width: 270, height: 220 },
+    choices: [String.raw`\(9:4\)`, String.raw`\(3:2\)`, String.raw`\(16:9\)`, String.raw`\(4:3\)`, "NOTA"], answer: "C",
+    solution: String.raw`The altitude to the hypotenuse divides the large triangle into two smaller right triangles. Each shares an acute angle with the original triangle, so all three triangles are similar by angle-angle similarity.
+
+Looking at \(\triangle SPR\) and \(\triangle SQP\) in that order, the hypotenuses are \(PR=8\) and \(QP=6\). Thus corresponding lengths are in the ratio \(4:3\). Both a base and its height scale by that ratio, so the areas are in the ratio \(4^2:3^2=16:9\).`,
+  },
+  {
+    id: 31254, number: 1254, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 26 },
+    topic: "Geometry", difficulty: 3, methods: ["Symmetry"],
+    question: String.raw`An equilateral triangle is inscribed in a circle and a smaller circle is inscribed in the triangle. The triangle has side length \(12\). Find the total area of the two regions shaded in the diagram. Region 1 is a segment of the large circle. Region 2 is a region bounded by the triangle at one vertex and the small circle.`,
+    illustration: { src: "/questions/theta-states25-t2-26.svg", alt: "An equilateral triangle between its circumcircle and incircle. The outer segment at left and the inner corner at lower right are shaded.", width: 260, height: 260 },
+    choices: [String.raw`\(12\pi\)`, String.raw`\(12\pi-6\sqrt3\)`, String.raw`\(24\pi\)`, String.raw`\(12\pi+6\sqrt3\)`, "NOTA"], answer: "A",
+    solution: String.raw`The altitude of the triangle is \(\sqrt{12^2-6^2}=6\sqrt3\). Its center divides that altitude in a \(2:1\) ratio measured from the vertex. Hence the large radius is \(4\sqrt3\) and the small radius is \(2\sqrt3\). The two disk areas are \(48\pi\) and \(12\pi\).
+
+By symmetry, the shaded outer segment is one third of the part of the large disk outside the triangle. The shaded inner corner is one third of the part of the triangle outside the small disk. Adding cancels the triangle’s area. Together they give \(\frac13(48\pi-12\pi)=12\pi\) square units.`,
+  },
+  {
+    id: 31255, number: 1255, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 27 },
+    topic: "Geometry", difficulty: 3, methods: [],
+    question: String.raw`The diagram shows a non-convex heptagon \(HEPTAGN\) with vertices \(H,P,T,A,\) and \(G\) having adjacent sides perpendicular. \(HE=HN\). \(EP=GN=10\) cm. \(PT=GA=40\) cm. \(TA=24\) cm. \(\angle E\cong\angle N\). Give the area of \(HEPTAGN\) to the nearest square cm.`,
+    illustration: { src: "/questions/theta-states25-t2-27.svg", alt: "Arrow-shaped heptagon HEPTAGN with equal edges HE and HN. EP and GN are 10, PT and GA are 40, and TA is 24.", width: 350, height: 240 },
+    choices: [String.raw`\(1444\)`, String.raw`\(1880\)`, String.raw`\(1928\)`, String.raw`\(2000\)`, "NOTA"], answer: "A",
+    solution: String.raw`Connect \(E\) and \(N\). The rectangle \(PTAG\) has area \(40(24)=960\) square cm. Its left side \(PG\) is \(24\) cm, so the full length \(EN\) is \(10+24+10=44\) cm.
+
+Triangle \(HEN\) is isosceles and right at \(H\), with hypotenuse \(44\). The altitude from \(H\) bisects that hypotenuse and forms two \(45^\circ\)–\(45^\circ\)–\(90^\circ\) triangles, so the altitude is \(22\). The triangle contributes \(\frac12(44)(22)=484\) square cm. Adding gives \(960+484=1444\) square cm.`,
+  },
+  {
+    id: 31256, number: 1256, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 28 },
+    topic: "Analytic Geometry", difficulty: 1, methods: [],
+    question: String.raw`What is the circumference of a circle with equation \((x-1)^2+(y+2)^2=40\)?`,
+    choices: [String.raw`\(40\pi\)`, String.raw`\(20\pi\)`, String.raw`\(2\pi\sqrt{10}\)`, String.raw`\(4\pi\sqrt{10}\)`, "NOTA"], answer: "D",
+    solution: String.raw`Compare the equation to the center-radius form \((x-h)^2+(y-k)^2=r^2\). The center is \((1,-2)\) and the constant \(40\) is the square of the radius.
+
+Taking the positive square root gives \(r=\sqrt{40}=2\sqrt{10}\). The circumference is then \(2\pi r=4\pi\sqrt{10}\).`,
+  },
+  {
+    id: 31257, number: 1257, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 29 },
+    topic: "Geometry", difficulty: 4, methods: [],
+    question: String.raw`A square \(PUNK\) has two vertices (\(P\) and \(U\)) on a circle as shown, and \(R\), the midpoint of side \(\overline{NK}\), is also on the circle. \(\overline{RS}\) is a diameter of the circle and it contains \(T\), a point on \(\overline{PU}\). If \(TS=4\) then find the area of the square \(PUNK\).`,
+    illustration: { src: "/questions/theta-states25-t2-29.svg", alt: "Square PUNK with right side PU a chord and R the midpoint of NK. Diameter RS meets PU at T, with TS = 4.", width: 265, height: 237 },
+    choices: [String.raw`\(256\)`, String.raw`\(225\)`, String.raw`\(221\)`, String.raw`\(144\)`, "NOTA"], answer: "A",
+    solution: String.raw`Let the center of the circle be \(C\) and its radius be \(r\). Since \(P\) and \(U\) are equally distant from both \(C\) and \(R\), line \(RC\) is the perpendicular bisector of \(PU\). Thus \(T\) is the midpoint of \(PU\), and \(RT\) is a side length of the square.
+
+Since \(RS=2r\) and \(TS=4\), we have \(RT=2r-4\) and \(TP=r-2\). Also \(CT=\lvert r-4\rvert\) and \(CP=r\). In right triangle \(CTP\), \((r-2)^2+(r-4)^2=r^2\). Expanding gives \(r^2-12r+20=0\), or \((r-10)(r-2)=0\).
+
+A radius of \(2\) gives a square of side zero, so \(r=10\). The side is \(20-4=16\) and the area is \(16^2=256\).
+[[solution-diagram:theta-states25-t2-29]]`,
+  },
+  {
+    id: 31258, number: 1258, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta CPAV", questionNumber: 30 },
+    topic: "Sequences", difficulty: 1, methods: [],
+    question: String.raw`A right triangle has sides with lengths in an arithmetic sequence. If the perimeter of the triangle is \(30\) cm, then the lengths of the sides are \(a\) cm, \(b\) cm and \(c\) cm, for \(0<a<b<c\). Give the value of \(b\).`,
+    choices: [String.raw`\(15\)`, String.raw`\(10\)`, String.raw`\(9\)`, String.raw`\(6\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let the sides of the triangle be \(b-d,b,b+d\), where \(d\) is the common difference. The first side falls below \(b\) by exactly the amount that the third exceeds it, so the three lengths sum to \(3b\).
+
+The perimeter gives \(3b=30\), hence \(b=10\). This is achievable since choosing \(d=5/2\) gives \(7.5,10,12.5\), a scaled \(3,4,5\) right triangle.`,
+  },
+  // Theta Equations & Inequalities, 2025 FAMAT State Convention.
+  {
+    id: 31259, number: 1259, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 1 },
+    topic: "Quadratics", difficulty: 1, methods: ["Vieta's Formulas"],
+    question: String.raw`The equation \(4x^2-12x+5=0\) has real roots \(r_1\) and \(r_2\). Find the value of \(r_1+r_1r_2+r_2\).`,
+    choices: [String.raw`\(\frac74\)`, String.raw`\(\frac{11}4\)`, String.raw`\(\frac{17}4\)`, String.raw`\(\frac{21}4\)`, "NOTA"], answer: "C",
+    solution: String.raw`For a quadratic \(ax^2+bx+c=0\), Vieta’s formulas give the sum of the roots as \(-b/a\) and their product as \(c/a\). Here \(r_1+r_2=-(-12)/4=3\) and \(r_1r_2=5/4\). Adding gives \((r_1+r_2)+r_1r_2=3+\frac54=\frac{17}4\).`,
+  },
+  {
+    id: 31260, number: 1260, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 2 },
+    topic: "Probability", difficulty: 3, methods: ["Geometric Probability"],
+    question: String.raw`Sai and Tim are meeting at the park to play basketball. Both of them are busy applying to college, so Sai can only stay at the park for 30 minutes, and Tim can only stay for 20 minutes. Both of them arrive independently, at a uniformly random time between 12:00 PM and 1:00 PM. If the probability they end up playing basketball is \(\frac ST\) in lowest terms, find \(S+T\).`,
+    choices: [String.raw`\(55\)`, String.raw`\(87\)`, String.raw`\(109\)`, String.raw`\(119\)`, "NOTA"], answer: "D",
+    solution: String.raw`Let \(s,t\) be the arrival times in minutes after noon. The point \((s,t)\) is uniformly distributed in a \(60\) by \(60\) square. Their visits overlap when \(s-20\le t\le s+30\), since Tim can arrive up to \(20\) minutes earlier or \(30\) minutes later than Sai.
+
+The excluded regions are two right triangles. For \(t>s+30\) both legs measure \(60-30=30\), and for \(s>t+20\) both measure \(60-20=40\). Their combined area is \((30^2+40^2)/2=1250\).
+
+The probability is \(\frac{3600-1250}{3600}=\frac{47}{72}\), so \(S+T=47+72=119\).`,
+  },
+  {
+    id: 31261, number: 1261, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 3 },
+    topic: "Inequalities", difficulty: 4, methods: [],
+    question: String.raw`Given that \(x,y,z\in\mathbb R^+\) and \(xyz=1\), find the minimum value of \(x^2+8xy+4y^2+2z^2\).`,
+    choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(8\)`, "NOTA"], answer: "E",
+    solution: String.raw`Since \((x-2y)^2\ge0\), we have \(x^2+4y^2\ge4xy\). Write \(u=xy>0\), so \(z=1/u\). The expression is at least \(12u+2/u^2\).
+
+Apply AM–GM to \(6u,6u,2/u^2\). Their product is \(72\), so their sum is at least \(3\sqrt[3]{72}\). Equality requires \(6u=2/u^2\), or \(u=3^{-1/3}\), and also \(x=2y\). Both hold for \(y=\sqrt{u/2}\), \(x=2y\), \(z=1/u\). Thus the minimum is \(3\sqrt[3]{72}\), greater than every listed number. Choose NOTA.`,
+  },
+  {
+    id: 31262, number: 1262, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 4 },
+    topic: "Systems of Equations", difficulty: 3, methods: ["Completing the Square"],
+    question: String.raw`Let \(x,y,z\) be positive real numbers that satisfy the following:
+
+\(\begin{aligned}xyz&=16\\x^2+y^2+z^2&=4x\sqrt{yz}-2yz\end{aligned}\)
+
+What is the value of \(x+y+z\)?`,
+    choices: [String.raw`\(2\)`, String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, "NOTA"], answer: "D",
+    solution: String.raw`Move all terms of the second equation to the left. Completing the square in \(x\) gives \(0=x^2-4x\sqrt{yz}+4yz+y^2-2yz+z^2=(x-2\sqrt{yz})^2+(y-z)^2\).
+
+Both squares are nonnegative, so each must vanish. Thus \(y=z\) and \(x=2\sqrt{z^2}=2z\) by positivity. Now \(xyz=2z^3=16\) gives \(z=2\). Hence \(y=2\), \(x=4\) and \(x+y+z=8\).`,
+  },
+  {
+    id: 31263, number: 1263, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 5 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Euler’s identity states that the distance \(d\) between the circumcenter and incenter of a triangle satisfies \(d^2=R(R-2r)\), with \(R,r\in\mathbb R^+\), where \(R\) is the length of the circumradius and \(r\) is the length of the inradius.
+
+Given that a triangle has side lengths \(3,4\), and \(5\), what is the distance between the circumcenter and the incenter?`,
+    choices: [String.raw`\(\frac{\sqrt5}2\)`, String.raw`\(\sqrt5\)`, String.raw`\(5\)`, String.raw`\(25\)`, "NOTA"], answer: "A",
+    solution: String.raw`Since \(3^2+4^2=5^2\), the triangle is right. Its circumcenter is the midpoint of the hypotenuse, giving \(R=5/2\). Its area is \(3\cdot4/2=6\) and its semiperimeter is \((3+4+5)/2=6\). The area equals the inradius times the semiperimeter, so \(r=6/6=1\).
+
+Euler’s identity gives \(d^2=\frac52(\frac52-2)=\frac54\). Taking the nonnegative square root gives \(d=\frac{\sqrt5}{2}\).`,
+  },
+  {
+    id: 31264, number: 1264, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 6 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`Euler’s identity states that the distance \(d\) between the circumcenter and incenter of a triangle satisfies \(d^2=R(R-2r)\), with \(R,r\in\mathbb R^+\), where \(R\) is the length of the circumradius and \(r\) is the length of the inradius.
+
+For fixed \(r\), what is the minimum value of \(R\) so that a non-degenerate triangle is formed?`,
+    choices: [String.raw`\(r\)`, String.raw`\(2r\)`, String.raw`\(\frac r2\)`, String.raw`\(3r\)`, "NOTA"], answer: "B",
+    solution: String.raw`Since \(d\) is a real distance, \(d^2=R(R-2r)\ge0\). Dividing by the positive radius \(R\) gives \(R-2r\ge0\), or \(R\ge2r\). An equilateral triangle has coincident circumcenter and incenter, so \(d=0\). Such a triangle can be scaled to any given inradius \(r>0\), and it attains the minimum \(R=2r\).`,
+  },
+  {
+    id: 31265, number: 1265, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 7 },
+    topic: "Complex Numbers", difficulty: 2, methods: ["Real and Imaginary Parts"],
+    question: String.raw`Find the sum of all real \(n\) such that the polynomial \(x^3+(4+i)x^2+3x-(n+4i)=0\) has at least 1 real root.`,
+    choices: [String.raw`\(32\)`, String.raw`\(34\)`, String.raw`\(36\)`, String.raw`\(38\)`, "NOTA"], answer: "A",
+    solution: String.raw`Let \(r\) be a real root. Separating the real and imaginary parts gives \((r^3+4r^2+3r-n)+(r^2-4)i=0\). The imaginary part must vanish, so \(r^2=4\) and \(r=\pm2\).
+
+The real part gives \(n=r^3+4r^2+3r\). Substituting \(2\) yields \(8+16+6=30\), and substituting \(-2\) yields \(-8+16-6=2\). Both work, so the sum is \(32\).`,
+  },
+  {
+    id: 31266, number: 1266, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 8 },
+    topic: "Polynomials", difficulty: 3, methods: [],
+    question: String.raw`Let \(P(x)\) be a polynomial with degree \(2024\) with leading coefficient \(1\) such that \(P(0)=2023,P(1)=2022,\ldots,P(2023)=0\). Find the value of \(P(2025)\).`,
+    choices: [String.raw`\(2024!-1\)`, String.raw`\(2024!-2\)`, String.raw`\(2025!-1\)`, String.raw`\(2025!-2\)`, "NOTA"], answer: "D",
+    solution: String.raw`Define \(Q(x)=P(x)-(2023-x)\). At every integer \(k\) from \(0\) to \(2023\), \(P(k)=2023-k\), so \(Q(k)=0\). These \(2024\) distinct roots account for its entire degree. Its leading coefficient is still \(1\), so \(Q(x)=x(x-1)\cdots(x-2023)\).
+
+At \(x=2025\) the factors run from \(2025\) down to \(2\), giving \(2025!\). Adding back \(2023-2025=-2\) gives \(P(2025)=2025!-2\).`,
+  },
+  {
+    id: 31267, number: 1267, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 9 },
+    topic: "Polynomials", difficulty: 5, methods: ["Substitution", "Vieta's Formulas"],
+    question: String.raw`The polynomial \(P(x)=x^6+3x^5-x^4+11x^3-x^2+3x+1\) has roots \(r_1,r_2,\ldots,r_6\). Find the value of
+
+\(\frac{r_1}{r_1^2+r_1+1}+\frac{r_2}{r_2^2+r_2+1}+\cdots+\frac{r_6}{r_6^2+r_6+1}\).`,
+    choices: [String.raw`\(\frac7{11}\)`, String.raw`\(\frac9{11}\)`, String.raw`\(\frac{13}{11}\)`, String.raw`\(\frac{14}{11}\)`, "NOTA"], answer: "D",
+    solution: String.raw`Since \(P(0)=1\), divide by \(x^3\) and group reciprocal powers. With \(y=x+1/x\), we have \(x^2+x^{-2}=y^2-2\) and \(x^3+x^{-3}=y^3-3y\). Thus \(P(x)/x^3=(y^3-3y)+3(y^2-2)-y+11=y^3+3y^2-4y+5\).
+
+Each summand is \(1/(y+1)\). Set \(u=y+1\) and substitute \(y=u-1\) into the cubic to get \(u^3-7u+11=0\). Each root \(u\) accounts for two roots of the original polynomial through \(x^2-(u-1)x+1=0\), counting multiplicities.
+
+For the three cubic roots \(a,b,c\), Vieta’s formulas give \(ab+bc+ca=-7\) and \(abc=-11\). The desired sum is \(2(1/a+1/b+1/c)=2\frac{-7}{-11}=\frac{14}{11}\).`,
+  },
+  {
+    id: 31268, number: 1268, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 10 },
+    topic: "Sequences", difficulty: 3, methods: ["Recursion"],
+    question: String.raw`The sequence \(a_n\) satisfies \(a_0=0\) and \(a_1=1\), and \(4a_{n+1}=3a_n+a_{n+2}\) for \(n\ge0\). Find \(a_{10}\).`,
+    choices: [String.raw`\(\frac{3^{10}-1}2\)`, String.raw`\(\frac{3^{10}+1}2\)`, String.raw`\(\frac{3^{11}-1}2\)`, String.raw`\(\frac{3^{11}+1}2\)`, "NOTA"], answer: "A",
+    solution: String.raw`Rearrange the recurrence as \(a_{n+2}=4a_{n+1}-3a_n\). Trying powers \(r^n\) gives the characteristic equation \(r^2-4r+3=(r-1)(r-3)=0\). Both \(1^n\) and \(3^n\) satisfy the recurrence, so try \(a_n=A3^n+B\).
+
+The initial values give \(A+B=0\) and \(3A+B=1\). Subtracting gives \(A=1/2\), so \(B=-1/2\). The first two terms determine all subsequent ones, giving \(a_{10}=\frac{3^{10}-1}{2}\).`,
+  },
+  {
+    id: 31269, number: 1269, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 11 },
+    topic: "Systems of Equations", difficulty: 2, methods: ["Substitution"],
+    question: String.raw`Given that \(x,y\) are non-zero real numbers that satisfy the equations \(x+\frac1y=14\) and \(y+\frac1x=\frac7{20}\), what is the sum of the possible solutions of \(x\)?`,
+    choices: [String.raw`\(14\)`, String.raw`\(12\)`, String.raw`\(10\)`, String.raw`\(8\)`, "NOTA"], answer: "A",
+    solution: String.raw`Let \(z=1/y\). Then \(x+z=14\) and \(\frac1z+\frac1x=\frac{x+z}{xz}=\frac7{20}\). Substituting \(x+z=14\) gives \(xz=40\).
+
+Since \(z=14-x\), we have \(x(14-x)=40\), or \(x^2-14x+40=(x-4)(x-10)=0\). Each root leaves \(z\) equal to the other, so both produce a nonzero \(y=1/z\). The sum is \(4+10=14\).`,
+  },
+  {
+    id: 31270, number: 1270, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 12 },
+    topic: "Polynomials", difficulty: 1, methods: ["Vieta's Formulas"],
+    question: String.raw`What is the product of the roots of \(x^3-3x-1\)?`,
+    choices: [String.raw`\(\frac13\)`, String.raw`\(-\frac13\)`, String.raw`\(1\)`, String.raw`\(3\)`, "NOTA"], answer: "C",
+    solution: String.raw`Let the three roots be \(a,b,c\). Since the leading coefficient is \(1\), the polynomial factors as \((x-a)(x-b)(x-c)\). Its constant term is \((-a)(-b)(-c)=-abc\). Comparing this with the given constant term \(-1\) gives \(abc=1\).`,
+  },
+  {
+    id: 31271, number: 1271, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 13 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Substitution"],
+    question: String.raw`Find the sum of the root(s) to equation \(25^x=8-7\cdot5^x\).`,
+    choices: [String.raw`\(-7\)`, String.raw`\(1\)`, String.raw`\(0\)`, String.raw`\(8\)`, "NOTA"], answer: "C",
+    solution: String.raw`Write \(25^x=(5^x)^2\) and substitute \(y=5^x\). The equation becomes \(y^2+7y-8=0\), which factors as \((y-1)(y+8)=0\). The candidate \(y=-8\) is impossible because \(5^x>0\) for real \(x\). Thus \(5^x=1\), whose only solution is \(x=0\). The sum is \(0\).`,
+  },
+  {
+    id: 31272, number: 1272, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 14 },
+    topic: "Polynomials", difficulty: 3, methods: ["Vieta's Formulas"],
+    question: String.raw`Let \(f(x)=x^4-3x^3-25x^2+13x+3\). Then let the four roots of \(f(x)\) be \(r_1,r_2,r_3\), and \(r_4\). Find the value of
+
+\((r_1+r_2+r_3)(r_2+r_3+r_4)(r_1+r_3+r_4)(r_1+r_2+r_4)\).`,
+    choices: [String.raw`\(-190\)`, String.raw`\(-183\)`, String.raw`\(-180\)`, String.raw`\(-177\)`, "NOTA"], answer: "B",
+    solution: String.raw`By Vieta’s formulas the sum of the four roots is \(-(-3)=3\). Each factor is therefore \(3\) minus the one omitted root. The product becomes \((3-r_4)(3-r_1)(3-r_2)(3-r_3)\).
+
+Because \(f\) is monic, this is exactly \(f(3)\). Evaluating gives \(81-81-225+39+3=-183\).`,
+  },
+  {
+    id: 31273, number: 1273, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 15 },
+    topic: "Inequalities", difficulty: 3, methods: [],
+    question: String.raw`Tiger is mad at the world because he lost to Allen in Brawl Stars. However, Allen decides to cheer him up, challenging him with inequalities. If \(t,b\), and \(s\) are positive real numbers, help Tiger find the minimum value of
+
+\(\frac{t}{b+s}+\frac{b}{s+t}+\frac{s}{t+b}\).`,
+    choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"], answer: "E",
+    solution: String.raw`This is Nesbitt’s inequality. To prove it, put \(A=b+s\), \(B=s+t\), \(C=t+b\). Adding \(1\) to each fraction turns its numerator into \(t+b+s=(A+B+C)/2\). The sum plus \(3\) therefore equals \(\frac12(A+B+C)(1/A+1/B+1/C)\).
+
+Expanding gives three \(1\)’s and three reciprocal pairs, each at least \(2\) by AM–GM. Thus the sum is at least \((3+6)/2-3=3/2\). Taking \(t=b=s=1\) gives three halves, so the minimum is \(3/2\), which is NOTA.`,
+  },
+  {
+    id: 31274, number: 1274, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 16 },
+    topic: "Analytic Geometry", difficulty: 1, methods: ["Symmetry"],
+    question: String.raw`Sihwan is trying to become a professional eater. He is trying to figure out how much pie he can eat in one bite. Find the area bounded by the inequalities, which represents the maximum size of a slice of pie he can eat in one sitting:
+
+\(\begin{aligned}x^2+y^2&\le25\\ y&\le\sqrt3\,x\end{aligned}\)`,
+    choices: [String.raw`\(\frac{25\pi}{2}\)`, String.raw`\(\frac{25}{2}\)`, String.raw`\(25\pi\)`, String.raw`\(25\)`, "NOTA"], answer: "A",
+    solution: String.raw`The first inequality describes the disk centered at the origin with radius \(\sqrt{25}=5\). The line \(y=\sqrt3\,x\) passes through that center, so it cuts the disk into two equal semicircles. The second inequality selects the part below the line. Its area is \(\frac12\pi(5)^2=\frac{25\pi}{2}\).`,
+  },
+  {
+    id: 31275, number: 1275, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 17 },
+    topic: "Sequences", difficulty: 2, methods: ["Recursion"],
+    question: String.raw`Sydney loves birds, and especially loves making bird nests. Help her evaluate the following to determine how many nests to build:
+
+\(\sqrt{5+\sqrt{5+\sqrt{5+\cdots}}}\)
+
+Assume it is possible to make incomplete bird nests if your answer is not an integer.`,
+    choices: [String.raw`\(\sqrt{21}\)`, String.raw`\(\frac{\sqrt{21}}2\)`, String.raw`\(y=\frac{1-\sqrt{21}}2\)`, String.raw`\(y=\frac{1+\sqrt{21}}2\)`, "NOTA"], answer: "D",
+    solution: String.raw`Start with \(y_0=0\) and let \(y_{n+1}=\sqrt{5+y_n}\). Each additional radical increases the value because the square root is increasing and \(y_1>y_0\). The values stay below \(3\), since \(y_n<3\) gives \(y_{n+1}<\sqrt8<3\). Thus the increasing, bounded sequence has a limit \(y\).
+
+The repeated tail has that same value, so \(y=\sqrt{5+y}\). Squaring gives \(y^2-y-5=0\), with roots \(\frac{1\pm\sqrt{21}}2\). The radical is positive, so \(y=\frac{1+\sqrt{21}}2\).`,
+  },
+  {
+    id: 31276, number: 1276, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 18 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`What is the set of all values for which the function \(\ln(\sqrt{x^2+x-2})\) is undefined?`,
+    choices: [String.raw`\((-2,1)\)`, String.raw`\([-2,1]\)`, String.raw`\([-2,2]\)`, String.raw`\([-1,1]\)`, "NOTA"], answer: "B",
+    solution: String.raw`A real logarithm requires a strictly positive argument. If the radicand is negative the square root is undefined, and if it is zero the logarithm is undefined. Thus we want \(x^2+x-2=(x+2)(x-1)\le0\). The factors have opposite signs between \(-2\) and \(1\), with zero product at each endpoint. This gives \([-2,1]\).`,
+  },
+  {
+    id: 31277, number: 1277, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 19 },
+    topic: "Optimization", difficulty: 2, methods: [],
+    question: "Tim, living in his brick house with a water view and an infinitely large backyard, is building a fence to create a rectangular corn farm so he can make grits to eat. If he has 100 meters of fencing to use, and one side of the farm must face the water and needs no fencing, what is the maximum area of land he can achieve in square meters?",
+    choices: [String.raw`\(625\)`, String.raw`\(1250\)`, String.raw`\(2500\)`, String.raw`\(5000\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let \(W\) be each width perpendicular to the water, and \(L\) the length opposite the water. Only three sides need fencing, so \(2W+L=100\). The area is \(A=WL\).
+
+By AM–GM, \(50=(2W+L)/2\ge\sqrt{2WL}=\sqrt{2A}\). Squaring gives \(A\le1250\). Equality holds at \(2W=L=50\), so a \(25\) by \(50\) rectangle achieves \(1250\) square meters.`,
+  },
+  {
+    id: 31278, number: 1278, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 20 },
+    topic: "Polynomials", difficulty: 5, methods: ["Vieta's Formulas"],
+    question: String.raw`Knowing the system
+
+\(\begin{aligned}x+y+z&=3\\x^3+y^3+z^3&=15\\x^4+y^4+z^4&=35\end{aligned}\)
+
+has a real solution \(x,y,z\) for which \(x^2+y^2+z^2<10\), find the value of \(x^5+y^5+z^5\) for that solution.`,
+    choices: [String.raw`\(80\)`, String.raw`\(81\)`, String.raw`\(82\)`, String.raw`\(83\)`, "NOTA"], answer: "D",
+    solution: String.raw`Write \(p_k=x^k+y^k+z^k\), \(b=xy+xz+yz\) and \(c=xyz\). Then \(p_2=(x+y+z)^2-2b=9-2b\). The cubic with roots \(x,y,z\) is \(t^3-3t^2+bt-c=0\). Summing this equation over the three roots gives \(15=3p_2-3b+3c\), so \(c=3b-4\).
+
+Multiply the cubic by \(t\) before summing to get \(35=3p_3-bp_2+cp_1=45-b(9-2b)+3(3b-4)=33+2b^2\). Hence \(b=\pm1\). If \(b=-1\) then \(p_2=11\), contrary to the condition. Thus \(b=1\), \(p_2=7\) and \(c=-1\).
+
+Finally, multiply by \(t^2\) and sum. This yields \(p_5=3p_4-bp_3+cp_2=105-15-7=83\).`,
+  },
+  {
+    id: 31279, number: 1279, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 21 },
+    topic: "Inequalities", difficulty: 2, methods: ["Absolute Value", "Difference of Squares"],
+    question: String.raw`Find the sum of the integer values that satisfy \(\lvert5x+6\rvert\le\lvert x-5\rvert\).`,
+    choices: [String.raw`\(-3\)`, String.raw`\(-2\)`, String.raw`\(-1\)`, String.raw`\(0\)`, "NOTA"], answer: "A",
+    solution: String.raw`Both sides are nonnegative, so squaring preserves the inequality. Subtract the right side to get \((5x+6)^2-(x-5)^2\le0\). Factoring the difference of squares gives \((4x+11)(6x+1)\le0\).
+
+The product is nonpositive between the roots, inclusive, so \(-11/4\le x\le-1/6\). The only integers are \(-2\) and \(-1\), with sum \(-3\).`,
+  },
+  {
+    id: 31280, number: 1280, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 22 },
+    topic: "Binomial Expansion", difficulty: 2, methods: ["Binomial Theorem"],
+    question: String.raw`Find the coefficient of the \(x^6y^3\) term in the expansion of \((2x-5y)^9\).`,
+    choices: [String.raw`\(-6720000\)`, String.raw`\(-672000\)`, String.raw`\(-67200\)`, String.raw`\(-6720\)`, "NOTA"], answer: "B",
+    solution: String.raw`To obtain \(x^6y^3\), choose \(-5y\) from exactly \(3\) of the \(9\) factors and \(2x\) from the other \(6\). There are \(\binom93=84\) ways to choose the three positions. Each contributes a coefficient of \(2^6(-5)^3=64(-125)\). The total is \(84\cdot64\cdot(-125)=-672000\).`,
+  },
+  {
+    id: 31281, number: 1281, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 23 },
+    topic: "Binomial Expansion", difficulty: 2, methods: ["Multinomial Theorem"],
+    question: String.raw`Find the coefficient of the \(xy^2z\) term in the expansion of \((3x-2y+z)^4\).`,
+    choices: [String.raw`\(100\)`, String.raw`\(122\)`, String.raw`\(144\)`, String.raw`\(166\)`, "NOTA"], answer: "C",
+    solution: String.raw`The term requires one factor of \(3x\), two of \(-2y\) and one of \(z\). The multinomial coefficient counts their arrangements as \(\frac{4!}{1!2!1!}=12\). Each contributes \(3(-2)^2(1)=12\), so the coefficient of \(xy^2z\) is \(12\cdot12=144\).`,
+  },
+  {
+    id: 31282, number: 1282, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 24 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`Find the domain of the function \(g(x)=\sqrt{2-\sqrt{x^2+3x}}\).`,
+    choices: [String.raw`\([-4,-3]\cup[0,1]\)`, String.raw`\([-4,-3)\cup(0,1]\)`, String.raw`\((-4,-3]\cup[0,1)\)`, String.raw`\((-4,-3)\cup(0,1)\)`, "NOTA"], answer: "A",
+    solution: String.raw`The inner square root requires \(x^2+3x=x(x+3)\ge0\), so \(x\le-3\) or \(x\ge0\). The outer square root requires \(\sqrt{x^2+3x}\le2\), equivalent on this set to \(x^2+3x\le4\).
+
+Factor the second condition as \((x+4)(x-1)\le0\), giving \(-4\le x\le1\). Intersect the two sets to obtain \([-4,-3]\cup[0,1]\). Both square roots allow a radicand of zero, so all four endpoints are included.`,
+  },
+  {
+    id: 31283, number: 1283, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 25 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`Find the range of the function \(g(x)=\sqrt{2-\sqrt{x^2+3x}}\).`,
+    choices: [String.raw`\((0,\sqrt2)\)`, String.raw`\([0,\sqrt2)\)`, String.raw`\((0,\sqrt2]\)`, String.raw`\([0,\sqrt2]\)`, "NOTA"], answer: "D",
+    solution: String.raw`For the outer radical to be real, \(0\le\sqrt{x^2+3x}\le2\). Thus \(0\le g(x)\le\sqrt2\). On \([0,1]\), \(x^2+3x\) increases continuously from \(0\) to \(4\). Its square root runs from \(0\) to \(2\), so \(g\) takes every value from \(g(0)=\sqrt2\) down to \(g(1)=0\). The range is \([0,\sqrt2]\).`,
+  },
+  {
+    id: 31284, number: 1284, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 26 },
+    topic: "Analytic Geometry", difficulty: 1, methods: [],
+    question: String.raw`What is the sum of the ordinates of the intersection of \((x-2)^2+(y-3)^2=29\) and the \(y\)-axis?`,
+    choices: [String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, String.raw`\(10\)`, "NOTA"], answer: "B",
+    solution: String.raw`The ordinates are the \(y\)-coordinates. Every point on the \(y\)-axis has \(x=0\), so substitute to get \(4+(y-3)^2=29\). Then \((y-3)^2=25\), giving \(y-3=\pm5\). The two ordinates are \(8\) and \(-2\), whose sum is \(6\).`,
+  },
+  {
+    id: 31285, number: 1285, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 27 },
+    topic: "Analytic Geometry", difficulty: 1, methods: [],
+    question: String.raw`Which of the following is the \(y\)-coordinate of the \(y\)-intercept of the line going through the point \((-5,2)\) that is perpendicular to the line \(2x+5y=2025\)?`,
+    choices: [String.raw`\(\frac{29}2\)`, String.raw`\(29\)`, String.raw`\(15\)`, String.raw`\(30\)`, "NOTA"], answer: "A",
+    solution: String.raw`Rearrange the given equation to \(y=-\frac25x+405\). The perpendicular slope is the negative reciprocal, \(\frac52\). Using \((-5,2)\) in point-slope form gives \(y-2=\frac52(x+5)\). At the \(y\)-intercept, \(x=0\), so \(y=2+\frac{25}{2}=\frac{29}{2}\).`,
+  },
+  {
+    id: 31286, number: 1286, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 28 },
+    topic: "Conic Sections", difficulty: 2, methods: ["Completing the Square"],
+    question: String.raw`Find the area enclosed by the conic represented by \(9x^2+y^2-36x-4y=5\).`,
+    choices: [String.raw`\(15\)`, String.raw`\(15\pi\)`, String.raw`\(30\)`, String.raw`\(30\pi\)`, "NOTA"], answer: "B",
+    solution: String.raw`Group the terms as \(9(x^2-4x)+(y^2-4y)=5\). Completing both squares gives \(9(x-2)^2+(y-2)^2=5+36+4=45\). Dividing by \(45\) yields \(\frac{(x-2)^2}{5}+\frac{(y-2)^2}{45}=1\).
+
+The denominators are the squares of the ellipse’s semiaxes, so its area is \(\pi\sqrt5\sqrt{45}=15\pi\).`,
+  },
+  {
+    id: 31287, number: 1287, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 29 },
+    topic: "Polynomials", difficulty: 2, methods: ["Rational Root Theorem"],
+    question: String.raw`How many distinct possible rational roots does the equation \(4x^2+7x+28=0\) have using the rational root theorem?`,
+    choices: [String.raw`\(30\)`, String.raw`\(24\)`, String.raw`\(22\)`, String.raw`\(20\)`, "NOTA"], answer: "D",
+    solution: String.raw`A candidate in lowest terms is \(\pm p/q\), where \(p\) divides \(28\) and \(q\) divides \(4\), with \(p,q>0\). For \(q=1\), all six numerators \(1,2,4,7,14,28\) work as candidates. For \(q=2\) or \(4\), only the odd numerators \(1,7\) give reduced fractions.
+
+This gives \(6+2+2=10\) positive candidates and as many negative ones, for \(20\) in all. The theorem lists candidates without guaranteeing that any is an actual root.`,
+  },
+  {
+    id: 31288, number: 1288, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Equations & Inequalities", questionNumber: 30 },
+    topic: "Algebra", difficulty: 3, methods: [],
+    question: String.raw`The cardinality of a set, which represents the number of elements in a set, is denoted by \(\lvert\,\cdot\,\rvert\). For example, for the set \(E=\{2,3,4,5\}\), \(\lvert E\rvert=4\). How many of the following statements are true:
+
+\(\begin{aligned}\lvert\mathbb Q\rvert&>\lvert\mathbb R\rvert\\\lvert\mathbb Q\rvert&>\lvert\mathbb Z\rvert\\\lvert\mathbb R\rvert&>\lvert\mathbb Z\rvert\\\lvert\mathbb R\rvert&>\lvert\mathbb C\rvert\end{aligned}\)`,
+    choices: [String.raw`\(0\)`, String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, "NOTA"], answer: "B",
+    solution: String.raw`The first and fourth statements are false because \(\mathbb Q\subseteq\mathbb R\subseteq\mathbb C\). A subset cannot have greater cardinality than the containing set.
+
+The integers and rationals are both countably infinite. For example, list reduced fractions \(p/q\) with \(q>0\) in order of increasing \(\lvert p\rvert+q\), listing each finite group before moving on. This makes the second statement false.
+
+The reals are uncountable by Cantor’s diagonal argument. In any proposed list of numbers in \((0,1)\), choose the \(n\)th decimal digit to be \(1\) or \(2\) so it differs from the \(n\)th digit of entry \(n\). The resulting real is missing from the list. Thus only the third statement is true, giving \(1\).`,
+  },
+  // Theta Functions, 2025 FAMAT State Convention.
+  {
+    id: 31289, number: 1289, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 1 },
+    topic: "Functions", difficulty: 1, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x)=5x+4\) and \(g(x)=2x-3\). Find the value of \(x\) such that \(f(g(x))=5\).`,
+    choices: [String.raw`\(-\frac35\)`, String.raw`\(-\frac25\)`, String.raw`\(\frac7{10}\)`, String.raw`\(\frac85\)`, "NOTA"], answer: "D",
+    solution: String.raw`The input to \(f\) is the entire expression \(g(x)=2x-3\). Substitute to get \(f(g(x))=5(2x-3)+4=10x-11\). Setting this equal to \(5\) gives \(10x=16\), so \(x=8/5\). Indeed, \(g(8/5)=1/5\) and \(f(1/5)=5\).`,
+  },
+  {
+    id: 31290, number: 1290, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 2 },
+    topic: "Inverse Functions", difficulty: 1, methods: [],
+    question: String.raw`Find the inverse of the function \(f(x)=2x+3\).`,
+    choices: [String.raw`\(y=(x-3)/2\)`, String.raw`\(y=(x+3)/2\)`, String.raw`\(y=(x-2)/3\)`, String.raw`\(y=(x+2)/3\)`, "NOTA"], answer: "A",
+    solution: String.raw`The original function multiplies the input by \(2\) and then adds \(3\). Undo these operations in reverse order. Starting with an output \(x=2y+3\), subtract \(3\) and then divide by \(2\) to recover \(y=(x-3)/2\). This is the inverse.`,
+  },
+  {
+    id: 31291, number: 1291, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 3 },
+    topic: "Functions", difficulty: 1, methods: [],
+    question: String.raw`Let the domain of the function \(y=\sqrt{-x^2+5x-4}\) be the closed interval \([a,b]\). Find \(a+b\).`,
+    choices: [String.raw`\(5\)`, String.raw`\(7\)`, String.raw`\(4\)`, String.raw`\(6\)`, "NOTA"], answer: "A",
+    solution: String.raw`A real square root requires a nonnegative radicand. Factor \(-x^2+5x-4=-(x-4)(x-1)\). We need \((x-4)(x-1)\le0\), which holds between \(1\) and \(4\), including both endpoints. The domain is \([1,4]\), so \(a+b=1+4=5\).`,
+  },
+  {
+    id: 31292, number: 1292, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 4 },
+    topic: "Function Analysis", difficulty: 2, methods: [],
+    question: String.raw`Find the range of \(y=\frac{2024x^{2024}}{1012x^{2024}+63x^{2020}+5}\).`,
+    choices: [String.raw`\([0,2]\)`, String.raw`\([0,4)\)`, String.raw`\([0,2)\)`, String.raw`\([0,4]\)`, "NOTA"], answer: "C",
+    solution: String.raw`The numerator is nonnegative and the denominator is positive for every real \(x\), with \(y=0\) at \(x=0\). Twice the denominator exceeds the numerator by \(126x^{2020}+10>0\), so \(y<2\).
+
+As \(x\) grows large the leading terms dominate and the fraction approaches \(2024/1012=2\). The function is continuous from \(0\) onward, so it reaches every value between \(0\) and \(2\) without reaching \(2\). The range is \([0,2)\).`,
+  },
+  {
+    id: 31293, number: 1293, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 5 },
+    topic: "Inequalities", difficulty: 2, methods: [],
+    question: String.raw`Find the range of \(y=3x+\frac9x\) where \(x\) is positive. Hint: By AM-GM, \(\frac{A+B}2\ge\sqrt{AB}\).`,
+    choices: [String.raw`\((6,\infty)\)`, String.raw`\([6,\infty)\)`, String.raw`\((6\sqrt3,\infty)\)`, String.raw`\([6\sqrt3,\infty)\)`, "NOTA"], answer: "D",
+    solution: String.raw`Both terms are positive. By AM–GM, \(\frac{3x+9/x}{2}\ge\sqrt{(3x)(9/x)}=\sqrt{27}=3\sqrt3\). Thus \(y\ge6\sqrt3\). Equality holds when \(3x=9/x\), or \(x=\sqrt3\).
+
+As \(x\) increases without bound, \(3x\) grows without bound. Continuity from \(x=\sqrt3\) onward gives all larger values, so the range is \([6\sqrt3,\infty)\).`,
+  },
+  {
+    id: 31294, number: 1294, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 6 },
+    topic: "Quadratics", difficulty: 2, methods: ["Completing the Square"],
+    question: String.raw`Given that \(f(x)=4x^2-56x+205\) is invertible and monotonically increasing over a domain \(D\), find the largest possible interval that \(D\) can be.`,
+    choices: [String.raw`\([7,\infty)\)`, String.raw`\((-\infty,7]\)`, String.raw`\((-\infty,\infty)\)`, String.raw`\((7,\infty)\)`, "NOTA"], answer: "A",
+    solution: String.raw`Complete the square to get \(f(x)=4(x-7)^2+9\). The parabola opens upward with vertex at \(x=7\). On the right, \(x-7\) is nonnegative and increases, so the function is strictly increasing and one-to-one starting at the vertex itself. Adding any interval to the left introduces decreasing values. The largest interval is \([7,\infty)\).`,
+  },
+  {
+    id: 31295, number: 1295, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 7 },
+    topic: "Functions", difficulty: 1, methods: [],
+    question: String.raw`Find the average value of \(2025x\) over the interval \(-8\le x\le7\).`,
+    choices: [String.raw`\(-2025\)`, String.raw`\(-1012.5\)`, String.raw`\(-135\)`, String.raw`\(-45\)`, "NOTA"], answer: "B",
+    solution: String.raw`For a linear function, inputs equally far from the midpoint have outputs averaging to the midpoint value. Thus the average over the interval is the average of the two endpoint values, \(\frac{2025(-8)+2025(7)}2=-\frac{2025}2=-1012.5\).`,
+  },
+  {
+    id: 31296, number: 1296, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 8 },
+    topic: "Optimization", difficulty: 3, methods: ["Substitution"],
+    question: String.raw`Find the minimum value of \(\frac{4^{x+2}+5\cdot16^x}{8^x}\).`,
+    choices: [String.raw`\(\sqrt5\)`, String.raw`\(2\sqrt5\)`, String.raw`\(4\sqrt5\)`, String.raw`\(8\sqrt5\)`, "NOTA"], answer: "D",
+    solution: String.raw`Substitute \(a=2^x>0\). Since \(4^{x+2}=16\cdot4^x=16a^2\), the expression becomes \(\frac{16a^2+5a^4}{a^3}=\frac{16}a+5a\).
+
+By AM–GM this is at least \(2\sqrt{(16/a)(5a)}=2\sqrt{80}=8\sqrt5\). Equality holds when \(16/a=5a\), or \(a=4/\sqrt5\). This is positive, so some real \(x\) satisfies \(2^x=a\) and the minimum is attained.`,
+  },
+  {
+    id: 31297, number: 1297, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 9 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`Find the range of \(\frac{5x}{x^2+10}\) where \(x\) is non-negative.`,
+    choices: [String.raw`\([0,\frac{\sqrt{10}}4)\)`, String.raw`\([0,\frac{\sqrt{10}}4]\)`, String.raw`\([0,\frac{\sqrt{10}}2)\)`, String.raw`\([0,\frac{\sqrt{10}}2]\)`, "NOTA"], answer: "B",
+    solution: String.raw`The fraction is nonnegative and equals \(0\) at \(x=0\). For \(x>0\), AM–GM gives \(x^2+10\ge2x\sqrt{10}\), so \(\frac{5x}{x^2+10}\le\frac{5}{2\sqrt{10}}=\frac{\sqrt{10}}4\).
+
+Equality holds when \(x^2=10\), or \(x=\sqrt{10}\). Continuity between \(0\) and \(\sqrt{10}\) guarantees every intermediate value. Both endpoints occur, giving \([0,\sqrt{10}/4]\).`,
+  },
+  {
+    id: 31298, number: 1298, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 10 },
+    topic: "Inverse Functions", difficulty: 1, methods: [],
+    question: String.raw`Let \(f(x)=\frac{8x+20}{3x^3}\) for nonzero \(x\) greater than \(-2.5\) (so the inverse exists). Let \(g(x)\) be the inverse of \(f(x)\). Find \(g(\frac{28}3)\).`,
+    choices: [String.raw`\(1\)`, String.raw`\(-2.5\)`, String.raw`\(28\)`, String.raw`\(3\)`, "NOTA"], answer: "A",
+    solution: String.raw`The inverse takes an output of \(f\) back to the input that produced it. We need \(x\) such that \(f(x)=28/3\). Testing \(x=1\) gives \(f(1)=\frac{8+20}{3\cdot1^3}=\frac{28}3\). Since \(1\) is in the given domain and \(f\) has an inverse, \(g(28/3)=1\).`,
+  },
+  {
+    id: 31299, number: 1299, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 11 },
+    topic: "Inverse Functions", difficulty: 2, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x)=\frac{8x+20}{3x^3}\) for nonzero \(x\) greater than \(-2.5\) (so the inverse exists). Let \(g(x)\) be the inverse of \(f(x)\). Let \(h(x)\) be the inverse of \(4g(4x)\). Find \(h(8)\).`,
+    choices: [String.raw`\(\frac38\)`, String.raw`\(\frac32\)`, String.raw`\(\frac18\)`, String.raw`\(\frac14\)`, "NOTA"], answer: "A",
+    solution: String.raw`Let \(x=h(8)\). By the definition of an inverse, \(4g(4x)=8\). Divide by \(4\) to obtain \(g(4x)=2\). Since \(f\) is the inverse of \(g\), this gives \(4x=f(2)=\frac{8(2)+20}{3(2^3)}=\frac{36}{24}=\frac32\). Dividing by \(4\) again yields \(h(8)=3/8\).`,
+  },
+  {
+    id: 31300, number: 1300, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 12 },
+    topic: "Inverse Functions", difficulty: 1, methods: [],
+    question: String.raw`Which of these describes the set of all values of \(a\) and \(b\) such that \(f(x)=ax+b\) has an inverse?`,
+    choices: [String.raw`\(a\) and \(b\) are both positive`, String.raw`\(a\) is positive`, String.raw`\(a\) and \(b\) are nonzero`, String.raw`\(a\) is nonzero`, "NOTA"], answer: "D",
+    solution: String.raw`If \(a=0\), all inputs give the same output \(b\), so the input cannot be recovered. For \(a\ne0\), solving \(y=ax+b\) gives the unique input \(x=(y-b)/a\) for every real \(y\). This works for positive or negative \(a\) and any \(b\), so the only requirement is \(a\ne0\).`,
+  },
+  {
+    id: 31301, number: 1301, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 13 },
+    topic: "Inverse Functions", difficulty: 1, methods: ["Absolute Value"],
+    question: String.raw`Which of these describes the set of all values of \(a\) and \(b\) such that \(f(x)=-\big\lvert a\lvert x\rvert-b\big\rvert\) has an inverse?`,
+    choices: [String.raw`\(a\) and \(b\) are both positive`, String.raw`\(a\) is positive`, String.raw`\(a\) and \(b\) are nonzero`, String.raw`\(a\) is nonzero`, "NOTA"], answer: "E",
+    solution: String.raw`The inner absolute value gives \(\lvert-x\rvert=\lvert x\rvert\), so the function satisfies \(f(-x)=f(x)\) for every \(a,b\). In particular, the distinct inputs \(1\) and \(-1\) both give \(-\lvert a-b\rvert\). The function is never one-to-one on the real numbers. The set of such pairs is empty, so choose NOTA.`,
+  },
+  {
+    id: 31302, number: 1302, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 14 },
+    topic: "Quadratics", difficulty: 1, methods: [],
+    question: String.raw`Find the sum of the \(y\)-coordinates of the intersection points between the graphs of \(y=x^2+12x+12\) and \(y=6x+28\).`,
+    choices: [String.raw`\(18\)`, String.raw`\(20\)`, String.raw`\(22\)`, String.raw`\(24\)`, "NOTA"], answer: "B",
+    solution: String.raw`At an intersection, \(x^2+12x+12=6x+28\). Subtracting the right side gives \(x^2+6x-16=(x+8)(x-2)=0\), so \(x=-8\) or \(x=2\). Using the line equation, the corresponding ordinates are \(6(-8)+28=-20\) and \(6(2)+28=40\). Their sum is \(20\).`,
+  },
+  {
+    id: 31303, number: 1303, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 15 },
+    topic: "Functions", difficulty: 4, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x),g(x)\), and \(h(x)\) be continuous functions defined over the positive reals such that the following holds for all positive \(a,b\):
+
+\(\begin{aligned}f(a)f(b)&=f(a+b)\\g(a)+g(b)&=g(ab)\\h(a)+h(b)&=h(a+b)\end{aligned}\)
+
+Further, \(f(2)=h(3)=9\), and \(h(g(3))=3\).
+
+Evaluate \(f(g(45))+g(f(45))\).`,
+    choices: [String.raw`\(90\)`, String.raw`\(45\)`, String.raw`\(2025\)`, String.raw`\(15\)`, "NOTA"], answer: "A",
+    solution: String.raw`Additivity gives \(h(1)=h(3)/3=3\). By repeated addition and subdivision, \(h(m/n)=3m/n\) for positive integers \(m,n\). Continuity extends this to \(h(x)=3x\) for all positive \(x\). Hence \(h(g(3))=3\) gives \(g(3)=1\).
+
+Similarly, \(f(1)^2=f(2)=9\) and \(f(1)=f(1/2)^2\ge0\), so \(f(1)=3\). For positive rationals \(m/n\), \(f(m/n)^n=f(m)=3^m\) and \(f(m/n)\) is a square. Thus \(f(x)=3^x\) by continuity.
+
+For every rational \(q=m/n\) with \(n>0\), \(ng(3^q)=g(3^m)=m\) since \(g(1)=0\) and \(g(1/u)=-g(u)\). Continuity gives \(g(3^x)=x\) for all real \(x\). The functions \(f\) and \(g\) undo one another here, so the sum is \(45+45=90\).`,
+  },
+  {
+    id: 31304, number: 1304, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 16 },
+    topic: "Functions", difficulty: 3, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x),g(x)\), and \(h(x)\) be continuous functions defined over the positive reals such that the following holds for all positive \(a,b\):
+
+\(\begin{aligned}f(a)f(b)&=f(a+b)\\g(a)+g(b)&=g(ab)\\h(a)+h(b)&=h(a+b)\end{aligned}\)
+
+Further, \(f(2)=h(3)=9\), and \(h(g(3))=3\).
+
+Evaluate \(f(h(g(3)))+g(h(f(3)))\).`,
+    choices: [String.raw`\(21\)`, String.raw`\(31\)`, String.raw`\(13\)`, String.raw`\(12\)`, "NOTA"], answer: "B",
+    solution: String.raw`Since \(f(1)^2=f(2)=9\) and \(f(1)=f(1/2)^2\ge0\), we get \(f(1)=3\) and \(f(3)=f(2)f(1)=27\). The first term is \(f(h(g(3)))=f(3)=27\).
+
+Also \(h(1)=h(3)/3=3\). Repeated addition and subdivision give \(h(q)=3q\) at every positive rational \(q\), and continuity extends this to all positive reals. Thus \(g(3)=1\) from \(h(g(3))=3\). The second term is \(g(h(27))=g(81)=g(3^4)=4g(3)=4\). The sum is \(27+4=31\).`,
+  },
+  {
+    id: 31305, number: 1305, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 17 },
+    topic: "Functions", difficulty: 3, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x),g(x)\), and \(h(x)\) be continuous functions defined over the positive reals such that the following holds for all positive \(a,b\):
+
+\(\begin{aligned}f(a)f(b)&=f(a+b)\\g(a)+g(b)&=g(ab)\\h(a)+h(b)&=h(a+b)\end{aligned}\)
+
+Further, \(f(2)=h(3)=9\), and \(h(g(3))=3\).
+
+Find a solution to \(h(g(x)+f(x))=84\).`,
+    choices: [String.raw`\(1\)`, String.raw`\(2\)`, String.raw`\(3\)`, String.raw`\(4\)`, "NOTA"], answer: "C",
+    solution: String.raw`Try \(x=3\) because \(h(g(3))\) is known. First \(f(1)^2=f(2)=9\) and \(f(1)=f(1/2)^2\ge0\), so \(f(1)=3\). Hence \(f(3)=f(2)f(1)=27\).
+
+By additivity, \(h(27)=9h(3)=81\). Splitting the sum now gives \(h(g(3)+f(3))=h(g(3))+h(27)=3+81=84\). Thus \(3\) is a solution.`,
+  },
+  {
+    id: 31306, number: 1306, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 18 },
+    topic: "Functions", difficulty: 1, methods: ["Substitution"],
+    question: String.raw`Evaluate \(f(8)\) if \(f(x^3)=5x\).`,
+    choices: [String.raw`\(10\)`, String.raw`\(-10\)`, String.raw`\(10\) or \(-10\)`, String.raw`\(40\)`, "NOTA"], answer: "A",
+    solution: String.raw`The input in the given formula is the cube of \(x\). To evaluate the function at \(8\), we must first solve \(x^3=8\). The only real solution is \(x=2\) because \(2^3=8\) and \((-2)^3=-8\). Substituting \(x=2\) into the given equation gives \(f(8)=f(2^3)=5\cdot2=10\).`,
+  },
+  {
+    id: 31307, number: 1307, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 19 },
+    topic: "Number Theory", difficulty: 2, methods: [],
+    question: String.raw`The function \(\operatorname{tommot}(x)\) takes in a positive integer \(x\) and appends \(x\) with its digits reversed to the end. For example, \(\operatorname{tommot}(123)=123321\). For which of the following integers \(x\) is \(\operatorname{tommot}(x)\) not divisible by \(x\)?`,
+    choices: [String.raw`\(969\)`, String.raw`\(999\)`, String.raw`\(1089\)`, String.raw`\(2178\)`, "NOTA"], answer: "E",
+    solution: String.raw`If \(x\) has \(d\) digits and its reverse is \(r\), then \(\operatorname{tommot}(x)=10^d x+r\). The first term is divisible by \(x\), so we only need to test the reverse.
+
+Both \(969\) and \(999\) are palindromes and divide their own reverses. For the other two numbers, \(9801=9\cdot1089\) and \(8712=4\cdot2178\). All four give divisible results, so choose NOTA.`,
+  },
+  {
+    id: 31308, number: 1308, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 20 },
+    topic: "Combinatorics", difficulty: 4, methods: ["Base Conversion"],
+    question: String.raw`The triformer function \(t(x)\) takes in an integer \(x\) and converts it to base-3. Find the number of palindromes \(t(x)\) can produce if \(1\le x\le12^3\).`,
+    choices: [String.raw`\(88\)`, String.raw`\(89\)`, String.raw`\(90\)`, String.raw`\(106\)`, "NOTA"], answer: "B",
+    solution: String.raw`The upper limit is \(12^3=1728=2\cdot3^6+3^5+3^3=(2101000)_3\). A palindrome is determined by its first half, including the middle digit for odd lengths. The leading digit has \(2\) choices and each other free digit has \(3\). Lengths \(1\) through \(6\) therefore contribute \(2+2+6+6+18+18=52\).
+
+A seven-digit palindrome has the form \(ABCDCBA\). If \(A=1\), all \(3^3=27\) choices work. If \(A=2\) and \(B=0\), there are \(3^2=9\) choices. For a prefix of \(21\), we need \(C=0\), and only \(D=0\) works since \(2101012\) exceeds \(2101000\) in base \(3\). Larger prefixes also exceed the limit.
+
+There are \(52+27+9+1=89\) palindromes.`,
+  },
+  {
+    id: 31309, number: 1309, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 21 },
+    topic: "Functions", difficulty: 3, methods: ["Substitution", "Vieta's Formulas"],
+    question: String.raw`Let \(f(x)\) be a function on the nonzero reals satisfying \(f(x)+2f(\frac1x)=\frac{32}x+7\). Find the sum of the roots of \(f(x)\).`,
+    choices: [String.raw`\(\frac7{64}\)`, String.raw`\(\frac{21}{64}\)`, String.raw`\(-\frac{21}{64}\)`, String.raw`\(-\frac7{64}\)`, "NOTA"], answer: "D",
+    solution: String.raw`Replace \(x\) by \(1/x\) to get \(f(1/x)+2f(x)=32x+7\). Twice this equation minus the original eliminates \(f(1/x)\) and gives \(3f(x)=64x-32/x+7\).
+
+At a root, multiply by \(x\ne0\) to get \(64x^2+7x-32=0\). The negative constant and positive leading coefficient ensure two real roots of opposite signs, both nonzero. By Vieta’s formulas their sum is \(-7/64\).`,
+  },
+  {
+    id: 31310, number: 1310, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 22 },
+    topic: "Inverse Functions", difficulty: 1, methods: [],
+    question: String.raw`Find \(f^{-1}(25)\) if \(f(x)=\sqrt{-x}\).`,
+    choices: [String.raw`\(5\)`, String.raw`\(-5\)`, String.raw`\(625\)`, String.raw`\(-625\)`, "NOTA"], answer: "D",
+    solution: String.raw`The inverse asks which input gives the output \(25\). Setting \(\sqrt{-x}=25\) and squaring gives \(-x=625\), so \(x=-625\). This input is in the domain \(x\le0\) and \(\sqrt{-(-625)}=25\), confirming \(f^{-1}(25)=-625\).`,
+  },
+  {
+    id: 31311, number: 1311, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 23 },
+    topic: "Inverse Functions", difficulty: 1, methods: [],
+    question: String.raw`Find \(f^{-1}(-25)\) if \(f(x)=\sqrt{-x}\).`,
+    choices: [String.raw`\(5\)`, String.raw`\(-5\)`, String.raw`\(625\)`, String.raw`\(-625\)`, "NOTA"], answer: "E",
+    solution: String.raw`The principal square root is always nonnegative, so the range of \(f\) is \([0,\infty)\). This is the domain of the inverse. Since \(-25\) is outside it, \(f^{-1}(-25)\) is undefined. Squaring would give \(x=-625\), but that input gives positive \(25\). Choose NOTA.`,
+  },
+  {
+    id: 31312, number: 1312, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 24 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`Let \(f(x)\) and \(g(x)\) be functions defined over the interval \([0,100]\). Alice, Bob, Carl, and David give you the following information:
+
+1. The average value of \(f(x)\) is \(10\)
+
+2. The average value of \(g(x)\) is \(8\)
+
+3. \(f(x)-g(x)\) is linear
+
+4. \(f(0)=g(0)+5\)
+
+Find the value of \(f(10)-g(10)\).`,
+    choices: [String.raw`\(\frac{19}5\)`, String.raw`\(4\)`, String.raw`\(\frac{21}5\)`, String.raw`\(\frac{22}5\)`, "NOTA"], answer: "D",
+    solution: String.raw`Let \(L(x)=f(x)-g(x)=ax+b\). Its average is the difference of the averages, \(10-8=2\). A linear function’s average over an interval equals its value at the midpoint, so \(L(50)=2\).
+
+We also know \(L(0)=5\), giving \(b=5\) and \(50a+5=2\). Thus \(a=-3/50\), and \(f(10)-g(10)=L(10)=5-30/50=22/5\).`,
+  },
+  {
+    id: 31313, number: 1313, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 25 },
+    topic: "Sequences", difficulty: 3, methods: ["Recursion"],
+    question: String.raw`Define a recursive function \(f_{n+1}=\frac{36}{f_n}+5\) with \(f_1=5\). As \(n\) grows towards \(\infty\), find the value \(f_n\) approaches.`,
+    choices: [String.raw`\(-4\)`, String.raw`\(9\)`, String.raw`\(5\)`, String.raw`\(0\)`, "NOTA"], answer: "B",
+    solution: String.raw`Every term is at least \(5\) because \(f_1=5\) and \(36/f_n\) stays positive. Any limit \(L\) must satisfy \(L=36/L+5\), or \((L-9)(L+4)=0\). Only \(9\) is possible.
+
+To verify convergence, subtract \(9\) from the recurrence. We get \(\lvert f_{n+1}-9\rvert=\frac4{f_n}\lvert f_n-9\rvert\le\frac45\lvert f_n-9\rvert\). Each step reduces the error by at least a fifth, so it tends to zero and \(f_n\) approaches \(9\).`,
+  },
+  {
+    id: 31314, number: 1314, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 26 },
+    topic: "Functions", difficulty: 2, methods: ["Nested Functions"],
+    question: String.raw`Let \(f(x)\) be a linear function with integer coefficients. If \(f(f(x))=rx+s\), find the sum of the possible values of \(r\) in the range \([1,50]\).`,
+    choices: [String.raw`\(140\)`, String.raw`\(650\)`, String.raw`\(990\)`, String.raw`\(1275\)`, "NOTA"], answer: "A",
+    solution: String.raw`Let \(f(x)=ax+b\) for integers \(a,b\). Composing gives \(f(f(x))=a(ax+b)+b=a^2x+ab+b\). Therefore \(r=a^2\), and every such square can occur by taking \(b=0\).
+
+Since \(7^2=49\le50<8^2\), the distinct values sum to \(1+4+9+16+25+36+49=140\).`,
+  },
+  {
+    id: 31315, number: 1315, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 27 },
+    topic: "Functions", difficulty: 2, methods: [],
+    question: String.raw`\(f(n)=\binom n{2025}\) is what type of function? (Assume the domain is integers greater than or equal to 2025.)`,
+    choices: ["Polynomial", "Exponential", "Logarithmic", "Trigonometric", "NOTA"], answer: "A",
+    solution: String.raw`Use the factorial definition and cancel \((n-2025)!\) to obtain \(\binom n{2025}=\frac{n!}{2025!(n-2025)!}=\frac{n(n-1)\cdots(n-2024)}{2025!}\). The denominator is a constant. The numerator is a product of \(2025\) linear factors in \(n\), so this is a polynomial of degree \(2025\) on the given domain.`,
+  },
+  {
+    id: 31316, number: 1316, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 28 },
+    topic: "Analytic Geometry", difficulty: 2, methods: [],
+    question: String.raw`The graph of the linear function \(y=mx+b\) passes through \(N\) quadrants. Convert the number of possible values of \(N\) to a Roman numeral. Allow \(m\) and \(b\) to be any real numbers, including zero.`,
+    choices: ["I", "II", "III", "IV", "NOTA"], answer: "C",
+    solution: String.raw`If \(m=b=0\), the graph is the \(x\)-axis, which belongs to no quadrant. If just \(m=0\), a horizontal line above or below the axis visits two quadrants. If just \(b=0\), the line passes through the origin and visits two opposite quadrants.
+
+When both are nonzero, the line crosses the two axes at distinct points, splitting it into three parts in three different quadrants. Thus \(N\) can be \(0,2,3\), giving three possibilities, written III.`,
+  },
+  {
+    id: 31317, number: 1317, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 29 },
+    topic: "Number Theory", difficulty: 2, methods: [],
+    question: String.raw`Determine the number of ordered pairs of integers \((x,y)\) there are to the equation \(xy+4x+5y=55\).`,
+    choices: [String.raw`\(3\)`, String.raw`\(6\)`, String.raw`\(8\)`, String.raw`\(12\)`, "NOTA"], answer: "D",
+    solution: String.raw`Add \(4\cdot5=20\) to both sides to complete the product \((x+5)(y+4)=75\). Each integer divisor \(d\) of \(75\) gives exactly one ordered pair, \(x=d-5\) and \(y=75/d-4\).
+
+Since \(75=3\cdot5^2\), the number of positive divisors is \((1+1)(2+1)=6\). The six negative divisors work as well, giving \(12\) ordered pairs.`,
+  },
+  {
+    id: 31318, number: 1318, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Functions", questionNumber: 30 },
+    topic: "Functions", difficulty: 2, methods: ["Parity"],
+    question: String.raw`\(f(x)=2^x\) is the sum of an even function \(E(x)\) and an odd function \(O(x)\). Find \(E(2)\).`,
+    choices: [String.raw`\(\frac34\)`, String.raw`\(1\)`, String.raw`\(\frac54\)`, String.raw`\(\frac32\)`, "NOTA"], answer: "E",
+    solution: String.raw`Evenness gives \(E(-2)=E(2)\) while oddness gives \(O(-2)=-O(2)\). Adding \(f(2)\) and \(f(-2)\) cancels the odd terms and leaves \(2E(2)\). Therefore \(E(2)=\frac{2^2+2^{-2}}2=\frac{4+1/4}2=\frac{17}8\). This is absent from A through D, so choose NOTA.`,
+  },
+  // Theta Geometry, 2025 FAMAT State Convention.
+  {
+    id: 31319, number: 1319, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 1 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`In a circle of radius \(6\) cm, \(m\angle RST=60^\circ\). Find the length of minor arc \(RT\) in cm.`,
+    illustration: { src: "/questions/theta-states25-t5-1.svg", alt: "R, S and T lie on a circle. The inscribed angle RST intercepts minor arc RT.", width: 223, height: 210 },
+    choices: [String.raw`\(4\pi\)`, String.raw`\(12\pi\)`, String.raw`\(18\pi\)`, String.raw`\(20\pi\)`, "NOTA"], answer: "A",
+    solution: String.raw`The inscribed angle \(\angle RST\) measures half its intercepted arc, so the arc measures \(2(60^\circ)=120^\circ\). This is the minor arc because \(120^\circ<180^\circ\). The circumference is \(2\pi(6)=12\pi\) cm, so the required length is \(\frac{120}{360}(12\pi)=4\pi\) cm.`,
+  },
+  {
+    id: 31320, number: 1320, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 2 },
+    topic: "Quadrilaterals", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`\(GMTY\) is a parallelogram with \(GY=15\) and \(E\) is on \(\overline{GM}\) so \(\overleftrightarrow{ET}\perp\overleftrightarrow{GM}\) at \(E\), and \(EM=9\). If the area of \(GMTY\) is \(360\), find the area of \(\triangle GET\).`,
+    illustration: { src: "/questions/theta-states25-t5-2.svg", alt: "Parallelogram GMTY has side GY of length 15. E lies on GM, 9 units from M, with ET perpendicular to GM.", width: 323, height: 145 },
+    choices: [String.raw`\(150\)`, String.raw`\(136\)`, String.raw`\(132\)`, String.raw`\(126\)`, "NOTA"], answer: "D",
+    solution: String.raw`Opposite sides of a parallelogram are equal, so \(MT=GY=15\). In right triangle \(EMT\), the Pythagorean theorem gives \(ET=\sqrt{15^2-9^2}=12\).
+
+Using \(ET\) as the parallelogram’s height, \(GM\cdot12=360\), so \(GM=30\). Hence \(GE=GM-EM=21\). The triangle with base \(GE\) and height \(ET\) has area \(\frac12(21)(12)=126\).`,
+  },
+  {
+    id: 31321, number: 1321, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 3 },
+    topic: "Geometry", difficulty: 1, methods: ["Angle Chasing"],
+    question: String.raw`\(\overline{SR}\) bisects \(\angle ASK\). \(m\angle ASK=(6x+12)^\circ\) and \(m\angle ASR=(4x)^\circ\). Find \(m\angle RSK\) in degrees.`,
+    choices: [String.raw`\(6\)`, String.raw`\(12\)`, String.raw`\(18\)`, String.raw`\(24\)`, "NOTA"], answer: "D",
+    solution: String.raw`An angle bisector divides the original angle into two equal parts. Thus \(m\angle RSK=m\angle ASR=4x\) degrees. The two parts add to the whole, giving \(6x+12=4x+4x\). Subtract \(6x\) to get \(2x=12\), so \(x=6\) and \(m\angle RSK=4(6)^\circ=24^\circ\).`,
+  },
+  {
+    id: 31322, number: 1322, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 4 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: "In a regular polygon, one interior angle has measure 162 degrees. How many sides does the polygon have?",
+    choices: [String.raw`\(24\)`, String.raw`\(22\)`, String.raw`\(20\)`, String.raw`\(18\)`, "NOTA"], answer: "C",
+    solution: String.raw`At each vertex the exterior angle supplements the interior angle, so it measures \(180^\circ-162^\circ=18^\circ\). A complete trip around the polygon turns through \(360^\circ\). All exterior angles are equal, so there are \(360/18=20\) vertices and hence \(20\) sides.`,
+  },
+  {
+    id: 31323, number: 1323, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 5 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Secant segments \(\overline{PR}\) and \(\overline{PT}\) contain point \(Q\) and \(S\) respectively. Points \(Q,R,T\) and \(S\) are on the circle. \(PQ=(x+1)\) cm, \(QR=(x+2)\) cm, \(PS=3\) and \(ST=(3x)\) cm. Find the length of segment \(\overline{PR}\) in cm.`,
+    illustration: { src: "/questions/theta-states25-t5-5.svg", alt: "Two secants from exterior point P meet the circle at Q then R, and at S then T.", width: 267, height: 227 },
+    choices: [String.raw`\(9\)`, String.raw`\(15\)`, String.raw`\(20\)`, String.raw`\(36\)`, "NOTA"], answer: "A",
+    solution: String.raw`For two secants from \(P\), the external length times the full length is the same on both. Here \(PR=(x+1)+(x+2)=2x+3\) and \(PT=3+3x\), so \(PQ\cdot PR=PS\cdot PT\) gives \((x+1)(2x+3)=3(3+3x)\).
+
+Rearranging gives \(2x^2-4x-6=2(x-3)(x+1)=0\). The root \(-1\) would make \(PQ=0\) and \(ST<0\), so \(x=3\). Thus \(PR=2(3)+3=9\) cm.`,
+  },
+  {
+    id: 31324, number: 1324, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 6 },
+    topic: "Geometry", difficulty: 2, methods: ["Angle Chasing"],
+    question: String.raw`\(T,P,Q\) and \(U\) are collinear in that order. \(RP=RT\), \(RS=SP=SQ\), \(m\angle RTP=50^\circ\) and \(m\angle SQU=100^\circ\). Find \(m\angle RSP\).`,
+    illustration: { src: "/questions/theta-states25-t5-6.svg", alt: "T, P, Q and U lie on a line. RT equals RP, while RS, SP and SQ are equal. Angles RTP and SQU measure 50 and 100 degrees.", width: 394, height: 205 },
+    choices: [String.raw`\(50^\circ\)`, String.raw`\(60^\circ\)`, String.raw`\(70^\circ\)`, String.raw`\(80^\circ\)`, "NOTA"], answer: "D",
+    solution: String.raw`Since \(RP=RT\), the base angles of \(\triangle RTP\) are equal, so \(\angle RPT=50^\circ\). The exterior angle at \(Q\) gives \(\angle SQP=180^\circ-100^\circ=80^\circ\). Because \(SP=SQ\), \(\angle SPQ\) is also \(80^\circ\).
+
+The angles along the straight line at \(P\) give \(\angle RPS=180^\circ-50^\circ-80^\circ=50^\circ\). Now \(RS=SP\), so the other base angle \(\angle SRP\) also measures \(50^\circ\). Thus \(\angle RSP=180^\circ-2(50^\circ)=80^\circ\).
+[[solution-diagram:theta-states25-t5-6]]`,
+  },
+  {
+    id: 31325, number: 1325, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 7 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`In a circle with center \(T\), radius \(\overline{PT}\) intersects chord \(\overline{RS}\) at \(U\) so that \(\overline{PT}\perp\overline{RS}\). \(US=8\), \(PS=10\). \(P\) is on the circle. Find the length of the diameter of the circle.`,
+    illustration: { src: "/questions/theta-states25-t5-7.svg", alt: "PT is a radius perpendicular to chord RS at U. PS measures 10 and US measures 8.", width: 258, height: 237 },
+    choices: [String.raw`\(\frac73\)`, String.raw`\(\frac{28}3\)`, String.raw`\(\frac{29}3\)`, String.raw`\(\frac{50}3\)`, "NOTA"], answer: "D",
+    solution: String.raw`In right triangle \(PUS\), \(PU=\sqrt{PS^2-US^2}=\sqrt{100-64}=6\). Let the radius be \(r=TS=TP\). Since \(U\) is between \(P\) and \(T\), \(UT=r-6\).
+
+Apply the Pythagorean theorem to \(\triangle TUS\) to get \((r-6)^2+8^2=r^2\). Expanding and canceling \(r^2\) gives \(12r=100\), so \(r=25/3\). The diameter is \(2r=50/3\).
+[[solution-diagram:theta-states25-t5-7]]`,
+  },
+  {
+    id: 31326, number: 1326, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 8 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: "A water tank is in the shape of a right circular cone, point down. Its radius is 8 feet and its height is 12 feet. The tank currently has water in it, and the surface of the water has a radius of 6 ft. Find the volume of the water in the tank, in cubic feet.",
+    illustration: { src: "/questions/theta-states25-t5-8.svg", alt: "A cone pointing down has height 12 ft and top radius 8 ft. Water fills the narrower cone at the bottom.", width: 298, height: 218 },
+    choices: [String.raw`\(108\pi\)`, String.raw`\(96\pi\)`, String.raw`\(60\pi\)`, String.raw`\(48\pi\)`, "NOTA"], answer: "A",
+    solution: String.raw`A vertical cross section through the axis shows two similar triangles, one for the full tank and one for the water. If \(h\) is the water depth, their radius-to-height ratios give \(8/12=6/h\), so \(h=9\) ft. The water fills a cone of volume \(\frac13\pi r^2h=\frac13\pi(6^2)(9)=108\pi\) cubic feet.`,
+  },
+  {
+    id: 31327, number: 1327, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 9 },
+    topic: "Quadrilaterals", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`An isosceles trapezoid has base lengths 3 inches and 9 inches, and each diagonal is \(2\sqrt{13}\) inches. Find the area of the trapezoid, in square inches.`,
+    choices: [String.raw`\(24\)`, String.raw`\(36\)`, String.raw`\(24\sqrt{13}\)`, String.raw`\(36\sqrt{13}\)`, "NOTA"], answer: "A",
+    solution: String.raw`The shorter base is centered over the longer one, leaving \((9-3)/2=3\) inches at each end. Thus a diagonal spans \(3+3=6\) inches horizontally and the height \(h\) vertically.
+
+The Pythagorean theorem gives \(h^2+6^2=(2\sqrt{13})^2=52\), so \(h=4\). The area is the average base length times the height, \(\frac{3+9}{2}\cdot4=24\) square inches.
+[[solution-diagram:theta-states25-t5-9]]`,
+  },
+  {
+    id: 31328, number: 1328, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 10 },
+    topic: "Geometry", difficulty: 2, methods: ["Triangle Inequality"],
+    question: String.raw`A triangle has side lengths \(9\), \(12\) and \(k\). For the triangle to be acute, how many possible integer values of \(k\) exist?`,
+    choices: [String.raw`\(17\)`, String.raw`\(12\)`, String.raw`\(7\)`, String.raw`\(5\)`, "NOTA"], answer: "C",
+    solution: String.raw`The triangle inequality gives \(3<k<21\). For an acute triangle, the square of each side must be strictly less than the sum of the squares of the other two. The condition for side \(9\) is automatic since \(9<12\).
+
+For side \(12\), \(144<81+k^2\) gives \(k>\sqrt{63}\). For side \(k\), \(k^2<81+144=225\) gives \(k<15\). The integers are \(8,9,10,11,12,13,14\), giving \(7\) possibilities.
+[[solution-diagram:theta-states25-t5-10]]`,
+  },
+  {
+    id: 31329, number: 1329, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 11 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: String.raw`The ratio of the measure of an angle to its supplement is \(1:3\). What is the ratio of that same angle to its complement?`,
+    choices: [String.raw`\(1:2\)`, String.raw`\(1:1\)`, String.raw`\(2:3\)`, String.raw`\(1:6\)`, "NOTA"], answer: "B",
+    solution: String.raw`Write the angle and its supplement as \(k\) and \(3k\) degrees. Supplementary angles sum to \(180^\circ\), so \(4k=180\) and \(k=45\). Its complement is \(90^\circ-45^\circ=45^\circ\). The requested ratio is \(45:45=1:1\).`,
+  },
+  {
+    id: 31330, number: 1330, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 12 },
+    topic: "Quadrilaterals", difficulty: 2, methods: [],
+    question: String.raw`A rhombus \(RSTU\) has \(m\angle R=120^\circ\) and \(TU=12\). Find the sum of the lengths of the diagonals.`,
+    choices: [String.raw`\(24+12\sqrt3\)`, String.raw`\(24+24\sqrt3\)`, String.raw`\(12+12\sqrt3\)`, String.raw`\(18+18\sqrt3\)`, "NOTA"], answer: "C",
+    solution: String.raw`The angles adjacent to \(\angle R\) measure \(180^\circ-120^\circ=60^\circ\). The diagonals of a rhombus bisect the angles and each other, meeting at right angles. Thus each small triangle has angles \(30^\circ,60^\circ,90^\circ\) and hypotenuse \(12\).
+
+Using the side ratio \(1:\sqrt3:2\), the legs are \(6\) and \(6\sqrt3\). These are half-diagonals, so the full diagonals sum to \(12+12\sqrt3\).
+[[solution-diagram:theta-states25-t5-12]]`,
+  },
+  {
+    id: 31331, number: 1331, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 13 },
+    topic: "Geometry", difficulty: 3, methods: [],
+    question: String.raw`A hot-air balloon company is planning a logo as shown. An equilateral triangle has side length 8 ft and two sectors of radius 4 ft each are drawn with the centers at two vertices of the triangle. A circle with center at the third vertex has radius 4 ft. The shaded region shown is inside the circle, outside of the triangle, in addition to the region in the interior of the triangle that is outside of the two sectors. The area of the shaded region shown, in square feet, is \(a\sqrt b+c\pi\), for \(a,b\) and \(c\) rational numbers with \(a>0\) and \(b\) a squarefree positive integer. Find \(a\cdot b\cdot c\).`,
+    illustration: { src: "/questions/theta-states25-t5-13.svg", alt: "An equilateral triangle with its base split into two lengths of 4. The circle centered at the top vertex and the region between the two lower circular sectors are shaded.", width: 232, height: 303 },
+    choices: [String.raw`\(384\)`, String.raw`\(292\)`, String.raw`\(256\)`, String.raw`\(144\)`, "NOTA"], answer: "A",
+    solution: String.raw`Each angle of an equilateral triangle is \(60^\circ\). The part of the circle outside the triangle is a \(300^\circ\) sector, with area \(\frac{300}{360}\pi(4^2)=\frac{40\pi}3\).
+
+Inside the triangle, subtract the two \(60^\circ\) sectors from its area. This gives \(\frac{\sqrt3}{4}(8^2)-2\frac{60}{360}\pi(4^2)=16\sqrt3-\frac{16\pi}3\). Adding the two disjoint parts gives \(16\sqrt3+8\pi\). Thus \(a=16\), \(b=3\), \(c=8\) and \(abc=384\).`,
+  },
+  {
+    id: 31332, number: 1332, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 14 },
+    topic: "Geometry", difficulty: 2, methods: ["Angle Bisector Theorem"],
+    question: String.raw`\(\triangle PQR\) has \(S\) on side \(\overline{PR}\) such that \(PS:SR=\sqrt{12}:\sqrt{27}\). \(\angle PQS\cong\angle SQR\). If \(PQ=(2x+10)\) and \(QR=(x+30)\) then find the value of \(x\).`,
+    illustration: { src: "/questions/theta-states25-t5-14.svg", alt: "S lies on side PR of triangle PQR, and QS bisects angle PQR. PQ measures 2x + 10 and QR measures x + 30.", width: 326, height: 194 },
+    choices: [String.raw`\(7.5\)`, String.raw`\(8.2\)`, String.raw`\(8.5\)`, String.raw`\(9.4\)`, "NOTA"], answer: "A",
+    solution: String.raw`Since \(\angle PQS\) and \(\angle SQR\) are congruent, \(QS\) bisects \(\angle PQR\). By the angle bisector theorem, \(\frac{PQ}{QR}=\frac{PS}{SR}\), so \(\frac{2x+10}{x+30}=\frac{\sqrt{12}}{\sqrt{27}}=\frac{2\sqrt3}{3\sqrt3}=\frac23\).
+
+Cross-multiplying gives \(6x+30=2x+60\). Therefore \(4x=30\) and \(x=7.5\).`,
+  },
+  {
+    id: 31333, number: 1333, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 15 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`A barber shop pole has a center part (striped in the diagram) that is a right circular cylinder of height 10 inches. One of the stripes goes from \(P\) at the top of the cylinder, around the pole twice and ends up under \(P\) at the base of the cylinder (\(Q\)), with no slack. If the cylinder has a radius of \(\frac3\pi\) inches, find the length in inches of the stripe described. Consider length of the stripe only, ignoring other dimensions.`,
+    illustration: { src: "/questions/theta-states25-t5-15.svg", alt: "A barber pole has a cylindrical striped section 10 inches high. A stripe winds twice from P at the top to Q directly below. Dashed lines indicate the rear half-turns.", width: 185, height: 280 },
+    choices: [String.raw`\(30\)`, String.raw`\(2\sqrt{30}\)`, String.raw`\(3\sqrt{15}\)`, String.raw`\(2\sqrt{34}\)`, "NOTA"], answer: "E",
+    solution: String.raw`Unroll the cylinder’s lateral surface. Each complete turn covers a horizontal distance of one circumference, \(2\pi(3/\pi)=6\) inches. The stripe winds around twice, so lay two copies side by side. The total horizontal distance is \(12\) inches and the total vertical drop is \(10\) inches.
+
+With no slack the stripe follows the straight diagonal. Its length is \(\sqrt{12^2+10^2}=\sqrt{244}=2\sqrt{61}\) inches. None of A through D gives this length, so choose NOTA.
+[[solution-diagram:theta-states25-t5-15]]`,
+  },
+  {
+    id: 31334, number: 1334, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 16 },
+    topic: "Geometry", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`Right triangle \(SPN\) has hypotenuse \(\overline{PN}\). \(\overline{TA}\) is drawn perpendicular to \(\overline{PN}\), with \(T\) and \(A\) on the sides of \(\triangle SPN\) as shown. \(TP=5\), \(PA=4\) and \(AN=8\). Find the perimeter of quadrilateral \(TSNA\).`,
+    illustration: { src: "/questions/theta-states25-t5-16.svg", alt: "Right triangle SPN has right angle S. TA drops from side PS to hypotenuse PN, perpendicular at A. PT measures 5, PA measures 4 and AN measures 8.", width: 312, height: 190 },
+    choices: [String.raw`\(26.3\)`, String.raw`\(22.8\)`, String.raw`\(20.4\)`, String.raw`\(19.2\)`, "NOTA"], answer: "B",
+    solution: String.raw`In right triangle \(PAT\), \(TA=\sqrt{5^2-4^2}=3\), so its perimeter is \(5+4+3=12\). Triangles \(PSN\) and \(PAT\) are similar because both have a right angle and share angle \(P\). Their hypotenuses are \(PN=4+8=12\) and \(PT=5\).
+
+The large triangle’s perimeter is \(12(12/5)=28.8\). To trace the quadrilateral, remove segments \(PT\) and \(PA\) from this perimeter and add \(TA\). The result is \(28.8-5-4+3=22.8\).`,
+  },
+  {
+    id: 31335, number: 1335, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 17 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`In a circle with diameter \(\overline{QR}\), \(P\) is on the circle. \(\overline{PS}\perp\overline{QR}\), and \(QS=6\), \(SR=4\). Find the length of \(\overline{QP}\).`,
+    illustration: { src: "/questions/theta-states25-t5-17.svg", alt: "A circle with diameter QR split into QS of length 6 and SR of length 4. PS is perpendicular to QR, and QP is dashed.", width: 264, height: 237 },
+    choices: [String.raw`\(4\sqrt{15}\)`, String.raw`\(2\sqrt{15}\)`, String.raw`\(8\)`, String.raw`\(4\sqrt5\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let \(C\) be the circle’s center. The diameter is \(QR=6+4=10\), so \(QC=CP=5\). Since \(QS=6\), the distance \(CS=6-5=1\).
+
+In right triangle \(CSP\), \(PS^2=CP^2-CS^2=25-1=24\). Now use right triangle \(QSP\) to get \(QP=\sqrt{QS^2+PS^2}=\sqrt{36+24}=\sqrt{60}=2\sqrt{15}\).
+[[solution-diagram:theta-states25-t5-17]]`,
+  },
+  {
+    id: 31336, number: 1336, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 18 },
+    topic: "Geometry", difficulty: 2, methods: ["Triangle Inequality", "Pythagorean Theorem"],
+    question: "A triangle has integral length sides and a perimeter of 7. Find the greatest possible area of this triangle.",
+    choices: [String.raw`\(\frac{\sqrt{35}}2\)`, String.raw`\(\frac{\sqrt{35}}4\)`, String.raw`\(\frac{3\sqrt7}4\)`, String.raw`\(\frac{3\sqrt5}8\)`, "NOTA"], answer: "C",
+    solution: String.raw`By the triangle inequality the longest side is less than \(7/2\), so it is at most \(3\). It must be at least \(3\) to reach perimeter \(7\). The remaining sides sum to \(4\), giving only \((1,3,3)\) and \((2,2,3)\).
+
+Each triangle is isosceles, so the altitude to its unequal side bisects the base. For base \(1\) the height is \(\sqrt{3^2-(1/2)^2}=\sqrt{35}/2\), giving area \(\sqrt{35}/4\). For base \(3\) the height is \(\sqrt{2^2-(3/2)^2}=\sqrt7/2\), giving area \(3\sqrt7/4\). Since \(3\sqrt7=\sqrt{63}>\sqrt{35}\), the latter area is greater.`,
+  },
+  {
+    id: 31337, number: 1337, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 19 },
+    topic: "Analytic Geometry", difficulty: 1, methods: ["Tangency"],
+    question: String.raw`A circle has center on the positive \(y\)-axis, and it is tangent to the \(x\)-axis. If the area of the circle is \(100\pi\) then find the \(y\)-coordinate of point \(P\) on the circle where it intersects the positive \(y\)-axis.`,
+    choices: [String.raw`\(40\)`, String.raw`\(20\)`, String.raw`\(15\)`, String.raw`\(10\)`, "NOTA"], answer: "B",
+    solution: String.raw`From \(\pi r^2=100\pi\) the radius is \(10\). Tangency to the \(x\)-axis puts the center one radius above that axis, at \((0,10)\). Along the \(y\)-axis the circle extends \(10\) units below and above its center, reaching \(y=0\) and \(y=20\). Only \(20\) is positive, so \(P=(0,20)\).`,
+  },
+  {
+    id: 31338, number: 1338, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 20 },
+    topic: "Geometry", difficulty: 2, methods: ["Angle Chasing"],
+    question: String.raw`Isosceles triangle \(RST\) has \(m\angle R=(x+10)^\circ\) and \(m\angle S=(3x-5)^\circ\). What is the greatest possible value of \(x\)?`,
+    choices: [String.raw`\(35\)`, String.raw`\(33\)`, String.raw`\(\frac{180}7\)`, String.raw`\(\frac{90}7\)`, "NOTA"], answer: "B",
+    solution: String.raw`Any of the three angles can be the vertex angle. If it is \(R\), then \(S=T\) in measure, so \((x+10)+2(3x-5)=180\) and \(x=180/7\). If it is \(S\), then \(R=T\), so \(2(x+10)+(3x-5)=180\) and \(x=33\).
+
+If \(T\) is the vertex angle, \(x+10=3x-5\) gives \(x=7.5\). The greatest value is \(33\), which gives angles \(43^\circ,94^\circ,43^\circ\) and hence a valid triangle.`,
+  },
+  {
+    id: 31339, number: 1339, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 21 },
+    topic: "Geometry", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`A sphere has a right circular cone inscribed in it so that the base of the cone has diameter \(\overline{RS}\) as a chord of the sphere, and \(T\) is on the sphere, a distance of \(10\) from \(\overline{RS}\). If \(RS=8\), then find the radius of the sphere.`,
+    illustration: { src: "/questions/theta-states25-t5-21.svg", alt: "A right circular cone is inscribed in a sphere with base diameter RS and vertex T below the base.", width: 260, height: 247 },
+    choices: [String.raw`\(4.8\)`, String.raw`\(5.8\)`, String.raw`\(6.4\)`, String.raw`\(7.2\)`, "NOTA"], answer: "B",
+    solution: String.raw`Take the cross section through \(R,S,T\). The midpoint \(M\) of the base diameter lies on the cone’s axis, so \(MS=4\) and \(TM=10\). The sphere’s center \(O\) also lies on the axis, with \(OT=OS=r\).
+
+In right triangle \(OMS\), the squared legs are \(4^2\) and \((10-r)^2\). Hence \(16+(10-r)^2=r^2\). Expanding gives \(116-20r=0\), so \(r=116/20=5.8\).
+[[solution-diagram:theta-states25-t5-21]]`,
+  },
+  {
+    id: 31340, number: 1340, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 22 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`A cube has each side \(4\). A triangle has three vertices on three cube vertices, so that one side of the triangle is the space diagonal \(\overline{PQ}\), one side is a face diagonal \(\overline{PR}\), and the third side is an edge of the cube (\(\overline{RQ}\)). Find the area of the triangle.`,
+    illustration: { src: "/questions/theta-states25-t5-22.svg", alt: "Triangle PRQ joins cube vertices. PR is a top face diagonal, RQ a vertical edge, and PQ a space diagonal.", width: 255, height: 221 },
+    choices: [String.raw`\(16\)`, String.raw`\(8\sqrt3\)`, String.raw`\(8\sqrt2\)`, String.raw`\(8\)`, "NOTA"], answer: "C",
+    solution: String.raw`The face diagonal is \(PR=\sqrt{4^2+4^2}=4\sqrt2\). Edge \(RQ\) is perpendicular to the face containing \(PR\), so it is perpendicular to \(PR\) at \(R\). Thus \(\triangle PRQ\) is right with legs \(4\sqrt2\) and \(4\). Its area is \(\frac12(4\sqrt2)(4)=8\sqrt2\).`,
+  },
+  {
+    id: 31341, number: 1341, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 23 },
+    topic: "Geometry", difficulty: 2, methods: ["Pythagorean Theorem"],
+    question: String.raw`Joe climbed up one lateral edge of a right pyramid with a square base, from \(P\) to \(Q\). The edge was 130 feet in length. If the base of the pyramid is 100 ft by 100 ft then how tall is the pyramid in feet?`,
+    illustration: { src: "/questions/theta-states25-t5-23.svg", alt: "A right pyramid has square base with corner P and apex Q.", width: 280, height: 234 },
+    choices: [String.raw`\(30\sqrt{23}\)`, String.raw`\(5\sqrt{69}\)`, String.raw`\(10\sqrt{119}\)`, String.raw`\(20\sqrt{11}\)`, "NOTA"], answer: "C",
+    solution: String.raw`The apex of a right square pyramid is directly above the center of its base. The base diagonal has length \(\sqrt{100^2+100^2}=100\sqrt2\), so the distance from the center to vertex \(P\) is \(50\sqrt2\).
+
+The lateral edge \(PQ\) is the hypotenuse of a right triangle with legs \(50\sqrt2\) and the height \(h\). Thus \(h=\sqrt{130^2-(50\sqrt2)^2}=\sqrt{16900-5000}=10\sqrt{119}\) feet.
+[[solution-diagram:theta-states25-t5-23]]`,
+  },
+  {
+    id: 31342, number: 1342, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 24 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Four squares are shown. The square with vertices \(S\) and \(R\) has area \(16\), the square with vertices \(T\) and \(R\) has area \(25\), the square with side \(\overline{RU}\) has area \(100\), and the square with side \(\overline{PR}\) has its interior shaded. \(P,S,T\) and \(U\) are on the circle.
+
+Find the area of the square with side \(\overline{PR}\) in the diagram.`,
+    illustration: { src: "/questions/theta-states25-t5-24.svg", alt: "Perpendicular chords PT and SU meet at R. The squares on RS, RT and RU have areas 16, 25 and 100. The square on PR is shaded.", width: 313, height: 353 },
+    choices: [String.raw`\(49\)`, String.raw`\(64\)`, String.raw`\(72\)`, String.raw`\(81\)`, "NOTA"], answer: "B",
+    solution: String.raw`Taking square roots of the known areas gives \(SR=4\), \(RT=5\) and \(RU=10\). Chords \(PT\) and \(SU\) intersect at \(R\), so by the intersecting chords theorem \(PR\cdot RT=SR\cdot RU\).
+
+Substituting gives \(5PR=4(10)=40\), so \(PR=8\). The shaded square has area \(PR^2=8^2=64\).`,
+  },
+  {
+    id: 31343, number: 1343, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 25 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: String.raw`Four squares are shown. The square with vertices \(S\) and \(R\) has area \(16\), the square with vertices \(T\) and \(R\) has area \(25\), the square with side \(\overline{RU}\) has area \(100\), and the square with side \(\overline{PR}\) has its interior shaded. \(P,S,T\) and \(U\) are on the circle.
+
+From the information and diagram, find the area of \(\triangle PUT\).`,
+    illustration: { src: "/questions/theta-states25-t5-25.svg", alt: "Perpendicular chords PT and SU meet at R. The squares on RS, RT and RU have areas 16, 25 and 100. The square on PR is shaded.", width: 313, height: 353 },
+    choices: [String.raw`\(2\sqrt{41}\)`, String.raw`\(4\sqrt{41}\)`, String.raw`\(65\)`, String.raw`\(68\)`, "NOTA"], answer: "C",
+    solution: String.raw`The square areas give \(SR=\sqrt{16}=4\), \(RT=\sqrt{25}=5\) and \(RU=\sqrt{100}=10\). Since chords \(PT\) and \(SU\) meet at \(R\), \(PR\cdot RT=SR\cdot RU\), giving \(PR=4(10)/5=8\).
+
+The triangle’s base is \(PT=PR+RT=8+5=13\). Adjacent sides of a square are perpendicular, so \(RU=10\) is its altitude to \(PT\). The area is \(\frac12(13)(10)=65\).`,
+  },
+  {
+    id: 31344, number: 1344, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 26 },
+    topic: "Geometry", difficulty: 2, methods: ["Angle Chasing"],
+    question: String.raw`Parallel lines \(\overleftrightarrow{GM}\) and \(\overleftrightarrow{TY}\) contain \(E\) and \(R\) as shown, so that transversal \(\overleftrightarrow{ER}\) contains \(P\). \(m\angle GER=(10y+10)^\circ\), \(m\angle MER=(20x)^\circ\), \(m\angle ERY=(16x)^\circ\) and \(m\angle ERT=(50y-50x)^\circ\). Find the sum of \(x\) and \(y\).`,
+    illustration: { src: "/questions/theta-states25-t5-26.svg", alt: "Parallel lines GEM and TRY are crossed at E and R by a transversal extending through P below R.", width: 303, height: 235 },
+    choices: [String.raw`\(12\)`, String.raw`\(11\)`, String.raw`\(10\)`, String.raw`\(7\)`, "NOTA"], answer: "A",
+    solution: String.raw`Angles \(MER\) and \(ERY\) lie inside the parallel lines on the same side of the transversal. They are supplementary, so \(20x+16x=180\), giving \(x=5\).
+
+The same reasoning on the opposite side gives \(m\angle GER+m\angle ERT=180^\circ\). Thus \(10y+10+50y-50(5)=180\), or \(60y=420\). Hence \(y=7\) and \(x+y=12\).`,
+  },
+  {
+    id: 31345, number: 1345, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 27 },
+    topic: "Geometry", difficulty: 3, methods: ["Pythagorean Theorem"],
+    question: String.raw`A room is in the shape of a cube, with each edge 6 feet in length. A bug is on the center of the ceiling (\(S\)) and will crawl along the faces of the cube to arrive at a point on the floor vertex at \(F\). Find the least possible distance that the bug can crawl to travel from \(S\) to \(F\), in feet.`,
+    illustration: { src: "/questions/theta-states25-t5-27.svg", alt: "A cube with S in the center of its ceiling and F at the bottom of a vertical edge.", width: 256, height: 222 },
+    choices: [String.raw`\(3\sqrt{10}\)`, String.raw`\(6\sqrt2\)`, String.raw`\(3+3\sqrt5\)`, String.raw`\(3+6\sqrt2\)`, "NOTA"], answer: "A",
+    solution: String.raw`Unfold the ceiling and a wall containing \(F\) into one plane. From \(S\) to the wall’s top edge is \(3\) feet, followed by \(6\) feet down the wall. The sideways displacement is \(3\) feet. The straight segment in this net stays on the two faces and has length \(\sqrt{(3+6)^2+3^2}=3\sqrt{10}\).
+
+To see why a detour cannot help, consider the point where the bug first leaves the ceiling. If the edge is above a wall containing \(F\), the straight segments on that ceiling and wall give the shortest route through that point. If the edge is on the opposite side, the bug must already travel at least \(3\) feet to reach it, then at least \(\sqrt{6^2+6^2}=6\sqrt2\) feet to reach \(F\). This is longer than \(3\sqrt{10}\).
+[[solution-diagram:theta-states25-t5-27]]`,
+  },
+  {
+    id: 31346, number: 1346, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 28 },
+    topic: "Geometry", difficulty: 2, methods: [],
+    question: "Two vertical poles are on level ground, with bases 12 feet apart. One pole is 8 feet tall. Wires are attached from the top of each pole to the base of the opposite pole, and the two wires cross 6 feet above ground. How tall in feet is the second pole?",
+    illustration: { src: "/questions/theta-states25-t5-28.svg", alt: "Two wires run from each pole’s top to the other pole’s base and cross 6 feet above ground. The bases are 12 feet apart and the left pole is 8 feet tall.", width: 203, height: 340 },
+    choices: [String.raw`\(16\)`, String.raw`\(18\)`, String.raw`\(20\)`, String.raw`\(24\)`, "NOTA"], answer: "D",
+    solution: String.raw`Drop a perpendicular to the ground from the crossing. Let \(d\) be its distance along the ground from the second pole. On the wire descending from the \(8\)-foot pole, similar triangles give \(6/8=d/12\), so \(d=9\).
+
+The crossing is therefore \(12-9=3\) feet horizontally from the first pole. If the second height is \(h\), the other wire gives \(6/h=3/12\). Thus \(h=6(12)/3=24\) feet.
+[[solution-diagram:theta-states25-t5-28]]`,
+  },
+  {
+    id: 31347, number: 1347, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 29 },
+    topic: "Geometry", difficulty: 3, methods: [],
+    question: String.raw`\(S,T,U\) and \(V\) are collinear. \(\triangle SPU\) and \(\triangle TQV\) both contain point \(R\) as shown, so that \(\overleftrightarrow{PS}\parallel\overleftrightarrow{QT}\) and \(\overleftrightarrow{QV}\parallel\overleftrightarrow{PU}\). \(ST=(4x)\), \(TU=(6x-6)\), \(UV=(4x-3)\), \(RT=5\), \(RU=6\) and \(SP=15\). Find \(QV\).`,
+    illustration: { src: "/questions/theta-states25-t5-29.svg", alt: "S, T, U and V are collinear in order. Triangles SPU and TQV intersect at R on PU and TQ. PS is parallel to QT, and QV is parallel to PU.", width: 260, height: 299 },
+    choices: [String.raw`\(4\)`, String.raw`\(6\)`, String.raw`\(8\)`, String.raw`\(12\)`, "NOTA"], answer: "D",
+    solution: String.raw`Since \(TR\parallel SP\), triangles \(TRU\) and \(SPU\) are similar. Their corresponding sides satisfy \(\frac{RT}{SP}=\frac{TU}{SU}\). The full base is \(SU=ST+TU=10x-6\), giving \(\frac5{15}=\frac{6x-6}{10x-6}\). Thus \(10x-6=18x-18\), so \(x=3/2\).
+
+Now \(TU=3\) and \(UV=3\), so \(TV=6\). Since \(RU\parallel QV\), triangles \(TRU\) and \(TQV\) are similar. Therefore \(\frac{RU}{QV}=\frac{TU}{TV}=\frac36\). With \(RU=6\) we get \(QV=12\).`,
+  },
+  {
+    id: 31348, number: 1348, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Geometry", questionNumber: 30 },
+    topic: "Geometry", difficulty: 1, methods: [],
+    question: "A pizza is cut into six equal slices by cutting along three diameters as shown. The pizza has an 18 inch diameter. A person ate two and a half of the slices. How many square inches of pizza did he eat?",
+    illustration: { src: "/questions/theta-states25-t5-30.svg", alt: "A circular pizza split by three diameters into six equal sectors. Two complete sectors and half a third sector are shaded.", width: 224, height: 222 },
+    choices: [String.raw`\(135\pi\)`, String.raw`\(36.875\pi\)`, String.raw`\(33.75\pi\)`, String.raw`\(7.5\pi\)`, "NOTA"], answer: "C",
+    solution: String.raw`The radius is half the diameter, \(18/2=9\) inches, so the whole pizza has area \(\pi(9)^2=81\pi\) square inches. Two and a half of six equal slices represent \(\frac{2.5}{6}=\frac5{12}\) of the pizza. Multiply to get \(\frac5{12}(81\pi)=33.75\pi\) square inches.`,
+  },
+  // Theta Logs & Exponents, 2025 FAMAT State Convention.
+  {
+    id: 31349, number: 1349, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 1 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \(12^3\)?`,
+    choices: [String.raw`\(36\)`, String.raw`\(1{,}728\)`, String.raw`\(20{,}736\)`, String.raw`\(531{,}441\)`, "NOTA"], answer: "B",
+    solution: String.raw`By the definition of a positive integer exponent, \(12^3\) is the product of three factors of \(12\). First multiply the first two factors to get \(12\cdot12=144\). Multiply once more to obtain \(144\cdot12=144(10+2)=1440+288=1728\).`,
+  },
+  {
+    id: 31350, number: 1350, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 2 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \((0.3)^4\)?`,
+    choices: [String.raw`\(0.0012\)`, String.raw`\(0.0081\)`, String.raw`\(1.2\)`, String.raw`\(8.1\)`, "NOTA"], answer: "B",
+    solution: String.raw`The exponent \(4\) gives four equal factors of \(0.3\). Write each decimal as \(\frac3{10}\) to keep track of the decimal point. Then \((0.3)^4=\frac{3^4}{10^4}=\frac{81}{10000}=0.0081\). Equivalently, squaring \(0.3\) twice gives \(0.09^2=0.0081\).`,
+  },
+  {
+    id: 31351, number: 1351, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 3 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \(\left(\frac79\right)^2\)?`,
+    choices: [String.raw`\(\frac{49}9\)`, String.raw`\(\frac{14}9\)`, String.raw`\(\frac{49}{81}\)`, String.raw`\(\frac7{81}\)`, "NOTA"], answer: "C",
+    solution: String.raw`The parentheses put the entire fraction under the exponent. Squaring means multiplying the fraction by itself, so both numerator and denominator are squared. Thus \(\left(\frac79\right)^2=\frac79\cdot\frac79=\frac{7\cdot7}{9\cdot9}=\frac{49}{81}\).`,
+  },
+  {
+    id: 31352, number: 1352, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 4 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \(8^{-4}\)?`,
+    choices: [String.raw`\(-4{,}096\)`, String.raw`\(-32\)`, String.raw`\(\frac1{4{,}096}\)`, String.raw`\(\frac1{32}\)`, "NOTA"], answer: "C",
+    solution: String.raw`By the definition of a negative exponent, \(8^{-4}=1/8^4\). The denominator is the product of four factors of \(8\). Grouping them in pairs gives \(8^4=(8^2)^2=64^2=4096\). Taking the reciprocal gives \(\frac1{4096}\).`,
+  },
+  {
+    id: 31353, number: 1353, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 5 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \(729^{\frac13}\)?`,
+    choices: [String.raw`\(9\)`, String.raw`\(27\)`, String.raw`\(81\)`, String.raw`\(243\)`, "NOTA"], answer: "A",
+    solution: String.raw`By the definition of a fractional exponent, \(729^{1/3}=\sqrt[3]{729}\). We seek the number whose cube is \(729\). Since \(9^2=81\) and \(81\cdot9=729\), we have \(729=9^3\). Taking the cube root gives \(\sqrt[3]{9^3}=9\).`,
+  },
+  {
+    id: 31354, number: 1354, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 6 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`What is the value of \(64^{\frac23}\)?`,
+    choices: [String.raw`\(16\)`, String.raw`\(\frac{128}3\)`, String.raw`\(512\)`, String.raw`\(\frac{4{,}096}3\)`, "NOTA"], answer: "A",
+    solution: String.raw`In the exponent \(\frac23\), the denominator gives the index of the root and the numerator gives the power to apply afterward. Thus \(64^{2/3}=(\sqrt[3]{64})^2\). Since \(4\cdot4\cdot4=64\), the cube root is \(4\) and its square is \(16\).`,
+  },
+  {
+    id: 31355, number: 1355, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 7 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log_{25}625\)?`,
+    choices: [String.raw`\(\frac1{25}\)`, String.raw`\(\frac12\)`, String.raw`\(2\)`, String.raw`\(25\)`, "NOTA"], answer: "C",
+    solution: String.raw`A logarithm asks for the exponent on its base that produces the argument. Let \(y=\log_{25}625\). By definition \(25^y=625\). Since \(25\cdot25=625\), we can write this as \(25^y=25^2\), giving \(y=2\).`,
+  },
+  {
+    id: 31356, number: 1356, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 8 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log_{81}3\)?`,
+    choices: [String.raw`\(\frac1{27}\)`, String.raw`\(\frac14\)`, String.raw`\(4\)`, String.raw`\(27\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let \(y=\log_{81}3\). The logarithm is the exponent satisfying \(81^y=3\). Since \(81=3^4\), this becomes \((3^4)^y=3^1\), or \(3^{4y}=3^1\). Equating exponents gives \(4y=1\), so \(y=\frac14\). Indeed, \(3\) is the fourth root of \(81\).`,
+  },
+  {
+    id: 31357, number: 1357, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 9 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log\left(0.00001\sqrt[5]{10}\right)\)? Here \(\log\) means the base \(10\) logarithm.`,
+    choices: [String.raw`\(-5.2\)`, String.raw`\(-4.8\)`, String.raw`\(-4.2\)`, String.raw`\(-3.8\)`, "NOTA"], answer: "B",
+    solution: String.raw`The decimal \(0.00001\) is \(1/100000=10^{-5}\). The fifth root \(\sqrt[5]{10}\) is \(10^{1/5}\). Multiply powers of the same base by adding their exponents to get \(10^{-5+1/5}=10^{-4.8}\). The base \(10\) logarithm returns the exponent, so the answer is \(-4.8\).`,
+  },
+  {
+    id: 31358, number: 1358, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 10 },
+    topic: "Logs and Exponents", difficulty: 1, methods: [],
+    question: String.raw`Which algebraic expression is equivalent to \(\left(x^3\cdot x^7\right)^2\)?`,
+    choices: [String.raw`\(x^{441}\)`, String.raw`\(x^{100}\)`, String.raw`\(x^{42}\)`, String.raw`\(x^{20}\)`, "NOTA"], answer: "D",
+    solution: String.raw`First apply the product law inside the parentheses. The two powers have the same base, so \(x^3\cdot x^7=x^{3+7}=x^{10}\). Now use the power of a power law to square the result. We get \((x^{10})^2=x^{10\cdot2}=x^{20}\).`,
+  },
+  {
+    id: 31359, number: 1359, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 11 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log_{100{,}000}1{,}000\)?`,
+    choices: [String.raw`\(\frac1{100}\)`, String.raw`\(\frac35\)`, String.raw`\(\frac53\)`, String.raw`\(100\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let \(y=\log_{100000}1000\), so \(100000^y=1000\). Write both numbers as powers of \(10\). This gives \((10^5)^y=10^3\), or \(10^{5y}=10^3\). Equality of the powers requires \(5y=3\), and dividing by \(5\) gives \(y=3/5\).`,
+  },
+  {
+    id: 31360, number: 1360, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 12 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log_{0.512}1.25\)?`,
+    choices: [String.raw`\(3\)`, String.raw`\(\frac13\)`, String.raw`\(-\frac13\)`, String.raw`\(-3\)`, "NOTA"], answer: "C",
+    solution: String.raw`Notice that \(0.512=(0.8)^3\) and \(1.25=1/0.8\). Taking the cube root of the base gives \(0.8\), and taking its reciprocal gives the argument. Together these operations give \((0.512)^{-1/3}=1/0.8=1.25\). Thus the logarithm is \(-1/3\).`,
+  },
+  {
+    id: 31361, number: 1361, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 13 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`If \(\log a=1.5\) and \(\log b=2.6\), then what is the value of \(\log(a^2b)\)?`,
+    choices: [String.raw`\(7.8\)`, String.raw`\(5.85\)`, String.raw`\(5.6\)`, String.raw`\(4.85\)`, "NOTA"], answer: "C",
+    solution: String.raw`By the product law, \(\log(a^2b)=\log(a^2)+\log b\). By the power law, \(\log(a^2)=2\log a\). Substituting the given logarithms now gives \(\log(a^2b)=2(1.5)+2.6=3+2.6=5.6\). The exponent \(2\) applies only to \(a\).`,
+  },
+  {
+    id: 31362, number: 1362, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 14 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Logarithms"],
+    question: String.raw`What is the value of \(\log_{32}(\log_{32}1{,}024)\)?`,
+    choices: [String.raw`\(\frac1{31}\)`, String.raw`\(\frac1{16}\)`, String.raw`\(1\)`, String.raw`\(2\)`, "NOTA"], answer: "E",
+    solution: String.raw`Evaluate the inner logarithm first. Since \(32^2=1024\), we have \(\log_{32}1024=2\). The remaining expression is \(\log_{32}2\). Since \(32=2^5\), its fifth root is \(2\), giving \(\log_{32}2=1/5\). This value is absent from A through D, so choose NOTA.`,
+  },
+  {
+    id: 31363, number: 1363, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 15 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Change of Base"],
+    question: String.raw`Which number or numerical expression is equivalent to \((\log_4 7)(\log_7 64)\)?`,
+    choices: [String.raw`\(3\)`, String.raw`\(16\)`, String.raw`\(\log_{11}71\)`, String.raw`\(\log_{28}448\)`, "NOTA"], answer: "A",
+    solution: String.raw`Use the change of base theorem to express the second factor in base \(4\). We get \(\log_7 64=\frac{\log_4 64}{\log_4 7}\). Multiplying by the first factor cancels the nonzero denominator, leaving \(\log_4 64\). Since \(4^3=64\), the product is \(3\).`,
+  },
+  {
+    id: 31364, number: 1364, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 16 },
+    topic: "Logs and Exponents", difficulty: 1, methods: ["Logarithms"],
+    question: String.raw`Which number or numerical expression is equivalent to \(\log_8(2^{120})\)?`,
+    choices: [String.raw`\(\left(\frac14\right)^{120}\)`, String.raw`\(\left(\frac13\right)^{120}\)`, String.raw`\(30\)`, String.raw`\(40\)`, "NOTA"], answer: "D",
+    solution: String.raw`The base \(8\) equals \(2^3\). To write the argument as a power of \(8\), factor \(120\) as \(3\cdot40\). Then \(2^{120}=(2^3)^{40}=8^{40}\). By the definition of a logarithm, \(\log_8(8^{40})\) is the exponent \(40\).`,
+  },
+  {
+    id: 31365, number: 1365, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 17 },
+    topic: "Logs and Exponents", difficulty: 2, methods: [],
+    question: String.raw`If \(x\) is a real number such that \(125^{9x-1}=625^{8x-3}\), then what is the value of \(x\)?`,
+    choices: [String.raw`\(-\frac95\)`, String.raw`\(-\frac{14}{31}\)`, String.raw`\(\frac25\)`, String.raw`\(\frac{14}{31}\)`, "NOTA"], answer: "E",
+    solution: String.raw`Since \(125=5^3\) and \(625=5^4\), the equation becomes \(5^{3(9x-1)}=5^{4(8x-3)}\). Both sides have the same base greater than \(1\), so the exponents must agree.
+
+Expanding gives \(27x-3=32x-12\), hence \(9=5x\) and \(x=9/5\). Choice A is negative, and none of the other choices gives \(9/5\), so choose NOTA.`,
+  },
+  {
+    id: 31366, number: 1366, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 18 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Change of Base"],
+    question: String.raw`Which number or numerical expression is equivalent to \(\frac{\ln2.5}{\ln0.16}\)?`,
+    choices: [String.raw`\(15.625\)`, String.raw`\(\ln15.625\)`, String.raw`\(\ln2.34\)`, String.raw`\(-0.5\)`, "NOTA"], answer: "D",
+    solution: String.raw`By change of base, the quotient is \(\log_{0.16}2.5\). The square root of \(0.16\) is \(0.4\), and \(2.5\) is the reciprocal of \(0.4\). Thus \(2.5=1/\sqrt{0.16}=(0.16)^{-1/2}\). The required exponent is \(-1/2=-0.5\).`,
+  },
+  {
+    id: 31367, number: 1367, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 19 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Change of Base"],
+    question: String.raw`What positive rational number is equal to \(\frac{\log_{81}2{,}916}{\log_{27}2{,}916}\)?`,
+    choices: [String.raw`\(\frac13\)`, String.raw`\(\frac43\)`, String.raw`\(2\)`, String.raw`\(3\)`, "NOTA"], answer: "E",
+    solution: String.raw`Change both logarithms to natural logs. Dividing \(\ln2916/\ln81\) by \(\ln2916/\ln27\) cancels the common nonzero numerator, leaving \(\ln27/\ln81\). Since \(27=3^3\) and \(81=3^4\), the ratio is \(\frac{3\ln3}{4\ln3}=\frac34\). None of the listed fractions or integers is \(3/4\), so choose NOTA.`,
+  },
+  {
+    id: 31368, number: 1368, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 20 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Logarithms"],
+    question: String.raw`The value of \(\ln128\) is what fraction of the way from the value of \(\ln16\) to the value of \(\ln256\)?`,
+    choices: [String.raw`\(\frac14\)`, String.raw`\(\frac7{15}\)`, String.raw`\(\frac8{15}\)`, String.raw`\(\frac34\)`, "NOTA"], answer: "D",
+    solution: String.raw`Write all three arguments as powers of \(2\). Then \(\ln16=4\ln2\), \(\ln128=7\ln2\) and \(\ln256=8\ln2\). The fraction of the way traveled is the change from the starting value divided by the entire interval length. This gives \(\frac{7\ln2-4\ln2}{8\ln2-4\ln2}=\frac{3\ln2}{4\ln2}=\frac34\).`,
+  },
+  {
+    id: 31369, number: 1369, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 21 },
+    topic: "Logs and Exponents", difficulty: 2, methods: [],
+    question: String.raw`If \(x\) is a real number such that \(3^{(3^x)}=2\), then what is the value of \(3^{(3^{x+2})}\)?`,
+    choices: [String.raw`\(18\)`, String.raw`\(512\)`, String.raw`\(1{,}458\)`, String.raw`\(39{,}366\)`, "NOTA"], answer: "B",
+    solution: String.raw`The inner exponent changes from \(x\) to \(x+2\), so \(3^{x+2}=3^x\cdot3^2=9\cdot3^x\). Substitute into the outer power to obtain \(3^{(3^{x+2})}=3^{9\cdot3^x}=(3^{3^x})^9\). The given value now gives \(2^9=512\).`,
+  },
+  {
+    id: 31370, number: 1370, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 22 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Logarithms"],
+    question: String.raw`If \(x\) is a positive number other than \(1\) such that \(\log_x\frac{\sqrt[4]{2}}2+\log_x\frac{\sqrt[4]{2}}4=60\), then what is the value of \(\log_x\frac{\sqrt[4]{2}}2\)?`,
+    choices: [String.raw`\(18\)`, String.raw`\(20\)`, String.raw`\(40\)`, String.raw`\(42\)`, "NOTA"], answer: "A",
+    solution: String.raw`Write both arguments as powers of \(2\). The first is \(2^{1/4-1}=2^{-3/4}\) and the second is \(2^{1/4-2}=2^{-7/4}\). Thus the logarithms are \(-\frac34\log_x2\) and \(-\frac74\log_x2\).
+
+Their sum is \(-\frac{10}4\log_x2=60\), which gives \(\log_x2=-24\). The first logarithm is therefore \(-\frac34(-24)=18\).`,
+  },
+  {
+    id: 31371, number: 1371, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 23 },
+    topic: "Logs and Exponents", difficulty: 2, methods: ["Change of Base"],
+    question: String.raw`If \(x\) is a positive number such that \(\log_{\frac18}x+\log_{\frac1{32}}x=160\), then what is the value of \(\log_{\frac18}x\)?`,
+    choices: [String.raw`\(32\)`, String.raw`\(60\)`, String.raw`\(100\)`, String.raw`\(128\)`, "NOTA"], answer: "C",
+    solution: String.raw`Let \(u=\log_{1/8}x\). By change of base, \(\log_{1/32}x=u\frac{\ln(1/8)}{\ln(1/32)}\). Since \(1/8=2^{-3}\) and \(1/32=2^{-5}\), this ratio is \(\frac{-3\ln2}{-5\ln2}=\frac35\).
+
+The given sum becomes \(u+\frac35u=160\), so \(\frac85u=160\) and \(u=160\cdot\frac58=100\).`,
+  },
+  {
+    id: 31372, number: 1372, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 24 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Change of Base"],
+    question: String.raw`Let \(b\) represent a positive number other than \(1\), and let \(f\) represent a positive number that is less than \(1\). If the value of \(\log_{64}5\) is the fraction \(f\) of the way from the value of \(\log_{4{,}096}5\) to the value of \(\log_8 5\), then for what value of \(b\) is the value of \(\log_b5\) the fraction \((1-f)\) of the way from the value of \(\log_{4{,}096}5\) to the value of \(\log_8 5\)?`,
+    choices: [String.raw`\(4{,}040\)`, String.raw`\(1{,}024\)`, String.raw`\(512\)`, String.raw`\(16\)`, "NOTA"], answer: "D",
+    solution: String.raw`Divide every value by \(L=\log_{4096}5\). This preserves the fractions of the way along the interval. By change of base, \(\log_a5/L=\log_a4096\). The scaled start is \(1\), the end is \(\log_8 4096=4\) and the given point is \(\log_{64}4096=2\).
+
+Hence \(f=(2-1)/(4-1)=1/3\). The target is \(1-f=2/3\) of the way along, giving \(\log_b4096=1+\frac23(4-1)=3\). Thus \(b^3=4096\) and \(b=16\).`,
+  },
+  {
+    id: 31373, number: 1373, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 25 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Logarithms"],
+    question: String.raw`If \(x\) is a real number greater than \(1\) such that \(\log[\log(x\sqrt x)]=27\), then which number or numerical expression equals the value of \(\log[\log(x^2\sqrt x)]\)? Here \(\log\) means the base \(10\) logarithm.`,
+    choices: [String.raw`\(28-\log6\)`, String.raw`\(27+\log2\)`, String.raw`\(45\)`, String.raw`\(243\)`, "NOTA"], answer: "A",
+    solution: String.raw`Use \(x\sqrt x=x^{3/2}\) and \(x^2\sqrt x=x^{5/2}\). The inner logs are \(\frac32\log x\) and \(\frac52\log x\), so the second is \(\frac53\) times the first. Both are positive because \(x>1\).
+
+Taking an outer logarithm turns that factor into an added term. The desired value is \(27+\log(5/3)\). Since \(5/3=10/6\), this equals \(27+\log10-\log6=28-\log6\).`,
+  },
+  {
+    id: 31374, number: 1374, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 26 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Substitution"],
+    question: String.raw`If \(x\) is a real number such that \(4^x+4^{-x}=\frac{49}{16}\), then what is the value of \(8^x+8^{-x}\)?`,
+    choices: [String.raw`\(\frac{297}{64}\)`, String.raw`\(\frac{343}{64}\)`, String.raw`\(\frac{49}8\)`, String.raw`\(\frac{2{,}401}{256}\)`, "NOTA"], answer: "A",
+    solution: String.raw`Set \(a=2^x\) and \(b=2^{-x}\), so \(ab=1\). Then \((a+b)^2=a^2+b^2+2ab=\frac{49}{16}+2=\frac{81}{16}\). Both terms are positive, so \(a+b=9/4\).
+
+The target is \(a^3+b^3\). Expanding \((a+b)^3\) and subtracting the cross terms gives \((a+b)^3-3ab(a+b)=(9/4)^3-3(9/4)=\frac{729-432}{64}=\frac{297}{64}\).`,
+  },
+  {
+    id: 31375, number: 1375, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 27 },
+    topic: "Logs and Exponents", difficulty: 3, methods: [],
+    question: String.raw`Today, the initial amounts (in grams) of radioactive substances A and B are positive and equal. The amounts of these substances will decay exponentially with time, at rates that may or may not be equal. One year from today, the total remaining amount of these two substances together will be \(40\%\) of the total initial amount of them. Two years from today, the total remaining amount will be \(20\%\) of the total initial amount. Three years from today, the total remaining amount will be what percentage of the total initial amount?`,
+    choices: [String.raw`\(6.4\%\)`, String.raw`\(8\%\)`, String.raw`\(10\%\)`, String.raw`\(11.2\%\)`, "NOTA"], answer: "D",
+    solution: String.raw`Let \(a\) and \(b\) be the fractions of A and B left after each year. Because the initial amounts are equal, the combined fraction left after \(n\) years is \((a^n+b^n)/2\). The first two years give \(a+b=2(0.4)=0.8\) and \(a^2+b^2=2(0.2)=0.4\).
+
+Now \(2ab=(a+b)^2-(a^2+b^2)=0.64-0.4=0.24\), so \(ab=0.12\). After three years the fraction is \(\frac{(a+b)^3-3ab(a+b)}2=\frac{0.8^3-3(0.12)(0.8)}2=0.112\), or \(11.2\%\).`,
+  },
+  {
+    id: 31376, number: 1376, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 28 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Change of Base"],
+    question: String.raw`If \(r\) and \(s\) are positive numbers other than \(1\), such that the value of \(\log_r s\) is halfway between the values of \(\log_{4{,}096}s\) and \(\log_{64}s\), then what is the value of \(r\)?`,
+    choices: [String.raw`\(256\)`, String.raw`\(512\)`, String.raw`\(2{,}080\)`, "cannot be determined", "NOTA"], answer: "A",
+    solution: String.raw`The midpoint condition says \(\log_r s=\frac12(\log_{4096}s+\log_{64}s)\). Divide both sides by \(\log_{4096}s\), which is nonzero since \(s\ne1\). Change of base simplifies the resulting ratios to \(\log_r4096=\frac12(1+\log_{64}4096)\).
+
+Since \(64^2=4096\), this is \((1+2)/2=3/2\). Therefore \(r^{3/2}=4096\) and \(r=4096^{2/3}=16^2=256\).`,
+  },
+  {
+    id: 31377, number: 1377, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 29 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Change of Base"],
+    question: String.raw`If \(b\) is a positive number other than \(1\) such that \(\log_b7+\log_8 7=\log_2 7+\log_{16}7\), then what is the value of \(b\)?`,
+    choices: [String.raw`\(10\)`, String.raw`\(4\)`, String.raw`\(2\sqrt[3]{2}\)`, String.raw`\(2\sqrt[11]{2}\)`, "NOTA"], answer: "D",
+    solution: String.raw`Divide by the nonzero value \(\log_{16}7\). Using \(\log_a7/\log_{16}7=\log_a16\), the equation becomes \(\log_b16+\log_8 16=\log_2 16+1\).
+
+Since \(16=2^4\) and \(8=2^3\), we obtain \(\log_b16=4+1-4/3=11/3\). Then \(b^{11/3}=16\) and \(b=16^{3/11}=2^{12/11}=2\sqrt[11]2\).`,
+  },
+  {
+    id: 31378, number: 1378, division: "Theta",
+    source: { competition: "2025 FAMAT State Convention", event: "Theta Logs & Exponents", questionNumber: 30 },
+    topic: "Logs and Exponents", difficulty: 3, methods: ["Change of Base"],
+    question: String.raw`If \(x\) is a real number greater than \(1\) such that \(\log_4(\log_2x)+\log_2(\log_4x)=14\), then what is the value of \(\log_4(\log_2x)\)?`,
+    choices: [String.raw`\(\frac{14}3\)`, String.raw`\(5\)`, String.raw`\(7\)`, String.raw`\(\frac{15}2\)`, "NOTA"], answer: "B",
+    solution: String.raw`Let \(u=\log_4(\log_2 x)\). By change of base, \(\log_4x=(\log_2x)/2\). The second term becomes \(\log_2((\log_2x)/2)=\log_2(\log_2x)-1\).
+
+Since \(\log_2 y=2\log_4 y\) for positive \(y\), this equals \(2u-1\). Thus the original equation is \(u+2u-1=14\), giving \(3u=15\) and \(u=5\).`,
+  },
 ];

@@ -16,7 +16,7 @@ const keys = new Map([
   ["2024 FAMAT State Convention", "DBCEDCDDCDDEADCACEDACCAABCCCAB"],
   ["2025 FAMAT State Convention", "BBCCBCDBECCDBCAAAACCDCCBDBEDCA"],
 ]);
-const papers = alphaQuestions.filter(q => keys.has(q.source?.competition));
+const papers = alphaQuestions.filter(q => keys.has(q.source?.competition) && q.source.event.endsWith("Individual"));
 const get = (name, n) => papers.find(q => q.source.competition === name && q.source.questionNumber === n);
 const king = n => get("2024 February King Statewide", n);
 const invitational = n => get("2024 January Invitational", n);

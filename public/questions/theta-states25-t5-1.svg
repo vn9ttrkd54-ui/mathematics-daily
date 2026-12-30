@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="223" height="210" viewBox="0 0 223 210">
+<title>R, S and T lie on a circle. The inscribed angle RST intercepts minor arc RT.</title>
+<rect width="223" height="210" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="114" cy="111" r="87" fill="white" stroke="#172c43" stroke-width="1.8"/>
+<path d="M114.000 24.000A87 87 0 0 1 189.344 154.500" fill="none" stroke="#1865aa" stroke-width="2.8"/>
+<path d="M114 24L27 111L189.344 154.5" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="114" cy="24" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="27" cy="111" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="189.344" cy="154.5" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="13" y="116" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="114" y="16" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="203" y="165" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+</g>
+</svg>

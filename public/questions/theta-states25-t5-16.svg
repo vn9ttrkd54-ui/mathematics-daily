@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="190" viewBox="0 0 312 190">
+<title>Right triangle SPN has right angle S. TA drops from side PS to hypotenuse PN, perpendicular at A. PT measures 5, PA measures 4 and AN measures 8.</title>
+<rect width="312" height="190" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M23 158L191.96 31.28L287 158Z M111 92V158" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M183.96 37.28l6 8l8 -6M111 147h11v11" fill="none" stroke="#1865aa" stroke-width="1.5"/>
+<text x="12" y="175" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="191" y="21" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="298" y="175" font-size="16" text-anchor="middle" fill="#172c43">N</text>
+<text x="111" y="179" font-size="16" text-anchor="middle" fill="#172c43">A</text>
+<text x="106" y="81" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="58" y="116" font-size="16" text-anchor="middle" fill="#172c43">5</text>
+<text x="67" y="179" font-size="16" text-anchor="middle" fill="#172c43">4</text>
+<text x="199" y="179" font-size="16" text-anchor="middle" fill="#172c43">8</text>
+</g>
+</svg>

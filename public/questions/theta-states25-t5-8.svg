@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="298" height="218" viewBox="0 0 298 218">
+<title>A cone pointing down has height 12 ft and top radius 8 ft. Water fills the narrower cone at the bottom.</title>
+<rect width="298" height="218" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M87 78H255L171 204Z" fill="#dfedfb" stroke="none" stroke-width="1.8"/>
+<path d="M59 36L171 204L283 36" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<ellipse cx="171" cy="36" rx="112" ry="15" stroke="#172c43" fill="white" stroke-width="1.7"/>
+<ellipse cx="171" cy="78" rx="84" ry="11" stroke="#1865aa" fill="#aacdf3" stroke-width="1.7"/>
+<path d="M171 36H283" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<circle cx="171" cy="36" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<path d="M224 18V32" fill="none" stroke="#1865aa" stroke-width="1"/>
+<path d="M44 36L44 204" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<path d="M40.0 36.0l8.0 -0.0" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<path d="M40.0 204.0l8.0 -0.0" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<text x="19" y="124" font-size="15" text-anchor="middle" fill="#172c43">12 ft</text>
+<text x="224" y="15" font-size="15" text-anchor="middle" fill="#1865aa">8 ft</text>
+</g>
+</svg>

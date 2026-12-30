@@ -1,22 +1,22 @@
 {
-  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot. The repaired 2026 Calculus Individual question 26 is appended to Mu to preserve existing numbering.",
+  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot. The repaired 2026 Calculus Individual question 26 is appended to Mu to preserve existing numbering. The repaired 2025 Calculus Individual question 17 is appended to Mu to preserve existing numbering.",
   "publicCatalog": {
     "Mu": {
-      "questions": 1039,
-      "credited": 1039,
+      "questions": 1219,
+      "credited": 1219,
       "missing": []
     },
     "Alpha": {
-      "questions": 1227,
-      "credited": 1227,
+      "questions": 1407,
+      "credited": 1407,
       "missing": []
     },
     "Theta": {
-      "questions": 1197,
-      "credited": 1197,
+      "questions": 1377,
+      "credited": 1377,
       "missing": []
     },
-    "total": 3463,
+    "total": 4003,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -49,6 +49,14 @@
       "event": "Calculus Individual",
       "questionNumber": 26,
       "reviewNotes": "Restored withdrawn Calculus Individual 26 for practice. The supplied solution uses 3.5 hours. Specified hours after 6 A.M. and iguanas per hour, and clarified when to take the ceiling."
+    },
+    {
+      "id": 11163,
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "event": "Calculus Individual",
+      "questionNumber": 17,
+      "reviewNotes": "Restored Calculus Individual 17 for practice. The printed inflow mixes meters per minute with feet and seconds. Specified 4π cubic feet per second to match the dimensions and time unit in the requested rate and the official calculation."
     }
   ],
   "subsequentImports": [
@@ -1050,6 +1058,267 @@
         "theta-states26-t6-19-solution.svg",
         "theta-states26-t6-29-solution.svg"
       ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Calculus Applications, test pp. 1–6 and accompanying Applications Solutions pp. 1–16. All 30 questions retained in original order. No author listed. Checked the accepted disputes workbook, Round 1 Topic Tests. Restored common setups for 3–4 and 9–10 and redrew the original figures for 12 and 18. #1 Checked the endpoint against the local minimum. #2 Corrected \"managaer\" and wrote currency in words. #5 Specified b+β>0 for convergence. #7 Restored lim h→0 in the partial derivative definition. #8 Corrected \"procotols\". #9–10 Justified the asymptotics, including 1 as neither prime nor composite. #11 Positive ε is required for a minimum, since negative ε makes the potential unbounded below. #12 Restored \"are\". #13 Used [A]₀ consistently. #15 Used k_B throughout. #17 Stated uniform density for the centroid. #19 Stated the cooling model explicitly. #21 Retained the printed h and applied the official B to E correction. The limit is zero. The worked key used h³ instead. #25 Corrected the sign in the worked substitution of x=−15/4. #27 Corrected density to resistivity and ρ to ρ₀ in choices, matching the problem's scale parameter. #28 Stated v_i>0 so velocity integrates to distance. #29 Thrown out for inconsistent lowercase k_b. Restored k_B in the options and specified the term proportional to T because option D is asymptotically equivalent to C. Used spectral energy density for the displayed formula and k_B consistently. #30 Used ψ_n consistently.",
+      "event": "Calculus Applications",
+      "first": 11164,
+      "last": 11193,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-states25-m1-12.svg",
+        "mu-states25-m1-18.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Calculus Area & Volume, test pp. 1–5 and accompanying Solutions pp. 1–6. No author listed. All 30 questions retained in order, answer letters unchanged. No source diagrams or tables. Repeated the provided setups for 16–17, 23–24 and 26–27. #4 Corrected the solution derivative to π(12−3r²). #5 Made regularity explicit and corrected \"height of the cone\" to \"height of the drink\" in the pyramid. #12 Explained the continuous extension at the endpoints. #15 Specified the coordinate axes completing the first-quadrant region. #16 Required C>0 to fix the sign convention for inverse tangent. #18 Identified the central quadrilateral among the regions formed by the segments. #25 Corrected the upper limit on x to x<∞. #30 Specified uniform sampling and retained both the centroid and double-integral solutions.",
+      "event": "Calculus Area & Volume",
+      "first": 11194,
+      "last": 11223,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, BC Calculus (Calculus BC), test pp. 1–5 and accompanying BC Calculus Solutions pp. 1–10. No author listed. All 30 retained in order, practice answers match the original key. No source illustrations. Included shared material for 8–10, 17–18 and 27–28. The curvature formula applies to 27–28 only. Test page 5 says \"next 3\" but 29 is independent. #6 Clarified that the filled disk is rotated, and justified the volume when the axis crosses it. #12 Preserved coefficient 5 from the test, correcting the solution's 200. #13 Specified a single surface tracing in the upper half-plane to avoid a negative or multiply counted area. #15 Checked monotonicity for the actual alternating series. #18 Replaced an invalid product-rule argument for |z|² by two paths at z=1. #20 Verified convergence of the nested expression. #22 Justified why the given distance limit leads to steady circular motion. #23–24 Corrected the spelling of Yusuf and the doubled verb in 24. #26 Stated independent uniform directions. #28 Thrown out in the accepted disputes workbook, Round 2 Topic Tests, since two tangent circles are possible. Specified the circle of curvature with center above the tangency point for practice answer B. #29 Corrected f''(1) to −1 and gave an integral bound justifying the asymptotic approximation.",
+      "event": "Calculus BC",
+      "first": 11224,
+      "last": 11253,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "Corrected 3 (average 2/3), 6 (integral 1), 8 (irrational result), 20 (the reciprocal substitution yields π/2), and 27 (lower limit maps to 16). In 19 incorporated the rational-coefficient erratum, restored the missing factor 1/2 and specified the radical form. In 26 justified the positive branch and endpoint limit. Preserved the attribution to Tom Wu in 30.",
+      "event": "Calculus Integration",
+      "first": 11254,
+      "last": 11283,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Calculus Limits & Derivatives, test pp. 1–6 and accompanying Calculus Limits and Derivatives solutions pp. 1–17 (template header \"202X\"). No author listed. Retained 29 questions. Original 17 repeats the limit in January Regional 2024 Calculus Individual 23 (Mu 434, ID 10557), with different choices. Its value is −e/2. Restored applicable definitions in 1–10 and 23–27. No source figures. #11 Specified coaxial inscription and total surface area. #14 Restricted x to the differentiable part of the convergent real tower (x<−1). #19 Repaired the solution factor to 1+(x−h)². #20 Thrown out for poor wording per the accepted disputes workbook, Round 2 Topic Tests. Clarified 10 km is the along-bank offset, as in the solution, and minimized travel time. #22 Replaced the incorrect exact binomial equality by a mean-value bound, justifying termwise limits. #23 Corrected the sign of the linear term in the solution. #24 Corrected the solution's second partial-fraction denominator. #25 Interpreted the repeated derivative as a fixed-point relation, specified the positive branch for 0<x<π/2 with continuous extension to y(0)=0. Without this, either sign is possible and no finite derivative at 0 exists. #26 Replaced n inside the summand by the summation index i, preserving the solution's zeroth term. As printed, every large partial sum would be zero. #27 Substantive practice reconstruction. The solution takes a first derivative, keeps only one e^x, and uses a factor 1+1/n that should be 1+x/n. Used D^(1), normalized the n+1 factors by e^(−nx), and stated x>0. The result now agrees with the intended e^(2x) and choice C, with the correction disclosed in the worked solution. #28 Fixed the derivative symmetry in the explanation. #29 Excluded b=π/4 because the spirals then coincide and form no acute angle. #30 Preserved E as NOTA from the test rather than the solution sheet's replacement interval. Checked the sign of the determinant and endpoints. All practice answers agree with the boxed choices after repairs.",
+      "event": "Calculus Limits & Derivatives",
+      "first": 11284,
+      "last": 11312,
+      "retainedOriginals": "1-16,18-30",
+      "excludedOriginals": [
+        17
+      ],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Calculus Sequences and Series, test pp. 1–5 and accompanying solutions pp. 1–8. No author listed. All 30 questions retained in order. No source illustrations. Included shared definitions in 26–28 and made 5 and 24 self-contained. Accepted disputes workbook, Round 1 Topic Tests. #5 The original was scored A or E. Asked for the best among the four listed pairs for the smallest positive root by absolute error and proved A with error bounds. #14 Thrown out for the ambiguity of \"simple\". Removed that remark and specified first-order equivalence by ratio, giving D. Official errata. #7 Starts at n=1. #18 Explicitly uses the alternating series error bound (9 terms). #3 Corrected even terms to 1/k for n=2k. #10 Corrected lower bound to 1. #17 Applied the integral test to 1/(x+1). #18 Distinguished an error bound from exact error. #20 Used the correct 2N+1=4051 factor and omitted unrelated stray work. #21 Identified g as gravitational acceleration and expanded the reciprocal square root consistently. #23–24 Grouped each summand and defined total error through individual subintervals. #25 Distinguished a vanishing additive error from relative asymptotics. #26–28 Corrected \"polynomial\" to \"power series\". #28 Stated the zeroth-power convention.",
+      "event": "Calculus Sequences & Series",
+      "first": 11313,
+      "last": 11342,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Alpha Analytic Geometry, test and solutions. No individual author named. All 30 questions and four substantive choices per question retained. No source diagrams. 9. Marked AB as a segment as required by the bounded maximum and corrected the singular subject. 12. Specified nonzero points for conversion. Dividing by r squared in the printed solution loses the isolated origin. D describes the remaining locus. 18. The two signs of the ordinate give the same intercept. Used the stated tangent equation directly. 21. The official solution uses 10 for the difference of distances to the foci. This should be 6. Checked both intersections, midpoint and tangency positions. The absolute difference is still 1 (A). 22. Restored the absolute value in the distance formula. 26. Corrected A to E. Solving the tangent equation gives DX=(4+2√10)/3 as in the published solution. The required sum is 19, absent from A–D. 28. Used PF1 as the final term in the chord decomposition instead of PF2 in the printed intermediate step. 29. Corrected the inconsistent segment labels by computing both distances directly from the focus and directrix. 30. Included the factor k+6 and proved uniqueness of the positive root before taking the next integer. Accepted disputes, Round 1 Topic Tests row 7 confirms the key change on 26.",
+      "event": "Alpha Analytic Geometry",
+      "first": 21291,
+      "last": 21320,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Alpha Applications, test and solutions. No individual author named. All 30 multiple-choice questions retained. No diagrams in either source. 1. A to E. The cube’s space diagonal is 3√3. The published argument uses a face diagonal and its printed answer letter also differs from its calculation. 2. Counted the first payment as day 1. Fixed the strict threshold from 10,000 to 10,001. 4. Used x consistently for the variable. 5. D to B. Preserved 20% as far and a complete return to the starting point, with a symmetric first trip explicitly stated. The printed solution uses 80% and half the arc of that trip. 7. Used “smaller” in place of “acute” because 113 degrees is obtuse. 8, 11. Made annual compounding at the expected rate, minutes and one cut per piece explicit. 12. C to E. The squared angle bisector is 105/4, so its length is √105/2 rather than √105/4. 14. D to A. The cone unfolds into a sector of angle 6π/5, not a semicircle. The requested radius is 5. The printed solution confuses area with arc length. 16. Filled in the missing letter C from the simplified expression. 20. B to E. The cosine is 7/8. Use the inverse cosine for the angle before computing time. 23. Changed counterclockwise to clockwise to match the specified positive intercept and the published preimage (4,16). An acute counterclockwise rotation gives a negative intercept. 26. Specified nonnegative angles and asked for the greatest lower bound. The limiting radius 5/2 is never attained on this branch and negative angles admit an unbounded branch. 27. Used the actual similar right triangles in the altitude calculation. 28. Specified circumference points and interior crossings because all cuts incident to a chosen point share that endpoint. 29. B to E. Clarified strict arithmetic progression as a nonzero difference, retaining both directions. The printed solution counts only descending digits and its displayed addends are also inconsistent. There are 100 decreasing and 77 increasing numbers. Accepted disputes, Round 2 Topic Tests rows 3–10 confirm key changes on 1, 5, 12 and give the reasons for throwing out 4, 7, 14, 23 and 29. The revisions above repair all five. The additional key correction on 20 follows from the chord equation independently of those disputes.",
+      "event": "Alpha Applications",
+      "first": 21321,
+      "last": 21350,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT 2025 State Convention, Alpha Complex Numbers test and solutions. No individual author or source diagrams. All 30 retained. 6. Corrected the first center to (-6,0). 8. Corrected the squared modulus of 4+5i to 41 and checked all decompositions. 11. The imaginary coordinate is ±4, not the real coordinate. 13–14. Repeated the shared rules and player moves for standalone use. 18. A to E. After rotating the sum by 15 degrees all four terms have negative real part. The rotated sum has argument 180 degrees, giving 165 degrees for the original, not −15 degrees. 21. Specified principal values for complex powers and root indices. 26. Supplied the missing “=0” in the polynomial equation. 28–30. Repeated the shared generating-functions introduction. Made references in the hints to other problems standalone. 30. Printed inspiration credit in the solutions: 3Blue1Brown, https://www.youtube.com/watch?v=bOXCLR3Wric Accepted disputes, Round 2 Topic Tests row 11 threw out 26 for asking to solve an expression. Specifying equality to zero repairs the prompt. The separate correction on 18 follows from checking the sign of the real part.",
+      "event": "Alpha Complex Numbers",
+      "first": 21351,
+      "last": 21380,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Alpha Equations & Inequalities test and solutions. No individual author or source diagrams. All 30 multiple-choice questions retained. 4. C to A. The apparent second solution π makes 1+cos(x) zero and must be excluded. 7. B to A. Corrected the difference of sines to 2cos(2x)sin(x), so the quotient is tan(x). 11. Clarified real n and justified that the roots form a finite opposite pair. 15–18. Repeated shared quartic. For 17 specified nonzero alpha to prevent division by zero, and corrected the repeated denominator in the printed solution. 19–20. Checked all small integers and proved no later solutions. 21. Made the paper’s base-10 convention explicit. Corrected the solution’s “power of n” to power of ten. 22. The quartic after moving 2 to the left has constant 88, not 90. The second quotient is n²−7n+11. 23. Corrected the cos(4θ) expansion, leaving the requested coefficient sum unchanged. 25–27. Repeated shared setup and retained the defining formula. Called it a function because the printed “circular copula” fails the copula boundary condition C(1,1)=1. Corrected the cosine arguments in 26. 30. Gave exact bounds to exclude every candidate. Accepted disputes, Round 1 Topic Tests rows 3–4 confirm the key changes on 4 and 7.",
+      "event": "Alpha Equations & Inequalities",
+      "first": 21381,
+      "last": 21410,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "Corrected 6 to select the larger root rather than sum them, restored the missing radical in 10 to match the rotation, and specified entrywise operations in 20. Reconciled 25 with the worked closure counterexample (E) and corrected 28 to B. In 27 used the signs printed on the question. Required necessity and sufficiency in 29 to remove the second true choice, and excluded the zero vector in 30. Included the shared matrix group and span definitions. The printed version of 10 led to E in the dispute sheet. This practice edition repairs the rotation, so D is valid. For 28 the dispute sheet says C, but w=u+v is a counterexample. Independence requires the coefficient of u to be nonzero, which is B.",
+      "event": "Alpha Matrices & Vectors",
+      "first": 21411,
+      "last": 21440,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Alpha Trigonometry test and answers/solutions. No individual author named. All 30 retained. Final dispute rulings applied as detailed below. 8. Used the angle bisector theorem to justify the side ratio. 9. Specified the altitude to the hypotenuse and square-free radicand. 10. Clarified that statement III claims both limits equal 1. 11. Specified the positive a in the first quadrant to distinguish the two algebraic roots and verified no listed identity works. 13. Corrected an intermediate simplification from tangent to tangent squared. 14. Used the actual included angle 105 degrees, whose sine equals that of 75 degrees. 16. Checked both halves of the interval and all undefined entries. 17. Applied official erratum asking for t rather than x. 20. D to A per the final accepted dispute (Round 1 Topic Tests, row 5). The original solution’s minor-arc construction actually yields D. Assigned A to the major arc, where the two central angles are 150 degrees, and specified the simple concave quadrilateral order B,A,C,D so the area is unambiguously 36−18√3. 22. Proved the lower bound, unboundedness and attainment of the full range. 23. Repaired the thrown-out item (Round 1 Topic Tests, row 6) by specifying integer n in the prompt. C gives the full solution. 26. Applied official erratum A=a=alpha and B=b=beta. 27. Stated the radian convention. 28. Applied official erratum referencing the figure, with the second and fourth annular regions explicitly identified. Redrew the intended regions from the erratum. 29. Identified the circle area as denominator and c as the central angle to prevent alternate sine representations. 30. Applied official erratum specifying degrees for every choice.",
+      "event": "Alpha Trigonometry",
+      "first": 21441,
+      "last": 21470,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-states25-a6-28.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Theta Applications, 2025 TAPPS States (Test).pdf and 2025 TAPPS States (Sol).pdf. No byline printed. No source figures. #4 specified the full range and noncircular ellipses. Arbitrary integer bounds are not unique. #5 clarified key chain rotation and reflection equivalence. #6–8 repeated the shared polynomial setup. #8 corrected the shifted polynomial's x² coefficient from +14 to −14. #9 repaired transposed words “which hope you”. #10 made multiplicity explicit. #12 D → E. The printed 9y−4x=xy gives 9u−4v=1, which the source solution's u=3, v=7 fails. Correct u=27/7 and v=59/7 yield a+b=1642. #17 supplied missing “have”. #18 restored given logarithm approximations. #19 made the quadratic denominator rule explicit. #22 restricted k to real or purely imaginary values as in the solution. The unqualified complex locus is an entire circle, so the sum otherwise does not exist. #23 corrected missing T in “The” and clarified the equation bounds the region. #25 made the winning condition sufficient as well as necessary. #26 fixed roots 0 and 2 (source says 1 and 2), corrected signs and proved the upper bound. #28 C → E. The printed solution's 72+50 is 122, not 112. Both routes give the same minimum. #29 supplied a missing proof that no n>1012 works. The dispute sheet also selects E for 12 but sums the reciprocal numerators. The requested quantity is the reduced numerator plus denominator of xy.",
+      "event": "Theta Applications",
+      "first": 31199,
+      "last": 31228,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "Clarified the aligned edges of 2 and the integer form in 7. Used midpoints instead of the incorrect similarity claim in 5. Corrected missing factors and signs in 12 and 23, the shaded-area arithmetic in 17 and the seam count in 21. Retained the prescribed approximation in 15 and all 30 keyed answers. Redrew the geometric figures.",
+      "event": "Theta CPAV",
+      "first": 31229,
+      "last": 31258,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states25-t2-10-solution.svg",
+        "theta-states25-t2-10.svg",
+        "theta-states25-t2-11.svg",
+        "theta-states25-t2-12.svg",
+        "theta-states25-t2-17.svg",
+        "theta-states25-t2-18-solution.svg",
+        "theta-states25-t2-18.svg",
+        "theta-states25-t2-19.svg",
+        "theta-states25-t2-2.svg",
+        "theta-states25-t2-20.svg",
+        "theta-states25-t2-21-solution.svg",
+        "theta-states25-t2-21.svg",
+        "theta-states25-t2-24-solution.svg",
+        "theta-states25-t2-24.svg",
+        "theta-states25-t2-25.svg",
+        "theta-states25-t2-26.svg",
+        "theta-states25-t2-27.svg",
+        "theta-states25-t2-29-solution.svg",
+        "theta-states25-t2-29.svg",
+        "theta-states25-t2-5.svg",
+        "theta-states25-t2-7.svg",
+        "theta-states25-t2-8.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "2025 FAMAT State Convention, Theta Equations and Inequalities, 2025 Theta E&I (Test).pdf and 2025 Theta E&I (Solutions).pdf. No byline printed or source figures. #1 and #29 supplied missing “=0”. #29 counts distinct theorem candidates. #2 B → D. Specified lowest terms. Correct overlap window is s−20 ≤ t ≤ s+30 in minutes. Worked answer 119 is D. #3 B → E. Original AM–GM bounded the average, not the sum, and equality in its six terms is impossible. The attained minimum is 3∛72. #5 D → A. The source’s √5/2 corresponds to A. Repeated Euler's relation for #5 and #6, with r fixed for #6. #7 restored x³ as leading term from the worked equation (two consecutive x² terms printed) and specified n real. As printed with x² the values would be 26 and 14, sum 40 (E). The solution's cubic gives 30 and 2 (A). #10 changed n>1 to n≥0 as required to determine the sequence from the two initial terms. #11 corrected sign in the solution quadratic to +40. #12 A → C. The monic cubic has product 1. #14 reconciled s and r subscripts. #15 provided the missing inequality proof. #17 justified convergence. #18 C → B. The solution’s [−2,1] corresponds to B. #19 specified rectangular shape and three fenced sides as in the solution. #22 specified coefficient so the answer is numerical. #24 D → A. The solution’s closed intervals correspond to A. #28 C → B. The solution’s 15π corresponds to B.",
+      "event": "Theta Equations & Inequalities",
+      "first": 31259,
+      "last": 31288,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Theta Functions, 2025 States Theta Functions.pdf and 2025 States Theta Functions Solutions.pdf. No byline printed or source figures. #8 C → D. The test prints 4^(x+2), so the term is 16/a, giving an attained minimum of 8√5. #11 included f and g from #10. #12 corrected the source explanation's slope condition. #15–17 repeated shared conditions and added continuity, needed to justify the intended standard exponential, logarithmic and linear solutions and exclude discontinuous additive alternatives. #17 verifies 3 directly. #20 corrected undefined b(x) to t(x). #21 stated nonzero domain to match the reciprocal. #24 clarified solution evaluates f(10)−g(10). #25 justified convergence. #26 and #29 fixed algebraic misprints in the worked steps. #28 made zero coefficients explicit as intended by the source solution. #30 C → E. E(2)=(4+1/4)/2=17/8.",
+      "event": "Theta Functions",
+      "first": 31289,
+      "last": 31318,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "Geometry Topic Test, 2025 FAMAT State Convention, Geo States 2025 Test - NFF.pdf and Geo States 2025 Ans and Sols - NFF.pdf. No full byline printed. #4 B → C. Worked value 20 matches C. #6 made the collinear ordering including U explicit and corrected the intermediate angle name. #7 corrected the intersection to the radius and chord. #13 applied official product erratum and specified positive coefficient and squarefree positive integral radicand, without which infinitely many rational representations give different products. #14 replaced the incompatible absolute lengths by their original ratio. At x=7.5 the other sides would be 25 and 37.5, whose difference exceeds √12+√27. Keeping PS:SR=√12:√27 preserves the angle-bisector problem and permits a valid triangle. #15 D → E. The printed two turns span two circumferences, so length is 2√61. The worked solution counts only one. #16 corrected “A and A” to T and A. #17 corrected the center-to-endpoint radius to 5. #19 D → B. The radius is 10, the center is (0,10), and the positive intersection is (0,20). #24–25 the square of area 100 has side RU. P lies two units along its top edge and is not a vertex. Repeated the shared setup for each question. #27 supplied proof no alternate wall is shorter. #29 applied both official parallel-line errata. Corrected SU to 10x−6 and kept the intended answer 12.",
+      "event": "Theta Geometry",
+      "first": 31319,
+      "last": 31348,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states25-t5-1.svg",
+        "theta-states25-t5-10-solution.svg",
+        "theta-states25-t5-12-solution.svg",
+        "theta-states25-t5-13.svg",
+        "theta-states25-t5-14.svg",
+        "theta-states25-t5-15-solution.svg",
+        "theta-states25-t5-15.svg",
+        "theta-states25-t5-16.svg",
+        "theta-states25-t5-17-solution.svg",
+        "theta-states25-t5-17.svg",
+        "theta-states25-t5-2.svg",
+        "theta-states25-t5-21-solution.svg",
+        "theta-states25-t5-21.svg",
+        "theta-states25-t5-22.svg",
+        "theta-states25-t5-23-solution.svg",
+        "theta-states25-t5-23.svg",
+        "theta-states25-t5-24.svg",
+        "theta-states25-t5-25.svg",
+        "theta-states25-t5-26.svg",
+        "theta-states25-t5-27-solution.svg",
+        "theta-states25-t5-27.svg",
+        "theta-states25-t5-28-solution.svg",
+        "theta-states25-t5-28.svg",
+        "theta-states25-t5-29.svg",
+        "theta-states25-t5-30.svg",
+        "theta-states25-t5-5.svg",
+        "theta-states25-t5-6-solution.svg",
+        "theta-states25-t5-6.svg",
+        "theta-states25-t5-7-solution.svg",
+        "theta-states25-t5-7.svg",
+        "theta-states25-t5-8.svg",
+        "theta-states25-t5-9-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2025 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2025, Theta Logarithms & Exponents Test, States 2025 Theta Logs And Exponents Test IP.pdf and States 2025 Theta Logs And Exponents Solutions IP.pdf. No full byline printed or source figures. #9 and #25 include the base 10 convention from the test instructions where it affects the result. All answer letters agree with the printed key.",
+      "event": "Theta Logs & Exponents",
+      "first": 31349,
+      "last": 31378,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
     }
   ],
   "addedCredits": {

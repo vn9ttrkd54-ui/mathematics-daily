@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="303" height="235" viewBox="0 0 303 235">
+<title>Parallel lines GEM and TRY are crossed at E and R by a transversal extending through P below R.</title>
+<rect width="303" height="235" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M11 49L292 49" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M292 49l-8.0 3.0l0.0 -6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M11 49l8.0 -3.0l0.0 6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M11 151L292 151" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M292 151l-8.0 3.0l0.0 -6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M11 151l8.0 -3.0l0.0 6.0Z" fill="#172c43" stroke="#172c43" stroke-width="1"/>
+<path d="M124 223L161.73 9" fill="none" stroke="#1865aa" stroke-width="1.6"/>
+<path d="M161.73 9l1.5653891075000972 8.399378366410224l-5.9088652811327735 -1.0417826497997171Z" fill="#1865aa" stroke="#1865aa" stroke-width="1"/>
+<path d="M124 223l-1.5653891075000972 -8.399378366410224l5.9088652811327735 1.0417826497997171Z" fill="#1865aa" stroke="#1865aa" stroke-width="1"/>
+<circle cx="83" cy="49" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="154.68" cy="49" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="222" cy="49" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="67" cy="151" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="136.69" cy="151" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="210" cy="151" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129.46" cy="192" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="83" y="37" font-size="16" text-anchor="middle" fill="#172c43">G</text>
+<text x="140" y="36" font-size="16" text-anchor="middle" fill="#172c43">E</text>
+<text x="222" y="37" font-size="16" text-anchor="middle" fill="#172c43">M</text>
+<text x="67" y="140" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="123" y="140" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="210" y="140" font-size="16" text-anchor="middle" fill="#172c43">Y</text>
+<text x="115" y="198" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+</g>
+</svg>

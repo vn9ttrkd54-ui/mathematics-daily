@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="352" height="129" viewBox="0 0 352 129">
+<title>Cross section of the folded trough, with each side inclined at angle theta to the horizontal</title>
+<rect width="352" height="129" rx="6" fill="white"/>
+<path d="M9 94H118M234 94H343" stroke="#54677b" stroke-width="1.3" stroke-dasharray="1.5 3"/>
+<path d="M36 12L118 94H234L316 12" fill="none" stroke="#14253a" stroke-width="1.8"/>
+<g fill="#14253a" text-anchor="middle" font-size="19" font-family="Georgia,serif">
+<text x="39" y="60">20 cm</text><text x="176" y="118">20 cm</text><text x="313" y="60">20 cm</text>
+<text x="86" y="89" font-style="italic">θ</text><text x="266" y="89" font-style="italic">θ</text>
+</g>
+</svg>

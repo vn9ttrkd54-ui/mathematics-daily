@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="184" viewBox="0 0 318 184">
+<title>Two horizontal rectangles share a vertical edge, and a third spans their join on top. The two ledges have lengths d and x − d.</title>
+<rect width="318" height="184" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 92h140v60h-140Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M159 92h140v60h-140Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M79 32h140v60h-140Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<text x="149" y="23" font-size="16" text-anchor="middle" fill="#172c43">x</text>
+<text x="89" y="173" font-size="16" text-anchor="middle" fill="#172c43">x</text>
+<text x="229" y="173" font-size="16" text-anchor="middle" fill="#172c43">x</text>
+<text x="9" y="127" font-size="16" text-anchor="middle" fill="#172c43">y</text>
+<text x="309" y="127" font-size="16" text-anchor="middle" fill="#172c43">y</text>
+<text x="67" y="64" font-size="16" text-anchor="middle" fill="#172c43">y</text>
+<text x="231" y="64" font-size="16" text-anchor="middle" fill="#172c43">y</text>
+<text x="46" y="84" font-size="16" text-anchor="middle" fill="#172c43">d</text>
+<text x="258" y="84" font-size="16" text-anchor="middle" fill="#172c43">x − d</text>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="222" viewBox="0 0 256 222">
+<title>A cube with S in the center of its ceiling and F at the bottom of a vertical edge.</title>
+<rect width="256" height="222" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 69h139v139h-139Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M26 69L86 25H225L165 69Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M165 69L225 25V164L165 208Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="125.5" cy="47" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="225" cy="164" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="110" y="45" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="239" y="177" font-size="16" text-anchor="middle" fill="#172c43">F</text>
+</g>
+</svg>

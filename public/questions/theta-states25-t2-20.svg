@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="264" viewBox="0 0 196 264">
+<title>The line y = 30 − 3x and both positive coordinate axes enclose the shaded triangle R.</title>
+<rect width="196" height="264" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M65 43V223H125Z" fill="#aacdf3" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M16 223H172l-8 -5m8 5l-8 5M65 250V12l5 8m-5 -8l-5 8" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M55 13L135 253" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<text x="178" y="216" font-size="16" text-anchor="middle" fill="#172c43">x</text>
+<text x="83" y="20" font-size="16" text-anchor="middle" fill="#172c43">y</text>
+<text x="83" y="181" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+</g>
+</svg>

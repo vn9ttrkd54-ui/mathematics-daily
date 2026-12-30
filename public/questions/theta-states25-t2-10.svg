@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="160" viewBox="0 0 248 160">
+<title>Square RSTU of side 4 with RU centered on the diameter and S and T on the arc.</title>
+<rect width="248" height="160" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 128A112 112 0 0 1 236 128Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M73.91 27.82h100.18v100.18h-100.18Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<text x="66" y="146" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="64" y="27" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="184" y="27" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="181" y="146" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="124" y="149" font-size="16" text-anchor="middle" fill="#172c43">4</text>
+</g>
+</svg>

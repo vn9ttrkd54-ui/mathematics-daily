@@ -7,10 +7,11 @@ test("Integral Properties describes basic interval rules, not specialized integr
   // Elementary linearity, interval additivity/subtraction, reversed bounds, and equal limits qualify.
   // March 2022 #24 subtracts intervals with a common lower limit to isolate one period.
   // State Sequences & Series 2026 #8 adds two adjacent unit intervals after cancellation.
+  // State Area & Volume 2025 #6 and #14 split intervals using linearity and additivity.
   // An inverse-integral identity or a trigonometric integral trick does not.
   assert.deepEqual(
     muQuestions.filter(q=>q.methods.includes("Integral Properties")).map(q=>q.id),
-    [10183,10328,10333,10436,10481,10719,10774,10975,11140],
+    [10183,10328,10333,10436,10481,10719,10774,10975,11140,11199,11207],
   );
   assert.deepEqual(
     muNationalReferences.filter(q=>q.methods.includes("Integral Properties")).map(q=>q.id).sort((a,b)=>a-b),

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="234" viewBox="0 0 280 234">
+<title>A right pyramid has square base with corner P and apex Q.</title>
+<rect width="280" height="234" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 209L145 27L185 209Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M145 27L263 145L185 209Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M27 209L105 145H263M105 145L145 27" fill="none" stroke="#6686a1" stroke-width="1.35" stroke-dasharray="5 4"/>
+<circle cx="27" cy="209" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="145" cy="27" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="13" y="221" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="144" y="18" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+</g>
+</svg>

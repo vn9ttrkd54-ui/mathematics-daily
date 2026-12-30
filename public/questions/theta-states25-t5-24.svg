@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="313" height="353" viewBox="0 0 313 353">
+<title>Perpendicular chords PT and SU meet at R. The squares on RS, RT and RU have areas 16, 25 and 100. The square on PR is shaded.</title>
+<rect width="313" height="353" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 153h160v160h-160Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.6"/>
+<path d="M185 89h64v64h-64Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.6"/>
+<path d="M185 153h80v80h-80Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.6"/>
+<clipPath id="shade"><path d="M57 25H185V153H57Z"/></clipPath>
+<path d="M57 25H185V153H57Z" fill="#dfedfb" stroke="none" stroke-width="1.8"/>
+<g clip-path="url(#shade)">
+<path d="M-354 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-347 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-340 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-333 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-326 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-319 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-312 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-305 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-298 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-291 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-284 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-277 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-270 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-263 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-256 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-249 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-242 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-235 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-228 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-221 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-214 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-207 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-200 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-193 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-186 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-179 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-172 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-165 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-158 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-151 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-144 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-137 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-130 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-123 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-116 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-109 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-102 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-95 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-88 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-81 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-74 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-67 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-60 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-53 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-46 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-39 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-32 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-25 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-18 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-11 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M-4 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M3 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M10 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M17 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M24 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M31 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M38 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M45 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M52 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M59 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M66 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M73 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M80 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M87 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M94 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M101 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M108 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M115 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M122 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M129 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M136 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M143 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M150 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M157 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M164 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M171 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M178 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M185 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M192 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M199 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M206 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M213 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M220 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M227 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M234 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M241 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M248 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M255 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M262 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M269 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M276 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M283 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M290 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M297 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M304 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+<path d="M311 354l354 -354" fill="none" stroke="#aacdf3" stroke-width="1.4"/>
+</g>
+<path d="M57 25H185V153H57Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="161" cy="201" r="114.54256850621083" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<circle cx="57" cy="153" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="185" cy="89" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="185" cy="153" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="265" cy="153" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="185" cy="313" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="44" y="142" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="172" y="173" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="198" y="78" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="282" y="143" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="183" y="338" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="87" y="237" font-size="15" text-anchor="middle" fill="#172c43">Area</text>
+<text x="87" y="255" font-size="16" text-anchor="middle" fill="#172c43">100</text>
+<text x="211" y="126" font-size="14" text-anchor="middle" fill="#172c43">Area</text>
+<text x="211" y="143" font-size="15" text-anchor="middle" fill="#172c43">16</text>
+<text x="225" y="190" font-size="15" text-anchor="middle" fill="#172c43">Area</text>
+<text x="225" y="208" font-size="16" text-anchor="middle" fill="#172c43">25</text>
+</g>
+</svg>

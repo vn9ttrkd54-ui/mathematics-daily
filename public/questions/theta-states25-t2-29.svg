@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="265" height="237" viewBox="0 0 265 237">
+<title>Square PUNK with right side PU a chord and R the midpoint of NK. Diameter RS meets PU at T, with TS = 4.</title>
+<rect width="265" height="237" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="133" cy="120" r="100" fill="none" stroke="#172c43" stroke-width="1.5"/>
+<path d="M33 40h160v160h-160Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M33 120H233" fill="none" stroke="#1865aa" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="33" cy="120" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="193" cy="120" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="233" cy="120" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="21" y="125" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="21" y="36" font-size="16" text-anchor="middle" fill="#172c43">K</text>
+<text x="205" y="33" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="206" y="214" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="21" y="213" font-size="16" text-anchor="middle" fill="#172c43">N</text>
+<text x="180" y="138" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="246" y="125" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="214" y="112" font-size="16" text-anchor="middle" fill="#172c43">4</text>
+</g>
+</svg>

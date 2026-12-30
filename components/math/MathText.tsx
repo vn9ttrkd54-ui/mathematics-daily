@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-states26-a2-18|alpha-states26-a2-28|mu-states26-m1-15|mu-states26-m5-28|theta-states26-t4-1|theta-states26-t4-10|theta-states26-t4-13|theta-states26-t4-14|theta-states26-t4-15|theta-states26-t4-17|theta-states26-t4-19|theta-states26-t4-20|theta-states26-t4-22|theta-states26-t4-23|theta-states26-t4-24|theta-states26-t4-26|theta-states26-t4-7|theta-states26-t6-11|theta-states26-t6-12|theta-states26-t6-19|theta-states26-t6-29|alpha-2023-buchholz-29|alpha-2023-buchholz-6|alpha-2023-buchholz-9|alpha-2023-feb-11|alpha-2023-jan-1|alpha-2023-jan-14|alpha-2023-jan-21|alpha-2023-jan-22|alpha-2023-jan-24|alpha-2023-jan-26|alpha-2023-jan-5|alpha-2023-mar-16|alpha-2023-mar-26|alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:theta-states25-t2-10|theta-states25-t2-18|theta-states25-t2-21|theta-states25-t2-24|theta-states25-t2-29|theta-states25-t5-10|theta-states25-t5-12|theta-states25-t5-15|theta-states25-t5-17|theta-states25-t5-21|theta-states25-t5-23|theta-states25-t5-27|theta-states25-t5-28|theta-states25-t5-6|theta-states25-t5-7|theta-states25-t5-9|alpha-states26-a2-18|alpha-states26-a2-28|mu-states26-m1-15|mu-states26-m5-28|theta-states26-t4-1|theta-states26-t4-10|theta-states26-t4-13|theta-states26-t4-14|theta-states26-t4-15|theta-states26-t4-17|theta-states26-t4-19|theta-states26-t4-20|theta-states26-t4-22|theta-states26-t4-23|theta-states26-t4-24|theta-states26-t4-26|theta-states26-t4-7|theta-states26-t6-11|theta-states26-t6-12|theta-states26-t6-19|theta-states26-t6-29|alpha-2023-buchholz-29|alpha-2023-buchholz-6|alpha-2023-buchholz-9|alpha-2023-feb-11|alpha-2023-jan-1|alpha-2023-jan-14|alpha-2023-jan-21|alpha-2023-jan-22|alpha-2023-jan-24|alpha-2023-jan-26|alpha-2023-jan-5|alpha-2023-mar-16|alpha-2023-mar-26|alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:alpha-states26-a2-18]]": {
@@ -109,6 +109,86 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
     src: "/questions/theta-states26-t6-29-solution.svg",
     alt: "Region T is the closed diamond with vertices (±2n, 0) and (0, ±n). Region S extends outward from (±n, 0) in two wedges. Their overlap is the darker region by the left and right tips of the diamond.",
     width: 390, height: 260,
+  },
+  "[[solution-diagram:theta-states25-t2-10]]": {
+    src: "/questions/theta-states25-t2-10-solution.svg",
+    alt: "Square RSTU of side 4 with RU centered on the diameter and S and T on the arc. Radius CT is the hypotenuse of right triangle CUT.",
+    width: 248, height: 177,
+  },
+  "[[solution-diagram:theta-states25-t2-18]]": {
+    src: "/questions/theta-states25-t2-18-solution.svg",
+    alt: "Two concentric circles with the ring shaded. Chord RS touches the smaller circle. CD is perpendicular to RS and DS has length 4.",
+    width: 240, height: 212,
+  },
+  "[[solution-diagram:theta-states25-t2-21]]": {
+    src: "/questions/theta-states25-t2-21-solution.svg",
+    alt: "Two horizontal rectangles share a vertical edge, and a third spans their join on top. The two ledges have lengths d and x − d.",
+    width: 318, height: 184,
+  },
+  "[[solution-diagram:theta-states25-t2-24]]": {
+    src: "/questions/theta-states25-t2-24-solution.svg",
+    alt: "A leash is attached at P, the lower end of the left vertical wall of a regular octagon with sides of 60 feet. The main 225° sector and two additional 45° sectors are shaded.",
+    width: 322, height: 251,
+  },
+  "[[solution-diagram:theta-states25-t2-29]]": {
+    src: "/questions/theta-states25-t2-29-solution.svg",
+    alt: "Square PUNK with right side PU a chord and R the midpoint of NK. Diameter RS meets PU at T, with TS = 4. Radius CP completes right triangle CTP.",
+    width: 265, height: 237,
+  },
+  "[[solution-diagram:theta-states25-t5-10]]": {
+    src: "/questions/theta-states25-t5-10-solution.svg",
+    alt: "A number line marks 3 and 21 as triangle bounds and highlights the open interval from √63 to 15 for acute triangles.",
+    width: 340, height: 72,
+  },
+  "[[solution-diagram:theta-states25-t5-12]]": {
+    src: "/questions/theta-states25-t5-12-solution.svg",
+    alt: "Rhombus RSTU has side 12. Its diagonals intersect perpendicularly and split angle U into two 30 degree angles. The half-diagonals measure 6 and 6√3.",
+    width: 264, height: 192,
+  },
+  "[[solution-diagram:theta-states25-t5-15]]": {
+    src: "/questions/theta-states25-t5-15-solution.svg",
+    alt: "Two adjacent six-by-ten rectangles represent two turns. The stripe runs diagonally from the upper left to the lower right of the unfolded surface.",
+    width: 286, height: 245,
+  },
+  "[[solution-diagram:theta-states25-t5-17]]": {
+    src: "/questions/theta-states25-t5-17-solution.svg",
+    alt: "A circle with diameter QR split into QS of length 6 and SR of length 4. PS is perpendicular to QR, and QP is dashed. C is the midpoint of QR and radius CP has length 5.",
+    width: 264, height: 237,
+  },
+  "[[solution-diagram:theta-states25-t5-21]]": {
+    src: "/questions/theta-states25-t5-21-solution.svg",
+    alt: "A right circular cone is inscribed in a sphere with base diameter RS and vertex T below the base. In the cross section, the right triangle OMS has legs 10 − r and 4 and hypotenuse r.",
+    width: 260, height: 247,
+  },
+  "[[solution-diagram:theta-states25-t5-23]]": {
+    src: "/questions/theta-states25-t5-23-solution.svg",
+    alt: "A right pyramid has square base with corner P and apex Q. A right triangle has hypotenuse PQ of length 130, horizontal leg 50√2 and vertical height h.",
+    width: 280, height: 234,
+  },
+  "[[solution-diagram:theta-states25-t5-27]]": {
+    src: "/questions/theta-states25-t5-27-solution.svg",
+    alt: "The ceiling and one wall are unfolded into adjacent squares. The diagonal from S to F has horizontal run 3 + 6 and vertical rise 3.",
+    width: 281, height: 164,
+  },
+  "[[solution-diagram:theta-states25-t5-28]]": {
+    src: "/questions/theta-states25-t5-28-solution.svg",
+    alt: "Two wires run from each pole’s top to the other pole’s base and cross 6 feet above ground. The bases are 12 feet apart and the left pole is 8 feet tall. The horizontal distance from the crossing to the right pole is d.",
+    width: 203, height: 340,
+  },
+  "[[solution-diagram:theta-states25-t5-6]]": {
+    src: "/questions/theta-states25-t5-6-solution.svg",
+    alt: "T, P, Q and U lie on a line. RT equals RP, while RS, SP and SQ are equal. Angles RTP and SQU measure 50 and 100 degrees. The base angles of RSP are each 50 degrees, leaving 80 degrees at S.",
+    width: 394, height: 205,
+  },
+  "[[solution-diagram:theta-states25-t5-7]]": {
+    src: "/questions/theta-states25-t5-7-solution.svg",
+    alt: "PT is a radius perpendicular to chord RS at U. PS measures 10 and US measures 8. PU measures 6 and the additional radius TS has length r.",
+    width: 258, height: 237,
+  },
+  "[[solution-diagram:theta-states25-t5-9]]": {
+    src: "/questions/theta-states25-t5-9-solution.svg",
+    alt: "An altitude splits the lower base into lengths 3 and 6. A diagonal of length 2√13 forms a right triangle with the altitude and the segment of length 6.",
+    width: 266, height: 157,
   },
   "[[solution-diagram:alpha-2022-ahs-23]]": {
     src: "/questions/alpha-2022-ahs-23-solution.svg",

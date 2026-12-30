@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="168" viewBox="0 0 318 168">
+<title>Two horizontal rectangles share a vertical edge, and a third spans their join on top.</title>
+<rect width="318" height="168" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M19 92h140v60h-140Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M159 92h140v60h-140Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M79 32h140v60h-140Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+</g>
+</svg>

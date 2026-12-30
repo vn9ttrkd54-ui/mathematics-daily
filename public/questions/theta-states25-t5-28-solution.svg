@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="203" height="340" viewBox="0 0 203 340">
+<title>Two wires run from each pole’s top to the other pole’s base and cross 6 feet above ground. The bases are 12 feet apart and the left pole is 8 feet tall. The horizontal distance from the crossing to the right pole is d.</title>
+<rect width="203" height="340" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 264H188" fill="none" stroke="#6686a1" stroke-width="1.8"/>
+<path d="M42 264V184M162 264V24" fill="none" stroke="#172c43" stroke-width="5"/>
+<path d="M42 184L162 264M42 264L162 24" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M72 204V264" fill="none" stroke="#6686a1" stroke-width="1.8" stroke-dasharray="5 4"/>
+<circle cx="72" cy="204" r="3.1" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<path d="M42 307L162 307" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<path d="M42.0 311.0l0.0 -8.0" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<path d="M162.0 311.0l0.0 -8.0" fill="none" stroke="#6686a1" stroke-width="1.25"/>
+<text x="23" y="227" font-size="16" text-anchor="middle" fill="#172c43">8</text>
+<text x="179" y="145" font-size="16" text-anchor="middle" fill="#172c43">?</text>
+<text x="85" y="243" font-size="15" text-anchor="middle" fill="#172c43">6</text>
+<text x="102" y="328" font-size="16" text-anchor="middle" fill="#172c43">12</text>
+<text x="38" y="172" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="164" y="16" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="30" y="281" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="173" y="282" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="118" y="282" font-size="16" text-anchor="middle" fill="#1865aa">d</text>
+<path d="M72 288L162 288" fill="none" stroke="#1865aa" stroke-width="1.25"/>
+<path d="M72.0 292.0l0.0 -8.0" fill="none" stroke="#1865aa" stroke-width="1.25"/>
+<path d="M162.0 292.0l0.0 -8.0" fill="none" stroke="#1865aa" stroke-width="1.25"/>
+</g>
+</svg>

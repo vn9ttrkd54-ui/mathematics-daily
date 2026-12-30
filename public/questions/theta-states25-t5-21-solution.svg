@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="247" viewBox="0 0 260 247">
+<title>A right circular cone is inscribed in a sphere with base diameter RS and vertex T below the base. In the cross section, the right triangle OMS has legs 10 − r and 4 and hypotenuse r.</title>
+<rect width="260" height="247" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="130" cy="118" r="98.6" fill="white" stroke="#172c43" stroke-width="1.8"/>
+<path d="M62 46.6L130 216.6L198 46.6Z" fill="white" stroke="#172c43" stroke-width="1.8"/>
+<path d="M130 46.6V118L198 46.6Z" fill="#dfedfb" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M130 118V216.6" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M130 56.6h10v-10" fill="none" stroke="#1865aa" stroke-width="1.5"/>
+<circle cx="130" cy="118" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="116" y="122" font-size="16" text-anchor="middle" fill="#172c43">O</text>
+<text x="121" y="39" font-size="15" text-anchor="middle" fill="#172c43">M</text>
+<text x="166" y="40" font-size="15" text-anchor="middle" fill="#1865aa">4</text>
+<text x="104" y="89" font-size="14" text-anchor="middle" fill="#1865aa">10 − r</text>
+<text x="165" y="94" font-size="15" text-anchor="middle" fill="#1865aa">r</text>
+<circle cx="62" cy="46.6" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="198" cy="46.6" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="130" cy="216.6" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="48" y="42" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="211" y="42" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="131" y="237" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+</g>
+</svg>

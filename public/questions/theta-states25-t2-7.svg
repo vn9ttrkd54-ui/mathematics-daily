@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="344" height="156" viewBox="0 0 344 156">
+<title>Cube before and after cutting through three edge midpoints at R. M is halfway along the original edge RS.</title>
+<rect width="344" height="156" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 44L61 15H157L120 44Z M120 44L157 15V111L120 140Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M24 44h96v96h-96Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<text x="12" y="46" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="135" y="57" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<path d="M212.5 29.5L231 15H327L290 44H242Z M290 44L327 15V111L290 140Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M194 92V140H290V44H242Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M194 92L212.5 29.5L242 44Z" fill="#aacdf3" stroke="#1865aa" stroke-width="1.8"/>
+<circle cx="194" cy="92" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="212.5" cy="29.5" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="242" cy="44" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="247" y="64" font-size="16" text-anchor="middle" fill="#172c43">M</text>
+</g>
+</svg>

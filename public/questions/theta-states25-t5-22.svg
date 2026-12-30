@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="255" height="221" viewBox="0 0 255 221">
+<title>Triangle PRQ joins cube vertices. PR is a top face diagonal, RQ a vertical edge, and PQ a space diagonal.</title>
+<rect width="255" height="221" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M26 69h139v139h-139Z" fill="none" stroke="#172c43" stroke-width="1.6"/>
+<path d="M26 69L86 25H225L165 69Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M165 69L225 25V164L165 208Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M26 69L225 25V164Z" fill="none" stroke="#1865aa" stroke-width="2.8"/>
+<circle cx="26" cy="69" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="225" cy="25" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="225" cy="164" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="13" y="65" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="238" y="21" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="238" y="178" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="212" viewBox="0 0 240 212">
+<title>Two concentric circles with the ring shaded. Chord RS touches the smaller circle.</title>
+<rect width="240" height="212" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="120" cy="106" r="95" fill="#aacdf3" stroke="#172c43" stroke-width="1.5"/>
+<circle cx="120" cy="106" r="57" fill="white" stroke="#172c43" stroke-width="1.5"/>
+<path d="M44 49H196" fill="none" stroke="#172c43" stroke-width="2.3"/>
+<circle cx="44" cy="49" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="196" cy="49" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="30" y="48" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="210" y="48" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+</g>
+</svg>

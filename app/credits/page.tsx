@@ -79,6 +79,20 @@ export default function CreditsPage() {
               Individual question 26 for practice by specifying the missing time units.
             </p>
             <p>
+              The 2025 FAMAT State Convention provided 18 topic tests and their worked
+              solutions, six each for Mu, Alpha, and Theta. We checked the contest errata
+              and accepted disputes, redrew the diagrams, and expanded the explanations.
+              The practice version of Calculus Individual question 17 uses consistent units.
+              Limits &amp; Derivatives question 17 also appeared on the 2024 January Regional
+              Calculus Individual test as question 23. It appears once in the bank as Mu 434.
+              The Integration paper credits Tom Wu for the technique in question 30.
+              The Alpha Complex Numbers solutions credit{" "}
+              <a href="https://www.youtube.com/watch?v=bOXCLR3Wric" rel="noreferrer">
+                3Blue1Brown
+              </a>{" "}
+              for inspiring question 30.
+            </p>
+            <p>
               The 2022 Calculus and Precalculus Individual tests and solutions come from the
               January Buchholz Statewide Invitational, the February AHS-PB Statewide Invitational,
               and the January, February, and March FAMAT Regionals. We used the contest errata,

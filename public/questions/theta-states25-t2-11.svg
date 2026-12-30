@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="197" viewBox="0 0 210 197">
+<title>The highlighted minor arc runs from R to S through a central angle of 100 degrees.</title>
+<rect width="210" height="197" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="100" cy="106" r="78" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M100 28A78 78 0 0 1 176.82 119.54" fill="none" stroke="#1865aa" stroke-width="4"/>
+<circle cx="100" cy="28" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="176.82" cy="119.54" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="100" y="19" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="192" y="129" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+</g>
+</svg>

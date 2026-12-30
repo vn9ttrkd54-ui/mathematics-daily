@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="323" height="145" viewBox="0 0 323 145">
+<title>Parallelogram GMTY has side GY of length 15. E lies on GM, 9 units from M, with ET perpendicular to GM.</title>
+<rect width="323" height="145" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M89 31H299L236 115H26Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M236 31V115" fill="none" stroke="#1865aa" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M236 41h10V31" fill="none" stroke="#1865aa" stroke-width="1.5"/>
+<text x="86" y="22" font-size="16" text-anchor="middle" fill="#172c43">G</text>
+<text x="236" y="22" font-size="16" text-anchor="middle" fill="#172c43">E</text>
+<text x="268" y="22" font-size="16" text-anchor="middle" fill="#172c43">9</text>
+<text x="302" y="22" font-size="16" text-anchor="middle" fill="#172c43">M</text>
+<text x="239" y="135" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="21" y="135" font-size="16" text-anchor="middle" fill="#172c43">Y</text>
+<text x="41" y="72" font-size="16" text-anchor="middle" fill="#172c43">15</text>
+</g>
+</svg>

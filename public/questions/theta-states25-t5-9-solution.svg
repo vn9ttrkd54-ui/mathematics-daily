@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="266" height="157" viewBox="0 0 266 157">
+<title>An altitude splits the lower base into lengths 3 and 6. A diagonal of length 2√13 forms a right triangle with the altitude and the segment of length 6.</title>
+<rect width="266" height="157" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 127L97 31H169L241 127Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M97 31V127H241Z" fill="#dfedfb" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M97 117h10v10" fill="none" stroke="#1865aa" stroke-width="1.5"/>
+<text x="133" y="22" font-size="16" text-anchor="middle" fill="#172c43">3</text>
+<text x="61" y="147" font-size="16" text-anchor="middle" fill="#172c43">3</text>
+<text x="169" y="147" font-size="16" text-anchor="middle" fill="#172c43">6</text>
+<text x="85" y="88" font-size="16" text-anchor="middle" fill="#1865aa">h</text>
+<text x="159" y="54" font-size="14" text-anchor="middle" fill="#1865aa">2√13</text>
+</g>
+</svg>

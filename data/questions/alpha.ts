@@ -1,4 +1,10 @@
 import type { Question } from "@/types/question";
+import { alphaState2025AnalyticGeometryQuestions } from "./alphaState2025AnalyticGeometry.ts";
+import { alphaState2025ApplicationsQuestions } from "./alphaState2025Applications.ts";
+import { alphaState2025ComplexNumbersQuestions } from "./alphaState2025ComplexNumbers.ts";
+import { alphaState2025EquationsInequalitiesQuestions } from "./alphaState2025EquationsInequalities.ts";
+import { alphaState2025MatricesVectorsQuestions } from "./alphaState2025MatricesVectors.ts";
+import { alphaState2025TrigonometryQuestions } from "./alphaState2025Trigonometry.ts";
 import { alphaState2026AnalyticGeometryQuestions } from "./alphaState2026AnalyticGeometry.ts";
 import { alphaState2026ApplicationsQuestions } from "./alphaState2026Applications.ts";
 import { alphaState2026ComplexNumbersQuestions } from "./alphaState2026ComplexNumbers.ts";
@@ -5669,4 +5675,10 @@ Therefore the first-row sum is \(833+918=1751\), and the answer is \(\boxed{\tex
   ...alphaState2026EquationsInequalitiesQuestions,
   ...alphaState2026MatricesVectorsQuestions,
   ...alphaState2026TrigonometryQuestions,
+  ...alphaState2025AnalyticGeometryQuestions,
+  ...alphaState2025ApplicationsQuestions,
+  ...alphaState2025ComplexNumbersQuestions,
+  ...alphaState2025EquationsInequalitiesQuestions,
+  ...alphaState2025MatricesVectorsQuestions,
+  ...alphaState2025TrigonometryQuestions,
 ];

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="322" height="222" viewBox="0 0 322 222">
+<title>A leash is attached at P, the lower end of the left vertical wall of a regular octagon with sides of 60 feet. Gary stands outside to the left.</title>
+<rect width="322" height="222" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M135 155Q112 146 97 158Q65 157 57 148Q47 139 42 125" fill="none" stroke="#1865aa" stroke-width="2.3"/>
+<path d="M40 135L37 155H45L51 136 M69 134L72 155H79L80 132 M78 119L88 110L84 126" fill="#c08c57" stroke="#172c43" stroke-width="1.8"/>
+<path d="M37 110L54 119Q80 112 81 122Q90 143 48 140L35 127Z" fill="#f8e7ce" stroke="#172c43" stroke-width="1.8"/>
+<path d="M29 105Q25 95 39 88Q33 97 36 105M38 104Q35 95 51 91Q44 96 44 108" fill="#ca9856" stroke="#172c43" stroke-width="1.8"/>
+<path d="M18 122L19 134L26 123M19 125Q10 122 19 114L28 102Q35 97 43 106Q46 117 31 124Z" fill="#e8b782" stroke="#172c43" stroke-width="1.8"/>
+<path d="M39 106Q58 101 48 112Q43 115 39 106" fill="#e8b782" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="31" cy="110" r="2" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="19" cy="119" r="1.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<path d="M44 118L38 128" fill="none" stroke="#1865aa" stroke-width="2.4"/>
+<text x="57" y="82" font-size="16" text-anchor="middle" fill="#172c43">G</text>
+<path d="M135 155V85L184.5 35.5H254.5L304 85V155L254.5 204.5H184.5Z" fill="#f2f5fb" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="135" cy="155" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="122" y="171" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="220" y="26" font-size="16" text-anchor="middle" fill="#172c43">60</text>
+</g>
+</svg>

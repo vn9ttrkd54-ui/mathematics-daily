@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="326" height="194" viewBox="0 0 326 194">
+<title>S lies on side PR of triangle PQR, and QS bisects angle PQR. PQ measures 2x + 10 and QR measures x + 30.</title>
+<rect width="326" height="194" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M37 162L150.333 35.289L292 162Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M37 162L207 85.973" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M57.000 139.639A30 30 0 0 1 64.386 149.752" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M64.386 149.752A30 30 0 0 1 67.000 162.000" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<text x="149" y="26" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="19" y="174" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="305" y="174" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="218" y="80" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="63" y="89" font-size="15" text-anchor="middle" fill="#172c43">(2x + 10)</text>
+<text x="164" y="183" font-size="15" text-anchor="middle" fill="#172c43">(x + 30)</text>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="234" viewBox="0 0 280 234">
+<title>A right pyramid has square base with corner P and apex Q. A right triangle has hypotenuse PQ of length 130, horizontal leg 50√2 and vertical height h.</title>
+<rect width="280" height="234" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M27 209H185L263 145H105Z" fill="#f4f8fd" stroke="#172c43" stroke-width="1.8"/>
+<path d="M27 209L145 27V177Z" fill="#dfedfb" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M145 167l-10 2.712v10" fill="none" stroke="#1865aa" stroke-width="1.4"/>
+<text x="157" y="104" font-size="16" text-anchor="middle" fill="#1865aa">h</text>
+<text x="69" y="113" font-size="15" text-anchor="middle" fill="#1865aa">130</text>
+<text x="107" y="179" font-size="14" text-anchor="middle" fill="#1865aa">50√2</text>
+<circle cx="27" cy="209" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="145" cy="27" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="13" y="221" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="144" y="18" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+</g>
+</svg>

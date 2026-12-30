@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="210" viewBox="0 0 270 210">
+<title>Octagon RSTUVWXY with a rectangular notch YXWV in the bottom edge. RS is 10, XW is 3, VW is 4.5 and VU is 4.</title>
+<rect width="270" height="210" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 179V19H234V179H170V107H122V179Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<text x="30" y="194" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="29" y="19" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="246" y="19" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="247" y="194" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="158" y="195" font-size="16" text-anchor="middle" fill="#172c43">V</text>
+<text x="183" y="106" font-size="16" text-anchor="middle" fill="#172c43">W</text>
+<text x="109" y="106" font-size="16" text-anchor="middle" fill="#172c43">X</text>
+<text x="111" y="195" font-size="16" text-anchor="middle" fill="#172c43">Y</text>
+<text x="22" y="103" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="146" y="98" font-size="16" text-anchor="middle" fill="#172c43">3</text>
+<text x="147" y="148" font-size="16" text-anchor="middle" fill="#172c43">4.5</text>
+<text x="202" y="198" font-size="16" text-anchor="middle" fill="#172c43">4</text>
+</g>
+</svg>

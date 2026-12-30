@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="240" viewBox="0 0 350 240">
+<title>Arrow-shaped heptagon HEPTAGN with equal edges HE and HN. EP and GN are 10, PT and GA are 40, and TA is 24.</title>
+<rect width="350" height="240" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 120L129 21V66H309V174H129V219Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M73 64l12 12 M73 176l12 -12M39 111l9 9l-9 9" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="30" cy="120" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="21" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="66" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="309" cy="66" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="309" cy="174" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="174" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<circle cx="129" cy="219" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="15" y="125" font-size="16" text-anchor="middle" fill="#172c43">H</text>
+<text x="142" y="21" font-size="16" text-anchor="middle" fill="#172c43">E</text>
+<text x="141" y="86" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="310" y="55" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="310" y="194" font-size="16" text-anchor="middle" fill="#172c43">A</text>
+<text x="142" y="164" font-size="16" text-anchor="middle" fill="#172c43">G</text>
+<text x="142" y="226" font-size="16" text-anchor="middle" fill="#172c43">N</text>
+<text x="148" y="49" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="148" y="204" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="219" y="56" font-size="16" text-anchor="middle" fill="#172c43">40</text>
+<text x="219" y="197" font-size="16" text-anchor="middle" fill="#172c43">40</text>
+<text x="330" y="125" font-size="16" text-anchor="middle" fill="#172c43">24</text>
+</g>
+</svg>
