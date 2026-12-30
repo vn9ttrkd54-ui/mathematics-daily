@@ -1,6 +1,22 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
+import { questions } from "../data/questions/index.ts";
+import { filterQuestionBankItems, toQuestionBankItem } from "../lib/questionBankListing.ts";
+
+// Pick the technique used by the worked solution, independently of topic or star rating.
+const integrationTechniques = new Set([
+  "1 + sin(2x) Trick", "Absolute Values", "Algebra Manipulation", "Area of a Partial Circle",
+  "Complexifying the Integral", "Dirichlet Integral", "Exponential Functions", "Feynman Technique",
+  "Frullani Integrals", "Gamma Function Integral", "Gaussian Integral", "Infinite Functions",
+  "Integration", "Integration by Parts", "Inverse Functions", "Inverse Jailbreaking", "Inversion",
+  "King’s/Queen’s Rule", "Modified Famous Integrals", "Ninja Substitution", "Partial Fractions",
+  "Periodicity", "Power Substitution", "Product Rule", "Reverse Product Rule",
+  "Reverse Quotient Rule", "Semi-Integration by Parts", "Series", "Square-Square Technique",
+  "Symmetry", "Taylor Series", "Trig Integrals", "Trig-Identities Manipulation",
+  "Trigonometric Substitution", "U-Substitution", "Undertow Technique", "Wallis’ Trick",
+  "Weierstrass Substitution",
+]);
 
 const questionFiles = readdirSync(new URL("../data/questions/", import.meta.url))
   .filter(file => /^(alpha|mu|theta).*\.ts$/.test(file));
@@ -70,7 +86,58 @@ test("question-bank labels use canonical names", () => {
   ];
 
   assert.deepEqual([...new Set(topics)].sort(), approvedTopics.sort());
-  assert.deepEqual([...new Set(methods)].sort(), approvedMethods.sort());
+  const originalMethods = new Set(methods);
+  for (const method of approvedMethods) assert.ok(originalMethods.has(method), method);
+
+  const allowedMethods = new Set([...approvedMethods, ...integrationTechniques]);
+  for (const method of originalMethods) assert.ok(allowedMethods.has(method), method);
+  for (const question of questions) {
+    const labels = new Set(question.methods);
+    assert.equal(labels.size, question.methods.length, `Repeated method on ${question.id}`);
+    for (const method of labels) assert.ok(allowedMethods.has(method), `${question.id}: ${method}`);
+  }
+});
+
+test("integration method names leave difficulty to the star rating", () => {
+  for (const name of integrationTechniques) {
+    assert.doesNotMatch(name, /\b(Basic|Intermediate|Advanced|Sneaky)\b/i);
+    if (name.includes("U-Sub")) assert.equal(name, "U-Substitution");
+  }
+});
+
+test("integral questions have a specific technique, including future imports", () => {
+  const integralTopics = new Set(["Definite Integrals", "Indefinite Integrals", "Improper Integrals"]);
+  // Numerical approximation, convergence and a change of region need their own methods.
+  const specialMethods = new Set(["Simpson's Rule", "Comparison Test", "Changing the Order of Integration"]);
+  for (const question of questions.filter(q => integralTopics.has(q.topic))) {
+    assert.ok(
+      question.methods.some(method => integrationTechniques.has(method)) ||
+        (question.methods.length === 1 && specialMethods.has(question.methods[0])),
+      `Choose an integration method for ${question.id}`,
+    );
+  }
+});
+
+test("method filters match the published solution labels across topics and divisions", () => {
+  const items = questions.map(toQuestionBankItem);
+  const examples = [
+    [10136, "U-Substitution"], [10155, "U-Substitution"], [10198, "U-Substitution"], [10467, "U-Substitution"],
+    [10220, "Riemann Sums"], [10220, "Integration by Parts"], [10259, "Integration by Parts"],
+    [10259, "King’s/Queen’s Rule"], [10758, "King’s/Queen’s Rule"],
+    [10235, "Trigonometric Substitution"], [10317, "Trigonometric Substitution"],
+    [10284, "Gaussian Integral"], [11031, "Gaussian Integral"],
+    [10338, "Reverse Product Rule"], [10618, "Ninja Substitution"], [10753, "Area of a Partial Circle"],
+    [10988, "Reverse Quotient Rule"], [11097, "Frullani Integrals"], [11097, "Changing the Order of Integration"],
+    [11101, "Inversion"], [11101, "Square-Square Technique"], [11162, "Taylor Series"],
+    [30381, "Integration"], [30381, "Absolute Values"],
+  ];
+  for (const [id, method] of examples) {
+    const result = filterQuestionBankItems(items, { topic: "All Topics", difficulty: "All Difficulties", method });
+    assert.ok(result.some(item => item.id === id), `${id}: ${method}`);
+  }
+  // The integrand has internal poles. Symmetry would require convergence.
+  assert.deepEqual(items.find(item => item.id === 10806)?.methods, ["Comparison Test"]);
+  assert.deepEqual(items.find(item => item.id === 30231)?.methods, ["Riemann Sums"]);
 });
 
 test("specific trigonometric identity labels do not repeat the generic label", () => {

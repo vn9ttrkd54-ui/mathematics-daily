@@ -25,9 +25,12 @@
 .fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; font-size: 11px; font-weight: 700; text-transform: uppercase; }
 .selectWrap { position: relative; display: block; min-width: 0; }
-.selectWrap select { appearance: none; width: 100%; min-width: 0; min-height: 46px; padding: 12px 38px 12px 12px; border: 1px solid var(--division-edge); border-radius: 6px; background: #fff; color: #17233d; font-size: 13px; font-weight: 400; text-transform: none; box-shadow: 0 2px 3px #17233d08; }
-.selectWrap select:hover { border-color: var(--division-color); }
-.selectWrap select:focus-visible { outline: 2px solid var(--division-color); outline-offset: 3px; }
+.selectWrap select, .selectedValue { appearance: none; width: 100%; min-width: 0; min-height: 46px; padding: 12px 38px 12px 12px; border: 1px solid var(--division-edge); border-radius: 6px; background: #fff; color: #17233d; font-size: 13px; font-weight: 400; text-transform: none; box-shadow: 0 2px 3px #17233d08; }
+/* Allow long method names to wrap while retaining the native picker and focus target. */
+.selectWrap .wrapValue { position: absolute; inset: 0; height: 100%; opacity: 0; }
+.selectedValue { display: flex; align-items: center; overflow-wrap: anywhere; line-height: 1.3; }
+.selectWrap select:hover + .selectedValue, .selectWrap select:hover { border-color: var(--division-color); }
+.selectWrap select:focus-visible + .selectedValue, .selectWrap select:focus-visible { outline: 2px solid var(--division-color); outline-offset: 3px; }
 .chevron { position: absolute; inset: 1px 1px 1px auto; display: grid; place-items: center; width: 31px; background: var(--division-filter); color: var(--division-color); border-left: 1px solid var(--division-edge); border-radius: 0 5px 5px 0; pointer-events: none; }
 .browse { padding-top: 26px; }
 .browseHeading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
@@ -88,7 +91,7 @@
   .filters { margin-inline: -18px; padding: 18px; }
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
   .field:last-child { grid-column: 1 / -1; }
-  .selectWrap select { font-size: 16px; padding-left: 8px; padding-right: 34px; }
+  .selectWrap select, .selectedValue { font-size: 16px; padding-left: 8px; padding-right: 34px; }
   .chevron { width: 27px; }
   .filterTitle { gap: 6px; }
   .filterTitle h2 { font-size: 13px; }

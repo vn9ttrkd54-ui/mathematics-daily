@@ -20,7 +20,7 @@ export default function QuestionBankDivisionClient({ division, items: divisionQu
   const searchParams = useSearchParams();
   const topic = searchParams.get("topic") ?? "All Topics";
   const difficulty = searchParams.get("difficulty") ?? "All Difficulties";
-  const method = searchParams.get("method") ?? "All Methods";
+  const requestedMethod = searchParams.get("method");
   const status = searchParams.get("status") ?? "All Status";
   const bookmarkFilter = (searchParams.get("bookmarks") ?? "All Bookmarks") as BookmarkFilter;
   const { data, loading, error, retry } = useQuestionBankUserData(divisionQuestions);
@@ -29,6 +29,8 @@ export default function QuestionBankDivisionClient({ division, items: divisionQu
   const topics = useMemo(() => [...new Set(divisionQuestions.map(question => question.topic))].sort(), [divisionQuestions]);
   const difficulties = useMemo(() => [...new Set(divisionQuestions.map(question => question.difficulty))].sort((a, b) => a - b), [divisionQuestions]);
   const methods = useMemo(() => [...new Set(divisionQuestions.flatMap(question => question.methods))].sort(), [divisionQuestions]);
+  // Old links may name a method that has since been split into more specific techniques.
+  const method = requestedMethod && methods.includes(requestedMethod) ? requestedMethod : "All Methods";
   const divisionTheme = { Mu: styles.mu, Alpha: styles.alpha, Theta: styles.theta }[division];
 
   const replaceFilters = (next: URLSearchParams) => window.history.replaceState(null, "", next.size ? `${pathname}?${next}` : pathname);
@@ -86,7 +88,7 @@ export default function QuestionBankDivisionClient({ division, items: divisionQu
 
           <div className={styles.fields}>
             <FilterSelect label="Topic" value={topic} onChange={(value) => setFilter("topic", value, "All Topics")} options={["All Topics", ...topics]} />
-            <FilterSelect label="Method" value={method} onChange={(value) => setFilter("method", value, "All Methods")} options={["All Methods", ...methods]} />
+            <FilterSelect label="Method" wrapValue value={method} onChange={(value) => setFilter("method", value, "All Methods")} options={["All Methods", ...methods]} />
             <FilterSelect label="Difficulty" value={difficulty} onChange={(value) => setFilter("difficulty", value, "All Difficulties")} options={["All Difficulties", ...difficulties.map(String)]} render={(value) => value === "All Difficulties" ? value : "★".repeat(Number(value))} />
             <FilterSelect label="Progress" value={status} onChange={(value) => setFilter("status", value, "All Status")} options={["All Status", "solved", "attempted", "new"]} render={(value) => ({ solved: "Solved", attempted: "Attempted", new: "Not Attempted" }[value] ?? value)} />
             <FilterSelect label="Bookmarks" value={bookmarkFilter} onChange={(value) => setFilter("bookmarks", value, "All Bookmarks")} options={["All Bookmarks", "Bookmarked", "Not Bookmarked"]} />
@@ -167,6 +169,29 @@ function QuestionTile({ question, status, bookmarked, href }: { question: Questi
   </div>;
 }
 
-function FilterSelect({ label, value, options, onChange, render = (item) => item }: { label: string; value: string; options: string[]; onChange: (value: string) => void; render?: (value: string) => string }) {
-  return <label className={styles.field}><span>{label}</span><span className={styles.selectWrap}><select aria-label={label} value={value} onChange={(event) => onChange(event.target.value)}>{options.map((option) => <option key={option} value={option}>{render(option)}</option>)}</select><span className={styles.chevron}><ChevronDown size={16} aria-hidden="true" /></span></span></label>;
+function FilterSelect({ label, value, options, onChange, render = (item) => item, wrapValue = false }: {
+  label: string;
+  value: string;
+  options: string[];
+  onChange: (value: string) => void;
+  render?: (value: string) => string;
+  wrapValue?: boolean;
+}) {
+  return (
+    <label className={styles.field}>
+      <span>{label}</span>
+      <span className={styles.selectWrap}>
+        <select
+          aria-label={label}
+          className={wrapValue ? styles.wrapValue : undefined}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+        >
+          {options.map((option) => <option key={option} value={option}>{render(option)}</option>)}
+        </select>
+        {wrapValue && <span aria-hidden="true" className={styles.selectedValue}>{render(value)}</span>}
+        <span className={styles.chevron}><ChevronDown size={16} aria-hidden="true" /></span>
+      </span>
+    </label>
+  );
 }
