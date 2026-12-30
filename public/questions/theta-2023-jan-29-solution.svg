@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">The kite formed by two parabolas</title>
+  <desc id="desc">The two parabolas meet at the vertices of a shaded kite with perpendicular diagonals on y = x and y = −x − 1/2.</desc>
+  <defs>
+    <pattern id="grid" x="28" y="28" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#d6e0ed" stroke-width="1.6"/>
+    </pattern>
+  </defs>
+  <rect width="440" height="440" fill="white"/>
+  <rect x="12" y="12" width="416" height="416" fill="url(#grid)"/>
+  <g transform="translate(12 12)">
+    <path d="M0 208H416M208 0V416" fill="none" stroke="#627489" stroke-width="1.5"/>
+    <g fill="none" stroke-width="3">
+      <path d="M128 0Q208 800 288 0" stroke="#175eb7"/>
+      <path d="M416 288Q-384 208 416 128" stroke="#c64337"/>
+    </g>
+    <path d="M272 144 253.666 269.666 160 256 146.334 162.334Z" fill="#9adbcf" fill-opacity=".85" stroke="#095448" stroke-width="2.8"/>
+    <path d="M160 256 272 144M146.334 162.334 253.666 269.666M208 208 216 216 208 224" fill="none" stroke="#123d36" stroke-width="2"/>
+    <g fill="#10283c" stroke="white" stroke-width="1.5">
+      <circle cx="272" cy="144" r="5"/>
+      <circle cx="253.666" cy="269.666" r="5"/>
+      <circle cx="160" cy="256" r="5"/>
+      <circle cx="146.334" cy="162.334" r="5"/>
+    </g>
+    <g fill="#16273b" font-family="Arial, sans-serif" font-size="15" stroke="white" stroke-width="4" paint-order="stroke">
+      <text x="48" y="227" text-anchor="middle">−5</text>
+      <text x="368" y="227" text-anchor="middle">5</text>
+      <text x="197" y="53" text-anchor="end">5</text>
+      <text x="173" y="373" text-anchor="end">−5</text>
+      <text x="403" y="197" font-style="italic">x</text>
+      <text x="218" y="16" font-style="italic">y</text>
+    </g>
+  </g>
+</svg>

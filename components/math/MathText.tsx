@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:mu-2023-mar-26]]": {
@@ -89,6 +89,21 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
     src: "/questions/alpha-2025-mar-30-solution.svg",
     alt: "Possible sequence lengths n and corresponding first terms a, including zero and negative first terms ruled out by the question.",
     width: 324, height: 151,
+  },
+  "[[solution-diagram:theta-2023-jan-26]]": {
+    src: "/questions/theta-2023-jan-26-solution.svg",
+    alt: "The circle and ellipse intersect at (3, 4), (−3, 4), (−3, −4), and (3, −4).",
+    width: 400, height: 432,
+  },
+  "[[solution-diagram:theta-2023-jan-29]]": {
+    src: "/questions/theta-2023-jan-29-solution.svg",
+    alt: "The shaded kite joins the four intersections of two parabolas. Its diagonals lie on perpendicular lines.",
+    width: 440, height: 440,
+  },
+  "[[solution-diagram:theta-2023-feb-11]]": {
+    src: "/questions/theta-2023-feb-11-solution.svg",
+    alt: "The three boundary lines enclose a triangle with vertices (−6, −11), (−1/2, 0), and (4/3, 0).",
+    width: 364, height: 396,
   },
   "[[solution-diagram:theta-2024-bc-10]]": {
     src: "/questions/theta-2024-bc-10-solution.svg",

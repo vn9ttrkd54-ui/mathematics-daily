@@ -87,6 +87,13 @@ export default function CreditsPage() {
               solutions, and redrew the diagrams. NSU problem 22 was withdrawn without a question in
               the supplied paper, so the original numbering skips from 21 to 23.
             </p>
+            <p>
+              The 2023 Algebra 2 Individual questions and solutions come from the January, February,
+              and March FAMAT Regionals and the February NSU Statewide. The 2022 sets come from the
+              January Invitational, February AHS-PB Invitational, and February and March FAMAT Regionals.
+              Mathematics Daily clarified wording, corrected errors, expanded the solutions, and redrew
+              the diagrams. Each problem lists its original competition and question number.
+            </p>
             <p className={styles.independence}>
               Mathematics Daily is an independent educational project and is not
               affiliated with, sponsored by, or endorsed by Mu Alpha Theta.

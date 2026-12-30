@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 368" width="340" height="368" role="img" aria-labelledby="title desc">
+  <title id="title">A plane cutting a double cone</title>
+  <desc id="desc">An inclined plane cuts through the upper half of a double cone above the vertex, forming a closed section.</desc>
+  <rect width="340" height="368" fill="#fff"/>
+  <g stroke="#16273b" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M124.132 103.032 242.681 312.301 97.319 312.301 196.181 137.783" fill="#f5f8fc"/>
+    <ellipse cx="170" cy="317" rx="74" ry="25" fill="white"/>
+    <path d="M46 115 112 39.5 294 130.5 228 206Z" fill="#8dc2ea" stroke="#23567d"/>
+    <path d="M97.319 55.699 124.132 103.032 196.181 137.783 242.681 55.699Z" fill="#f5f8fc"/>
+    <ellipse cx="170" cy="51" rx="74" ry="25" fill="white"/>
+    <ellipse cx="159.766" cy="117.883" rx="41.498" ry="10.582" transform="rotate(28.595 159.766 117.883)" fill="white"/>
+  </g>
+</svg>

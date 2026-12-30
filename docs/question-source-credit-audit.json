@@ -12,11 +12,11 @@
       "missing": []
     },
     "Theta": {
-      "questions": 777,
-      "credited": 777,
+      "questions": 1017,
+      "credited": 1017,
       "missing": []
     },
-    "total": 2232,
+    "total": 2472,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -477,6 +477,100 @@
       "excludedOriginals": [
         22
       ],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2023 January Regional",
+      "reviewNotes": "Restated the shared setups for 24 and 25, kept the domain restrictions through composition, and corrected the bounds on pi in 30. Redrew the solution graphs for 26 and 29.",
+      "event": "Algebra 2 Individual",
+      "first": 30779,
+      "last": 30808,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-2023-jan-26-solution.svg",
+        "theta-2023-jan-29-solution.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2023 February Regional",
+      "reviewNotes": "Restated the shared line in 3–5. Corrected the function counterexample for 9. Redrew the inequality solution in 11 and the cone in 25. In 28, ask for the rational input giving 23, since the polynomial has no global inverse.",
+      "event": "Algebra 2 Individual",
+      "first": 30809,
+      "last": 30838,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-2023-feb-11-solution.svg",
+        "theta-2023-feb-25.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2023 February NSU Statewide",
+      "reviewNotes": "Used the February NSU individual paper and individual solutions. Corrected the substitution in 11, justified the cases in 13, placed z between x and y in 15, specified the real radical domain in 21, restored the change of base in 24 and included both signs in 27.",
+      "event": "Algebra 2 Individual",
+      "first": 30839,
+      "last": 30868,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2023 March Regional",
+      "reviewNotes": "Clarified real domains in 14 and 15 and the reduced exponent in 22. Expanded the sign, convergence and root checks.",
+      "event": "Algebra 2 Individual",
+      "first": 30869,
+      "last": 30898,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2022 January Invitational",
+      "reviewNotes": "Supplied a polynomial attaining the bound in 3. Specified distinct parallel lines in 11, flash endpoints in 12, work rates in 16 and independent uniform choices in 22.",
+      "event": "Algebra 2 Individual",
+      "first": 30899,
+      "last": 30928,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2022 February Regional",
+      "reviewNotes": "Corrected the worked algebra in 10, 22 and 29. Restated the eccentricity model in 15. Replaced an equivalent incorrect option in 18 and clarified the digit grouping in 19.",
+      "event": "Algebra 2 Individual",
+      "first": 30929,
+      "last": 30958,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2022 February AHS-PB Invitational",
+      "reviewNotes": "Restated shared complex numbers, specified the input variable in 25 and corrected steps in 1, 21, 28 and 30.",
+      "event": "Algebra 2 Individual",
+      "first": 30959,
+      "last": 30988,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2022 March Regional",
+      "reviewNotes": "Specified the truck cross section in 5 and the nonzero denominator in 6. Avoided division by a possibly zero quantity in 9, justified coefficient comparison in 13, checked zero in 20, and clarified 18, 22 and 29.",
+      "event": "Algebra 2 Individual",
+      "first": 30989,
+      "last": 31018,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
       "svgs": []
     }
   ],

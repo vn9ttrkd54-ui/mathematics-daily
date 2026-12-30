@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 432" width="400" height="432" role="img" aria-labelledby="title desc">
+  <title id="title">Intersections of a circle and an ellipse</title>
+  <desc id="desc">The circle and ellipse intersect at (−3, 4), (3, 4), (−3, −4) and (3, −4).</desc>
+  <defs>
+    <pattern id="grid" x="8" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0H24" fill="none" stroke="#d6e0ed" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="432" fill="white"/>
+  <rect x="8" y="12" width="384" height="408" fill="url(#grid)"/>
+  <path d="M8 216H392M200 12V420" fill="none" stroke="#627489" stroke-width="1.5"/>
+  <g fill="none" stroke-width="3">
+    <circle cx="200" cy="216" r="120" stroke="#c64337"/>
+    <ellipse cx="200" cy="216" rx="86.5332" ry="173.0665" stroke="#175eb7"/>
+  </g>
+  <g fill="#111e32" stroke="#fff" stroke-width="1.5">
+    <circle cx="128" cy="120" r="5"/>
+    <circle cx="272" cy="120" r="5"/>
+    <circle cx="128" cy="312" r="5"/>
+    <circle cx="272" cy="312" r="5"/>
+  </g>
+  <g fill="#16273b" font-family="Arial, sans-serif" font-size="17" stroke="white" stroke-width="4" paint-order="stroke">
+    <text x="113" y="106" text-anchor="end">(−3, 4)</text>
+    <text x="287" y="106">(3, 4)</text>
+    <text x="113" y="337" text-anchor="end">(−3, −4)</text>
+    <text x="287" y="337">(3, −4)</text>
+    <g font-size="14">
+      <text x="70" y="235" text-anchor="end">−5</text>
+      <text x="327" y="235">5</text>
+      <text x="188" y="88" text-anchor="end">5</text>
+      <text x="188" y="355" text-anchor="end">−5</text>
+      <text x="191" y="235" text-anchor="end">0</text>
+    </g>
+    <text x="379" y="205" font-style="italic">x</text>
+    <text x="211" y="26" font-style="italic">y</text>
+  </g>
+</svg>
