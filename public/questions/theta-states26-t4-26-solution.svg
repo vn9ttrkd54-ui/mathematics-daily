@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="194" viewBox="0 0 284 194">
+<title>Triangle RST with PQ parallel to ST, SP equal to 40 and QT equal to 32. The bisectors SC and TC meet at the incenter C on PQ.</title>
+<rect width="284" height="194" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 165L172 32.71L262 165Z M82 112.08H226" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M22 165L162 112.08L262 165" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<text x="162" y="105" font-size="16" text-anchor="middle" fill="#172c43">C</text>
+<text x="14" y="182" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="267" y="182" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="174" y="24" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="69" y="107" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="234" y="106" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="41" y="132" font-size="16" text-anchor="middle" fill="#172c43">40</text>
+<text x="250" y="134" font-size="16" text-anchor="middle" fill="#172c43">32</text>
+</g>
+</svg>

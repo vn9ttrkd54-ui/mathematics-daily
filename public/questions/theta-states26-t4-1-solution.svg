@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="198" viewBox="0 0 224 198">
+<title>The perpendicular from the center bisects the chord of length 4. The right triangle has legs 2 and 5 and hypotenuse r.</title>
+<rect width="224" height="198" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="112" cy="99" r="83" fill="white" stroke="#172c43" stroke-width="2"/>
+<path d="M35.93 65.8H188.07L112 99Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<path d="M112 99V65.8h9v9h-9" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<circle cx="112" cy="99" r="3" fill="#1865aa" stroke="none" stroke-width="1.5"/>
+<text x="149" y="58" font-size="16" text-anchor="middle" fill="#172c43">2</text>
+<text x="101" y="89" font-size="16" text-anchor="middle" fill="#172c43">5</text>
+<text x="158" y="99" font-size="16" text-anchor="middle" fill="#172c43">r</text>
+</g>
+</svg>

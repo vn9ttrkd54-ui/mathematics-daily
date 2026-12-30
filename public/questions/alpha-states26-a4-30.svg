@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="222" height="243" viewBox="0 0 222 243">
+<title id="title">Mudkip curve on Cartesian axes</title><desc id="desc">Blue curves trace a Mudkip outline across the x- and y-axes, with a tall head fin above the origin and a broad tail to the right.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<g transform="scale(1.5) translate(-498 -842)">
+<g fill="none" stroke="#3b414b" stroke-width=".75"><path d="M508 940H630M569 862V996"/></g>
+<g fill="#3b414b" font-family="Georgia,serif" font-style="italic" font-size="10"><text x="634" y="943">x</text><text x="566" y="857">y</text></g>
+<g fill="none" stroke="#4470b9" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+<path d="M529 944Q531 924 547 920Q544 895 550 884Q566 860 575 874C581 883 572 908 575 916Q587 919 594 934L593 938Q600 926 614 918Q624 913 623 922L623 927Q618 957 606 967Q605 970 602 974L601 983Q599 986 595 985Q592 988 592 983L593 975Q592 970 590 975L585 986Q583 990 580 987Q576 989 578 979Q569 979 566 977L562 985Q560 989 557 986Q552 988 553 981L552 968Q541 968 534 960L531 959Q528 964 520 966L522 959Q524 956 518 955Q514 953 521 948L522 937Q523 935 529 941Z"/>
+<path d="M547 920L551 931M557 878Q557 909 559 923M567 870Q564 901 565 918M529 939Q536 942 537 949L537 962M538 956Q542 953 547 957Q557 959 565 957Q570 956 572 958M547 951L549 954M558 951L555 954M552 968Q568 969 577 966L582 963Q586 959 590 962L597 966Q598 964 595 959Q597 957 603 957Q607 958 606 966M606 966L604 955L600 948L606 939L597 940Q592 939 596 935M606 939Q616 928 622 926M614 953L604 958"/>
+<path d="M592 938Q593 926 580 938Q571 952 574 963Q580 977 578 980M566 977Q562 976 559 969M596 966L585 961"/>
+<ellipse cx="544" cy="944" rx="2.4" ry="4.8"/><ellipse cx="565" cy="944" rx="3.2" ry="5.1"/><path d="M543 941L545 942M563 941L567 942" stroke-width="2.5"/>
+</g></g>
+</svg>

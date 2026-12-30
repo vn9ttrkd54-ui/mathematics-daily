@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="170" height="292" viewBox="0 0 170 292">
+<title id="title">Window ABCDE</title><desc id="desc">The window has a rectangular lower part ACDE with vertical sides AE and CD. The equilateral triangular top ABC has its apex B above the midpoint of AC.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M30 119L85 23.74 140 119V266H30Z" stroke="#13217c" stroke-width="2.4" fill="none"/>
+<circle cx="30" cy="119" r="3" fill="#d33921" stroke="#562314"/><text x="10" y="124" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#bf321d">A</text>
+<circle cx="85" cy="23.74" r="3" fill="#d33921" stroke="#562314"/><text x="79" y="16.74" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#bf321d">B</text>
+<circle cx="140" cy="119" r="3" fill="#d33921" stroke="#562314"/><text x="147" y="124" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#bf321d">C</text>
+<circle cx="140" cy="266" r="3" fill="#d33921" stroke="#562314"/><text x="144" y="282" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#bf321d">D</text>
+<circle cx="30" cy="266" r="3" fill="#d33921" stroke="#562314"/><text x="16" y="282" font-family="Georgia,serif" font-style="italic" font-size="18" fill="#bf321d">E</text>
+</svg>

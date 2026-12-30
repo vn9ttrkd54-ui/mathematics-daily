@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 
-const questionFiles = ["alpha.ts", "mu.ts", "theta.ts"];
+const questionFiles = readdirSync(new URL("../data/questions/", import.meta.url))
+  .filter(file => /^(alpha|mu|theta).*\.ts$/.test(file));
 const sources = questionFiles.map(file => ({
   file,
   source: readFileSync(new URL(`../data/questions/${file}`, import.meta.url), "utf8"),
@@ -24,13 +25,13 @@ test("question-bank labels use canonical names", () => {
     "Algebra", "Analytic Geometry", "Applications of Integration", "Area Between Curves",
     "Binomial Expansion", "Combinatorics", "Complex Numbers", "Conic Sections", "Continuity",
     "Definite Integrals", "Derivatives", "Differentiability", "Differential Equations",
-    "Function Analysis", "Functions", "Fundamental Theorem of Calculus",
+    "Fourier Series", "Function Analysis", "Functions", "Fundamental Theorem of Calculus",
     "Generating Functions", "Geometric Series", "Geometry", "Hyperbolic Functions",
     "Implicit Differentiation", "Improper Integrals",
     "Indefinite Integrals", "Inequalities", "Inverse Functions", "Limits",
     "Linear Approximation", "Logs and Exponents", "Matrices", "Number Theory",
     "Optimization", "Parametric", "Polar", "Polar Area", "Polynomial Equations",
-    "Polynomials", "Power Series", "Probability", "Quadratics", "Rate of Change", "Riemann Sums",
+    "Polynomials", "Power Series", "Probability", "Quadratics", "Quadrilaterals", "Quaternions", "Rate of Change", "Riemann Sums",
     "Sequences", "Sequences and Series", "Series", "Simplification", "Statistics",
     "Systems of Equations", "Telescoping Series", "Trigonometry", "Vectors",
     "Volumes of Revolution",
@@ -38,7 +39,7 @@ test("question-bank labels use canonical names", () => {
   const approvedMethods = [
     "AM-GM", "Absolute Value", "Alternating Series Test", "Angle Bisector Theorem", "Angle Chasing", "Arc Length", "Arguments of Complex Numbers",
     "Asymptotes", "Base Conversion", "Binomial Theorem",
-    "Chain Rule", "Change of Base", "Chinese Remainder Theorem", "Comparison Test", "Complement Rule", "Completing the Square",
+    "Chain Rule", "Changing the Order of Integration", "Change of Base", "Chinese Remainder Theorem", "Comparison Test", "Complement Rule", "Completing the Square",
     "Conditional Probability", "Conjugates", "Continued Fractions", "Critical Points",
     "Cross Product", "Cross Sections", "De Moivre's Theorem",
     "Derivative of Inverse Functions", "Determinant", "Difference of Squares", "Discriminant Test", "Disk Method",

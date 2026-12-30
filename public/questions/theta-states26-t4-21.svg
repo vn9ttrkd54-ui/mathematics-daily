@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="263" height="243" viewBox="0 0 263 243">
+<title>Side view heights 3, 3, 2, 2, 1. Back view heights 3, 3, 3. Top view a filled five by three rectangle.</title>
+<rect width="263" height="243" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M15 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M15 20h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 20h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M61 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M61 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M84 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M84 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M107 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M175 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M175 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M175 20h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M198 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M198 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M198 20h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M221 66h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M221 43h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M221 20h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M12 91H145M172 91H248" fill="none" stroke="#172c43" stroke-width="4"/>
+<circle cx="39" cy="104" r="10" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="39" cy="104" r="4" fill="white" stroke="none" stroke-width="1.5"/>
+<path d="M178 93h17v18h-17Z" fill="#172c43" stroke="#172c43" stroke-width="1.6"/>
+<path d="M222 93h17v18h-17Z" fill="#172c43" stroke="#172c43" stroke-width="1.6"/>
+<text x="73" y="135" font-size="15" text-anchor="middle" fill="#172c43">Side · 11</text>
+<text x="209" y="135" font-size="15" text-anchor="middle" fill="#172c43">Back · 9</text>
+<text x="199" y="198" font-size="15" text-anchor="middle" fill="#172c43">Top · 15</text>
+<path d="M15 205h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M15 182h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M15 159h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 205h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 182h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M38 159h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M61 205h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M61 182h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M61 159h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M84 205h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M84 182h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M84 159h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M107 205h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M107 182h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M107 159h23v23h-23Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+</g>
+</svg>

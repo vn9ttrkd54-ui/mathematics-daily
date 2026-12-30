@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="180" viewBox="0 0 215 180">
+<title>A regular hexagon PQRSTU shaded inside, with a horizontal axis through opposite vertices U and R.</title>
+<rect width="215" height="180" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M33 89L70 25H144L181 89L144 153H70Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<clipPath id="inside"><path d="M33 89L70 25H144L181 89L144 153H70Z"/></clipPath>
+<g clip-path="url(#inside)">
+<path d="M-100 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-90 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-80 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-70 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-60 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-50 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-40 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-30 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-20 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M-10 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M0 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M10 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M20 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M30 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M40 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M50 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M60 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M70 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M80 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M90 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M100 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M110 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M120 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M130 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M140 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M150 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M160 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M170 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M180 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+<path d="M190 154l130 -130" fill="none" stroke="#aacdf3" stroke-width="1.5"/>
+</g>
+<path d="M9 89H206M9 89l7 -4M9 89l7 4M206 89l-7 -4M206 89l-7 4" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="63" y="19" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="149" y="19" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="188" y="80" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="150" y="171" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="63" y="171" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="25" y="80" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+</g>
+</svg>

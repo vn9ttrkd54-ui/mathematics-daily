@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="180" viewBox="0 0 215 180">
+<title>A central cylinder and two end cones with common axis UR.</title>
+<rect width="215" height="180" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M33 89L70 25H144L181 89L144 153H70Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.8"/>
+<ellipse cx="70" cy="89" rx="11" ry="64" stroke="#1865aa" stroke-width="1.6" fill="none"/>
+<ellipse cx="144" cy="89" rx="11" ry="64" stroke="#1865aa" stroke-width="1.6" fill="none"/>
+<path d="M9 89H206M9 89l7 -4M9 89l7 4M206 89l-7 -4M206 89l-7 4" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="63" y="19" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="149" y="19" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="188" y="80" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="150" y="171" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="63" y="171" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="25" y="80" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+</g>
+</svg>

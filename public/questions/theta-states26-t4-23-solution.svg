@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="175" viewBox="0 0 274 175">
+<title>Right triangle SRT on the coordinate grid. SR rises at 30 degrees from S at the origin and ST lies along the positive horizontal axis.</title>
+<rect width="274" height="175" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M28 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M53 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M78 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M103 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M128 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M153 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M178 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M203 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M228 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M253 11V163" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 13H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 38H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 63H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 88H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 113H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 138H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M11 163H264" fill="none" stroke="#d6e1ea" stroke-width="1"/>
+<path d="M28 164V7M23 15L28 7L33 15M10 138H267M260 133L267 138L260 143" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M28 138L178 51.4L228 138Z M168 57.17L173 65.83L183 60.06 M73 138A45 45 0 0 0 66.97 115.5" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M178 51.4V138" fill="none" stroke="#1865aa" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="18" y="153" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="180" y="43" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="231" y="155" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="93" y="128" font-size="13" text-anchor="middle" fill="#172c43">30°</text>
+<text x="191" y="114" font-size="14" text-anchor="middle" fill="#172c43">x</text>
+</g>
+</svg>

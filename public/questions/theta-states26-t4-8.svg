@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="274" height="170" viewBox="0 0 274 170">
+<title>Plane H parallel to the square base cuts off the smaller pyramid at the apex.</title>
+<rect width="274" height="170" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M49 157H173L217 115H93Z M49 157L133 11L173 157M133 11L217 115" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M133 11L93 115H217" fill="none" stroke="#1865aa" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M6 130H216L265 83H55Z" fill="#deedfb" stroke="#1865aa" stroke-width="1.4"/>
+<path d="M133 11L70 120H163L196 89Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M70 120L103 89H196M103 89L133 11" fill="none" stroke="#172c43" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M133 11L163 120H70Z" fill="#dfedfb" stroke="#172c43" stroke-width="2.4"/>
+<path d="M70 120L49 157 M163 120L173 157 M196 89L217 115" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="45" y="118" font-size="17" text-anchor="middle" fill="#1865aa">H</text>
+<text x="208" y="37" font-size="16" text-anchor="middle" fill="#172c43">V?</text>
+<path d="M198 40L162 53m6 -8l-6 8l10 1" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+</g>
+</svg>

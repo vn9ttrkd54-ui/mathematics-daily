@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 176" width="228" height="176">
+<title>Quaternion multiplication, row unit times column unit</title>
+<rect width="228" height="176" rx="6" fill="white"/><path d="M0 0H228V36H44V176H0Z" fill="#e8f1ff"/>
+<path d="M44 0V176M0 36H228" fill="none" stroke="#446584" stroke-width="1.5"/>
+<g font-family="Georgia,serif" text-anchor="middle" font-size="20" fill="#14253a">
+<text x="22" y="24" font-style="normal">×</text>
+<text x="68" y="24" font-style="normal">1</text>
+<text x="114" y="24" font-style="italic">i</text>
+<text x="160" y="24" font-style="italic">j</text>
+<text x="206" y="24" font-style="italic">k</text>
+<text x="22" y="59" font-style="normal">1</text>
+<text x="68" y="59" font-style="normal">1</text>
+<text x="114" y="59" font-style="italic">i</text>
+<text x="160" y="59" font-style="italic">j</text>
+<text x="206" y="59" font-style="italic">k</text>
+<text x="22" y="94" font-style="italic">i</text>
+<text x="68" y="94" font-style="italic">i</text>
+<text x="114" y="94" font-style="normal">−1</text>
+<text x="160" y="94" font-style="italic">k</text>
+<text x="206" y="94" font-style="italic">−j</text>
+<text x="22" y="129" font-style="italic">j</text>
+<text x="68" y="129" font-style="italic">j</text>
+<text x="114" y="129" font-style="italic">−k</text>
+<text x="160" y="129" font-style="normal">−1</text>
+<text x="206" y="129" font-style="italic">i</text>
+<text x="22" y="164" font-style="italic">k</text>
+<text x="68" y="164" font-style="italic">k</text>
+<text x="114" y="164" font-style="italic">j</text>
+<text x="160" y="164" font-style="italic">−i</text>
+<text x="206" y="164" font-style="normal">−1</text>
+</g>
+</svg>

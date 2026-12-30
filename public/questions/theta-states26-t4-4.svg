@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="206" height="205" viewBox="0 0 206 205">
+<title>A stack one cube deep with four centered rows of 4, 3, 2, and 1 cubes from bottom to top.</title>
+<rect width="206" height="205" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M138 150l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M180 150l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M138 150h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M96 150l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M138 150l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M96 150h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M54 150l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M96 150l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M54 150h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M12 150l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M54 150l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M12 150h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M117 108l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M159 108l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M117 108h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M75 108l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M117 108l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M75 108h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M33 108l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M75 108l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M33 108h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M96 66l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M138 66l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M96 66h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M54 66l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M96 66l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M54 66h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+<path d="M75 24l13 -11h42l-13 11Z" fill="#f4f9ff" stroke="#172c43" stroke-width="1.8"/>
+<path d="M117 24l13 -11v42l-13 11Z" fill="#aacdf3" stroke="#172c43" stroke-width="1.8"/>
+<path d="M75 24h42v42h-42Z" fill="#dfedfb" stroke="#172c43" stroke-width="1.6"/>
+</g>
+</svg>

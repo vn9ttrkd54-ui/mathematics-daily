@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="172" viewBox="0 0 246 172">
+<title>Convex RSTU with RS, ST and TU each labeled 10. Diagonal SU is bisected by the altitude from T. A perpendicular drops from S to RU.</title>
+<rect width="246" height="172" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 148L90.91 73.69L188.73 52.90L219.63 148Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M90.91 73.69L219.63 148 M188.73 52.9L155.27 110.85 M90.91 73.69V148" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<path d="M90.91 139h9v9 M149.2 107.35l3.5 -6.06 6.06 3.5" fill="none" stroke="#1865aa" stroke-width="1.2"/>
+<text x="55" y="141" font-size="13" text-anchor="middle" fill="#172c43">2a</text>
+<text x="82" y="116" font-size="14" text-anchor="middle" fill="#172c43">x</text>
+<text x="132" y="88" font-size="14" text-anchor="middle" fill="#172c43">x</text>
+<text x="176" y="114" font-size="14" text-anchor="middle" fill="#172c43">x</text>
+<text x="162" y="73" font-size="13" text-anchor="middle" fill="#172c43">2a</text>
+<text x="188" y="88" font-size="13" text-anchor="middle" fill="#172c43">2a</text>
+<text x="183" y="141" font-size="12" text-anchor="middle" fill="#172c43">30°</text>
+<text x="15" y="159" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="83" y="66" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="193" y="43" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="229" y="160" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="45" y="104" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="136" y="52" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="220" y="100" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+</g>
+</svg>

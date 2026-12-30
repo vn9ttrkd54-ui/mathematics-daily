@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="434" height="177" viewBox="0 0 434 177" role="img" aria-labelledby="title desc">
+<title id="title">Congruent rhombi</title>
+<desc id="desc">Two rhombi meet at B. A, B and E are collinear across the top in that order. D, C, G and F lie on a parallel line below them in that order. AD and BC slant down to the left, BG and EF down to the right.</desc>
+<rect width="434" height="177" fill="white"/>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Cambria, Georgia, serif">
+<path d="M87 33 217 33 152 145.58 22 145.58Z" fill="none" stroke="#173697" stroke-width="2.2"/>
+<path d="M217 33 347 33 412 145.58 282 145.58Z" fill="none" stroke="#173697" stroke-width="2.2"/>
+<circle cx="87" cy="33" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="217" cy="33" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="152" cy="145.58" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="22" cy="145.58" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="347" cy="33" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="412" cy="145.58" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="282" cy="145.58" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<text x="80" y="24" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">A</text><text x="218" y="24" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">B</text><text x="151" y="166" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">C</text><text x="13" y="166" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">D</text><text x="354" y="24" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">E</text><text x="421" y="166" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">F</text><text x="285" y="166" text-anchor="middle" font-style="italic" font-size="18" fill="#af261b">G</text>
+</g>
+</svg>

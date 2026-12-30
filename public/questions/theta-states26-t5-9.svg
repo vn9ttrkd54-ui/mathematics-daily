@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="244" viewBox="0 0 250 244" role="img" aria-labelledby="title desc">
+<title id="title">Intersecting chords</title>
+<desc id="desc">Chords PQ and RS intersect at T inside a circle. P and R are on the left, with P above R. S and Q are on the right, with S above Q. The sketch is not to scale.</desc>
+<rect width="250" height="244" fill="white"/>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Cambria, Georgia, serif">
+<circle cx="125" cy="125" r="95" fill="none" stroke="#172c3f" stroke-width="1.8"/>
+<path d="M80.4 41.12 197.77 186.06" fill="none" stroke="#172c3f" stroke-width="1.8"/>
+<path d="M35.73 92.51 197.77 63.94" fill="none" stroke="#172c3f" stroke-width="1.8"/>
+<text x="75" y="31" text-anchor="middle" font-style="italic" font-size="18" fill="#152637">P</text><text x="211" y="202" text-anchor="middle" font-style="italic" font-size="18" fill="#152637">Q</text><text x="20" y="99" text-anchor="middle" font-style="italic" font-size="18" fill="#152637">R</text><text x="212" y="67" text-anchor="middle" font-style="italic" font-size="18" fill="#152637">S</text><text x="105" y="101" text-anchor="middle" font-style="italic" font-size="18" fill="#152637">T</text>
+</g>
+</svg>

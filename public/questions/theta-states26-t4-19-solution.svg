@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="318" height="204" viewBox="0 0 318 204">
+<title>Quarter circle TRS with P on RT and Q on the arc. PQ and QS meet at right angles and have lengths 6 and 8. The circle extends to X with XS a diameter and XPQ collinear.</title>
+<rect width="318" height="204" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 174V38 A136 136 0 0 1 294 174Z M158 106l81.6 -40.8 54.4 108.8M228.87 70.57l5.36 10.73 10.74 -5.36" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<path d="M158 38A136 136 0 0 0 22 174H158M22 174L158 106L294 174" fill="none" stroke="#1865aa" stroke-width="1.8"/>
+<text x="16" y="193" font-size="16" text-anchor="middle" fill="#172c43">X</text>
+<text x="158" y="29" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="146" y="107" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="149" y="193" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="301" y="193" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="249" y="58" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="195" y="77" font-size="16" text-anchor="middle" fill="#172c43">6</text>
+<text x="253" y="129" font-size="16" text-anchor="middle" fill="#172c43">8</text>
+<text x="145" y="150" font-size="16" text-anchor="middle" fill="#172c43">?</text>
+</g>
+</svg>

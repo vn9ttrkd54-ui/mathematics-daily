@@ -2,9 +2,114 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-2023-buchholz-29|alpha-2023-buchholz-6|alpha-2023-buchholz-9|alpha-2023-feb-11|alpha-2023-jan-1|alpha-2023-jan-14|alpha-2023-jan-21|alpha-2023-jan-22|alpha-2023-jan-24|alpha-2023-jan-26|alpha-2023-jan-5|alpha-2023-mar-16|alpha-2023-mar-26|alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-states26-a2-18|alpha-states26-a2-28|mu-states26-m1-15|mu-states26-m5-28|theta-states26-t4-1|theta-states26-t4-10|theta-states26-t4-13|theta-states26-t4-14|theta-states26-t4-15|theta-states26-t4-17|theta-states26-t4-19|theta-states26-t4-20|theta-states26-t4-22|theta-states26-t4-23|theta-states26-t4-24|theta-states26-t4-26|theta-states26-t4-7|theta-states26-t6-11|theta-states26-t6-12|theta-states26-t6-19|theta-states26-t6-29|alpha-2023-buchholz-29|alpha-2023-buchholz-6|alpha-2023-buchholz-9|alpha-2023-feb-11|alpha-2023-jan-1|alpha-2023-jan-14|alpha-2023-jan-21|alpha-2023-jan-22|alpha-2023-jan-24|alpha-2023-jan-26|alpha-2023-jan-5|alpha-2023-mar-16|alpha-2023-mar-26|alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "[[solution-diagram:alpha-states26-a2-18]]": {
+    src: "/questions/alpha-states26-a2-18-solution.svg",
+    alt: "Four equal petals meet at the origin, one in each quadrant. The curve is symmetric about both axes and the origin.",
+    width: 240, height: 240,
+  },
+  "[[solution-diagram:alpha-states26-a2-28]]": {
+    src: "/questions/alpha-states26-a2-28-solution.svg",
+    alt: "PR is horizontal from the plane’s starting point P. The final plane location P′ is directly above the peak Q, which is directly above R. PP′ rises at 25° and PQ rises at 20°.",
+    width: 390, height: 215,
+  },
+  "[[solution-diagram:mu-states26-m1-15]]": {
+    src: "/questions/mu-states26-m1-15-solution.svg",
+    alt: "Four hydrogen atoms at alternate corners of a cube connect to a carbon atom at its center. The four atoms form a regular tetrahedron.",
+    width: 300, height: 218,
+  },
+  "[[solution-diagram:mu-states26-m5-28]]": {
+    src: "/questions/mu-states26-m5-28-solution.svg",
+    alt: "Regular hexagon KEQING has KE across the top and NI across the bottom. A lies one quarter of the way down EI, with segments to G and N. GX is perpendicular to the extension of KE at X.",
+    width: 355, height: 326,
+  },
+  "[[solution-diagram:theta-states26-t4-1]]": {
+    src: "/questions/theta-states26-t4-1-solution.svg",
+    alt: "The perpendicular from the center bisects the chord of length 4. The right triangle has legs 2 and 5 and hypotenuse r.",
+    width: 224, height: 198,
+  },
+  "[[solution-diagram:theta-states26-t4-10]]": {
+    src: "/questions/theta-states26-t4-10-solution.svg",
+    alt: "Rectangle RECT divided at N into triangles with areas 24 above, 40 at left, 36 below, and 20 to the right. The altitude splits height x into h and x − h.",
+    width: 284, height: 182,
+  },
+  "[[solution-diagram:theta-states26-t4-13]]": {
+    src: "/questions/theta-states26-t4-13-solution.svg",
+    alt: "A right trapezoid split into a square and a right triangle. Its longer diagonal spans 17 horizontally and 12 vertically.",
+    width: 221, height: 177,
+  },
+  "[[solution-diagram:theta-states26-t4-14]]": {
+    src: "/questions/theta-states26-t4-14-solution.svg",
+    alt: "Number line with open interval from √40 to √202 highlighted within the triangle bounds 2 and 20.",
+    width: 345, height: 77,
+  },
+  "[[solution-diagram:theta-states26-t4-15]]": {
+    src: "/questions/theta-states26-t4-15-solution.svg",
+    alt: "A central cylinder and two end cones with common axis UR.",
+    width: 215, height: 180,
+  },
+  "[[solution-diagram:theta-states26-t4-17]]": {
+    src: "/questions/theta-states26-t4-17-solution.svg",
+    alt: "Convex RSTU with RS, ST and TU each labeled 10. Diagonal SU is bisected by the altitude from T. A perpendicular drops from S to RU.",
+    width: 246, height: 172,
+  },
+  "[[solution-diagram:theta-states26-t4-19]]": {
+    src: "/questions/theta-states26-t4-19-solution.svg",
+    alt: "Quarter circle TRS with P on RT and Q on the arc. PQ and QS meet at right angles and have lengths 6 and 8. The circle extends to X with XS a diameter and XPQ collinear.",
+    width: 318, height: 204,
+  },
+  "[[solution-diagram:theta-states26-t4-20]]": {
+    src: "/questions/theta-states26-t4-20-solution.svg",
+    alt: "Greta’s range includes three quarters of a disk of radius 14 and an additional quarter disk of radius 4 beyond the short wall.",
+    width: 310, height: 318,
+  },
+  "[[solution-diagram:theta-states26-t4-22]]": {
+    src: "/questions/theta-states26-t4-22-solution.svg",
+    alt: "A supported arrangement of 23 boxes. From back to front the rows of heights are 3 1 2 1 1, 1 3 1 2 1 and 3 1 1 1 1.",
+    width: 280, height: 311,
+  },
+  "[[solution-diagram:theta-states26-t4-23]]": {
+    src: "/questions/theta-states26-t4-23-solution.svg",
+    alt: "Right triangle SRT on the coordinate grid. SR rises at 30 degrees from S at the origin and ST lies along the positive horizontal axis.",
+    width: 274, height: 175,
+  },
+  "[[solution-diagram:theta-states26-t4-24]]": {
+    src: "/questions/theta-states26-t4-24-solution.svg",
+    alt: "Rectangle RSTU with the top edge tangent to the semicircle. The chord RP of length 6 ends on TU. C is the center and Q the far endpoint of the diameter.",
+    width: 256, height: 170,
+  },
+  "[[solution-diagram:theta-states26-t4-26]]": {
+    src: "/questions/theta-states26-t4-26-solution.svg",
+    alt: "Triangle RST with PQ parallel to ST, SP equal to 40 and QT equal to 32. The bisectors SC and TC meet at the incenter C on PQ.",
+    width: 284, height: 194,
+  },
+  "[[solution-diagram:theta-states26-t4-7]]": {
+    src: "/questions/theta-states26-t4-7-solution.svg",
+    alt: "Triangle RST with legs 12 and 16, hypotenuse 20, angle bisector RP and midpoint Q of ST.",
+    width: 250, height: 216,
+  },
+  "[[solution-diagram:theta-states26-t6-11]]": {
+    src: "/questions/theta-states26-t6-11-solution.svg",
+    alt: "Unit square S and its 45-degree rotation T overlap in a quadrilateral with vertices O, P, Q and (0, 1). A blue segment from the origin O to Q on the top of S divides it into two triangles.",
+    width: 360, height: 310,
+  },
+  "[[solution-diagram:theta-states26-t6-12]]": {
+    src: "/questions/theta-states26-t6-12-solution.svg",
+    alt: "The four side midpoints of a nonsquare rhombus form a rectangle with unequal adjacent sides. All four interior angles of the rectangle are marked as right angles.",
+    width: 332, height: 206,
+  },
+  "[[solution-diagram:theta-states26-t6-19]]": {
+    src: "/questions/theta-states26-t6-19-solution.svg",
+    alt: "Parallelogram ABCD is inside a rectangle with lower left corner A and upper right corner C. Points B and D are on the same vertical line, D above B.",
+    width: 170, height: 324,
+  },
+  "[[solution-diagram:theta-states26-t6-29]]": {
+    src: "/questions/theta-states26-t6-29-solution.svg",
+    alt: "Region T is the closed diamond with vertices (±2n, 0) and (0, ±n). Region S extends outward from (±n, 0) in two wedges. Their overlap is the darker region by the left and right tips of the diamond.",
+    width: 390, height: 260,
+  },
   "[[solution-diagram:alpha-2022-ahs-23]]": {
     src: "/questions/alpha-2022-ahs-23-solution.svg",
     alt: "The circles A and B have probabilities 0.3 and 0.5 and overlap with probability 0.1. The region in A only is a, the region in B only is b, and the region outside both is c.",

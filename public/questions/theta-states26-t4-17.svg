@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="172" viewBox="0 0 246 172">
+<title>Convex RSTU with RS, ST and TU each labeled 10.</title>
+<rect width="246" height="172" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 148L90.91 73.69L188.73 52.90L219.63 148Z" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="15" y="159" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="83" y="66" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="193" y="43" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="229" y="160" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="45" y="104" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="136" y="52" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+<text x="220" y="100" font-size="16" text-anchor="middle" fill="#172c43">10</text>
+</g>
+</svg>

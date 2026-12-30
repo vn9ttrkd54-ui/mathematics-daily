@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="355" height="326" viewBox="0 0 355 326">
+<title id="title">Regular hexagon KEQING with A on EI</title>
+<desc id="desc">K and E are the top vertices, N and I the bottom vertices. G is at left and Q at right. A lies one quarter of the way down EI. The segments AG and AN bound the angle in question. GX is perpendicular to the extension of KE.</desc>
+<rect width="355" height="326" fill="#fff"/>
+<g fill="none" stroke="#273549" stroke-width="1.7" stroke-linejoin="round">
+<path d="M102 32H252L327 161.904L252 291.808H102L27 161.904Z"/>
+<path d="M252 32V291.808 M27 161.904V32H102 M27 44H39V32"/>
+<path d="M27 161.904L252 96.952L102 291.808" stroke="#1d4ed8" stroke-width="2"/>
+</g>
+<circle cx="252" cy="96.952" r="3" fill="#1d4ed8"/>
+<g font-family="Georgia,serif" font-size="19" font-style="italic" text-anchor="middle" fill="#0f172a">
+<text x="19" y="26">X</text><text x="102" y="24">K</text><text x="255" y="24">E</text><text x="339" y="168">Q</text><text x="255" y="313">I</text><text x="99" y="313">N</text><text x="14" y="168">G</text><text x="264" y="103">A</text>
+</g></svg>

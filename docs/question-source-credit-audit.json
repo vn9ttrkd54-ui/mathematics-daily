@@ -1,22 +1,22 @@
 {
-  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot.",
+  "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot. The repaired 2026 Calculus Individual question 26 is appended to Mu to preserve existing numbering.",
   "publicCatalog": {
     "Mu": {
-      "questions": 858,
-      "credited": 858,
+      "questions": 1039,
+      "credited": 1039,
       "missing": []
     },
     "Alpha": {
-      "questions": 1047,
-      "credited": 1047,
+      "questions": 1227,
+      "credited": 1227,
       "missing": []
     },
     "Theta": {
-      "questions": 1017,
-      "credited": 1017,
+      "questions": 1197,
+      "credited": 1197,
       "missing": []
     },
-    "total": 2922,
+    "total": 3463,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -41,6 +41,14 @@
       "event": "Algebra 2 Individual",
       "questionNumber": 9,
       "reviewNotes": "The supplied revised test and solutions replace the withdrawn question with a polynomial quotient evaluated at 8. The answer is 6 (D)."
+    },
+    {
+      "id": 10982,
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "event": "Calculus Individual",
+      "questionNumber": 26,
+      "reviewNotes": "Restored withdrawn Calculus Individual 26 for practice. The supplied solution uses 3.5 hours. Specified hours after 6 A.M. and iguanas per hour, and clarified when to take the ceiling."
     }
   ],
   "subsequentImports": [
@@ -790,6 +798,257 @@
         "alpha-2023-buchholz-29-solution.svg",
         "alpha-2023-buchholz-6-solution.svg",
         "alpha-2023-buchholz-9-solution.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2026, Mu Applications, original questions 1–30 and solutions. All key letters agree. Redrew the inscribed tetrahedron for solution 15. Applied the height difference erratum in 10 and h-bar notation in 25, 26, 30. Made shared prompts standalone. Defined the endpoint in 1, specified oxygen flow per unit length in 6, fixed a known grandparent in 8, and made the exact proportions and convergence proof explicit in 9. Extended formulas in 12 for the whole-line integral. Specified positive model parameters, corrected stoichiometric rate-law conventions in 16–17, made gas conservation explicit in 18, and stated the independent trial assumption in 21. Fixed the exponential ansatz in 23, selected unit initial phase in 25, and specified domain and nonzero conditions for 26 and domain for 28.",
+      "event": "Calculus Applications",
+      "first": 10983,
+      "last": 11012,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-states26-m1-15-solution.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Restored shared setups and the quaternion table. Clarified the closing ray in 7. Restricted 13 to the first-quadrant loop for the accepted answer B and explained why both loops give C. Corrected the Gaussian hint in 19, specified the bounding axis in 23 and the different paint measures in 24, and gave convergence assumptions in 26 and 27.",
+      "event": "Calculus Area & Volume",
+      "first": 11013,
+      "last": 11042,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-states26-m2-quaternions.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2026, BC Calculus, original questions 1–30 and solutions. No illustrations. Applied dispute results for 21 (uniform mixing), 22 (integer n, retain C), 24 (corrected B, −1/48). Corrected series V to start at 2 in 8, avoiding division by zero. Specified the local inverse and degree bound in 9–10 and 17, confirmed actual cusp in 19, and made all shared information standalone. Clarified independent draws in 23, the Fourier normalization and regularity in 27–29, and decimal conventions in 30.",
+      "event": "Calculus BC",
+      "first": 11043,
+      "last": 11072,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "FAMAT States 2026, Calculus Integration Individual Test, original questions 1–30 and solutions. Applied erratum and accepted dispute at 27. The reflected integral gives ln(2+√3)/√3, choice E. All other key letters retained. Corrected the split at π/4 in 4, provided the positive value of 28, and supplied a convergence proof at 30. No question or solution diagrams. The chat-bubble preface is general test instructions only.",
+      "event": "Calculus Integration",
+      "first": 11073,
+      "last": 11102,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2026, Calculus Limits and Derivatives, original questions 1–30 and solutions. Restored thrown-out 8 by explicitly defining f(x) as the given cubic, so A is unambiguous. Specified right prism in 7, chord in 16 and common domain in 23. For 20, required the product f(x)cos x to extend smoothly across π/2. Without this, a finite solution across the pole does not exist and the initial data cannot determine the next branch. Preserved D under the repaired wording. Redrew the solution diagram in 28. In 30 the fifth choice is 4, not NOTA.",
+      "event": "Calculus Limits & Derivatives",
+      "first": 11103,
+      "last": 11132,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-states26-m5-28-solution.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "FAMAT State Convention 2026, Calculus Sequences and Series, original questions 1–30 and solutions. Applied errata in 14 (“determine”) and 24 (infinite series), repaired the mismatched indices of thrown-out 15 to k throughout (D), and retained E in 17 under the counter-dispute. The exact least index in 17 is 1000 by the integrated geometric remainder, not the first index certified by an alternating-series upper bound. Specified that 5 requests the roots of the truncated equation, since the original exponential equation has none. In 18 used k=0 through n−1, because the printed k=n term introduces the divergent harmonic series for every n. This left-endpoint correction gives the intended B. Gave rigorous tail bounds in 18–20 and 30, an attaining sequence in 21, and valid versions of the Euler–Maclaurin hints in 27–28. No diagrams.",
+      "event": "Calculus Sequences & Series",
+      "first": 11133,
+      "last": 11162,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Expanded solutions and checked all 30 choices. Corrected the cross product in 20, the sign in 24, the degeneracy argument in 25 and the foci in 28. For 27, verified the accepted change to E by counting 34 distinct circles, including all nonsquare cyclic quadrilaterals.",
+      "event": "Alpha Analytic Geometry",
+      "first": 21111,
+      "last": 21140,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Source: FAMAT State Convention 2026, Alpha Applications test and solutions. No author byline printed. Diagrams redrawn for 18 (solution), 23 (question), 28 (solution). Disputes: 17 was thrown out, repaired with continuous annual growth (C). 26 accepted A/B, now uses n to n+7 and higher/lower (A). 8 uses cm throughout. 11 uses the given wind vector without the inconsistent compass description. 15 counts points in C and D, specifies one base case. 20 corrects the roots and sign analysis. 23 replaces the impossible prime denominator with a squarefree radicand constraint (q = 132). 25 states equal k. 27 asks for minutes. Other minor wording and modeling assumptions clarified.",
+      "event": "Alpha Applications",
+      "first": 21141,
+      "last": 21170,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-states26-a2-18-solution.svg",
+        "alpha-states26-a2-23.svg",
+        "alpha-states26-a2-28-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Source: FAMAT State Convention 2026, Alpha Complex Numbers test and solutions. No byline or diagrams printed. Shared data made standalone. 14 excludes z = −1. 16 states principal value and uniform sampling. 22 uses the corrected odd-multiple hint. 23 fixes the solution's binomial coefficient (1, not m). 26 proves uniqueness. 28 corrects the denominator in the worked identity. 29 retains the printed fractions as expressions, since the two printed right sides differ from π/4, and specifies x positive. 30 limits the axis rule to this exercise. All keys match the source.",
+      "event": "Alpha Complex Numbers",
+      "first": 21171,
+      "last": 21200,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Source: FAMAT State Convention 2026, Alpha Equations & Inequalities test and solutions. No byline. 30 static source illustration redrawn and credited to the contest's WolframAlpha example. 4 states complex domain. 11 fixes the subtraction signs. 12 states game independence and compares the two win probabilities directly. 15 and 26 verify equality. 17–18 include the shared hint, 27–28 the shared functional equation. All answer letters match.",
+      "event": "Alpha Equations & Inequalities",
+      "first": 21201,
+      "last": 21230,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-states26-a4-30.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Source: FAMAT State Convention 2026, Alpha Matrices & Vectors test and solutions. No byline. All shared data supplied within each item. 15–19 preserve the test's custom notation and specify multiplication by the displayed matrix. 22 corrects the projection dot product. 23 proves convergence. 25 incorporates the identity matrix erratum. 26 includes the probability table and bounds the finite-time error. 28 includes the graph and table and asks for complete walks. 30 preserves the full determinant. Original key retained.",
+      "event": "Alpha Matrices & Vectors",
+      "first": 21231,
+      "last": 21260,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-states26-a5-26.svg",
+        "alpha-states26-a5-28.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Source: FAMAT State Convention 2026, Alpha Trigonometry test and solutions. No byline or diagrams. 12 and 21 show attainability, and 21 specifies the line through B and C for the altitude. 20 corrected to A (5/2) per accepted dispute. 28 restricts x to the smaller acute solution so that the negative radical sign is valid. 29 states the real domain and solves both angle families.",
+      "event": "Alpha Trigonometry",
+      "first": 21261,
+      "last": 21290,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "2026 FAMAT State Convention, Theta Applications. No named writer or illustrations in supplied papers. All 30 answers match the solution key. Made clock timing (#8) and random choices (#13,18,26) explicit, required regular hexagonal bases in #15, clarified constant rates and initial state in #6, corrected #25 solution’s inconsistent opening and variables.",
+      "event": "Theta Applications",
+      "first": 31019,
+      "last": 31048,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "2026 FAMAT State Convention, Theta Equations and Inequalities. No named author or diagrams. All 30 keys agree. #9 includes the numerator zero in the solution interval. #11 corrected the final zero-based coefficient index to 2,055,377 since C(2028,2) = 2,055,378. #21 proves separation by reflection. #25 now asks for the full set to eliminate the subset answers. #29 retains the printed repeating decimal in B.",
+      "event": "Theta Equations & Inequalities",
+      "first": 31049,
+      "last": 31078,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "2026 FAMAT State Convention, Theta Functions. No named author. All 30 original answers retained. #3 uses the printed exponent in a(x−1) = 2^x−1. Shared table redrawn and prompts made standalone for #8–10. #19 computes the recurrence directly (source mentions OEIS A127984). #26 verifies actual crossings.",
+      "event": "Theta Functions",
+      "first": 31079,
+      "last": 31108,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states26-t3-8.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "Corrected the polygon arithmetic in 2 and the object in the solution to 11. For 16, used the extended sine law, keeping C per the final dispute decision. Clarified stack support in 21–22, tangency in 24 and clock positions in 27. Redrew the original figures and provided a supported 23-box construction for 22.",
+      "event": "Theta Geometry",
+      "first": 31109,
+      "last": 31138,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states26-t4-1-solution.svg",
+        "theta-states26-t4-10-solution.svg",
+        "theta-states26-t4-10.svg",
+        "theta-states26-t4-13-solution.svg",
+        "theta-states26-t4-14-solution.svg",
+        "theta-states26-t4-15-solution.svg",
+        "theta-states26-t4-15.svg",
+        "theta-states26-t4-17-solution.svg",
+        "theta-states26-t4-17.svg",
+        "theta-states26-t4-18.svg",
+        "theta-states26-t4-19-solution.svg",
+        "theta-states26-t4-19.svg",
+        "theta-states26-t4-20-solution.svg",
+        "theta-states26-t4-20.svg",
+        "theta-states26-t4-21.svg",
+        "theta-states26-t4-22-solution.svg",
+        "theta-states26-t4-23-solution.svg",
+        "theta-states26-t4-24-solution.svg",
+        "theta-states26-t4-24.svg",
+        "theta-states26-t4-26-solution.svg",
+        "theta-states26-t4-26.svg",
+        "theta-states26-t4-27.svg",
+        "theta-states26-t4-4.svg",
+        "theta-states26-t4-7-solution.svg",
+        "theta-states26-t4-8.svg",
+        "theta-states26-t4-9.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "2026 FAMAT State Convention, Theta Logs and Exponents. No named author. All 30 keys retained. #1 corrects b to 2^21, #4 makes left-to-right order explicit, #10 uses the correct digit formula, #22 specifies positive x since x=0 can also work in the original, #29 excludes x=1/2 to avoid 0/0. Redrew #9 and #20.",
+      "event": "Theta Logs & Exponents",
+      "first": 31139,
+      "last": 31168,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states26-t5-20.svg",
+        "theta-states26-t5-9.svg"
+      ]
+    },
+    {
+      "division": "Theta",
+      "competition": "2026 FAMAT State Convention",
+      "reviewNotes": "2026 FAMAT State Convention, Theta Quads. No named author. Applied #13 C to D correction, using n terms and final exponent n−1. Repaired thrown-out #17 by explicitly adding isosceles to obtain B. #2 uses inclusive kite definition. #3 corrected opposite vertex reasoning. #9 counts side-length sets. #10 requires n≥5 since at n=4 the sole selection contains four triples. #14 and #24 specify uniform sampling. #26 orders B and C to avoid a crossed figure. #27 corrects the diagonal equation. Redrew #16 question and #11,12,19,29 solution diagrams.",
+      "event": "Theta Quads",
+      "first": 31169,
+      "last": 31198,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "theta-states26-t6-11-solution.svg",
+        "theta-states26-t6-12-solution.svg",
+        "theta-states26-t6-16.svg",
+        "theta-states26-t6-19-solution.svg",
+        "theta-states26-t6-29-solution.svg"
       ]
     }
   ],

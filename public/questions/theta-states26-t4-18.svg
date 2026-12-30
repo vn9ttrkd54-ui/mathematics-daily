@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="309" height="200" viewBox="0 0 309 200">
+<title>Right triangle RTS with PQ parallel to RT. RT is x+3, PQ is x+1, TQ is x−4 and QS is 2x−2.</title>
+<rect width="309" height="200" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M57 18V168H282Z M57 156H69V168 M102 48V168 M102 156H114V168" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="46" y="17" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="46" y="184" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="290" y="183" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="109" y="42" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="102" y="185" font-size="16" text-anchor="middle" fill="#172c43">Q</text>
+<text x="28" y="97" font-size="16" text-anchor="middle" fill="#172c43">x+3</text>
+<text x="127" y="118" font-size="16" text-anchor="middle" fill="#172c43">x+1</text>
+<text x="76" y="187" font-size="13" text-anchor="middle" fill="#172c43">x−4</text>
+<text x="198" y="187" font-size="16" text-anchor="middle" fill="#172c43">2x−2</text>
+</g>
+</svg>

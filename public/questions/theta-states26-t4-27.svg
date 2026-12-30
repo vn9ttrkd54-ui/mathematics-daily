@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+<title>Twelve equally spaced clock points. Shading covers the triangle joining 10, 8 and 4 and the small circular segments from 11 to 3 and 5 to 7.</title>
+<rect width="240" height="240" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#e8f3ff"/><path d="M0 7L7 0" stroke="#5683b5" stroke-width="1.5"/></pattern></defs>
+<circle cx="120" cy="120" r="102" fill="none" stroke="#172c43" stroke-width="2"/>
+<path d="M69.0 31.665A102 102 0 0 1 222.0 120.0Z M171.0 208.335A102 102 0 0 1 69.0 208.335Z M31.665 69.0L31.665 171.0L208.335 171.0Z" fill="url(#stripes)" stroke="#172c43" stroke-width="1.8"/>
+<circle cx="120.0" cy="18.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="171.0" cy="31.665" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="208.335" cy="69.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="222.0" cy="120.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="208.335" cy="171.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="171.0" cy="208.335" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="120.0" cy="222.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="69.0" cy="208.335" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="31.665" cy="171.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="18.0" cy="120.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="31.665" cy="69.0" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+<circle cx="69.0" cy="31.665" r="3.6" fill="#172c43" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>

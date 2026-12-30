@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="206" viewBox="0 0 332 206" role="img" aria-labelledby="title desc">
+<title id="title">Midpoints of a rhombus</title>
+<desc id="desc">The four side midpoints of a nonsquare rhombus form a rectangle with unequal adjacent sides. All four interior angles of the rectangle are marked as right angles.</desc>
+<rect width="332" height="206" fill="white"/>
+<g stroke-linecap="round" stroke-linejoin="round" font-family="Cambria, Georgia, serif">
+<path d="M16 189.21 116 16 316 16 216 189.21Z" fill="none" stroke="#173697" stroke-width="2.3"/>
+<path d="M66 102.6 72 112.99 82.39 106.99 76.39 96.6Z" fill="#d8e1eb" stroke="#172c3f" stroke-width="1.3"/>
+<path d="M216 16 205.61 22 211.61 32.39 222 26.39Z" fill="#d8e1eb" stroke="#172c3f" stroke-width="1.3"/>
+<path d="M266 102.6 260 92.21 249.61 98.21 255.61 108.6Z" fill="#d8e1eb" stroke="#172c3f" stroke-width="1.3"/>
+<path d="M116 189.21 126.39 183.21 120.39 172.81 110 178.81Z" fill="#d8e1eb" stroke="#172c3f" stroke-width="1.3"/>
+<path d="M66 102.6 216 16 266 102.6 116 189.21Z" fill="none" stroke="#173697" stroke-width="2.3"/>
+<circle cx="16" cy="189.21" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="116" cy="16" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="316" cy="16" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="216" cy="189.21" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="66" cy="102.6" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="216" cy="16" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="266" cy="102.6" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+<circle cx="116" cy="189.21" r="3.1" fill="#db543d" stroke="#76271d" stroke-width="1"/>
+</g>
+</svg>

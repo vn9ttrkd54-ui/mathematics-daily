@@ -71,6 +71,14 @@ export default function CreditsPage() {
               </a>.
             </p>
             <p>
+              The Florida Association of Mu Alpha Theta (FAMAT) provided the questions and
+              official solutions for the 18 topic tests from the 2026 State Convention across
+              Mu, Alpha, and Theta. Each question credits its paper and original number.
+              Mathematics Daily applied the contest corrections, clarified disputed questions,
+              expanded the solutions, and redrew the figures. We also restored Calculus
+              Individual question 26 for practice by specifying the missing time units.
+            </p>
+            <p>
               The 2022 Calculus and Precalculus Individual tests and solutions come from the
               January Buchholz Statewide Invitational, the February AHS-PB Statewide Invitational,
               and the January, February, and March FAMAT Regionals. We used the contest errata,

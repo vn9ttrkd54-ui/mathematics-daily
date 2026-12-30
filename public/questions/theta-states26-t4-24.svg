@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="170" viewBox="0 0 256 170">
+<title>Rectangle RSTU with the top edge tangent to the semicircle. The chord RP of length 6 ends on TU.</title>
+<rect width="256" height="170" fill="white"/>
+<g font-family="Arial,sans-serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M25 138A102 102 0 0 1 229 138Z M25 138V36H208.6V138M25 138L208.6 76.8" fill="none" stroke="#172c43" stroke-width="1.8"/>
+<text x="15" y="153" font-size="16" text-anchor="middle" fill="#172c43">R</text>
+<text x="15" y="34" font-size="16" text-anchor="middle" fill="#172c43">S</text>
+<text x="216" y="31" font-size="16" text-anchor="middle" fill="#172c43">T</text>
+<text x="203" y="157" font-size="16" text-anchor="middle" fill="#172c43">U</text>
+<text x="222" y="77" font-size="16" text-anchor="middle" fill="#172c43">P</text>
+<text x="108" y="100" font-size="16" text-anchor="middle" fill="#172c43">6</text>
+</g>
+</svg>
