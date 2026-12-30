@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="418" height="296" viewBox="0 0 418 296" role="img" aria-labelledby="title desc">
+<title id="title">The graph of x² − xy − y² = 0</title>
+<desc id="desc">Two straight lines of slopes approximately 0.618 and −1.618 intersect at the origin. The axes have equal scales.</desc>
+<rect width="418" height="296" fill="white"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="20" text-anchor="middle" fill="#192b40">
+<path d="M22 27V269 M44 27V269 M66 27V269 M88 27V269 M110 27V269 M132 27V269 M154 27V269 M176 27V269 M198 27V269 M220 27V269 M242 27V269 M264 27V269 M286 27V269 M308 27V269 M330 27V269 M352 27V269 M374 27V269 M396 27V269 M22 27H396 M22 49H396 M22 71H396 M22 93H396 M22 115H396 M22 137H396 M22 159H396 M22 181H396 M22 203H396 M22 225H396 M22 247H396 M22 269H396" fill="none" stroke="#d4dce5" stroke-width="1"/>
+<path d="M22 159H396 M176 27V269 M66 155V163 M286 155V163 M396 155V163 M172 49H180 M172 269H180" stroke="#28374e" stroke-width="1.65" fill="none"/>
+<g font-size="17">
+  <text x="66" y="180">−5</text><text x="286" y="180">5</text><text x="396" y="180">10</text>
+  <text x="161" y="54">5</text><text x="158" y="275">−5</text>
+  <text x="398" y="149" font-style="italic">x</text><text x="190" y="25" font-style="italic">y</text>
+</g>
+<path d="M22 254.177L389.58 27 M94.42 27L243.984 269" fill="none" stroke="#07654c" stroke-width="2.6"/>
+<circle cx="176" cy="159" r="4.4"/>
+<text x="224" y="188" font-size="18">(0, 0)</text>
+<path d="M181 161L200 175" fill="none" stroke="#28374e" stroke-width="1.2"/>
+</g>
+</svg>

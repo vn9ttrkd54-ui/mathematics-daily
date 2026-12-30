@@ -1,4 +1,9 @@
 import type { Question } from "@/types/question";
+import { alphaBuchholz2022Questions } from "./alphaBuchholz2022.ts";
+import { alphaJan2022Questions } from "./alphaJan2022.ts";
+import { alphaFeb2022Questions } from "./alphaFeb2022.ts";
+import { alphaAHSPB2022Questions } from "./alphaAHSPB2022.ts";
+import { alphaMar2022Questions } from "./alphaMar2022.ts";
 import { alphaJanuaryStatewide2026Questions } from "./alphaJanuaryStatewide2026.ts";
 import { alphaKingStatewide2026Questions } from "./alphaKingStatewide2026.ts";
 
@@ -5637,4 +5642,9 @@ Therefore the first-row sum is \(833+918=1751\), and the answer is \(\boxed{\tex
   ...alphaState2023Questions,
   ...alphaState2024Questions,
   ...alphaState2025Questions,
+  ...alphaBuchholz2022Questions,
+  ...alphaJan2022Questions,
+  ...alphaFeb2022Questions,
+  ...alphaAHSPB2022Questions,
+  ...alphaMar2022Questions,
 ];

@@ -2,13 +2,13 @@
   "scope": "The original source-credit-only update is preserved by the historical sourceGroups, suppliedFiles, fingerprints, and validation fields. publicCatalog includes the Alpha, Mu, and Theta imports listed in subsequentImports. Additional IDs preserve earlier source ranges. The restored Chiles question occupies its original gap outside the historical credit snapshot.",
   "publicCatalog": {
     "Mu": {
-      "questions": 708,
-      "credited": 708,
+      "questions": 858,
+      "credited": 858,
       "missing": []
     },
     "Alpha": {
-      "questions": 747,
-      "credited": 747,
+      "questions": 897,
+      "credited": 897,
       "missing": []
     },
     "Theta": {
@@ -16,7 +16,7 @@
       "credited": 1017,
       "missing": []
     },
-    "total": 2472,
+    "total": 2772,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -73,7 +73,9 @@
       "event": "Algebra 2 Individual",
       "first": 30510,
       "last": 30538,
-      "additionalIds": [30599],
+      "additionalIds": [
+        30599
+      ],
       "retainedOriginals": "1-30",
       "excludedOriginals": [],
       "svgs": [
@@ -114,7 +116,10 @@
       "last": 20360,
       "retainedOriginals": "1-30",
       "excludedOriginals": [],
-      "svgs": ["alpha-january-statewide-2026-triangle.svg", "alpha-january-statewide-2026-tricuspoid.svg"]
+      "svgs": [
+        "alpha-january-statewide-2026-triangle.svg",
+        "alpha-january-statewide-2026-tricuspoid.svg"
+      ]
     },
     {
       "division": "Alpha",
@@ -124,7 +129,9 @@
       "last": 20390,
       "retainedOriginals": "1-30",
       "excludedOriginals": [],
-      "svgs": ["alpha-king-statewide-2026-incircle.svg"]
+      "svgs": [
+        "alpha-king-statewide-2026-incircle.svg"
+      ]
     },
     {
       "division": "Alpha",
@@ -572,6 +579,138 @@
       "retainedOriginals": "1-30",
       "excludedOriginals": [],
       "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2022 January Buchholz Statewide Invitational",
+      "reviewNotes": "Applied the Buchholz errata to 11 and 23 (both E). Distinguished a freely chosen viewing distance from a camera that works at every distance. Clarified the two-sided limit in 3 and corrected steps in 4, 6, 11 and 15.",
+      "event": "Calculus Individual",
+      "first": 10832,
+      "last": 10861,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2022 January Regional",
+      "reviewNotes": "Clarified the fixed dimensions in 6, restored the table and corrected the theorem application in 13. Checked the slope in 19, specified the differentiability needed in 27, justified symmetry in 28 and avoided an unnecessary continuity assumption in 30.",
+      "event": "Calculus Individual",
+      "first": 10862,
+      "last": 10891,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-2022-jan-13.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2022 February Regional",
+      "reviewNotes": "Checked the February errata. Corrected the boxed value in 1 to 6 (B), concavity signs in 8 and the difference quotient in 18. Justified the domain and differentiability conditions in 21 and 25. Redrew the cone in 26 and included the vertical normal case in 29.",
+      "event": "Calculus Individual",
+      "first": 10892,
+      "last": 10921,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-2022-feb-26-solution.svg"
+      ]
+    },
+    {
+      "division": "Mu",
+      "competition": "2022 February AHS-PB Invitational",
+      "reviewNotes": "Restricted the inverse branch in 2. In 8 the side length must be squared to find each triangle’s area (E). Used the integrated relation in 10 since the quotient is undefined at the origin. Specified one fixed endpoint and provided a counterexample in 17. Restored withdrawn 26 by using an improper integral and correcting D to the root inside the interval.",
+      "event": "Calculus Individual",
+      "first": 10922,
+      "last": 10951,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Mu",
+      "competition": "2022 March Regional",
+      "reviewNotes": "Reviewed all ten disputed items. Made the point check explicit in 1, fixed the choices in 3 and 15, and checked endpoint continuity in 5. Corrected the derivative notation in 6, evaluation point in 9 and inconsistent global hypothesis in 11. Specified normal contact in 16. Repaired duplicate choices in 21 and 26. The remainder in 22 is 1 (E). Used a one-period difference in 24. Confirmed the maximum in 28 rules out a minimum. Redrew the graph for 4.",
+      "event": "Calculus Individual",
+      "first": 10952,
+      "last": 10981,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "mu-2022-mar-4.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2022 January Buchholz Statewide Invitational",
+      "reviewNotes": "Applied the Buchholz correction to 4 (E). Corrected the center in 16, counted arches with their endpoints in 17, specified the host’s reveal in 26, and corrected the factorization in 27.",
+      "event": "Precalculus Individual",
+      "first": 20811,
+      "last": 20840,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2022 January Regional",
+      "reviewNotes": "Used the January correction allowing zero in 30 and specified the orientation in 24. Redrew the supplied figures.",
+      "event": "Precalculus Individual",
+      "first": 20841,
+      "last": 20870,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2022-jan-10-solution.svg",
+        "alpha-2022-jan-16.svg",
+        "alpha-2022-jan-20.svg",
+        "alpha-2022-jan-23.svg",
+        "alpha-2022-jan-25.svg",
+        "alpha-2022-jan-26-solution.svg",
+        "alpha-2022-jan-5.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2022 February Regional",
+      "reviewNotes": "Applied the February corrections to 5, 11 and 26. Asked for one directrix in 5. Corrected the value in 11 to negative square root of seven divided by four (E) and checked the plane normal in 26 (E).",
+      "event": "Precalculus Individual",
+      "first": 20871,
+      "last": 20900,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": []
+    },
+    {
+      "division": "Alpha",
+      "competition": "2022 February AHS-PB Invitational",
+      "reviewNotes": "Resolved the competing answers to 10 by specifying the center-to-focus distance (D). Adapted withdrawn 15 to the intended polar conversion with a corrected cosine-squared term and normalized coefficients. Clarified the shared setups, redrew the Venn diagrams and corrected intermediate steps.",
+      "event": "Precalculus Individual",
+      "first": 20901,
+      "last": 20930,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2022-ahs-23-solution.svg",
+        "alpha-2022-ahs-5-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2022 March Regional",
+      "reviewNotes": "Defined the missing weighted sum in 14. In 20 only statement I holds for all real inputs (A). Counted distinct solutions in 23 (E). Used the supplementary erratum in 27, where no single value is forced (E). Corrected 29 to the two intersecting lines (B).",
+      "event": "Precalculus Individual",
+      "first": 20931,
+      "last": 20960,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2022-mar-18-solution.svg",
+        "alpha-2022-mar-22-solution.svg",
+        "alpha-2022-mar-28-solution.svg",
+        "alpha-2022-mar-29-solution.svg"
+      ]
     }
   ],
   "addedCredits": {

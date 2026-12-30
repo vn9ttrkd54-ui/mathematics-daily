@@ -2,9 +2,54 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  "[[solution-diagram:alpha-2022-ahs-23]]": {
+    src: "/questions/alpha-2022-ahs-23-solution.svg",
+    alt: "The circles A and B have probabilities 0.3 and 0.5 and overlap with probability 0.1. The region in A only is a, the region in B only is b, and the region outside both is c.",
+    width: 400, height: 218,
+  },
+  "[[solution-diagram:alpha-2022-ahs-5]]": {
+    src: "/questions/alpha-2022-ahs-5-solution.svg",
+    alt: "A Venn diagram shows totals of 39 for Spanish, 25 for French and 13 for Japanese. The respective single-language counts are 28, 16 and 7. The Spanish and Japanese only region is a, Spanish and French only is b, French and Japanese only is c, the three-way overlap holds 2, and d is outside all three.",
+    width: 420, height: 320,
+  },
+  "[[solution-diagram:alpha-2022-jan-10]]": {
+    src: "/questions/alpha-2022-jan-10-solution.svg",
+    alt: "Two lines, one increasing from a negative y-intercept and one decreasing from a positive y-intercept, meet the x-axis to the right of the origin.",
+    width: 265, height: 165,
+  },
+  "[[solution-diagram:alpha-2022-jan-26]]": {
+    src: "/questions/alpha-2022-jan-26-solution.svg",
+    alt: "Two arrows point right to a shared finish. The faster cyclist starts k miles behind and travels 8a miles, while the slower cyclist travels 8b miles.",
+    width: 307, height: 110,
+  },
+  "[[solution-diagram:alpha-2022-mar-18]]": {
+    src: "/questions/alpha-2022-mar-18-solution.svg",
+    alt: "The triangle for quadrant II angle α has signed horizontal displacement −9, height 40 and hypotenuse 41. For β the sides are 8, 15 and 17. For θ, half the sum of the angles, the legs are 5 and 37 with hypotenuse the square root of 1394.",
+    width: 446, height: 263,
+  },
+  "[[solution-diagram:alpha-2022-mar-22]]": {
+    src: "/questions/alpha-2022-mar-22-solution.svg",
+    alt: "Triangle with base from (1, 1) to (3, 1) and apex at (2, 2). A dashed perpendicular marked r joins the centroid C at (2, 4/3) to the line y = −x at (1/3, −1/3).",
+    width: 460, height: 375,
+  },
+  "[[solution-diagram:alpha-2022-mar-28]]": {
+    src: "/questions/alpha-2022-mar-28-solution.svg",
+    alt: "The 45 degree angle of depression from the horizontal lies at Crossfire. The vertical drop to her prey is 20 feet and the diagonal distance is h.",
+    width: 350, height: 312,
+  },
+  "[[solution-diagram:alpha-2022-mar-29]]": {
+    src: "/questions/alpha-2022-mar-29-solution.svg",
+    alt: "Two straight lines of slopes approximately 0.618 and −1.618 intersect at the origin. The axes have equal scales.",
+    width: 418, height: 296,
+  },
+  "[[solution-diagram:mu-2022-feb-26]]": {
+    src: "/questions/mu-2022-feb-26-solution.svg",
+    alt: "Cross section of an inscribed cone. The apex is a distance R above the sphere’s center. The horizontal base is h below the center. Half the base length r and the vertical distance h are legs of a right triangle with hypotenuse R.",
+    width: 296, height: 296,
+  },
   "[[solution-diagram:mu-2023-mar-26]]": {
     src: "/questions/mu-2023-mar-26-solution.svg",
     alt: "Triangle with apex C, base center B, and right base endpoint A. The incircle centered at I touches the base at B and both sloping sides. AI bisects the angle at A.",

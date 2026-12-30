@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 150" width="316" height="150" role="img" aria-labelledby="title">
+<title id="title">Triangle RST has horizontal base ST of length 12. R is above the base, with SR labeled 6 and RT labeled 8.</title>
+<rect width="316" height="150" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" fill="#182735" stroke-linejoin="round" stroke-linecap="round">
+<path d="M26 113L132.33 34.79L290 113Z" stroke="#182735" stroke-width="2" fill="none" />
+<text x="15" y="126" >S</text>
+<text x="132" y="24" >R</text>
+<text x="301" y="126" >T</text>
+<text x="68" y="67" >6</text>
+<text x="224" y="66" >8</text>
+<text x="158" y="138" >12</text>
+
+</g>
+</svg>

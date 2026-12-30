@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="446" height="263" viewBox="0 0 446 263" role="img" aria-labelledby="title desc">
+<title id="title">Three angles and their right triangles</title>
+<desc id="desc">The triangle for quadrant II angle α has signed horizontal displacement −9, height 40 and hypotenuse 41. For β the sides are 8, 15 and 17. For θ, half the sum of the angles, the legs are 5 and 37 with hypotenuse the square root of 1394.</desc>
+<rect width="446" height="263" fill="white"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="20" text-anchor="middle" fill="#192b40">
+<g fill="none" stroke="#21559f" stroke-width="2.3" stroke-linejoin="round">
+  <path d="M116 224H72.8V32Z M181 224H274V49.625Z M357 224H382V39Z" fill="#edf5fd"/>
+  <path d="M116 224H158 M153 220L158 224L153 228" stroke="#334155" stroke-width="1.6"/>
+  <path d="M72.8 214H82.8V224 M264 224V214H274 M375 224V217H382" stroke-width="1.5"/>
+  <path d="M146 224A30 30 0 0 0 109.415 194.732 M208 224A27 27 0 0 0 193.706 200.176 M370 224A13 13 0 0 0 358.741 211.117" stroke="#994720" stroke-width="1.9"/>
+</g>
+<g font-size="21">
+  <text x="48" y="134">40</text><text x="119" y="134">41</text><text x="94" y="249">−9</text>
+  <text x="295" y="169">15</text><text x="203" y="136">17</text><text x="227" y="249">8</text>
+  <text x="404" y="138">37</text><text x="331" y="107">√1394</text><path d="M316 89 H358" stroke="#192b40" stroke-width="1.2"/><text x="369" y="249">5</text>
+</g>
+<g font-size="21" font-style="italic" fill="#8f411e">
+  <text x="146" y="191">α</text><text x="218" y="203">β</text><text x="370" y="203" font-size="19">θ</text>
+</g>
+</g>
+</svg>

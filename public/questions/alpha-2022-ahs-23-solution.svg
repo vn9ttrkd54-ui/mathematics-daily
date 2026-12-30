@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="218" viewBox="0 0 400 218" role="img" aria-labelledby="title desc">
+<title id="title">Probabilities for two overlapping events</title>
+<desc id="desc">The circles A and B have probabilities 0.3 and 0.5 and overlap with probability 0.1. The region in A only is a, the region in B only is b, and the region outside both is c.</desc>
+<rect width="400" height="218" fill="white"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="20" text-anchor="middle" fill="#192b40">
+<rect x="3" y="3" width="394" height="212" rx="5" stroke="#344359" stroke-width="2" fill="none"/>
+<g stroke-width="2.4" fill-opacity="0.09">
+  <circle cx="149" cy="111" r="85" stroke="#21559f" fill="#21559f"/>
+  <circle cx="251" cy="111" r="85" stroke="#8f411e" fill="#bd581a"/>
+</g>
+<text x="49" y="31" fill="#21559f">A (0.3)</text>
+<text x="351" y="31" fill="#8f411e">B (0.5)</text>
+<g font-size="24">
+  <text x="200" y="119">0.1</text>
+  <g font-style="italic">
+    <text x="120" y="119">a</text>
+    <text x="280" y="119">b</text>
+    <text x="366" y="193">c</text>
+  </g>
+</g>
+</g>
+</svg>

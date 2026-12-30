@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 244" width="425" height="244" role="img" aria-labelledby="title">
+<title id="title">A coordinate grid shows (5, −4) below the rising line y = 2x − 4. A parallel line is drawn above it. A cartoon asks “do mathematicians reflect on their graphs?”</title>
+<rect width="425" height="244" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" fill="#182735" stroke-linejoin="round" stroke-linecap="round">
+<path d="M18.0 12V231M41.0 12V231M64.0 12V231M87.0 12V231M110.0 12V231M133.0 12V231M156.0 12V231M179.0 12V231M202.0 12V231M225.0 12V231M248.0 12V231M18 231.0H248M18 208.0H248M18 185.0H248M18 162.0H248M18 139.0H248M18 116.0H248M18 93.0H248M18 70.0H248M18 47.0H248M18 24.000000000000014H248" stroke="#b7c0ca" stroke-width="1" fill="none" />
+<path d="M18 139H255M110 231V8" stroke="#182735" stroke-width="1.7" fill="none" />
+<path d="M255 139L247.00 142.70 247.00 135.30Z" stroke="#182735" stroke-width="1" fill="#182735" />
+<path d="M110 8L113.70 16.00 106.30 16.00Z" stroke="#182735" stroke-width="1" fill="#182735" />
+<text x="41.0" y="154" font-size="12">−15</text>
+<text x="87.0" y="154" font-size="12">−5</text>
+<text x="133.0" y="134" font-size="12">5</text>
+<text x="156.0" y="154" font-size="12">10</text>
+<text x="179.0" y="154" font-size="12">15</text>
+<text x="202.0" y="154" font-size="12">20</text>
+<text x="225.0" y="154" font-size="12">25</text>
+<text x="248.0" y="154" font-size="12">30</text>
+<text x="123" y="212.0" font-size="12">−15</text>
+<text x="123" y="189.0" font-size="12">−10</text>
+<text x="94" y="170.0" font-size="12">−5</text>
+<text x="99" y="120.0" font-size="12">5</text>
+<text x="123" y="97.0" font-size="12">10</text>
+<text x="123" y="74.0" font-size="12">15</text>
+<text x="99" y="51.0" font-size="12">20</text>
+<text x="99" y="28.000000000000014" font-size="12">25</text>
+<path d="M27.2 231L135.3 14.8" stroke="#455869" stroke-width="1.9" fill="none" />
+<path d="M27.2 231L27.65 221.16 34.80 224.74Z" stroke="#455869" stroke-width="1" fill="#455869" />
+<path d="M135.3 14.8L134.85 24.64 127.70 21.06Z" stroke="#455869" stroke-width="1" fill="#455869" />
+<path d="M73.2 231L182.45 12.5" stroke="#16577a" stroke-width="2.4" fill="none" />
+<circle cx="133.0" cy="157.4" r="4.2" fill="#182735"/>
+<path d="M269 36 Q271 14 294 22 Q313 7 336 21 Q361 8 379 24 Q406 17 407 44 Q422 61 405 75 Q411 98 386 99 Q379 116 357 107 Q337 125 314 109 Q293 120 290 102 Q268 104 274 82 Q257 76 268 58 Q258 45 269 36Z" stroke="#182735" stroke-width="1.5" fill="none" />
+<text x="338" y="50" font-family="Georgia, serif" font-style="italic" font-size="15">do mathematicians</text>
+<text x="338" y="70" font-family="Georgia, serif" font-style="italic" font-size="15">reflect on their</text>
+<text x="338" y="90" font-family="Georgia, serif" font-style="italic" font-size="15">graphs?</text>
+<path d="M288 115a4 4 0 1 0 0.1 0M284 128a2 2 0 1 0 0.1 0M289 139a7 9 14 1 0 0.1 0M288 157Q291 166 290 180M289 161L277 166L280 150L283 150M290 162L297 177M290 180L286 203H281M290 180L295 203H300" stroke="#182735" stroke-width="1.55" fill="none" />
+
+</g>
+</svg>

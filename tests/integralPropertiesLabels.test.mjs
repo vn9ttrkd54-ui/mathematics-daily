@@ -5,10 +5,11 @@ import {muNationalReferences} from "../data/question-references/muNationals.ts";
 
 test("Integral Properties describes basic interval rules, not specialized integration tricks",()=>{
   // Elementary linearity, interval additivity/subtraction, reversed bounds, and equal limits qualify.
+  // March 2022 #24 subtracts intervals with a common lower limit to isolate one period.
   // An inverse-integral identity or a trigonometric integral trick does not.
   assert.deepEqual(
     muQuestions.filter(q=>q.methods.includes("Integral Properties")).map(q=>q.id),
-    [10183,10328,10333,10436,10481,10719,10774],
+    [10183,10328,10333,10436,10481,10719,10774,10975],
   );
   assert.deepEqual(
     muNationalReferences.filter(q=>q.methods.includes("Integral Properties")).map(q=>q.id).sort((a,b)=>a-b),

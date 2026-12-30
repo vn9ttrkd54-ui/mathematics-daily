@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 307 110" width="307" height="110" role="img" aria-labelledby="title">
+<title id="title">Two arrows point right to a shared finish. The faster cyclist starts k miles behind and travels 8a miles, while the slower cyclist travels 8b miles.</title>
+<rect width="307" height="110" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" fill="#182735" stroke-linejoin="round" stroke-linecap="round">
+<path d="M20 37H286M98 86H286" stroke="#16577a" stroke-width="2.5" fill="none" />
+<circle cx="20" cy="37" r="4.4" fill="#182735"/>
+<circle cx="98" cy="86" r="4.4" fill="#182735"/>
+<path d="M286 37L276.00 41.80 276.00 32.20Z" stroke="#16577a" stroke-width="1" fill="#16577a" />
+<path d="M286 86L276.00 90.80 276.00 81.20Z" stroke="#16577a" stroke-width="1" fill="#16577a" />
+<path d="M20 44V71M98 79V61M20 66H98M286 43V80" stroke="#587180" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<text x="59" y="59" >k</text>
+<text x="153" y="25" >8a</text>
+<text x="193" y="76" >8b</text>
+
+</g>
+</svg>

@@ -1,4 +1,9 @@
 import type { Question } from "@/types/question";
+import { muBuchholz2022Questions } from "./muBuchholz2022.ts";
+import { muJan2022Questions } from "./muJan2022.ts";
+import { muFeb2022Questions } from "./muFeb2022.ts";
+import { muAHSPB2022Questions } from "./muAHSPB2022.ts";
+import { muMar2022Questions } from "./muMar2022.ts";
 import { muJanuaryRegional2023Questions } from "./muJanuaryRegional2023.ts";
 import { muFebruaryRegional2023Questions } from "./muFebruaryRegional2023.ts";
 import { muFebruaryNSUStatewide2023Questions } from "./muFebruaryNSUStatewide2023.ts";
@@ -11334,4 +11339,9 @@ Thus the series of absolute values converges, and the answer is C. The \(n=0\) t
   ...muFebruaryNSUStatewide2023Questions,
   ...muMarchRegional2023Questions,
   ...muMarchStatewide2023Questions,
+  ...muBuchholz2022Questions,
+  ...muJan2022Questions,
+  ...muFeb2022Questions,
+  ...muAHSPB2022Questions,
+  ...muMar2022Questions,
 ];

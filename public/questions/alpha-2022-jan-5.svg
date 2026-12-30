@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 219" width="282" height="219" role="img" aria-labelledby="title">
+<title id="title">Right triangle PQR has Q at the lower left, P above Q, and R to the right. S lies on PQ and is joined to R. PR is labeled 10 and QR is labeled 8.</title>
+<rect width="282" height="219" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" fill="#182735" stroke-linejoin="round" stroke-linecap="round">
+<path d="M39 20V182H255ZM39 74L255 182" stroke="#182735" stroke-width="2" fill="none" />
+<path d="M39 168H53V182" stroke="#182735" stroke-width="1.6" fill="none" />
+<text x="21" y="25" >P</text>
+<text x="21" y="80" >S</text>
+<text x="21" y="196" >Q</text>
+<text x="263" y="202" >R</text>
+<text x="147" y="206" >8</text>
+<text x="163" y="98" >10</text>
+
+</g>
+</svg>

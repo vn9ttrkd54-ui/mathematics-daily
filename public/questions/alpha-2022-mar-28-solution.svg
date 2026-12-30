@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="312" viewBox="0 0 350 312" role="img" aria-labelledby="title desc">
+<title id="title">Crossfire’s line of sight</title>
+<desc id="desc">The 45 degree angle of depression from the horizontal lies at Crossfire. The vertical drop to her prey is 20 feet and the diagonal distance is h.</desc>
+<rect width="350" height="312" fill="white"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="20" text-anchor="middle" fill="#192b40">
+<text x="113" y="24" font-size="18">Legendary Crossfire</text>
+<g stroke="#25364a" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="104" cy="44" r="8"/>
+  <path d="M104 52V75 M94 58L104 66L114 58 M94 85L104 75L114 85"/>
+</g>
+<path d="M94 85H281V272Z" stroke="#21559f" stroke-width="2.3" fill="#edf5fd" stroke-linejoin="round"/>
+<path d="M271 85V95H281" stroke="#21559f" stroke-width="1.6" fill="none"/>
+<path d="M94 85V272H281" stroke="#485569" stroke-width="1.6" stroke-dasharray="6 6" fill="none"/>
+<path d="M128 85A34 34 0 0 1 118.042 109.042" stroke="#94421b" stroke-width="2.2" fill="none"/>
+<text x="153" y="116" fill="#94421b">45°</text>
+<text x="50" y="185">20 feet</text><text x="166" y="192" font-style="italic">h</text>
+<circle cx="281" cy="272" r="4.2"/><text x="281" y="299">Prey</text>
+</g>
+</svg>

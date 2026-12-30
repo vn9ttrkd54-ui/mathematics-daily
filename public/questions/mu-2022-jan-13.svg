@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="392" height="116" viewBox="0 0 392 116" role="img" aria-labelledby="title description">
+<title id="title">Values of f and its first two derivatives</title>
+<desc id="description">For x equal to 1, 2, 3, 4, 5, 6 in order, f is −6, −5, 3, 4, 10, 12. Its first derivative is −1, 2, 0, 2, 4, −10. Its second derivative is 5, 0, −3, 1, 6, 4.</desc>
+<rect width="392" height="116" fill="white"/>
+<path d="M1 1H391V115H1Z M67 1V115M121 1V115M175 1V115M229 1V115M283 1V115M337 1V115M1 29H391M1 58H391M1 87H391" fill="none" stroke="#202634" stroke-width="1.15"/>
+<g text-anchor="middle" fill="#101624" font-family="Georgia, 'Times New Roman', serif" font-size="17">
+<text x="94" y="20"><tspan font-style="italic">x</tspan> = 1</text>
+<text x="148" y="20"><tspan font-style="italic">x</tspan> = 2</text>
+<text x="202" y="20"><tspan font-style="italic">x</tspan> = 3</text>
+<text x="256" y="20"><tspan font-style="italic">x</tspan> = 4</text>
+<text x="310" y="20"><tspan font-style="italic">x</tspan> = 5</text>
+<text x="364" y="20"><tspan font-style="italic">x</tspan> = 6</text>
+<g font-style="italic" font-size="19"><text x="34" y="49">f(x)</text><text x="34" y="78">f′(x)</text><text x="34" y="107">f″(x)</text></g>
+<text x="94" y="49">−6</text><text x="148" y="49">−5</text><text x="202" y="49">3</text><text x="256" y="49">4</text><text x="310" y="49">10</text><text x="364" y="49">12</text>
+<text x="94" y="78">−1</text><text x="148" y="78">2</text><text x="202" y="78">0</text><text x="256" y="78">2</text><text x="310" y="78">4</text><text x="364" y="78">−10</text>
+<text x="94" y="107">5</text><text x="148" y="107">0</text><text x="202" y="107">−3</text><text x="256" y="107">1</text><text x="310" y="107">6</text><text x="364" y="107">4</text>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="320" viewBox="0 0 420 320" role="img" aria-labelledby="title desc">
+<title id="title">Foreign language classes</title>
+<desc id="desc">A Venn diagram shows totals of 39 for Spanish, 25 for French and 13 for Japanese. The respective single-language counts are 28, 16 and 7. The Spanish and Japanese only region is a, Spanish and French only is b, French and Japanese only is c, the three-way overlap holds 2, and d is outside all three.</desc>
+<rect width="420" height="320" fill="white"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="20" text-anchor="middle" fill="#192b40">
+<rect x="3" y="3" width="414" height="314" rx="5" stroke="#344359" stroke-width="2" fill="none"/>
+<g stroke-width="2.4" fill-opacity="0.08">
+  <circle cx="155" cy="125" r="94" stroke="#21559f" fill="#21559f"/>
+  <circle cx="265" cy="125" r="94" stroke="#8f411e" fill="#bd581a"/>
+  <circle cx="210" cy="210" r="94" stroke="#126e5a" fill="#126e5a"/>
+</g>
+<g font-size="18">
+  <text x="75" y="28" fill="#21559f">Spanish (39)</text>
+  <text x="345" y="28" fill="#8f411e">French (25)</text>
+  <text x="345" y="301" fill="#126e5a">Japanese (13)</text>
+</g>
+<g font-size="24">
+  <text x="119" y="118">28</text><text x="301" y="118">16</text>
+  <text x="210" y="262">7</text><text x="210" y="159">2</text>
+  <g font-style="italic">
+    <text x="157" y="187">a</text><text x="210" y="91">b</text>
+    <text x="263" y="187">c</text><text x="47" y="284">d</text>
+  </g>
+</g>
+</g>
+</svg>

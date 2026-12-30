@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 149" width="340" height="149" role="img" aria-labelledby="title">
+<title id="title">Triangle RUS with S, T and U in that order along the horizontal base. ST is 9, TU is 12, RT is 5 and RU is the square root of 241.</title>
+<rect width="340" height="149" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="19" text-anchor="middle" fill="#182735" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 102L107 46L317 102ZM107 46L149 102" stroke="#182735" stroke-width="2" fill="none" />
+<text x="13" y="119" >S</text>
+<text x="107" y="33" >R</text>
+<text x="149" y="129" >T</text>
+<text x="326" y="120" >U</text>
+<text x="86" y="128" >9</text>
+<text x="234" y="128" >12</text>
+<text x="116" y="86" >5</text>
+<text x="223" y="63" >241</text>
+<path d="M191 55L195 53L200 64L205 43H242" stroke="#182735" stroke-width="1.6" fill="none" />
+
+</g>
+</svg>

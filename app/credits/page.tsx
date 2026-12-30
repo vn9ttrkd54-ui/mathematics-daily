@@ -70,6 +70,13 @@ export default function CreditsPage() {
                 Mathematics Honor Society
               </a>.
             </p>
+            <p>
+              The 2022 Calculus and Precalculus Individual tests and solutions come from the
+              January Buchholz Statewide Invitational, the February AHS-PB Statewide Invitational,
+              and the January, February, and March FAMAT Regionals. We used the contest errata,
+              adapted disputed and withdrawn questions for practice, expanded the explanations,
+              and redrew the figures. Each question credits its original paper and number.
+            </p>
             <p>The 2023 Calculus Individual problems and official solutions come from the January, February, and March FAMAT Regionals, the February NSU Statewide, and the March Statewide. Each question lists the original competition and problem number. Mathematics Daily corrected errors and expanded explanations for practice.</p>
             <p>The 2023, 2024, and 2025 Alpha Individual papers and solutions come from the FAMAT State Conventions. The 2024 Precalculus Individual papers come from the January and March FAMAT Regionals, January Invitational, C. Leon King High School Statewide, and March NSU Statewide.</p>
             <p>Mathematics Daily wrote the 2024 January Regional solutions and adapted the other supplied solutions and diagrams for practice. The January Invitational and King errata informed corrections to disputed and withdrawn questions.</p>
