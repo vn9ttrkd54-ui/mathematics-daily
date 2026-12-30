@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 332 109" width="332" height="109" role="img" aria-labelledby="title">
+<title id="title">Sign chart for the radicand, with vertical asymptotes at −3 and 0, a hole at −2 and a zero at 1. The signs from left to right are negative, positive, positive, negative, positive.</title>
+<rect width="332" height="109" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 65H304" stroke="#182735" stroke-width="1.5" fill="none" />
+<path d="M17.40 67.61 L12.00 65.00 L17.40 62.39" stroke="#182735" stroke-width="1.5" fill="none" />
+<path d="M298.60 62.39 L304.00 65.00 L298.60 67.61" stroke="#182735" stroke-width="1.5" fill="none" />
+<text x="318" y="70" font-size="16" fill="#182735" font-style="italic">x</text>
+<path d="M71 27V101" stroke="#627282" stroke-width="1.25" fill="none" stroke-dasharray="4 3"/>
+<text x="71" y="18" font-size="14" fill="#627282" >VA</text>
+<text x="86" y="88" font-size="16" fill="#182735" >−3</text>
+<circle cx="123" cy="65" r="4" fill="white" stroke="#182735" stroke-width="1.6"/>
+<text x="123" y="88" font-size="16" fill="#182735" >−2</text>
+<path d="M218 27V101" stroke="#627282" stroke-width="1.25" fill="none" stroke-dasharray="4 3"/>
+<text x="218" y="18" font-size="14" fill="#627282" >VA</text>
+<text x="233" y="88" font-size="16" fill="#182735" >0</text>
+<circle cx="265" cy="65" r="4" fill="#182735" stroke="#182735" stroke-width="1.6"/>
+<text x="265" y="88" font-size="16" fill="#182735" >1</text>
+<text x="40" y="51" font-size="22" fill="#176485" >−</text>
+<text x="96" y="51" font-size="22" fill="#176485" >+</text>
+<text x="168" y="51" font-size="22" fill="#176485" >+</text>
+<text x="242" y="51" font-size="22" fill="#176485" >−</text>
+<text x="287" y="51" font-size="22" fill="#176485" >+</text>
+<text x="265" y="49" font-size="16" fill="#182735" >0</text>
+</g>
+</svg>

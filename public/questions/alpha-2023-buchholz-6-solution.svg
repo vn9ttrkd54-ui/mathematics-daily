@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="220" viewBox="0 0 320 220" role="img" aria-labelledby="title">
+<title id="title">A, C, H, and C′ lie in that order on a horizontal line. B is directly above H. Triangles ABC and ABC′ share altitude BH. The shaded triangle CBC′ shows the difference in area.</title>
+<rect width="320" height="220" fill="#fff"/>
+<g stroke="#182735" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" fill="none">
+<path d="M121.15 188 206 29.25 290.85 188Z" fill="#e2effa" stroke="none"/>
+<path d="M26 188 206 29.25 290.85 188Z M121.15 188 206 29.25"/>
+<path d="M206 29.25V188M206 176H218V188" stroke="#225889" stroke-width="1.8"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif" font-size="18" text-anchor="middle" fill="#182735">
+<text x="23" y="210">A</text><text x="206" y="21">B</text>
+<text x="121.15" y="210">C</text><text x="206" y="210">H</text><text x="292" y="210">C′</text>
+</g>
+</svg>

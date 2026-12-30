@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" width="280" height="190" role="img" aria-labelledby="title">
+  <title id="title">Triangle ABC has A at the lower left, horizontal base c, left side b and opposite side a.</title>
+  <rect width="280" height="190" fill="#fff"/>
+  <path d="M28 155 L165.143 20.627 L252 155 Z" fill="none" stroke="#182735" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#182735" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="21" text-anchor="middle">
+    <text x="15" y="165">A</text>
+    <text x="225" y="88">a</text>
+    <text x="81" y="86">b</text>
+    <text x="140" y="178">c</text>
+  </g>
+</svg>

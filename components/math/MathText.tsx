@@ -2,7 +2,7 @@ import katex from "katex";
 import Image from "next/image";
 
 type MathTextProps = { children: string; className?: string };
-const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
+const MATH_DELIMITER = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\[\[solution-diagram:(?:alpha-2023-buchholz-29|alpha-2023-buchholz-6|alpha-2023-buchholz-9|alpha-2023-feb-11|alpha-2023-jan-1|alpha-2023-jan-14|alpha-2023-jan-21|alpha-2023-jan-22|alpha-2023-jan-24|alpha-2023-jan-26|alpha-2023-jan-5|alpha-2023-mar-16|alpha-2023-mar-26|alpha-2022-ahs-23|alpha-2022-ahs-5|alpha-2022-jan-10|alpha-2022-jan-26|alpha-2022-mar-18|alpha-2022-mar-22|alpha-2022-mar-28|alpha-2022-mar-29|mu-2022-feb-26|mu-2023-(?:sw-11|mar-26)|alpha-2024-(?:king-(?:7|15|16|17|18|23|24|29)|mar-19-21)|alpha-2025-(?:state-30|feb-8|feb-3|feb-5|king-17|mar-30)|mu-(?:194|196|201|217|227|302|313|320|325|345|502|558)|theta-2023-(?:jan-(?:26|29)|feb-11)|theta-2024-(?:bc-(?:10|26|27)|jan-29|king-(?:6|7|9|13|17|25|29))|theta-2025-king-14|theta-7|theta-nsu-2026-14|theta-feb-2026-(?:6|11|21|27|28|29))\]\])/g;
 // Explicit local allowlist: never interpret arbitrary URLs or HTML from text.
 const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   "[[solution-diagram:alpha-2022-ahs-23]]": {
@@ -48,6 +48,71 @@ const SOLUTION_DIAGRAMS: Record<string, { src: string; alt: string; width: numbe
   "[[solution-diagram:mu-2022-feb-26]]": {
     src: "/questions/mu-2022-feb-26-solution.svg",
     alt: "Cross section of an inscribed cone. The apex is a distance R above the sphere’s center. The horizontal base is h below the center. Half the base length r and the vertical distance h are legs of a right triangle with hypotenuse R.",
+    width: 296, height: 296,
+  },
+  "[[solution-diagram:alpha-2023-buchholz-29]]": {
+    src: "/questions/alpha-2023-buchholz-29-solution.svg",
+    alt: "The graph of y = |x² + ax + 5| has two upward outer arms and a reflected middle arch. The line y = a crosses each outer arm and touches the top of the arch, giving three distinct intersections.",
+    width: 350, height: 174,
+  },
+  "[[solution-diagram:alpha-2023-buchholz-6]]": {
+    src: "/questions/alpha-2023-buchholz-6-solution.svg",
+    alt: "A, C, H, and C′ lie in that order on a horizontal line. B is directly above H. Triangles ABC and ABC′ share altitude BH. The shaded triangle CBC′ shows the difference in area.",
+    width: 320, height: 220,
+  },
+  "[[solution-diagram:alpha-2023-buchholz-9]]": {
+    src: "/questions/alpha-2023-buchholz-9-solution.svg",
+    alt: "The graph of y = 3 − |x − 1| rises from (−1, 1) to (1, 3) and falls to (2, 2). The shaded region above the x-axis is split at x = 1 into two trapezoids.",
+    width: 320, height: 272,
+  },
+  "[[solution-diagram:alpha-2023-feb-11]]": {
+    src: "/questions/alpha-2023-feb-11-solution.svg",
+    alt: "Parametric values for x = −4 sin t and y = 2 cos t. At t = 0, π/2 and π, the points are (0, 2), (−4, 0) and (0, −2), respectively.",
+    width: 340, height: 122,
+  },
+  "[[solution-diagram:alpha-2023-jan-1]]": {
+    src: "/questions/alpha-2023-jan-1-solution.svg",
+    alt: "Sign chart with vertical asymptotes at −3 and 0. The quotient is positive to the left of −3 and to the right of 0, and negative in between.",
+    width: 332, height: 109,
+  },
+  "[[solution-diagram:alpha-2023-jan-14]]": {
+    src: "/questions/alpha-2023-jan-14-solution.svg",
+    alt: "Synthetic division by x minus 6. The coefficients are 1, −8, 15, −30, 76, −20. The products are 6, −12, 18, −72, 24. The bottom row is 1, −2, 3, −12, 4 with remainder 4.",
+    width: 315, height: 99,
+  },
+  "[[solution-diagram:alpha-2023-jan-21]]": {
+    src: "/questions/alpha-2023-jan-21-solution.svg",
+    alt: "Two disjoint circles with radii 2 and 1. Their centers differ by 6 horizontally and 4 vertically. The closest points T and S lie on the line segment connecting the centers.",
+    width: 315, height: 255,
+  },
+  "[[solution-diagram:alpha-2023-jan-22]]": {
+    src: "/questions/alpha-2023-jan-22-solution.svg",
+    alt: "Reference triangle for positive x with adjacent leg 1, opposite leg x, hypotenuse √(x² + 1), and angle θ = arctan(x).",
+    width: 295, height: 173,
+  },
+  "[[solution-diagram:alpha-2023-jan-24]]": {
+    src: "/questions/alpha-2023-jan-24-solution.svg",
+    alt: "Sign chart for the radicand, with vertical asymptotes at −3 and 0, a hole at −2 and a zero at 1. The signs from left to right are negative, positive, positive, negative, positive.",
+    width: 332, height: 109,
+  },
+  "[[solution-diagram:alpha-2023-jan-26]]": {
+    src: "/questions/alpha-2023-jan-26-solution.svg",
+    alt: "Triangle with a 30° angle between sides x and √2, and opposite side 1. Angle A is opposite √2 and angle B is opposite x. Image not to scale.",
+    width: 254, height: 209,
+  },
+  "[[solution-diagram:alpha-2023-jan-5]]": {
+    src: "/questions/alpha-2023-jan-5-solution.svg",
+    alt: "Reference triangle in Quadrant III with signed coordinates −4 and −3, hypotenuse 5, and angle θ measured from the positive x-axis.",
+    width: 260, height: 175,
+  },
+  "[[solution-diagram:alpha-2023-mar-16]]": {
+    src: "/questions/alpha-2023-mar-16-solution.svg",
+    alt: "A three-by-three matrix with rows (1, 1, 0), (0, 1, 1), and (1, 0, 1).",
+    width: 200, height: 144,
+  },
+  "[[solution-diagram:alpha-2023-mar-26]]": {
+    src: "/questions/alpha-2023-mar-26-solution.svg",
+    alt: "A cross with twelve sides of length 10. Dashed lines separate four outer squares from a central square.",
     width: 296, height: 296,
   },
   "[[solution-diagram:mu-2023-mar-26]]": {

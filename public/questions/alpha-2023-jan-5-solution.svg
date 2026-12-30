@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 175" width="260" height="175" role="img" aria-labelledby="title">
+<title id="title">Reference triangle in Quadrant III with signed coordinates −4 and −3, hypotenuse 5, and angle θ measured from the positive x-axis.</title>
+<rect width="260" height="175" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 70H245M143 10V165" stroke="#627282" stroke-width="1.2" fill="none" />
+<path d="M239.60 67.39 L245.00 70.00 L239.60 72.61" stroke="#627282" stroke-width="1.5" fill="none" />
+<path d="M140.39 15.40 L143.00 10.00 L145.61 15.40" stroke="#627282" stroke-width="1.5" fill="none" />
+<path d="M143 70H47V142ZM47 81H58V70" stroke="#182735" stroke-width="2" fill="none" />
+<path d="M171 70A28 28 0 1 0 120.6 86.8" stroke="#176485" stroke-width="1.7" fill="none" />
+<text x="113" y="37" font-size="18" fill="#176485" font-style="italic">θ</text>
+<text x="237" y="90" font-size="18" fill="#182735" font-style="italic">x</text>
+<text x="157" y="21" font-size="18" fill="#182735" font-style="italic">y</text>
+<text x="80" y="61" font-size="17" fill="#182735" >−4</text>
+<text x="28" y="111" font-size="17" fill="#182735" >−3</text>
+<text x="106" y="125" font-size="17" fill="#182735" >5</text>
+</g>
+</svg>

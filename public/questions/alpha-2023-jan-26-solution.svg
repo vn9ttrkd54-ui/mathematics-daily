@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254 209" width="254" height="209" role="img" aria-labelledby="title">
+<title id="title">Triangle with a 30° angle between sides x and √2, and opposite side 1. Angle A is opposite √2 and angle B is opposite x. Image not to scale.</title>
+<rect width="254" height="209" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 149H193.7L224.76 33.09ZM61 149A37 37 0 0 0 56.04 130.5" stroke="#182735" stroke-width="2" fill="none" />
+<text x="82" y="142" font-size="16" fill="#182735" >30°</text>
+<text x="114" y="82" font-size="21" fill="#182735" font-style="italic">x</text>
+<text x="109" y="173" font-size="18" fill="#182735" >√2</text>
+<text x="227" y="100" font-size="18" fill="#182735" >1</text>
+<text x="199" y="75" font-size="17" fill="#182735" font-style="italic">A</text>
+<text x="178" y="138" font-size="17" fill="#182735" font-style="italic">B</text>
+<text x="126" y="198" font-size="14" fill="#627282" >Image not to scale.</text>
+</g>
+</svg>

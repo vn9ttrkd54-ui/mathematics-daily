@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="144" viewBox="0 0 200 144" role="img" aria-labelledby="title desc">
+  <title id="title">Binary matrix with determinant 2</title>
+  <desc id="desc">Three rows read 1, 1, 0 then 0, 1, 1 then 1, 0, 1.</desc>
+  <rect width="200" height="144" fill="white"/>
+  <g stroke="#18273d" stroke-width="2.5" fill="none"><path d="M36 12H22V132H36 M164 12H178V132H164"/></g>
+  <g fill="#18273d" font-family="Georgia,serif" font-size="26" text-anchor="middle">
+    <text x="51" y="41">1</text><text x="100" y="41">1</text><text x="149" y="41">0</text>
+    <text x="51" y="81">0</text><text x="100" y="81">1</text><text x="149" y="81">1</text>
+    <text x="51" y="121">1</text><text x="100" y="121">0</text><text x="149" y="121">1</text>
+  </g>
+</svg>

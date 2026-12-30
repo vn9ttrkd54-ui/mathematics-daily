@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 341 381" width="341" height="381" role="img" aria-labelledby="title">
+<title id="title">Graph A is the right half of an upward parabola starting at (0, −1) through (1, 0). Graph B is the full upward parabola with vertex (0, −1). Graph C is just the arc from (−1, 0) to (1, 0) through (0, −1). Graph D is the right half of a downward parabola starting at (0, 1).</title>
+<rect width="341" height="381" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="86" y="21" font-size="17" fill="#182735" font-weight="bold">Graph A</text>
+<path d="M18 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M35 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M52 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M69 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M86 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M103 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M120 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M137 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M154 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 38h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 55h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 72h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 89h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 106h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 123h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 140h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 157h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 174h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 140h144M86 31v149" stroke="#627282" stroke-width="1.25" fill="none" />
+<text x="77" y="153" font-size="12" fill="#627282" >0</text>
+<text x="75" y="60" font-size="13" fill="#627282" >5</text>
+<path d="M86.00 157.00 L86.38 156.99 L86.77 156.97 L87.15 156.92 L87.53 156.86 L87.91 156.78 L88.30 156.69 L88.68 156.58 L89.06 156.45 L89.44 156.30 L89.83 156.14 L90.21 155.96 L90.59 155.76 L90.97 155.55 L91.36 155.31 L91.74 155.06 L92.12 154.80 L92.50 154.51 L92.89 154.21 L93.27 153.89 L93.65 153.56 L94.03 153.20 L94.42 152.83 L94.80 152.45 L95.18 152.04 L95.56 151.62 L95.95 151.18 L96.33 150.73 L96.71 150.25 L97.09 149.76 L97.47 149.25 L97.86 148.73 L98.24 148.19 L98.62 147.63 L99.00 147.05 L99.39 146.46 L99.77 145.85 L100.15 145.22 L100.53 144.57 L100.92 143.91 L101.30 143.23 L101.68 142.53 L102.06 141.82 L102.45 141.09 L102.83 140.34 L103.21 139.57 L103.59 138.79 L103.98 137.99 L104.36 137.17 L104.74 136.34 L105.12 135.48 L105.51 134.62 L105.89 133.73 L106.27 132.83 L106.66 131.90 L107.04 130.97 L107.42 130.01 L107.80 129.04 L108.19 128.05 L108.57 127.04 L108.95 126.02 L109.33 124.98 L109.72 123.92 L110.10 122.84 L110.48 121.75 L110.86 120.64 L111.25 119.51 L111.63 118.37 L112.01 117.20 L112.39 116.03 L112.78 114.83 L113.16 113.62 L113.54 112.39 L113.92 111.14 L114.31 109.87 L114.69 108.59 L115.07 107.29 L115.45 105.97 L115.84 104.64 L116.22 103.29 L116.60 101.92 L116.98 100.53 L117.36 99.13 L117.75 97.71 L118.13 96.27 L118.51 94.82 L118.90 93.35 L119.28 91.86 L119.66 90.35 L120.04 88.83 L120.43 87.29 L120.81 85.73 L121.19 84.16 L121.57 82.56 L121.96 80.96 L122.34 79.33 L122.72 77.68 L123.10 76.02 L123.48 74.35 L123.87 72.65 L124.25 70.94 L124.63 69.21 L125.02 67.46 L125.40 65.70 L125.78 63.91 L126.16 62.12 L126.55 60.30 L126.93 58.47 L127.31 56.62 L127.69 54.75 L128.07 52.86 L128.46 50.96 L128.84 49.04 L129.22 47.11 L129.60 45.15 L129.99 43.18 L130.37 41.19 L130.75 39.19 L131.13 37.17 L131.52 35.13 L131.90 33.07" stroke="#182735" stroke-width="2.5" fill="none" />
+<circle cx="86" cy="157" r="3.3" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="48" y="175" font-size="14" fill="#182735" >(0, −1)</text>
+<text x="255" y="21" font-size="17" fill="#182735" font-weight="bold">Graph B</text>
+<path d="M187 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M204 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M221 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M238 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M255 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M272 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M289 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M306 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M323 31v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 38h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 55h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 72h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 89h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 106h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 123h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 140h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 157h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 174h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 140h144M255 31v149" stroke="#627282" stroke-width="1.25" fill="none" />
+<text x="246" y="135" font-size="12" fill="#627282" >0</text>
+<text x="244" y="60" font-size="13" fill="#627282" >5</text>
+<path d="M209.10 33.07 L209.87 37.17 L210.63 41.19 L211.40 45.15 L212.16 49.04 L212.93 52.86 L213.69 56.62 L214.45 60.30 L215.22 63.91 L215.99 67.46 L216.75 70.94 L217.51 74.35 L218.28 77.68 L219.04 80.96 L219.81 84.16 L220.57 87.29 L221.34 90.35 L222.10 93.35 L222.87 96.27 L223.63 99.13 L224.40 101.92 L225.16 104.64 L225.93 107.29 L226.69 109.87 L227.46 112.39 L228.22 114.83 L228.99 117.20 L229.75 119.51 L230.52 121.75 L231.28 123.92 L232.05 126.02 L232.81 128.05 L233.58 130.01 L234.34 131.90 L235.11 133.73 L235.88 135.48 L236.64 137.17 L237.41 138.79 L238.17 140.34 L238.94 141.82 L239.70 143.23 L240.47 144.57 L241.23 145.85 L242.00 147.05 L242.76 148.19 L243.53 149.25 L244.29 150.25 L245.06 151.18 L245.82 152.04 L246.59 152.83 L247.35 153.56 L248.12 154.21 L248.88 154.80 L249.65 155.31 L250.41 155.76 L251.18 156.14 L251.94 156.45 L252.70 156.69 L253.47 156.86 L254.24 156.97 L255.00 157.00 L255.76 156.97 L256.53 156.86 L257.30 156.69 L258.06 156.45 L258.82 156.14 L259.59 155.76 L260.36 155.31 L261.12 154.80 L261.88 154.21 L262.65 153.56 L263.42 152.83 L264.18 152.04 L264.94 151.18 L265.71 150.25 L266.48 149.25 L267.24 148.19 L268.00 147.05 L268.77 145.85 L269.54 144.57 L270.30 143.23 L271.06 141.82 L271.83 140.34 L272.60 138.79 L273.36 137.17 L274.12 135.48 L274.89 133.73 L275.65 131.90 L276.42 130.01 L277.19 128.05 L277.95 126.02 L278.72 123.92 L279.48 121.75 L280.25 119.51 L281.01 117.20 L281.77 114.83 L282.54 112.39 L283.31 109.87 L284.07 107.29 L284.83 104.64 L285.60 101.92 L286.37 99.13 L287.13 96.27 L287.89 93.35 L288.66 90.35 L289.43 87.29 L290.19 84.16 L290.95 80.96 L291.72 77.68 L292.49 74.35 L293.25 70.94 L294.01 67.46 L294.78 63.91 L295.55 60.30 L296.31 56.62 L297.07 52.86 L297.84 49.04 L298.61 45.15 L299.37 41.19 L300.13 37.17 L300.90 33.07" stroke="#182735" stroke-width="2.5" fill="none" />
+<circle cx="255" cy="157" r="3.3" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="217" y="175" font-size="14" fill="#182735" >(0, −1)</text>
+<text x="86" y="211" font-size="17" fill="#182735" font-weight="bold">Graph C</text>
+<path d="M18 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M35 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M52 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M69 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M86 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M103 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M120 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M137 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M154 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 228h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 245h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 262h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 279h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 296h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 313h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 330h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 347h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 364h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M14 330h144M86 221v149" stroke="#627282" stroke-width="1.25" fill="none" />
+<text x="77" y="325" font-size="12" fill="#627282" >0</text>
+<text x="75" y="250" font-size="13" fill="#627282" >5</text>
+<path d="M69.00 330.00 L69.28 330.56 L69.57 331.11 L69.85 331.66 L70.13 332.19 L70.42 332.72 L70.70 333.23 L70.98 333.74 L71.27 334.23 L71.55 334.72 L71.83 335.19 L72.12 335.66 L72.40 336.12 L72.68 336.57 L72.97 337.01 L73.25 337.44 L73.53 337.86 L73.82 338.27 L74.10 338.67 L74.38 339.06 L74.67 339.44 L74.95 339.82 L75.23 340.18 L75.52 340.54 L75.80 340.88 L76.08 341.22 L76.37 341.54 L76.65 341.86 L76.93 342.16 L77.22 342.46 L77.50 342.75 L77.78 343.03 L78.07 343.30 L78.35 343.56 L78.63 343.81 L78.92 344.05 L79.20 344.28 L79.48 344.50 L79.77 344.71 L80.05 344.92 L80.33 345.11 L80.62 345.30 L80.90 345.47 L81.18 345.64 L81.47 345.79 L81.75 345.94 L82.03 346.07 L82.32 346.20 L82.60 346.32 L82.88 346.43 L83.17 346.53 L83.45 346.62 L83.73 346.70 L84.02 346.77 L84.30 346.83 L84.58 346.88 L84.87 346.92 L85.15 346.96 L85.43 346.98 L85.72 347.00 L86.00 347.00 L86.28 347.00 L86.57 346.98 L86.85 346.96 L87.13 346.92 L87.42 346.88 L87.70 346.83 L87.98 346.77 L88.27 346.70 L88.55 346.62 L88.83 346.53 L89.12 346.43 L89.40 346.32 L89.68 346.20 L89.97 346.07 L90.25 345.94 L90.53 345.79 L90.82 345.64 L91.10 345.47 L91.38 345.30 L91.67 345.11 L91.95 344.92 L92.23 344.71 L92.52 344.50 L92.80 344.28 L93.08 344.05 L93.37 343.81 L93.65 343.56 L93.93 343.30 L94.22 343.03 L94.50 342.75 L94.78 342.46 L95.07 342.16 L95.35 341.86 L95.63 341.54 L95.92 341.22 L96.20 340.88 L96.48 340.54 L96.77 340.18 L97.05 339.82 L97.33 339.44 L97.62 339.06 L97.90 338.67 L98.18 338.27 L98.47 337.86 L98.75 337.44 L99.03 337.01 L99.32 336.57 L99.60 336.12 L99.88 335.66 L100.17 335.19 L100.45 334.72 L100.73 334.23 L101.02 333.74 L101.30 333.23 L101.58 332.72 L101.87 332.19 L102.15 331.66 L102.43 331.11 L102.72 330.56 L103.00 330.00" stroke="#182735" stroke-width="2.5" fill="none" />
+<circle cx="86" cy="347" r="3.3" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="124" y="365" font-size="14" fill="#182735" >(0, −1)</text>
+<text x="255" y="211" font-size="17" fill="#182735" font-weight="bold">Graph D</text>
+<path d="M187 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M204 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M221 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M238 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M255 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M272 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M289 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M306 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M323 221v149" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 225h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 242h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 259h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 276h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 293h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 310h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 327h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 344h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 361h144" stroke="#d5dde3" stroke-width="0.8" fill="none" />
+<path d="M183 259h144M255 221v149" stroke="#627282" stroke-width="1.25" fill="none" />
+<text x="246" y="272" font-size="12" fill="#627282" >0</text>
+<text x="244" y="349" font-size="13" fill="#627282" >−5</text>
+<path d="M255.00 242.00 L255.39 242.01 L255.77 242.04 L256.16 242.08 L256.55 242.14 L256.93 242.22 L257.32 242.32 L257.71 242.43 L258.09 242.56 L258.48 242.71 L258.87 242.88 L259.25 243.06 L259.64 243.27 L260.03 243.49 L260.41 243.72 L260.80 243.98 L261.19 244.25 L261.57 244.54 L261.96 244.85 L262.35 245.18 L262.74 245.52 L263.12 245.88 L263.51 246.26 L263.90 246.65 L264.28 247.07 L264.67 247.50 L265.06 247.95 L265.44 248.41 L265.83 248.90 L266.22 249.40 L266.60 249.92 L266.99 250.46 L267.38 251.01 L267.76 251.58 L268.15 252.17 L268.54 252.78 L268.92 253.40 L269.31 254.05 L269.70 254.71 L270.08 255.38 L270.47 256.08 L270.86 256.79 L271.24 257.52 L271.63 258.27 L272.02 259.03 L272.40 259.82 L272.79 260.62 L273.18 261.44 L273.56 262.27 L273.95 263.13 L274.34 264.00 L274.72 264.89 L275.11 265.79 L275.50 266.72 L275.88 267.66 L276.27 268.62 L276.66 269.59 L277.04 270.59 L277.43 271.60 L277.82 272.63 L278.20 273.67 L278.59 274.74 L278.98 275.82 L279.37 276.92 L279.75 278.04 L280.14 279.17 L280.53 280.33 L280.91 281.50 L281.30 282.68 L281.69 283.89 L282.07 285.11 L282.46 286.35 L282.85 287.61 L283.23 288.89 L283.62 290.18 L284.01 291.49 L284.39 292.82 L284.78 294.17 L285.17 295.53 L285.55 296.91 L285.94 298.31 L286.33 299.73 L286.71 301.16 L287.10 302.61 L287.49 304.08 L287.87 305.57 L288.26 307.07 L288.65 308.60 L289.03 310.14 L289.42 311.69 L289.81 313.27 L290.19 314.86 L290.58 316.47 L290.97 318.10 L291.35 319.74 L291.74 321.41 L292.13 323.09 L292.51 324.79 L292.90 326.50 L293.29 328.23 L293.68 329.99 L294.06 331.75 L294.45 333.54 L294.84 335.34 L295.22 337.17 L295.61 339.00 L296.00 340.86 L296.38 342.73 L296.77 344.63 L297.16 346.54 L297.54 348.46 L297.93 350.41 L298.32 352.37 L298.70 354.35 L299.09 356.35 L299.48 358.36 L299.86 360.39 L300.25 362.44 L300.64 364.51 L301.02 366.60 L301.41 368.70" stroke="#182735" stroke-width="2.5" fill="none" />
+<circle cx="255" cy="242" r="3.3" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="217" y="238" font-size="14" fill="#182735" >(0, 1)</text>
+</g>
+</svg>

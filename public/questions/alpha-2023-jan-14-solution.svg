@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 99" width="315" height="99" role="img" aria-labelledby="title">
+<title id="title">Synthetic division by x minus 6. The coefficients are 1, −8, 15, −30, 76, −20. The products are 6, −12, 18, −72, 24. The bottom row is 1, −2, 3, −12, 4 with remainder 4.</title>
+<rect width="315" height="99" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 42H42V6M9 58H303" stroke="#182735" stroke-width="1.5" fill="none" />
+<text x="23" y="29" font-size="17" fill="#182735" >6</text>
+<text x="66" y="23" font-size="17" fill="#182735" >1</text>
+<text x="66" y="48" font-size="17" fill="#627282" ></text>
+<text x="66" y="83" font-size="18" fill="#182735" >1</text>
+<text x="107" y="23" font-size="17" fill="#182735" >−8</text>
+<text x="107" y="48" font-size="17" fill="#627282" >6</text>
+<text x="107" y="83" font-size="18" fill="#182735" >−2</text>
+<text x="151" y="23" font-size="17" fill="#182735" >15</text>
+<text x="151" y="48" font-size="17" fill="#627282" >−12</text>
+<text x="151" y="83" font-size="18" fill="#182735" >3</text>
+<text x="196" y="23" font-size="17" fill="#182735" >−30</text>
+<text x="196" y="48" font-size="17" fill="#627282" >18</text>
+<text x="196" y="83" font-size="18" fill="#182735" >−12</text>
+<text x="240" y="23" font-size="17" fill="#182735" >76</text>
+<text x="240" y="48" font-size="17" fill="#627282" >−72</text>
+<text x="240" y="83" font-size="18" fill="#182735" >4</text>
+<text x="286" y="23" font-size="17" fill="#182735" >−20</text>
+<text x="286" y="48" font-size="17" fill="#627282" >24</text>
+<text x="286" y="83" font-size="18" fill="#176485" >4</text>
+<rect x="272" y="63" width="28" height="27" fill="none" stroke="#176485" stroke-width="1.5"/>
+</g>
+</svg>

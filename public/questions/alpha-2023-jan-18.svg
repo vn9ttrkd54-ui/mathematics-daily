@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 260" width="268" height="260" role="img" aria-labelledby="title">
+<title id="title">A is a right angle, with C one unit above A and B two units to the right of A. CD is perpendicular to CB, and CB bisects angle ABD. The dashed altitude from D to AB has length h.</title>
+<rect width="268" height="260" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M35 226H235L85 26L35 126ZM35 126L235 226" stroke="#182735" stroke-width="2.25" fill="none" />
+<path d="M35 213H48V226M40 116L50 121L45 131M85 213H98V226M193 226A42 42 0 0 1 209.8 192.4" stroke="#182735" stroke-width="1.65" fill="none" />
+<path d="M85 26V226" stroke="#176485" stroke-width="1.75" fill="none" stroke-dasharray="6 4"/>
+<circle cx="35" cy="226" r="3.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="20" y="244" font-size="18" fill="#182735" font-style="italic">A</text>
+<circle cx="235" cy="226" r="3.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="248" y="240" font-size="18" fill="#182735" font-style="italic">B</text>
+<circle cx="35" cy="126" r="3.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="19" y="128" font-size="18" fill="#182735" font-style="italic">C</text>
+<circle cx="85" cy="26" r="3.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="84" y="18" font-size="18" fill="#182735" font-style="italic">D</text>
+<text x="18" y="182" font-size="20" fill="#182735" >1</text>
+<text x="139" y="250" font-size="20" fill="#182735" >2</text>
+<text x="100" y="118" font-size="21" fill="#176485" font-style="italic">h</text>
+</g>
+</svg>

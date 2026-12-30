@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="296" viewBox="0 0 296 296" role="img" aria-labelledby="title desc">
+  <title id="title">A twelve-sided cross made of five squares</title>
+  <desc id="desc">Four squares share a side with a central square. Each of the twelve outside edges is 10 units long.</desc>
+  <rect width="296" height="296" fill="white"/>
+  <path d="M108 28H188V108H268V188H188V268H108V188H28V108H108Z" fill="#eff5ff" stroke="#18273d" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="108" y="108" width="80" height="80" fill="#d6e6fb" stroke="#275bad" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="148" y="20" text-anchor="middle" font-family="Georgia,serif" font-size="19" fill="#18273d">10</text>
+</svg>

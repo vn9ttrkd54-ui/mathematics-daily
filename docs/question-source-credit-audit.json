@@ -7,8 +7,8 @@
       "missing": []
     },
     "Alpha": {
-      "questions": 897,
-      "credited": 897,
+      "questions": 1047,
+      "credited": 1047,
       "missing": []
     },
     "Theta": {
@@ -16,7 +16,7 @@
       "credited": 1017,
       "missing": []
     },
-    "total": 2772,
+    "total": 2922,
     "missingCount": 0
   },
   "revisedHistoricalSVGs": {
@@ -710,6 +710,86 @@
         "alpha-2022-mar-22-solution.svg",
         "alpha-2022-mar-28-solution.svg",
         "alpha-2022-mar-29-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 January Regional",
+      "reviewNotes": "Reviewed all 30 answers. Preserved the domain restrictions in 8, 24 and 25. Corrected the matrix calculation in 13 and made the geometric and angle assumptions explicit in 18, 23 and 26. Redrew the graphs, sign charts, table and geometry figures.",
+      "event": "Precalculus Individual",
+      "first": 20961,
+      "last": 20990,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2023-jan-1-solution.svg",
+        "alpha-2023-jan-14-solution.svg",
+        "alpha-2023-jan-18.svg",
+        "alpha-2023-jan-21-solution.svg",
+        "alpha-2023-jan-22-solution.svg",
+        "alpha-2023-jan-23.svg",
+        "alpha-2023-jan-24-solution.svg",
+        "alpha-2023-jan-26-solution.svg",
+        "alpha-2023-jan-26.svg",
+        "alpha-2023-jan-5-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 February Regional",
+      "reviewNotes": "Kept the shared setups with their individual questions. Redrew the unit circle, graph choices and trigonometric graph. Clarified that the vertical gap in 23 is 8. Included valid real inputs in 27. In 28, canceling the common factor gives a hole at (1, −1/12). Kept the inverse matrix in 30 readable using c and s for the cosine and sine.",
+      "event": "Precalculus Individual",
+      "first": 20991,
+      "last": 21020,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2023-feb-11-solution.svg",
+        "alpha-2023-feb-2.svg",
+        "alpha-2023-feb-23.svg",
+        "alpha-2023-feb-7.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 February NSU Statewide",
+      "reviewNotes": "Replaced the repeated −3/4 distractor in 10 with +3/4 in D. Specified the logarithm base in 14, the phase convention in 24 and distinct bases in 26. Corrected domain reasoning in 22, comparison denominators in 28 and the perpendicular slope in 30. Redrew the triangle in 20.",
+      "event": "Precalculus Individual",
+      "first": 21021,
+      "last": 21050,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2023-nsu-20.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 March Regional",
+      "reviewNotes": "Clarified the type of conic in 6, the family of rational coefficients in 11 and the two-sided limit convention in 30. Proved the binary determinant bound in 16, checked the negative-base case in 15, corrected the log product argument in 24, and verified both circular orders in 29. Redrew the matrix and cross.",
+      "event": "Precalculus Individual",
+      "first": 21051,
+      "last": 21080,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2023-mar-16-solution.svg",
+        "alpha-2023-mar-26-solution.svg"
+      ]
+    },
+    {
+      "division": "Alpha",
+      "competition": "2023 March Buchholz Statewide",
+      "reviewNotes": "Supplied the vectors again in 3, clarified ordered triples in 13 and 18, and used the down-left example in 21 to resolve the conflicting directions. Corrected intermediate calculations in 6, 15, 19 and 24–27. Redrew the solution figures for 6, 9 and 29.",
+      "event": "Precalculus Individual",
+      "first": 21081,
+      "last": 21110,
+      "retainedOriginals": "1-30",
+      "excludedOriginals": [],
+      "svgs": [
+        "alpha-2023-buchholz-29-solution.svg",
+        "alpha-2023-buchholz-6-solution.svg",
+        "alpha-2023-buchholz-9-solution.svg"
       ]
     }
   ],

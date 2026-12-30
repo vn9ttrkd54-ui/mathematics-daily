@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 315 255" width="315" height="255" role="img" aria-labelledby="title">
+<title id="title">Two disjoint circles with radii 2 and 1. Their centers differ by 6 horizontally and 4 vertically. The closest points T and S lie on the line segment connecting the centers.</title>
+<rect width="315" height="255" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 144H302M130 12V245" stroke="#95a3ae" stroke-width="1.1" fill="none" />
+<path d="M296.60 141.39 L302.00 144.00 L296.60 146.61" stroke="#95a3ae" stroke-width="1.5" fill="none" />
+<path d="M127.39 17.40 L130.00 12.00 L132.61 17.40" stroke="#95a3ae" stroke-width="1.5" fill="none" />
+<text x="295" y="162" font-size="15" fill="#627282" font-style="italic">x</text>
+<text x="144" y="20" font-size="15" fill="#627282" font-style="italic">y</text>
+<circle cx="80" cy="169" r="50" fill="none" stroke="#182735" stroke-width="1.6"/>
+<circle cx="80" cy="169" r="2.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<circle cx="230" cy="69" r="25" fill="none" stroke="#182735" stroke-width="1.6"/>
+<circle cx="230" cy="69" r="2.5" fill="#182735" stroke="none" stroke-width="1.6"/>
+<path d="M80 169L230 69V169H80M220 169V159H230" stroke="#182735" stroke-width="1.4" fill="none" />
+<path d="M121.6 141.3L209.2 82.9" stroke="#176485" stroke-width="3" fill="none" />
+<circle cx="121.6" cy="141.3" r="3.7" fill="#176485" stroke="none" stroke-width="1.6"/>
+<circle cx="209.2" cy="82.9" r="3.7" fill="#176485" stroke="none" stroke-width="1.6"/>
+<text x="191" y="80" font-size="17" fill="#176485" font-style="italic">S</text>
+<text x="114" y="115" font-size="17" fill="#176485" font-style="italic">T</text>
+<text x="83" y="138" font-size="17" fill="#182735" >2</text>
+<text x="224" y="62" font-size="15" fill="#182735" >1</text>
+<text x="155" y="190" font-size="17" fill="#182735" >6</text>
+<text x="246" y="124" font-size="17" fill="#182735" >4</text>
+<text x="238" y="31" font-size="15" fill="#182735" >Circle A</text>
+<text x="67" y="239" font-size="15" fill="#182735" >Circle B</text>
+</g>
+</svg>

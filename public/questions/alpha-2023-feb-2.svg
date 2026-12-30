@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 202" width="205" height="202" role="img" aria-labelledby="title">
+<title id="title">A point (x, y) in Quadrant II lies on the unit circle. The radius to that point makes an angle of 60° with the negative x-axis.</title>
+<rect width="205" height="202" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 101H196M102 7V195" stroke="#182735" stroke-width="1.6" fill="none" />
+<path d="M190.60 98.39 L196.00 101.00 L190.60 103.61" stroke="#182735" stroke-width="1.5" fill="none" />
+<path d="M99.39 12.40 L102.00 7.00 L104.61 12.40" stroke="#182735" stroke-width="1.5" fill="none" />
+<circle cx="102" cy="101" r="78" fill="none" stroke="#182735" stroke-width="1.6"/>
+<path d="M102 101L63 33.45" stroke="#182735" stroke-width="2" fill="none" />
+<circle cx="63" cy="33.45" r="3.8" fill="#182735" stroke="none" stroke-width="1.6"/>
+<text x="42" y="23" font-size="17" fill="#182735" >(x, y)</text>
+<path d="M69 101A33 33 0 0 1 85.5 72.42" stroke="#176485" stroke-width="1.5" fill="none" />
+<text x="56" y="85" font-size="15" fill="#176485" >60°</text>
+</g>
+</svg>

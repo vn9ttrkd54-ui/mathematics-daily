@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="174" viewBox="0 0 350 174" role="img" aria-labelledby="title">
+<title id="title">The graph of y = |x² + ax + 5| has two upward outer arms and a reflected middle arch. The line y = a crosses each outer arm and touches the top of the arch, giving three distinct intersections.</title>
+<rect width="350" height="174" fill="#fff"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 154H338" stroke="#27394b" stroke-width="1.6"/>
+<path d="M12 58H338" stroke="#1e5a91" stroke-width="2"/>
+<path d="M33.54 18Q58.77 100.77 84 154Q175 -38 266 154Q291.23 100.77 316.46 18" stroke="#ad3e25" stroke-width="2.6"/>
+</g>
+<g fill="#182735">
+<circle cx="46.31" cy="58" r="4.2"/><circle cx="175" cy="58" r="4.2"/><circle cx="303.69" cy="58" r="4.2"/>
+</g>
+<text x="237" y="47" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e5a91" font-style="italic">y = a</text>
+</svg>
